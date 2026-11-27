@@ -1,0 +1,77 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-27T06:00:23.723Z",
+        "reason": "Claude: Geist appears only inside the Article Studio mock-up tiles, reproducing Designally's own product UI; the Muchless page frame uses Mulish"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "brand-guideline-portal.html"
+        ],
+        "createdAt": "2026-11-27T06:01:03.196Z",
+        "reason": "user confirmed: keep the original case-study layout (2026-11-27)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "brand-guideline-portal.html"
+        ],
+        "createdAt": "2026-11-27T06:01:03.220Z",
+        "reason": "user confirmed: keep the original case-study layout (2026-11-27)"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "article-studio.html"
+        ],
+        "createdAt": "2026-11-27T06:01:03.239Z",
+        "reason": "user confirmed: keep the original case-study layout (2026-11-27)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "article-studio.html"
+        ],
+        "createdAt": "2026-11-27T06:01:03.258Z",
+        "reason": "user confirmed: keep the original case-study layout (2026-11-27)"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "fonts.html"
+        ],
+        "createdAt": "2026-11-27T07:46:06.907Z",
+        "reason": "Claude: the line above the title is the Muchless wordplay line, which the brand guide (06 Messaging, 8. Case studies) asks to introduce each case study; fonts.html is a type specimen page"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T09:24:50.546Z",
+        "reason": "user requested: show the interface screens moving in the hero box (2026-11-27); pauses on hover, static for reduced motion"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T10:33:27.348Z",
+        "reason": "Claude: measured in the browser against the hero gradient at each element's position: h1 16.2:1, lede 11.6:1, ghost button 13.4:1; the text sits on the dark top of an ink-to-grey gradient whose light end is behind the screens only"
+      }
+    ]
+  }
+}

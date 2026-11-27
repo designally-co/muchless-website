@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article Studio: The draft you edit, not the blank page | Muchless</title>
+<meta name="description" content="Muchless built Designally's Article Studio: it researches, drafts and illustrates an article in Designally's voice, then publishes it to their Knowledge Hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Geist:wght@400;500&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<!--
+  Case-study detail page, laid out after g-w.studio/en/projects/verified:
+  a sticky left column (title, facts, accordions) and a stack of media on the
+  right that scrolls past it. Full-width tiles are 16:9, pairs are 4:5.
+  The app screens in img/ are stand-ins until the Figma screens replace them.
+-->
+<style>
+  :root {
+    /* Muchless palette */
+    --bg: #121412;     /* Ink, darkened for the page ground */
+    --ink: #ffffff;    /* White */
+    --lime: #c2f03c;   /* Lime: one point of emphasis */
+    --mute: #a8aca8;   /* Neutral 400 */
+    --line: #4b4e4b;   /* Neutral 700 */
+    --raise: #1d201d;
+    --raise-2: #282b28;
+    --gap: 20px;
+    --pad: 20px;
+    --top: 112px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Light theme (experiment): remove data-theme="light" from <html> to go back to dark.
+     Lime is too pale for text on white, so it becomes a highlight behind Ink. */
+  [data-theme="light"] {
+    --bg: #ffffff;     /* White */
+    --ink: #222522;    /* Ink */
+    --mute: #4b4e4b;   /* Neutral 700 */
+    --line: #a8aca8;   /* Neutral 400 */
+    --raise: #f2f3f2;
+    --raise-2: #e7e9e7;
+  }
+  [data-theme="light"] .head .pun { color: var(--ink); background: var(--lime); padding: 1px 4px; display: inline-block; }
+  [data-theme="light"] .more-menu { box-shadow: 0 16px 40px -12px rgba(34, 37, 34, .25); }
+  [data-theme="light"] .more-btn:focus-visible, [data-theme="light"] .acc-h:focus-visible { outline-color: var(--ink); }
+  .mark-ink { display: none; }
+  [data-theme="light"] .mark-paper { display: none; }
+  [data-theme="light"] .mark-ink { display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Mulish", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.3;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* header */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px var(--pad);
+  }
+  .mark { width: 120px; height: auto; }
+
+  /* the more menu: one button top right, its links in a panel under it */
+  .more { position: relative; }
+  .more-btn {
+    width: 32px; height: 32px; display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--ink); cursor: pointer;
+    font: inherit; font-size: 16px; letter-spacing: 1px; line-height: 1;
+    transition: background .25s;
+  }
+  .more-btn:hover, .more-btn[aria-expanded="true"] { background: var(--raise); }
+  .more-btn:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; }
+  .more-menu {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    min-width: 180px; padding: 6px;
+    background: var(--raise); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .more.open .more-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .more-menu a {
+    padding: 8px 10px; border-radius: 6px; font-size: 15px;
+    transition: background .2s;
+  }
+  .more-menu a:hover, .more-menu a:focus-visible { background: var(--raise-2); outline: none; }
+
+  /* page grid */
+  .case {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding: var(--top) var(--pad) 28px;
+  }
+  .side {
+    grid-column: 1 / -1;
+    display: flex; flex-direction: column; gap: 48px;
+    padding: 0 4px 40px;
+  }
+  .media { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+
+  @media (min-width: 1024px) {
+    .side {
+      grid-column: span 4;
+      position: sticky; top: var(--top); align-self: start;
+      height: calc(100dvh - var(--top));
+      justify-content: space-between;
+      padding-bottom: 28px; gap: 40px;
+    }
+    .side .intro { flex: none; }
+    /* the sections rest closed at the foot of the column; opened, they grow upward and scroll inside themselves */
+    .side .accs { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+    .side .accs::-webkit-scrollbar { display: none; }
+    .media { grid-column: span 8; gap: var(--gap); }
+  }
+  @media (min-width: 1440px) {
+    .side { grid-column: span 3; }
+    .media { grid-column: span 9; }
+  }
+
+  /* left column */
+  .intro { display: flex; flex-direction: column; gap: 40px; }
+  /* type styles from the brand guide (Mulish) */
+  .head { padding-right: 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .head .pun { color: var(--lime); font-weight: 700; font-size: 14px; line-height: 22px; max-width: none; }
+  .head h1 { font-weight: 800; font-size: clamp(28px, 1.2vw + 18px, 36px); line-height: 1.17; letter-spacing: -0.02em; }   /* Heading 2: 36 / 42 */
+  .head p { color: var(--mute); font-size: 18px; line-height: 28px; max-width: 34ch; }   /* Body large */
+
+  .meta {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
+    font-size: 16px; line-height: 26px;
+  }
+  .meta div { display: flex; flex-direction: column; gap: 4px; }
+  .meta dt { color: var(--mute); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }   /* Label */
+
+  .accs { font-size: 16px; border-bottom: 1px solid var(--line); }
+  .acc { border-top: 1px solid var(--line); }
+  .acc-h {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0 17px;
+    background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-align: left;
+    cursor: pointer; transition: color .25s;
+  }
+  .acc-h:hover { color: var(--mute); }
+  .acc-h:focus-visible { outline: 1px solid var(--lime); outline-offset: 4px; }
+  .plus { position: relative; width: 10px; height: 10px; }
+  .plus::before, .plus::after {
+    content: ""; position: absolute; background: currentColor;
+    transition: transform .35s var(--ease);
+  }
+  .plus::before { left: 0; right: 0; top: 50%; height: 1px; transform: translateY(-50%); }
+  .plus::after { top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%); }
+  .acc.open .plus::after { transform: translateX(-50%) scaleY(0); }
+
+  .acc-b {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows .6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .acc.open .acc-b { grid-template-rows: 1fr; }
+  .acc-in {
+    overflow: hidden; opacity: 0; line-height: 26px;
+    transition: opacity .45s ease;
+  }
+  .acc.open .acc-in { opacity: 1; }
+  .acc-in > div { padding-bottom: 20px; }
+  .acc-in p { max-width: 46ch; }
+  .acc-in p + p { margin-top: 12px; }
+  .acc-in ul { list-style: none; }
+
+  /* media tiles */
+  .row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  /* pairs stack on phones and sit side by side from tablet width up */
+  @media (min-width: 768px) { .row.pair { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .row, .row.pair { gap: var(--gap); } }
+  .tile {
+    position: relative; overflow: hidden; border-radius: 8px;
+    aspect-ratio: 16 / 9;
+  }
+  .pair .tile { aspect-ratio: 4 / 5; }
+  .tile > img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ground { position: absolute; inset: 0; display: grid; grid-template: 100% / 100%; place-items: center; }
+  .screen { width: 84%; border-radius: 6px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); }
+  .phone { height: 82%; width: auto; border-radius: 14px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); }
+  @media (min-width: 768px) {
+    .screen { border-radius: 10px; }
+    .phone { border-radius: 28px; }
+  }
+  .packs {
+    position: absolute; inset: 0; padding: 10%;
+    display: grid; grid-template-columns: 1fr 1fr; place-items: center; gap: 8px;
+  }
+  .packs img { width: 100%; max-width: 240px; }
+
+  /* comparison: the generic AI shot is clipped to the left of the handle; a soft blur runs along the seam */
+  .tile.compare { aspect-ratio: 1344 / 800; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .compare img { pointer-events: none; -webkit-user-drag: none; }
+  .compare .left { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .compare .seam { position: absolute; top: 0; bottom: 0; left: var(--x); width: 20px; transform: translateX(-50%); pointer-events: none;
+    -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(to right, transparent, #000 35%, #000 65%, transparent); }
+  .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: rgba(255,255,255,.85); outline: none; }
+  .compare .knob { position: absolute; top: 50%; left: 50%; width: 16px; height: 44px; transform: translate(-50%, -50%); border-radius: 8px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.04); transition: transform .2s var(--ease), height .2s var(--ease); }
+  .compare .handle:focus-visible .knob { box-shadow: 0 0 0 3px rgba(255,255,255,.5), 0 2px 10px rgba(0,0,0,.22); }
+  .compare.dragging .knob { height: 52px; }
+  @media (min-width: 768px) { .compare .knob { width: 20px; height: 56px; border-radius: 10px; } .compare.dragging .knob { height: 64px; } }
+
+
+  /* Live pieces of the app, set inside a tile. Sizes are in cqw so they scale with the tile. */
+  .tile.live { container-type: inline-size; }
+  /* Create: the artwork in the "No topic yet?" card drifts upward forever, as it does in the app. */
+  .idea-art {
+    position: absolute; left: 44.169%; top: 33.397%; width: 30.122%; height: 21.454%;
+    overflow: hidden; background: #fff; border-radius: 0 1.6cqw 1.6cqw 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%); mask-image: linear-gradient(to right, transparent 0%, #000 42%);
+    pointer-events: none;
+  }
+  .idea-art::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, #fff 0%, transparent 22%, transparent 78%, #fff 100%),
+      linear-gradient(to left, #fff 0%, transparent 16%);
+  }
+  .idea-track { position: absolute; left: 0; right: 0; top: 0; animation: idea-drift 50s linear infinite; will-change: transform; }
+  .idea-track img { display: block; width: 100%; height: auto; }
+  @keyframes idea-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+
+  /* Research: the particle globe with the publications it reads in orbit. */
+  .tile.research { --k: 1; background: linear-gradient(180deg, #f7f8f9, #eceef1); font-family: "Manrope", "Geist", sans-serif; }
+  .live-head { position: absolute; left: 0; right: 0; top: 8.57%; text-align: center; padding: 0 6cqw; }
+  .live-head h2 { font-weight: 600; font-size: 4.018cqw; line-height: 1.1; letter-spacing: -0.02em; color: #15171c; }
+  .live-head p { margin-top: 1.34cqw; font-weight: 500; font-size: 1.786cqw; line-height: 1.35; color: #3d414a; }
+  .orbit-stage { position: absolute; left: 0; right: 0; bottom: 0; height: calc(37.56cqw * var(--k)); overflow: hidden; }
+  .orbit-globe { position: absolute; left: 50%; bottom: 0; width: calc(45.07cqw * var(--k)); aspect-ratio: 1; transform: translate(-50%, 50%); z-index: 1; }
+  .orbit-globe canvas { width: 100%; height: 100%; display: block; }
+  .orbit-ring { position: absolute; left: 50%; bottom: 0; width: calc(var(--d) * var(--k)); aspect-ratio: 1; transform: translate(-50%, 50%); border: 1px solid rgba(21, 23, 28, 0.12); border-radius: 50%; }
+  .orbit-arm { position: absolute; top: 0; left: 50%; height: 50%; width: calc(4.507cqw * var(--k)); margin-left: calc(-2.2535cqw * var(--k)); transform-origin: bottom center; animation: var(--spin) var(--t) linear infinite; }
+  .orbit-disc { position: relative; z-index: 2; width: calc(4.507cqw * var(--k)); aspect-ratio: 1; margin-top: calc(-2.2535cqw * var(--k)); display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1px solid rgba(21, 23, 28, 0.12); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); animation: var(--unspin) var(--t) linear infinite; }
+  .orbit-disc img { width: calc(2.63cqw * var(--k)); height: calc(2.63cqw * var(--k)); object-fit: contain; }
+  /* On a phone the paired images stack and read at their square scale, so this tile goes square and takes the same heading sizes. */
+  @media (max-width: 767px) {
+    .tile.research { --k: 1.7; aspect-ratio: 1 !important; }
+    .tile.research .live-head { top: 7.88cqw; }
+    .tile.research .live-head h2 { font-size: 6.316cqw; }
+    .tile.research .live-head p { margin-top: 1.82cqw; font-size: 3.828cqw; }
+  }
+  @keyframes orbit-cw { from { transform: rotate(var(--a)); } to { transform: rotate(calc(var(--a) + 360deg)); } }
+  @keyframes orbit-ccw { from { transform: rotate(var(--a)); } to { transform: rotate(calc(var(--a) - 360deg)); } }
+  @keyframes counter-cw { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(calc(var(--a) * -1 - 360deg)); } }
+  @keyframes counter-ccw { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(calc(var(--a) * -1 + 360deg)); } }
+  @media (prefers-reduced-motion: reduce) { .idea-track, .orbit-arm, .orbit-disc { animation: none; } }
+
+
+  /* Working status: every drawing the app shows while it works, each with its step name and sweeping bar. */
+  .tile.status { background: linear-gradient(180deg, #f7f8f9, #eceef1); font-family: "Manrope", "Geist", sans-serif; }
+  .status-grid { position: absolute; left: 6.6cqw; right: 6.6cqw; top: 20.5cqw; bottom: 5.2cqw; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1.5cqw; }
+  .wait-card { background: #fff; border-radius: 1.7cqw; box-shadow: 0 0.8cqw 2.4cqw -0.8cqw rgba(21, 23, 28, 0.16); display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 1cqw; }
+  .wait-art { width: 11.4cqw; height: 7.125cqw; margin-bottom: 1.5cqw; }
+  .wait-label { font-family: "Geist", sans-serif; font-weight: 500; font-size: 1.5cqw; line-height: 1.3; letter-spacing: -0.01em; color: #1a1a1a; }
+  .wait-bar { display: block; width: 11.4cqw; height: 0.28cqw; margin-top: 1.1cqw; border-radius: 99px; background: #fff0ec; overflow: hidden; }
+  .wait-bar i { display: block; width: 25%; height: 100%; border-radius: 99px; background: #ef6148; animation: cs-sweep 1.8s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+  /* On a phone: two columns, taller tile, and the heading at the stacked images' scale. */
+  @media (max-width: 767px) {
+    .tile.status { aspect-ratio: 100 / 172 !important; }
+    .tile.status .live-head { top: 7.88cqw; }
+    .tile.status .live-head h2 { font-size: 6.316cqw; }
+    .tile.status .live-head p { margin-top: 1.82cqw; font-size: 3.828cqw; }
+    .status-grid { left: 6cqw; right: 6cqw; top: 28cqw; bottom: 6cqw; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3cqw; }
+    .wait-card { border-radius: 3.4cqw; }
+    .wait-art { width: 26cqw; height: 16.25cqw; margin-bottom: 3cqw; }
+    .wait-label { font-size: 3.5cqw; }
+    .wait-bar { width: 26cqw; height: 0.7cqw; margin-top: 2.4cqw; }
+  }
+  .wait-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  @keyframes cs-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+  .cs-art-scan { animation: cs-art-scan 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .cs-art-search { animation: cs-art-search 3.2s ease-in-out infinite; }
+  .cs-art-pop { animation: cs-art-pop 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+  .cs-art-write { stroke-dasharray: 1; animation: cs-art-write 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+  .cs-art-rise { animation: cs-art-rise 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+  .cs-art-travel { transform-box: fill-box; transform-origin: center; animation: cs-art-travel 2.8s linear infinite both; }
+  .cs-art-caret { animation: cs-art-caret 1s steps(1) infinite; }
+  @keyframes cs-art-scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(48px); } }
+  @keyframes cs-art-search { 0%, 100% { transform: translate(-30px, 4px); } 50% { transform: translate(30px, -4px); } }
+  @keyframes cs-art-pop { 0%, 6% { opacity: 0; transform: translateX(-6px); } 18%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+  @keyframes cs-art-write { 0% { stroke-dashoffset: 1; opacity: 1; } 28%, 86% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes cs-art-rise { 0% { transform: translateY(8px); opacity: 0; } 30%, 70% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-8px); opacity: 0; } }
+  @keyframes cs-art-travel { 0% { transform: translateX(0) scale(1); opacity: 0; } 12% { transform: translateX(8px) scale(1); opacity: 1; } 70% { transform: translateX(70px) scale(1); opacity: 1; } 88%, 100% { transform: translateX(86px) scale(0.35); opacity: 0; } }
+  @keyframes cs-art-caret { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .wait-bar i, .cs-art-scan, .cs-art-search, .cs-art-pop, .cs-art-write, .cs-art-rise, .cs-art-travel, .cs-art-caret { animation: none; } }
+
+  /* scroll reveal; the first row shows at once */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<link rel="stylesheet" href="transitions.css">
+<link rel="preload" as="image" href="img/as/cover.jpg" fetchpriority="high">
+<link rel="expect" href="#cover" blocking="render">
+<script src="transitions.js"></script>
+<script src="logo.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Muchless home"><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="Muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+  <div class="more">
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <nav class="more-menu" id="more-menu">
+      <a href="work.html">Works</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case">
+  <aside class="side">
+    <div class="intro">
+      <div class="head">
+        <p class="pun">Muchless blank page.</p>
+        <h1>The draft you edit, not the blank page</h1>
+        <p>We built Designally's Article Studio. It researches, drafts and illustrates an article in their voice, then publishes it to their Knowledge Hub.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Client</dt><dd>Designally</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Industry</dt><dd>Design studio</dd></div>
+      </dl>
+    </div>
+
+    <div class="accs">
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Today<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <p>Designally's Knowledge Hub needed a steady flow of design articles in Thai and English. Each one meant research, writing, fact-checking and images, and client work came first. A general AI chatbot wrote quickly, but off-brand and without sources.</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Change<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <p>We built Article Studio around three steps: draft, image, publish. It researches the topic on the web before it writes, drafts in Designally's voice, and lists the sources it used.</p>
+          <p>Editing, the brand check and publishing stay human decisions. Routines can write and send one article on a schedule.</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Gain<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <p>Each article starts from a researched draft in Designally's voice, with its sources listed. The team spends its time editing and checking, and still decides what gets published.</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Services<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <ul>
+            <li>Product design</li>
+            <li>Web app</li>
+            <li>AI research and writing</li>
+            <li>Image generation</li>
+          </ul>
+        </div></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="media">
+    <div class="row">
+      <div class="tile" id="cover" style="aspect-ratio: 2130 / 1430">
+        <img class="cover" src="img/as/cover.jpg" alt="Article Studio on a desktop monitor">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1332">
+        <img class="cover" loading="lazy" src="img/as/editor.jpg" alt="The draft editor: an article draft ready to edit">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile live" style="aspect-ratio: 2130 / 1331">
+        <img class="cover" loading="lazy" src="img/as/create-base.jpg" alt="Create: start from a topic, a full brief or a content direction">
+        <div class="idea-art" aria-hidden="true">
+          <div class="idea-track"><img src="img/as/idea-art.jpg" alt="" width="523" height="1502"><img src="img/as/idea-art.jpg" alt="" width="523" height="1502"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile live research" style="aspect-ratio: 2130 / 1332">
+        <div class="live-head">
+          <h2>Start from real sources</h2>
+          <p>Your draft begins with what the design press is saying.</p>
+        </div>
+        <div class="orbit-stage" role="img" aria-label="A turning globe of points, with the publications Article Studio reads in orbit around it">
+          <div class="orbit-globe"><canvas aria-hidden="true"></canvas></div>
+        <div class="orbit-ring" style="--d: 52.58cqw; --t: 20s; --spin: orbit-cw; --unspin: counter-cw">
+          <div class="orbit-arm" style="--a: -60deg"><div class="orbit-disc"><img src="img/as/logos/creative-boom.png" alt="Creative Boom" loading="lazy"></div></div>
+          <div class="orbit-arm" style="--a: 0deg"><div class="orbit-disc"><img src="img/as/logos/fast-company.png" alt="Fast Company" loading="lazy"></div></div>
+          <div class="orbit-arm" style="--a: 60deg"><div class="orbit-disc"><img src="img/as/logos/the-verge.png" alt="The Verge" loading="lazy"></div></div>
+        </div>
+        <div class="orbit-ring" style="--d: 60.09cqw; --t: 26s; --spin: orbit-ccw; --unspin: counter-ccw">
+          <div class="orbit-arm" style="--a: -35deg"><div class="orbit-disc"><img src="img/as/logos/its-nice-that.png" alt="It’s Nice That" loading="lazy"></div></div>
+          <div class="orbit-arm" style="--a: 35deg"><div class="orbit-disc"><img src="img/as/logos/smashing-magazine.png" alt="Smashing Magazine" loading="lazy"></div></div>
+        </div>
+        <div class="orbit-ring" style="--d: 67.6cqw; --t: 32s; --spin: orbit-cw; --unspin: counter-cw">
+          <div class="orbit-arm" style="--a: -65deg"><div class="orbit-disc"><img src="img/as/logos/dezeen.png" alt="Dezeen" loading="lazy"></div></div>
+          <div class="orbit-arm" style="--a: 0deg"><div class="orbit-disc"><img src="img/as/logos/awwwards.png" alt="Awwwards" loading="lazy"></div></div>
+          <div class="orbit-arm" style="--a: 65deg"><div class="orbit-disc"><img src="img/as/logos/wired.png" alt="Wired" loading="lazy"></div></div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row pair reveal">
+      <div class="tile" style="aspect-ratio: 1045 / 1045">
+        <img class="cover" loading="lazy" src="img/as/draft.jpg" alt="Draft and revise: ask for one focused change at a time">
+      </div>
+      <div class="tile" style="aspect-ratio: 1045 / 1045">
+        <img class="cover" loading="lazy" src="img/as/sources.jpg" alt="Sources: every draft ends with the sources it used">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1332">
+        <img class="cover" loading="lazy" src="img/as/images.jpg" alt="Images: a cover image chosen for each article, found online or generated">
+      </div>
+    </div>
+
+    <div class="row pair reveal">
+      <div class="tile" style="aspect-ratio: 1045 / 1045">
+        <img class="cover" loading="lazy" src="img/as/publish.jpg" alt="Publish: sent to the Knowledge Hub as a draft or live">
+      </div>
+      <div class="tile" style="aspect-ratio: 1045 / 1045">
+        <img class="cover" loading="lazy" src="img/as/routines.jpg" alt="Routines: one article written and sent on a schedule">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1332">
+        <img class="cover" loading="lazy" src="img/as/library.jpg" alt="Library: every article, drafted or out, in one list">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile live status" style="aspect-ratio: 2130 / 1332">
+        <div class="live-head">
+          <h2>Never left guessing</h2>
+          <p>While you wait, you can see which step your article is on.</p>
+        </div>
+        <div class="status-grid" role="img" aria-label="Eight small animated drawings, one for each step of the work: reading the topic, researching sources, planning, drafting, writing the image prompt, painting the image, uploading the cover and sending to the Hub">
+          <div class="wait-card" data-art="reading"><div class="wait-art"></div><p class="wait-label">Reading your topic</p><span class="wait-bar"><i></i></span></div>
+          <div class="wait-card" data-art="research"><div class="wait-art"></div><p class="wait-label">Researching sources</p><span class="wait-bar"><i></i></span></div>
+          <div class="wait-card" data-art="outline"><div class="wait-art"></div><p class="wait-label">Planning the article</p><span class="wait-bar"><i></i></span></div>
+          <div class="wait-card" data-art="writing"><div class="wait-art"></div><p class="wait-label">Starting the draft</p><span class="wait-bar"><i></i></span></div>
+          <div class="wait-card" data-art="brief"><div class="wait-art"></div><p class="wait-label">Writing the prompt</p><span class="wait-bar"><i></i></span></div>
+          <div class="wait-card" data-art="paint"><div class="wait-art"></div><p class="wait-label">Painting the image</p><span class="wait-bar"><i></i></span></div>
+          <div class="wait-card" data-art="upload"><div class="wait-art"></div><p class="wait-label">Uploading the cover</p><span class="wait-bar"><i></i></span></div>
+          <div class="wait-card" data-art="send"><div class="wait-art"></div><p class="wait-label">Sending it to the Hub</p><span class="wait-bar"><i></i></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1188">
+        <img class="cover" loading="lazy" src="img/as/responsive.jpg" alt="Designed and developed for quick access: every screen on a responsive design system">
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Accordions: each opens and closes on its own.
+  document.querySelectorAll(".acc-h").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.parentElement.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  // More menu: the button toggles it; Escape or a click outside closes it.
+  const more = document.querySelector(".more");
+  const moreBtn = more.querySelector(".more-btn");
+  const setMenu = (open) => {
+    more.classList.toggle("open", open);
+    moreBtn.setAttribute("aria-expanded", String(open));
+  };
+  moreBtn.addEventListener("click", () => setMenu(!more.classList.contains("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
+
+  // Comparison: drag anywhere on the shot, or use the arrow keys on the handle.
+  document.querySelectorAll(".compare").forEach((box) => {
+    const handle = box.querySelector(".handle");
+    let x = 50;
+    const set = (v) => {
+      x = Math.min(100, Math.max(0, v));
+      box.style.setProperty("--x", x + "%");
+      handle.setAttribute("aria-valuenow", String(Math.round(x)));
+    };
+    const fromPointer = (e) => {
+      const r = box.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    box.addEventListener("pointerdown", (e) => {
+      box.setPointerCapture(e.pointerId);
+      box.classList.add("dragging");
+      fromPointer(e);
+    });
+    box.addEventListener("pointermove", (e) => { if (box.classList.contains("dragging")) fromPointer(e); });
+    const stop = () => box.classList.remove("dragging");
+    box.addEventListener("pointerup", stop);
+    box.addEventListener("pointercancel", stop);
+    handle.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 10 : 2;
+      if (e.key === "ArrowLeft") set(x - step);
+      else if (e.key === "ArrowRight") set(x + step);
+      else if (e.key === "Home") set(0);
+      else if (e.key === "End") set(100);
+      else return;
+      e.preventDefault();
+    });
+  });
+
+  // Research globe: points on a sphere (Fibonacci), turned about the Y axis and drawn back to front.
+  // Ported from the app's own component. It only runs while it is on screen.
+  document.querySelectorAll(".orbit-globe canvas").forEach((canvas) => {
+    const ctx = canvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const palette = ["#ffb185", "#ff8a5c", "#f66341", "#e14e2d", "#c03e21"];
+    const COUNT = 2600, golden = Math.PI * (3 - Math.sqrt(5));
+    const points = Array.from({ length: COUNT }, (_, i) => {
+      const y = 1 - (i / (COUNT - 1)) * 2, r = Math.sqrt(1 - y * y), t = golden * i;
+      return { x: Math.cos(t) * r, y, z: Math.sin(t) * r };
+    });
+    const rotated = points.map((p) => ({ x: p.x, y: p.y, z: p.z, p, c: palette[(Math.random() * palette.length) | 0] }));
+    let width = 0, height = 0, angle = 0, raf = 0;
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width; height = rect.height;
+      canvas.width = Math.max(1, Math.round(width * dpr)); canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      render();
+    };
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+      const cx = width / 2, cy = height / 2, radius = Math.min(width, height) * 0.47;
+      const sin = Math.sin(angle), cos = Math.cos(angle), k = Math.max(0.5, width / 480);
+      for (const r of rotated) { r.x = r.p.x * cos - r.p.z * sin; r.y = r.p.y; r.z = r.p.x * sin + r.p.z * cos; }
+      rotated.sort((a, b) => a.z - b.z);
+      for (const r of rotated) {
+        const depth = (r.z + 1) / 2;
+        ctx.globalAlpha = 0.06 + Math.pow(depth, 1.5) * 0.9;
+        ctx.fillStyle = r.c;
+        ctx.beginPath();
+        ctx.arc(cx + r.x * radius, cy + r.y * radius, (0.35 + depth * 1.15) * k, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    new ResizeObserver(resize).observe(canvas);
+    if (reduced) return;
+    const loop = () => { angle += 0.0034; render(); raf = requestAnimationFrame(loop); };
+    new IntersectionObserver((es) => {
+      es.forEach((e) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(loop); });
+    }).observe(canvas);
+  });
+
+  // Working status: the app's own step drawings, one per card.
+  {
+    const INK2 = "#e6e8eb", INK3 = "#cecfd3", ACC = "#ef6148", SOFT = "#fff0ec", TINT = "#fff7f5";
+    const line = (x1, x2, y, w = 4, extra = "") => `<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${INK2}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+    const page = `<rect x="40" y="8" width="80" height="84" rx="8" fill="#fff" stroke="${INK3}" stroke-width="1.5"/>`;
+    const picture = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff" stroke="${INK3}" stroke-width="1.5"/><circle cx="${x + w * 0.72}" cy="${y + h * 0.3}" r="${Math.min(w, h) * 0.1}" fill="${SOFT}"/><path d="M${x + 5} ${y + h - 5} L${x + w * 0.36} ${y + h * 0.5} L${x + w * 0.58} ${y + h * 0.75} L${x + w * 0.72} ${y + h * 0.62} L${x + w - 5} ${y + h - 5} Z" fill="${INK2}"/>`;
+    const lens = `<g class="cs-art-search"><circle cx="80" cy="50" r="12" fill="#fff" fill-opacity="0.6" stroke="${ACC}" stroke-width="3"/><line x1="89" y1="59" x2="98" y2="68" stroke="${ACC}" stroke-width="3.5" stroke-linecap="round"/></g>`;
+    const art = {
+      reading: () => page + [26, 38, 50, 62, 74].map((y, i) => line(52, [108, 100, 106, 94, 102][i], y)).join("") + `<rect class="cs-art-scan" x="47" y="20" width="66" height="12" rx="4" fill="${ACC}" opacity="0.16"/>`,
+      research: () => [[14, 22, -6], [58, 14, 0], [102, 22, 6]].map(([x, y, r]) => `<g transform="rotate(${r} ${x + 22} ${y + 32})"><rect x="${x}" y="${y}" width="44" height="64" rx="6" fill="#fff" stroke="${INK3}" stroke-width="1.5"/>${[0, 1, 2].map((i) => line(x + 8, x + [36, 30, 33][i], y + 16 + i * 11, 3)).join("")}</g>`).join("") + lens,
+      outline: () => page + [28, 48, 68].map((y, i) => `<g class="cs-art-pop" style="animation-delay:${i * 0.45}s"><circle cx="55" cy="${y}" r="3.5" fill="${ACC}"/>${line(64, [106, 98, 102][i], y)}${line(64, [92, 96, 86][i], y + 9, 3, 'opacity="0.7"')}</g>`).join(""),
+      writing: () => page + [24, 36, 48, 60].map((y, i) => `<line class="cs-art-write" style="animation-delay:${i * 0.5}s" pathLength="1" x1="52" x2="${[108, 102, 106, 88][i]}" y1="${y}" y2="${y}" stroke="${i === 3 ? INK3 : INK2}" stroke-width="4" stroke-linecap="round"/>`).join("") + `<rect class="cs-art-caret" x="52" y="68" width="2.5" height="11" rx="1" fill="${ACC}"/>`,
+      brief: () => picture(12, 24, 60, 52) + [32, 44, 56, 68].map((y, i) => `<line class="cs-art-write" style="animation-delay:${i * 0.45}s" pathLength="1" x1="84" x2="${[146, 138, 142, 120][i]}" y1="${y}" y2="${y}" stroke="${INK2}" stroke-width="4" stroke-linecap="round"/>`).join("") + `<rect class="cs-art-caret" x="84" y="74" width="2.5" height="10" rx="1" fill="${ACC}"/>`,
+      paint: () => `<rect x="34" y="10" width="92" height="80" rx="8" fill="#fff" stroke="${INK3}" stroke-width="1.5"/>` + [["M48 32 C58 26, 70 36, 84 30 S104 26, 112 30", INK2, 7], ["M46 52 C60 42, 74 58, 90 48 S108 44, 114 48", SOFT, 9], ["M48 72 C62 62, 76 78, 92 66 S108 62, 112 66", ACC, 6]].map(([d, c, w], i) => `<path class="cs-art-write" style="animation-delay:${i * 0.5}s" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join(""),
+      upload: () => `<rect x="44" y="30" width="72" height="56" rx="8" fill="#fff" stroke="${INK3}" stroke-width="1.5"/><circle cx="96" cy="46" r="6" fill="${SOFT}"/><path d="M50 80 L70 58 L84 72 L92 64 L110 80 Z" fill="${INK2}"/><g class="cs-art-rise"><line x1="80" y1="22" x2="80" y2="4" stroke="${ACC}" stroke-width="3.5" stroke-linecap="round"/><path d="M72 11 L80 3 L88 11" fill="none" stroke="${ACC}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+      send: () => `<circle cx="128" cy="50" r="20" fill="${TINT}" stroke="${ACC}" stroke-width="2"/><circle cx="128" cy="50" r="7" fill="${ACC}"/><line x1="58" x2="100" y1="50" y2="50" stroke="${INK2}" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/><g class="cs-art-travel"><rect x="14" y="30" width="32" height="40" rx="5" fill="#fff" stroke="${INK3}" stroke-width="1.5"/>${[40, 48, 56].map((y, i) => line(20, [40, 36, 38][i], y, 3)).join("")}</g>`,
+    };
+    document.querySelectorAll(".wait-card[data-art]").forEach((card) => {
+      card.querySelector(".wait-art").innerHTML = `<svg viewBox="0 0 160 100" aria-hidden="true">${art[card.dataset.art]()}</svg>`;
+    });
+  }
+
+  // Media rows fade up as they come into view.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

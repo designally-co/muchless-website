@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Guideline Portal: One live brand guideline | Muchless</title>
+<meta name="description" content="Muchless built Designally the Brand Guideline Portal, so each client's brand guideline is a live page instead of a PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Case-study detail page, laid out after g-w.studio/en/projects/verified:
+  a sticky left column (title, facts, accordions) and a stack of media on the
+  right that scrolls past it. Full-width tiles are 16:9, pairs are 4:5.
+  The app screens in img/ are stand-ins until the Figma screens replace them.
+-->
+<style>
+  :root {
+    /* Muchless palette */
+    --bg: #121412;     /* Ink, darkened for the page ground */
+    --ink: #ffffff;    /* White */
+    --lime: #c2f03c;   /* Lime: one point of emphasis */
+    --mute: #a8aca8;   /* Neutral 400 */
+    --line: #4b4e4b;   /* Neutral 700 */
+    --raise: #1d201d;
+    --raise-2: #282b28;
+    --gap: 20px;
+    --pad: 20px;
+    --top: 112px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Light theme (experiment): remove data-theme="light" from <html> to go back to dark.
+     Lime is too pale for text on white, so it becomes a highlight behind Ink. */
+  [data-theme="light"] {
+    --bg: #ffffff;     /* White */
+    --ink: #222522;    /* Ink */
+    --mute: #4b4e4b;   /* Neutral 700 */
+    --line: #a8aca8;   /* Neutral 400 */
+    --raise: #f2f3f2;
+    --raise-2: #e7e9e7;
+  }
+  [data-theme="light"] .head .pun { color: var(--ink); background: var(--lime); padding: 1px 4px; display: inline-block; }
+  [data-theme="light"] .more-menu { box-shadow: 0 16px 40px -12px rgba(34, 37, 34, .25); }
+  [data-theme="light"] .more-btn:focus-visible, [data-theme="light"] .acc-h:focus-visible { outline-color: var(--ink); }
+  .mark-ink { display: none; }
+  [data-theme="light"] .mark-paper { display: none; }
+  [data-theme="light"] .mark-ink { display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Mulish", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.3;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* header */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px var(--pad);
+  }
+  .mark { width: 120px; height: auto; }
+
+  /* the more menu: one button top right, its links in a panel under it */
+  .more { position: relative; }
+  .more-btn {
+    width: 32px; height: 32px; display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--ink); cursor: pointer;
+    font: inherit; font-size: 16px; letter-spacing: 1px; line-height: 1;
+    transition: background .25s;
+  }
+  .more-btn:hover, .more-btn[aria-expanded="true"] { background: var(--raise); }
+  .more-btn:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; }
+  .more-menu {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    min-width: 180px; padding: 6px;
+    background: var(--raise); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .more.open .more-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .more-menu a {
+    padding: 8px 10px; border-radius: 6px; font-size: 15px;
+    transition: background .2s;
+  }
+  .more-menu a:hover, .more-menu a:focus-visible { background: var(--raise-2); outline: none; }
+
+  /* page grid */
+  .case {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding: var(--top) var(--pad) 28px;
+  }
+  .side {
+    grid-column: 1 / -1;
+    display: flex; flex-direction: column; gap: 48px;
+    padding: 0 4px 40px;
+  }
+  .media { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; }
+
+  @media (min-width: 1024px) {
+    .side {
+      grid-column: span 4;
+      position: sticky; top: var(--top); align-self: start;
+      height: calc(100dvh - var(--top));
+      justify-content: space-between;
+      padding-bottom: 28px; gap: 40px;
+    }
+    .side .intro { flex: none; }
+    /* the sections rest closed at the foot of the column; opened, they grow upward and scroll inside themselves */
+    .side .accs { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+    .side .accs::-webkit-scrollbar { display: none; }
+    .media { grid-column: span 8; gap: var(--gap); }
+  }
+  @media (min-width: 1440px) {
+    .side { grid-column: span 3; }
+    .media { grid-column: span 9; }
+  }
+
+  /* left column */
+  .intro { display: flex; flex-direction: column; gap: 40px; }
+  /* type styles from the brand guide (Mulish) */
+  .head { padding-right: 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .head .pun { color: var(--lime); font-weight: 700; font-size: 14px; line-height: 22px; max-width: none; }
+  .head h1 { font-weight: 800; font-size: clamp(28px, 1.2vw + 18px, 36px); line-height: 1.17; letter-spacing: -0.02em; }   /* Heading 2: 36 / 42 */
+  .head p { color: var(--mute); font-size: 18px; line-height: 28px; max-width: 34ch; }   /* Body large */
+
+  .meta {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
+    font-size: 16px; line-height: 26px;
+  }
+  .meta div { display: flex; flex-direction: column; gap: 4px; }
+  .meta dt { color: var(--mute); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }   /* Label */
+
+  .accs { font-size: 16px; border-bottom: 1px solid var(--line); }
+  .acc { border-top: 1px solid var(--line); }
+  .acc-h {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0 17px;
+    background: none; border: 0; color: inherit; font: inherit; font-weight: 700; text-align: left;
+    cursor: pointer; transition: color .25s;
+  }
+  .acc-h:hover { color: var(--mute); }
+  .acc-h:focus-visible { outline: 1px solid var(--lime); outline-offset: 4px; }
+  .plus { position: relative; width: 10px; height: 10px; }
+  .plus::before, .plus::after {
+    content: ""; position: absolute; background: currentColor;
+    transition: transform .35s var(--ease);
+  }
+  .plus::before { left: 0; right: 0; top: 50%; height: 1px; transform: translateY(-50%); }
+  .plus::after { top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%); }
+  .acc.open .plus::after { transform: translateX(-50%) scaleY(0); }
+
+  .acc-b {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows .6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .acc.open .acc-b { grid-template-rows: 1fr; }
+  .acc-in {
+    overflow: hidden; opacity: 0; line-height: 26px;
+    transition: opacity .45s ease;
+  }
+  .acc.open .acc-in { opacity: 1; }
+  .acc-in > div { padding-bottom: 20px; }
+  .acc-in p { max-width: 46ch; }
+  .acc-in p + p { margin-top: 12px; }
+  .acc-in ul { list-style: none; }
+
+  /* media tiles */
+  .row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  /* pairs stack on phones and sit side by side from tablet width up */
+  @media (min-width: 768px) { .row.pair { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .row, .row.pair { gap: var(--gap); } }
+  .tile {
+    position: relative; overflow: hidden; border-radius: 8px;
+    aspect-ratio: 16 / 9;
+  }
+  .pair .tile { aspect-ratio: 4 / 5; }
+  .tile > img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ground { position: absolute; inset: 0; display: grid; grid-template: 100% / 100%; place-items: center; }
+  .screen { width: 84%; border-radius: 6px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); }
+  .phone { height: 82%; width: auto; border-radius: 14px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); }
+  @media (min-width: 768px) {
+    .screen { border-radius: 10px; }
+    .phone { border-radius: 28px; }
+  }
+  .packs {
+    position: absolute; inset: 0; padding: 10%;
+    display: grid; grid-template-columns: 1fr 1fr; place-items: center; gap: 8px;
+  }
+  .packs img { width: 100%; max-width: 240px; }
+
+  /* comparison: the generic AI shot is clipped to the left of the handle; a soft blur runs along the seam */
+  .tile.compare { aspect-ratio: 1344 / 800; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .compare img { pointer-events: none; -webkit-user-drag: none; }
+  .compare .left { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .compare .seam { position: absolute; top: 0; bottom: 0; left: var(--x); width: 20px; transform: translateX(-50%); pointer-events: none;
+    -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(to right, transparent, #000 35%, #000 65%, transparent); }
+  .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: rgba(255,255,255,.85); outline: none; }
+  .compare .knob { position: absolute; top: 50%; left: 50%; width: 16px; height: 44px; transform: translate(-50%, -50%); border-radius: 8px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.04); transition: transform .2s var(--ease), height .2s var(--ease); }
+  .compare .handle:focus-visible .knob { box-shadow: 0 0 0 3px rgba(255,255,255,.5), 0 2px 10px rgba(0,0,0,.22); }
+  .compare.dragging .knob { height: 52px; }
+  @media (min-width: 768px) { .compare .knob { width: 20px; height: 56px; border-radius: 10px; } .compare.dragging .knob { height: 64px; } }
+
+  /* scroll reveal; the first row shows at once */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<link rel="stylesheet" href="transitions.css">
+<link rel="preload" as="image" href="img/bp/cover.jpg" fetchpriority="high">
+<link rel="expect" href="#cover" blocking="render">
+<script src="transitions.js"></script>
+<script src="logo.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Muchless home"><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="Muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+  <div class="more">
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <nav class="more-menu" id="more-menu">
+      <a href="work.html">Works</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case">
+  <aside class="side">
+    <div class="intro">
+      <div class="head">
+        <p class="pun">Muchless ‘Which version?’</p>
+        <h1>One live brand guideline</h1>
+        <p>We built Designally the Brand Guideline Portal, so each client's brand guideline is a live page instead of a PDF.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Client</dt><dd>Designally</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Industry</dt><dd>Design studio</dd></div>
+      </dl>
+    </div>
+
+    <div class="accs">
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Today<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <p>Designally handed over brand guidelines as PDFs. Each one was laid out by hand, went out of date after the first change, and the logo files sat in another folder.</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Change<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <p>We built an editor for the Designally studio. Each section, from logo to typography, is edited in a side panel beside a live preview of the page, and switched on or off for each brand.</p>
+          <p>When it is ready, the studio publishes it and issues an access code. The client opens one page that is always the current version.</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Gain<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <p>Each client opens one page that is always the current version, with the logo files beside the rules. The studio changes a section instead of laying out a new PDF.</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Services<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <ul>
+            <li>Product design</li>
+            <li>Web app</li>
+          </ul>
+        </div></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="media">
+    <div class="row">
+      <div class="tile" id="cover" style="aspect-ratio: 2130 / 1420">
+        <img class="cover" src="img/bp/cover.jpg" alt="The Brand Guideline Portal editor on a desktop monitor">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1332">
+        <img class="cover" loading="lazy" src="img/bp/editor.jpg" alt="The editor: a brand guideline page with its section list">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1332">
+        <img class="cover" loading="lazy" src="img/bp/section.jpg" alt="Edit by section: change a section in the panel and see it on the page">
+      </div>
+    </div>
+
+    <div class="row pair reveal">
+      <div class="tile" style="aspect-ratio: 1045 / 1045">
+        <img class="cover" loading="lazy" src="img/bp/panels.jpg" alt="Clear edit panels for colours, typography, logo and more">
+      </div>
+      <div class="tile" style="aspect-ratio: 1045 / 1045">
+        <img class="cover" loading="lazy" src="img/bp/assets.jpg" alt="Asset library: every file in one place, assigned to its section">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1332">
+        <img class="cover" loading="lazy" src="img/bp/access.jpg" alt="Access codes: issue a code for each team and revoke it any time">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 2130 / 1332">
+        <img class="cover" loading="lazy" src="img/bp/published.jpg" alt="The published guideline: what the client opens with their access code">
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Accordions: each opens and closes on its own.
+  document.querySelectorAll(".acc-h").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.parentElement.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  // More menu: the button toggles it; Escape or a click outside closes it.
+  const more = document.querySelector(".more");
+  const moreBtn = more.querySelector(".more-btn");
+  const setMenu = (open) => {
+    more.classList.toggle("open", open);
+    moreBtn.setAttribute("aria-expanded", String(open));
+  };
+  moreBtn.addEventListener("click", () => setMenu(!more.classList.contains("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
+
+  // Comparison: drag anywhere on the shot, or use the arrow keys on the handle.
+  document.querySelectorAll(".compare").forEach((box) => {
+    const handle = box.querySelector(".handle");
+    let x = 50;
+    const set = (v) => {
+      x = Math.min(100, Math.max(0, v));
+      box.style.setProperty("--x", x + "%");
+      handle.setAttribute("aria-valuenow", String(Math.round(x)));
+    };
+    const fromPointer = (e) => {
+      const r = box.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    box.addEventListener("pointerdown", (e) => {
+      box.setPointerCapture(e.pointerId);
+      box.classList.add("dragging");
+      fromPointer(e);
+    });
+    box.addEventListener("pointermove", (e) => { if (box.classList.contains("dragging")) fromPointer(e); });
+    const stop = () => box.classList.remove("dragging");
+    box.addEventListener("pointerup", stop);
+    box.addEventListener("pointercancel", stop);
+    handle.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 10 : 2;
+      if (e.key === "ArrowLeft") set(x - step);
+      else if (e.key === "ArrowRight") set(x + step);
+      else if (e.key === "Home") set(0);
+      else if (e.key === "End") set(100);
+      else return;
+      e.preventDefault();
+    });
+  });
+
+  // Media rows fade up as they come into view.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

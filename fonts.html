@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel typeface test | Muchless</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700;800&family=Silkscreen:wght@400;700&family=Tiny5&family=Pixelify+Sans:wght@400..700&family=Micro+5&family=Jersey+10&family=Doto:ROND,wght@0,400..900&family=DotGothic16&family=Press+Start+2P&family=Handjet:wght@100..900&display=swap" rel="stylesheet">
+<!--
+  Pixel typeface test: each candidate set as the display face on the real
+  homepage hero (an Ink card) and a case-study title (on white). Body text stays
+  Mulish. Exploration only; nothing else on the site uses these fonts.
+-->
+<style>
+  :root {
+    --ink: #222522; --white: #ffffff; --lime: #c2f03c;
+    --mute: #4b4e4b; --line: #a8aca8; --raise: #f2f3f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--white); color: var(--ink); font-family: "Mulish", Arial, sans-serif; font-size: 16px; line-height: 26px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  header.page { padding: 32px 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+  header.page h1 { font-weight: 800; font-size: 28px; line-height: 34px; }
+  header.page p { color: var(--mute); max-width: 60ch; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tools button {
+    font: 700 13px/16px "Mulish", sans-serif; letter-spacing: .06em; text-transform: uppercase;
+    padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); cursor: pointer;
+  }
+  .tools button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+  main { padding: 0 20px 64px; display: grid; gap: 48px; }
+  .specimen { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 16px; }
+  .specimen .name { display: flex; justify-content: space-between; gap: 16px; font: 700 13px/16px "Mulish", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  .specimen .name span { color: var(--mute); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 14px; }
+  .pair { display: grid; gap: 16px; }
+  @media (min-width: 1024px) { .pair { grid-template-columns: 3fr 2fr; } }
+
+  /* the homepage hero, shrunk */
+  .hero { position: relative; border-radius: 8px; background: var(--ink); color: var(--white); padding: 28px; display: flex; flex-direction: column; justify-content: end; gap: 16px; min-height: 320px; padding-top: 96px; overflow: hidden; }
+  .hero .tag { position: absolute; top: 24px; right: 28px; }
+  .hero .bars { position: absolute; right: 28px; top: 56px; display: flex; align-items: center; gap: 8px; }
+  .hero .bars i { width: 24px; height: 24px; background: var(--lime); border-radius: 2px; }
+  .hero .bars i:last-child { width: 10px; height: 10px; }
+  .hero h2 { font-size: var(--hero-size, 52px); line-height: 1.05; max-width: 11em; font-weight: var(--hero-weight, 400); }
+  .hero h2 em { font-style: normal; color: var(--ink); background: var(--lime); padding: 0 .08em; }
+  .hero p { max-width: 42ch; }
+  .cta { align-self: flex-start; background: var(--lime); color: var(--ink); padding: 10px 14px; border-radius: 4px; }
+
+  /* a case-study title block, on white */
+  .case { border: 1px solid var(--line); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .case .pun { background: var(--lime); padding: 1px 4px; }
+  .case h3 { font-size: var(--title-size, 32px); line-height: 1.15; font-weight: var(--title-weight, 400); }
+  .case p { color: var(--mute); }
+  .case dl { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 24px; margin-top: 8px; }
+  .case dt { color: var(--mute); }
+
+  /* labels: pixel face in "Labels too" mode, Mulish caps otherwise */
+  .label { font: 700 13px/16px "Mulish", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  body.labels-pixel .specimen .label,
+  body.labels-pixel .specimen .pun,
+  body.labels-pixel .specimen dt { font-family: var(--face); font-weight: var(--label-weight, 400); letter-spacing: .02em; font-size: var(--label-size, 14px); }
+
+  .specimen h2, .specimen h3 { font-family: var(--face); }
+  body.mulish-only .specimen h2, body.mulish-only .specimen h3 { font-family: "Mulish", sans-serif; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <div>
+    <h1>Pixel typeface test</h1>
+    <p>Each pixel face is set as the headline on the homepage hero and a case-study title. Body text stays Mulish. Exploration only.</p>
+  </div>
+  <div class="tools" role="group" aria-label="Options">
+    <button type="button" data-mode="labels-pixel" aria-pressed="false">Labels in pixel face too</button>
+    <button type="button" data-mode="mulish-only" aria-pressed="false">Compare with Mulish</button>
+  </div>
+</header>
+
+<main id="list"></main>
+
+<template id="tpl">
+  <section class="specimen">
+    <div class="name"><b></b><span></span></div>
+    <div class="pair">
+      <div class="hero">
+        <p class="label tag">AI, design and automation for business</p>
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>Get <em>much more</em> from much less.</h2>
+        <p>We build custom apps, connect your tools and automate repeated work, so your team has more room for what matters.</p>
+        <span class="cta label">Discuss your workflow</span>
+      </div>
+      <div class="case">
+        <span class="pun label">Muchless repetition.</span>
+        <h3>Stock that keeps itself</h3>
+        <p>Kinventory runs the wholesale side of kin+deum: orders read from email, stock held by batch and best-before date.</p>
+        <dl><dt class="label">Client</dt><dt class="label">Year</dt><dt class="label">Industry</dt><dd>kin+deum</dd><dd>2026</dd><dd>Food &amp; drink</dd></dl>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  // Each face: CSS family, a note, and sizes/weights that suit it
+  // (pixel faces are drawn at very different sizes for the same point size).
+  const faces = [
+    { name: "Doto (square dots)", css: '"Doto"', vs: '"ROND" 0', note: "Dot-matrix with roundness set to 0, so every dot is a square. Closest to the square-dot graphics.", hero: "56px", heroW: 900, title: "34px", titleW: 900, labelW: 900 },
+    { name: "Silkscreen", css: '"Silkscreen"', note: "Classic small pixel caps-and-lowercase. Wide; best kept short.", hero: "40px", title: "26px", heroW: 700, titleW: 700, labelSize: "12px" },
+    { name: "Pixelify Sans", css: '"Pixelify Sans"', note: "Softer pixel sans with weights. Reads well at body-ish sizes.", hero: "56px", heroW: 600, title: "34px", titleW: 600 },
+    { name: "Tiny5", css: '"Tiny5"', note: "Compact 5-pixel face. Very crisp at large sizes.", hero: "56px", title: "34px", labelSize: "16px" },
+    { name: "Micro 5", css: '"Micro 5"', note: "Even tighter 5-pixel face. Needs to be set big.", hero: "76px", title: "44px", labelSize: "20px" },
+    { name: "Jersey 10", css: '"Jersey 10"', note: "Taller, condensed pixel face. Fits long headlines.", hero: "72px", title: "42px", labelSize: "18px" },
+    { name: "Handjet", css: '"Handjet"', note: "Pixel grid built from shapes; variable weight, condensed.", hero: "68px", heroW: 600, title: "40px", titleW: 600, labelSize: "17px", labelW: 600 },
+    { name: "DotGothic16", css: '"DotGothic16"', note: "Dot-matrix gothic from Japanese bitmap fonts. Light and technical.", hero: "50px", title: "30px" },
+    { name: "Press Start 2P", css: '"Press Start 2P"', note: "Bold arcade face. Strong, but very game-like.", hero: "34px", title: "22px", labelSize: "11px" },
+  ];
+
+  const list = document.getElementById("list");
+  const tpl = document.getElementById("tpl");
+  for (const f of faces) {
+    const node = tpl.content.firstElementChild.cloneNode(true);
+    node.querySelector(".name b").textContent = f.name;
+    node.querySelector(".name span").textContent = f.note;
+    node.style.setProperty("--face", f.css);
+    node.style.setProperty("--hero-size", f.hero);
+    node.style.setProperty("--title-size", f.title);
+    if (f.heroW) node.style.setProperty("--hero-weight", f.heroW);
+    if (f.titleW) node.style.setProperty("--title-weight", f.titleW);
+    if (f.labelW) node.style.setProperty("--label-weight", f.labelW);
+    if (f.labelSize) node.style.setProperty("--label-size", f.labelSize);
+    if (f.vs) node.querySelectorAll("h2, h3, .label, .pun, dt").forEach((el) => el.style.fontVariationSettings = f.vs);
+    list.append(node);
+  }
+
+  // option buttons
+  document.querySelectorAll(".tools button").forEach((b) => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    document.body.classList.toggle(b.dataset.mode, on);
+  }));
+</script>
+</body>
+</html>

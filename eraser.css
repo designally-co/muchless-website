@@ -1,0 +1,40 @@
+/* Muchless eraser: styles for eraser.js */
+
+/* the eraser replaces the system cursor on pages that use it */
+html.erase-page, html.erase-page * { cursor: none; }
+
+/* the cursor: hotspot is the eraser's tip, 30% across and at the base */
+.erase-cursor {
+  position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none;
+  width: 56px; height: 51px; margin: -51px 0 0 -17px;
+  color: var(--cursor, #f1f2e3); opacity: 0;
+  transition: opacity .2s ease, color .2s ease;
+}
+.erase-cursor.on { opacity: 1; }
+.erase-cursor.on-link { color: var(--cursor-link, #c2f03c); }   /* over something clickable */
+.erase-cursor svg {
+  display: block; overflow: visible;
+  transform-origin: 30% 100%;
+  transition: transform .18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* dot field; the host must be positioned (relative or sticky) by its page */
+.erase-host { touch-action: pan-y; }
+.erase-host > * { position: relative; z-index: 1; }
+.erase-host > .erase-dots {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+.erase-host > .erase-hint {
+  position: absolute; right: 4px; bottom: 12px; z-index: 2; pointer-events: none;
+  color: var(--mute, #a8aca8); font-size: 13px; letter-spacing: .02em;
+  background: var(--bg, #121412); padding: 2px 6px;
+  transition: opacity .6s ease;
+}
+.erase-host.erase-used > .erase-hint { opacity: 0; }
+
+/* image eraser: a canvas laid over the image */
+.erase-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}

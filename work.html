@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Muchless</title>
+<meta name="description" content="Muchless combines business understanding, AI and thoughtful design to connect tools, improve how work gets done and create new capabilities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Generic homepage: a working index for the case studies on the local dev server.
+  The hero and layout are placeholders until the homepage is designed.
+  To add a case study, copy one <a class="work"> block and point it at the new page.
+-->
+<style>
+  :root {
+    /* Muchless palette, shared with the case-study pages */
+    --bg: #121412;     /* Ink, darkened for the page ground */
+    --ink: #ffffff;    /* White */
+    --lime: #c2f03c;   /* Lime: one point of emphasis */
+    --mute: #a8aca8;   /* Neutral 400 */
+    --line: #4b4e4b;   /* Neutral 700 */
+    --raise: #1d201d;
+    --raise-2: #282b28;
+    --strike: #c2f03c;
+    --gap: 20px;
+    --pad: 20px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Light theme (experiment): remove data-theme="light" from <html> to go back to dark.
+     Lime is too pale for text on a light ground, so it becomes a highlight behind Ink. */
+  [data-theme="light"] {
+    --bg: #ffffff;     /* White */
+    --ink: #222522;    /* Ink */
+    --mute: #4b4e4b;   /* Neutral 700 */
+    --line: #a8aca8;   /* Neutral 400 */
+    --raise: #f2f3f2;
+    --raise-2: #e7e9e7;
+    --strike: #222522;
+  }
+  [data-theme="light"] .work .pun { color: var(--ink); background: var(--lime); padding: 1px 4px; align-self: flex-start; display: inline-block; margin-bottom: 4px; }
+  [data-theme="light"] .more-menu { box-shadow: 0 16px 40px -12px rgba(34, 37, 34, .25); }
+  [data-theme="light"] .more-btn:focus-visible, [data-theme="light"] .work:focus-visible { outline-color: var(--ink); }
+  .mark-ink { display: none; }
+  [data-theme="light"] .mark-paper { display: none; }
+  [data-theme="light"] .mark-ink { display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Mulish", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.3;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* header: same as the case-study pages */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px var(--pad);
+    background: var(--bg);
+  }
+  .mark { width: 120px; height: auto; }
+
+  /* header: full width over the hero; once you scroll past the hero it shrinks
+     into a floating dock centred at the top (script at the end) */
+  .top { padding: 0; background: none; pointer-events: none; }
+  .top-bar {
+    pointer-events: auto;
+    /* logo | links (centred) | call to action */
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+    width: 100%; margin: 0 auto; padding: 36px 44px 24px;   /* expanded header: room above and at the sides */
+    background: var(--bg); border-radius: 0;
+    transition: width .55s var(--ease), margin .55s var(--ease), padding .55s var(--ease),
+      border-radius .55s var(--ease), background-color .3s ease, box-shadow .4s ease;
+  }
+  .top-left { display: flex; align-items: center; gap: 40px; transition: gap .55s var(--ease); }
+  .top-left .mark { transition: width .55s var(--ease); }
+  .top-links { display: flex; gap: 32px; font-size: 16px; font-weight: 700; }
+  .top-links a { position: relative; padding: 4px 0; }
+  .top-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor;
+    transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .top-links a:hover::after, .top-links a:focus-visible::after { transform: scaleX(1); }
+  .top-right { display: flex; align-items: center; justify-content: flex-end; }
+  .top-cta { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--bg);
+    font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; transition: background .2s, border-radius .55s var(--ease); }
+  .top-cta:hover { background: #3a3e3a; }
+  .top-right .more { display: none; }
+  /* the dock */
+  .top.docked .top-bar {
+    width: min(640px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
+    border-radius: 12px; background: rgba(255, 255, 255, .86);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 14px 34px -14px rgba(34, 37, 34, .35);
+  }
+  .top.docked .top-left { gap: 28px; }
+  .top.docked .top-left .mark { width: 96px; }
+  /* phones: no room for links; keep the compact ··· menu in a small dock */
+  @media (max-width: 767px) {
+    .top-links, .top-cta { display: none; }
+    .top-right .more { display: block; }
+    .top.docked .top-bar { width: calc(100% - 24px); padding: 8px 8px 8px 16px; }
+  }
+  .more { position: relative; }
+  .more-btn {
+    width: 32px; height: 32px; display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--ink); cursor: pointer;
+    font: inherit; font-size: 16px; letter-spacing: 1px; line-height: 1;
+    transition: background .25s;
+  }
+  .more-btn:hover, .more-btn[aria-expanded="true"] { background: var(--raise); }
+  .more-btn:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; }
+  .more-menu {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    min-width: 180px; padding: 6px;
+    background: var(--raise); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .more.open .more-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .more-menu a { padding: 8px 10px; border-radius: 6px; font-size: 15px; transition: background .2s; }
+  .more-menu a:hover, .more-menu a:focus-visible { background: var(--raise-2); outline: none; }
+
+  main { padding: 124px var(--pad) 40px; }
+
+  /* type styles from the brand guide (Mulish) */
+  .label { font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+  /* hero: centred on Ink (Figma style gradient/depth/dark: a soft diagonal from
+     #4c4e4e through Ink to near-black). */
+  .hero {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 64px;
+    padding: 96px 0 0;
+    border-radius: 24px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4c4e4e 0%, #222522 60%, #151815 100%);
+  }
+  /* the interface, moving: a row of real screens that
+     scrolls sideways along the foot of the card (duplicated for a seamless loop) */
+  .screens {
+    width: 100%; overflow: hidden; padding-bottom: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .screens-track {
+    display: flex; gap: 20px; width: max-content;
+    margin-bottom: -80px;                       /* the screens run off the bottom edge of the card */
+    animation: screens-scroll 60s linear infinite;
+  }
+  .screens:hover .screens-track { animation-play-state: paused; }
+  /* one height for every screen; desktop and phone screens keep their own width */
+  .screens figure {
+    flex: none; height: clamp(300px, 36vw, 520px);
+    border: 2px solid #ffffff; border-radius: 10px; overflow: hidden; background: #ffffff;
+    box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .6);
+  }
+  .screens img { display: block; height: 100%; width: auto; border-radius: 8px; }
+  @keyframes screens-scroll { to { transform: translateX(calc(-50% - 10px)); } }
+  @media (prefers-reduced-motion: reduce) { .screens-track { animation: none; } }
+  .hero-in { position: relative; padding: 0 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 920px; }
+  .hero h1 {
+    font-weight: 800; font-size: clamp(44px, 5.4vw + 6px, 84px);
+    line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance;
+  }
+  .hero h1 .brand { color: var(--lime); }   /* the name, in lime on ink */
+  .hero .lede { font-size: 18px; line-height: 28px; max-width: 44ch; color: rgba(255, 255, 255, .86); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-size: 16px; line-height: 20px; font-weight: 700; transition: background .2s, border-color .2s; }
+  .btn-solid { background: #ffffff; color: #222522; }
+  .btn-solid:hover { background: var(--lime); }
+  .btn-ghost { color: #ffffff; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .06); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .16); border-color: #ffffff; }
+  .btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+  /* a gentle entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-in > * { animation: hero-in .9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-in > :nth-child(2) { animation-delay: .08s; }
+    .hero-in > :nth-child(3) { animation-delay: .16s; }
+  }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
+
+  /* work list */
+  .page-head { padding: 56px 4px 0; display: flex; flex-direction: column; gap: 16px; }
+  .page-head h1 { font-weight: 800; font-size: clamp(40px, 4.4vw + 8px, 64px); line-height: 1.0625; letter-spacing: -0.02em; }
+  .page-head .lede { color: var(--mute); font-size: 18px; line-height: 28px; max-width: 52ch; }
+  .top-links a[aria-current="page"]::after { transform: scaleX(1); }
+  .work-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 48px; border-top: 1px solid var(--line); padding: 16px 4px 24px;
+  }
+  .work-head span { color: var(--mute); }
+  .works { display: grid; grid-template-columns: 1fr; gap: 40px var(--gap); }
+  @media (min-width: 768px) { .works { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1200px) { .works { grid-template-columns: repeat(3, 1fr); } }
+
+  .work { display: flex; flex-direction: column; gap: 16px; }
+  .work .tile { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 3 / 2; background: var(--raise); }
+  .work .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .work:hover .tile img { transform: scale(1.03); }
+  .work:focus-visible { outline: 1px solid var(--lime); outline-offset: 6px; border-radius: 8px; }
+  .work .text { display: flex; justify-content: space-between; gap: 20px; padding: 0 4px; }
+  .work .pun { color: var(--lime); font-weight: 700; font-size: 14px; line-height: 22px; }
+  .work h2 { font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.01em; }   /* Heading 4 */
+  .work .meta { color: var(--mute); font-size: 14px; line-height: 22px; text-align: right; white-space: nowrap; }
+
+  /* the step each project removed; a line strikes it through on hover */
+  .step {
+    position: absolute; left: 16px; bottom: 16px; z-index: 1;
+    padding: 8px 12px; background: var(--bg); color: var(--ink);
+    font-size: 14px; font-weight: 600;
+  }
+  .step span { position: relative; }
+  .step span::after {
+    content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px;
+    background: var(--strike); transform: scaleX(0); transform-origin: left;
+    transition: transform .5s var(--ease);
+  }
+  .work:hover .step span::after, .work:focus-visible .step span::after { transform: scaleX(1); }
+  @media (hover: none) { .step span::after { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .step span::after { transition: none; } }
+
+  footer {
+    margin-top: 96px; border-top: 1px solid var(--line);
+    padding: 16px 4px 0; display: flex; justify-content: space-between;
+    color: var(--mute); font-size: 15px;
+  }
+
+  @media (prefers-reduced-motion: reduce) { .work .tile img { transition: none; } }
+
+  /* phones: logo left, menu right, tighter spacing */
+  @media (max-width: 767px) {
+    main { padding: 76px 12px 24px; }
+    .top-bar { grid-template-columns: 1fr auto; padding: 16px; }
+    .top-left .mark { width: 104px; }
+    .page-head { padding-top: 24px; }
+  }
+</style>
+<link rel="stylesheet" href="transitions.css">
+<link rel="expect" href="#work" blocking="render">
+<script src="transitions.js"></script>
+<script src="logo.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-bar">
+  <div class="top-left">
+    <a class="logo" href="/" aria-label="Muchless home"><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="Muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+  </div>
+  <nav class="top-links" aria-label="Main">
+    <a href="work.html" aria-current="page">Works</a>
+    <a href="#">Services</a>
+    <a href="#">About</a>
+  </nav>
+  <div class="top-right">
+  <a class="top-cta" href="#">Book a call</a>
+  <div class="more">
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <nav class="more-menu" id="more-menu">
+      <a href="work.html" aria-current="page">Works</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Book a call</a>
+    </nav>
+  </div>
+  </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <h1>Selected work</h1>
+    <p class="lede">Useful technology we have built for businesses: what was in the way, what changed and what it made room for.</p>
+  </section>
+
+  <section id="work">
+    <div class="work-head"><h2 class="label">Case studies</h2><span class="label">3 projects</span></div>
+    <div class="works">
+      <a class="work" href="kindeum.html">
+        <div class="tile"><img src="img/kd/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Retype each order</span></p></div>
+        <div class="text">
+          <div>
+            <p class="pun">Muchless repetition.</p>
+            <h2>Stock that keeps itself</h2>
+          </div>
+          <p class="meta">kin+deum<br>2026</p>
+        </div>
+      </a>
+      <a class="work" href="brand-guideline-portal.html">
+        <div class="tile"><img src="img/bp/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Send the latest PDF</span></p></div>
+        <div class="text">
+          <div>
+            <p class="pun">Muchless ‘Which version?’</p>
+            <h2>One live brand guideline</h2>
+          </div>
+          <p class="meta">Designally<br>2026</p>
+        </div>
+      </a>
+      <a class="work" href="article-studio.html">
+        <div class="tile"><img src="img/as/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Start from a blank page</span></p></div>
+        <div class="text">
+          <div>
+            <p class="pun">Muchless blank page.</p>
+            <h2>The draft you edit, not the blank page</h2>
+          </div>
+          <p class="meta">Designally<br>2026</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Full header at the top; a centred dock once the page title scrolls under it.
+  {
+    const top = document.querySelector(".top");
+    const marker = document.querySelector(".page-head h1");
+    const headerH = top.offsetHeight;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      top.classList.toggle("docked", marker.getBoundingClientRect().top < headerH);   // headline has reached the header
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  // More menu: the button toggles it; Escape, a click outside or a link closes it.
+  const more = document.querySelector(".more");
+  const moreBtn = more.querySelector(".more-btn");
+  const setMenu = (open) => {
+    more.classList.toggle("open", open);
+    moreBtn.setAttribute("aria-expanded", String(open));
+  };
+  moreBtn.addEventListener("click", () => setMenu(!more.classList.contains("open")));
+  more.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
+
+</script>
+</body>
+</html>

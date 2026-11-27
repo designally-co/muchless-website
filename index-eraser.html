@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muchless (eraser version)</title>
+<meta name="description" content="Muchless combines business understanding, AI and thoughtful design to connect tools, improve how work gets done and create new capabilities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  PARKED: the eraser version of the homepage (square-dot hero, eraser cursor,
+  erasable project images). Open it at /index-eraser.html. The live homepage is index.html.
+
+  Generic homepage: a working index for the case studies on the local dev server.
+  The hero and layout are placeholders until the homepage is designed.
+  To add a case study, copy one <a class="work"> block and point it at the new page.
+-->
+<style>
+  :root {
+    /* Muchless palette, shared with the case-study pages */
+    --bg: #121412;     /* Ink, darkened for the page ground */
+    --ink: #ffffff;    /* White */
+    --lime: #c2f03c;   /* Lime: one point of emphasis */
+    --mute: #a8aca8;   /* Neutral 400 */
+    --line: #4b4e4b;   /* Neutral 700 */
+    --raise: #1d201d;
+    --raise-2: #282b28;
+    /* eraser colours (read by eraser.js / eraser.css) */
+    --dot: #4b4e4b;    /* Neutral 700 */
+    --dot-accent: #c2f03c;
+    --cursor: #f1f2e3;
+    --cursor-link: #c2f03c;
+    --strike: #c2f03c;
+    --gap: 20px;
+    --pad: 20px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Light theme (experiment): remove data-theme="light" from <html> to go back to dark.
+     Lime is too pale for text on a light ground, so it becomes a highlight behind Ink. */
+  [data-theme="light"] {
+    --bg: #ffffff;     /* White */
+    --ink: #222522;    /* Ink */
+    --mute: #4b4e4b;   /* Neutral 700 */
+    --line: #a8aca8;   /* Neutral 400 */
+    --raise: #f2f3f2;
+    --raise-2: #e7e9e7;
+    --dot: #a8aca8;    /* Neutral 400 */
+    --dot-accent: #222522;
+    --cursor: #222522;
+    --cursor-link: #222522;
+    --strike: #222522;
+  }
+  [data-theme="light"] .hero h1 em { color: var(--ink); background: var(--lime); padding: 0 .06em; }
+  [data-theme="light"] .work .pun { color: var(--ink); background: var(--lime); padding: 1px 4px; align-self: flex-start; display: inline-block; margin-bottom: 4px; }
+  [data-theme="light"] .more-menu { box-shadow: 0 16px 40px -12px rgba(34, 37, 34, .25); }
+  [data-theme="light"] .more-btn:focus-visible, [data-theme="light"] .work:focus-visible { outline-color: var(--ink); }
+  .mark-ink { display: none; }
+  [data-theme="light"] .mark-paper { display: none; }
+  [data-theme="light"] .mark-ink { display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Mulish", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.3;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* header: same as the case-study pages */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px var(--pad);
+    background: var(--bg);
+  }
+  .mark { width: 120px; height: auto; }
+  .more { position: relative; }
+  .more-btn {
+    width: 32px; height: 32px; display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--ink); cursor: pointer;
+    font: inherit; font-size: 16px; letter-spacing: 1px; line-height: 1;
+    transition: background .25s;
+  }
+  .more-btn:hover, .more-btn[aria-expanded="true"] { background: var(--raise); }
+  .more-btn:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; }
+  .more-menu {
+    position: absolute; right: 0; top: calc(100% + 8px);
+    min-width: 180px; padding: 6px;
+    background: var(--raise); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6);
+    display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .more.open .more-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .more-menu a { padding: 8px 10px; border-radius: 6px; font-size: 15px; transition: background .2s; }
+  .more-menu a:hover, .more-menu a:focus-visible { background: var(--raise-2); outline: none; }
+
+  main { padding: 112px var(--pad) 40px; }
+
+  /* hero: a field of square dots the pointer erases (eraser.js / eraser.css) */
+  .hero {
+    position: relative;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
+    align-content: end;
+    min-height: min(78vh, 760px);
+    margin: -112px calc(var(--pad) * -1) 0;
+    padding: 160px calc(var(--pad) + 4px) 96px;
+  }
+  .hero.erase-host > .erase-hint { right: calc(var(--pad) + 4px); bottom: 32px; }
+  .hero > div { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px; }
+  @media (min-width: 1024px) { .hero > div { grid-column: 1 / span 8; } }
+  .hero h1 {
+    font-weight: 400; font-size: clamp(36px, 5vw, 72px);
+    line-height: 1.05; letter-spacing: -0.03em;
+  }
+  .hero h1 em { font-style: normal; color: var(--lime); }
+  .hero p { color: var(--mute); font-size: clamp(17px, 1.2vw + 6px, 22px); line-height: 1.4; max-width: 40ch; }
+
+  /* work list */
+  .work-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--line); padding: 16px 4px 24px; font-size: 15px;
+  }
+  .work-head span { color: var(--mute); }
+  .works { display: grid; grid-template-columns: 1fr; gap: 40px var(--gap); }
+  @media (min-width: 768px) { .works { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1200px) { .works { grid-template-columns: repeat(3, 1fr); } }
+
+  .work { display: flex; flex-direction: column; gap: 16px; }
+  .work .tile { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 3 / 2; background: var(--raise); }
+  .work .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .work:hover .tile img { transform: scale(1.03); }
+  .work:focus-visible { outline: 1px solid var(--lime); outline-offset: 6px; border-radius: 8px; }
+  .work .text { display: flex; justify-content: space-between; gap: 20px; padding: 0 4px; }
+  .work .pun { color: var(--lime); font-weight: 700; }
+  .work h2 { font-weight: 400; font-size: clamp(20px, 1vw + 10px, 26px); line-height: 1.2; letter-spacing: -0.02em; }
+  .work .meta { color: var(--mute); font-size: 15px; text-align: right; white-space: nowrap; }
+
+  /* the step each project removed; a line strikes it through on hover */
+  .step {
+    position: absolute; left: 16px; bottom: 16px; z-index: 1;
+    padding: 8px 12px; background: var(--bg); color: var(--ink);
+    font-size: 14px; font-weight: 600;
+  }
+  .step span { position: relative; }
+  .step span::after {
+    content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 2px;
+    background: var(--strike); transform: scaleX(0); transform-origin: left;
+    transition: transform .5s var(--ease);
+  }
+  .work:hover .step span::after, .work:focus-visible .step span::after { transform: scaleX(1); }
+  @media (hover: none) { .step span::after { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .step span::after { transition: none; } }
+
+  footer {
+    margin-top: 96px; border-top: 1px solid var(--line);
+    padding: 16px 4px 0; display: flex; justify-content: space-between;
+    color: var(--mute); font-size: 15px;
+  }
+
+  @media (prefers-reduced-motion: reduce) { .work .tile img { transition: none; } }
+</style>
+<link rel="stylesheet" href="eraser.css">
+<script src="eraser.js"></script>
+<link rel="stylesheet" href="transitions.css">
+<link rel="expect" href="#work" blocking="render">
+<script src="transitions.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a href="/" aria-label="Muchless home"><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="Muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+  <div class="more">
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <nav class="more-menu" id="more-menu">
+      <a href="#work">Works</a>
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Introduction">
+    <div>
+      <h1>Get <em>much more</em> from much less.</h1>
+      <p>Useful technology, built around your business. We combine business understanding, AI and thoughtful design to connect tools, improve how work gets done and create new capabilities.</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="work-head"><h2 style="font: inherit">Selected work</h2><span>3 projects</span></div>
+    <div class="works">
+      <a class="work" href="kindeum.html">
+        <div class="tile"><img src="img/kd/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Retype each order</span></p></div>
+        <div class="text">
+          <div>
+            <p class="pun">Muchless repetition.</p>
+            <h2>Stock that keeps itself</h2>
+          </div>
+          <p class="meta">kin+deum<br>2026</p>
+        </div>
+      </a>
+      <a class="work" href="brand-guideline-portal.html">
+        <div class="tile"><img src="img/bp/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Send the latest PDF</span></p></div>
+        <div class="text">
+          <div>
+            <p class="pun">Muchless ‘Which version?’</p>
+            <h2>One live brand guideline</h2>
+          </div>
+          <p class="meta">Designally<br>2026</p>
+        </div>
+      </a>
+      <a class="work" href="article-studio.html">
+        <div class="tile"><img src="img/as/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Start from a blank page</span></p></div>
+        <div class="text">
+          <div>
+            <p class="pun">Muchless blank page.</p>
+            <h2>The draft you edit, not the blank page</h2>
+          </div>
+          <p class="meta">Designally<br>2026</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Muchless</span>
+    <span>2026</span>
+  </footer>
+</main>
+
+<script>
+  // More menu: the button toggles it; Escape, a click outside or a link closes it.
+  const more = document.querySelector(".more");
+  const moreBtn = more.querySelector(".more-btn");
+  const setMenu = (open) => {
+    more.classList.toggle("open", open);
+    moreBtn.setAttribute("aria-expanded", String(open));
+  };
+  moreBtn.addEventListener("click", () => setMenu(!more.classList.contains("open")));
+  more.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
+
+  initEraser({
+    host: document.querySelector(".hero"),
+    clear: [document.querySelector(".hero > div")],
+    introEl: document.querySelector(".hero > div"),
+  });
+  // the eraser cursor also rubs out the project images, pixel by pixel
+  initImageEraser(document.querySelectorAll("a.work .tile"));
+</script>
+</body>
+</html>
