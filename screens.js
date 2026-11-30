@@ -15,7 +15,7 @@
   const LAP = 60;                         // seconds for one full lap when left alone
   let half = 0, x = 0, v = 0;             // loop length, offset, fling velocity (px/s)
   let dragging = false, hovered = false, onScreen = true;
-  let lastX = 0, lastT = 0;
+  let lastX = 0, lastT = 0, moved = 0;
 
   const measure = () => {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -32,7 +32,7 @@
   box.addEventListener("pointerenter", () => { hovered = true; });
   box.addEventListener("pointerleave", () => { hovered = false; });
   box.addEventListener("pointerdown", (e) => {
-    dragging = true; v = 0;
+    dragging = true; v = 0; moved = 0;
     lastX = e.clientX; lastT = performance.now();
     box.setPointerCapture(e.pointerId);
     box.classList.add("dragging");
@@ -41,12 +41,18 @@
     if (!dragging) return;
     const now = performance.now();
     const dx = e.clientX - lastX, dt = Math.max(1, now - lastT);
-    x += dx; wrap(); paint();
+    x += dx; moved += Math.abs(dx); wrap(); paint();
     v = 0.8 * v + 0.2 * (dx / dt) * 1000;  // smoothed, for the fling
     lastX = e.clientX; lastT = now;
   });
   const release = () => { dragging = false; box.classList.remove("dragging"); };
-  box.addEventListener("pointerup", release);
+  // A press without a drag is a click: open the case study the screen comes from.
+  box.addEventListener("pointerup", (e) => {
+    release();
+    if (moved > 6) return;
+    const fig = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches?.("figure[data-href]"));
+    if (fig) location.href = fig.dataset.href;
+  });
   box.addEventListener("pointercancel", release);
 
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(box);
