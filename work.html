@@ -87,16 +87,16 @@
     transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
   .top-links a:hover::after, .top-links a:focus-visible::after { transform: scaleX(1); }
   .top-right { display: flex; align-items: center; justify-content: flex-end; }
-  .top-cta { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--bg);
+  .top-cta { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--lime); color: #222522;   /* brand Lime with ink text (the guide's ink-on-lime pairing) */
     font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; transition: background .2s, border-radius .55s var(--ease); }
-  .top-cta:hover { background: #3a3e3a; }
+  .top-cta:hover { background: #d4f983; }
   .top-right .more { display: none; }
   /* the dock */
   .top.docked .top-bar {
     width: min(640px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
     border-radius: 12px; background: rgba(255, 255, 255, .86);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 14px 34px -14px rgba(34, 37, 34, .35);
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .1);   /* a thin outline only, no drop shadow */
   }
   .top.docked .top-left { gap: 28px; }
   .top.docked .top-left .mark { width: 96px; }
@@ -189,7 +189,7 @@
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
 
   /* work list */
-  .page-head { padding: 56px 4px 0; display: flex; flex-direction: column; gap: 16px; }
+  .page-head { padding: 56px 4px 40px; display: flex; flex-direction: column; gap: 16px; }
   .page-head h1 { font-weight: 800; font-size: clamp(40px, 4.4vw + 8px, 64px); line-height: 1.0625; letter-spacing: -0.02em; }
   .page-head .lede { color: var(--mute); font-size: 18px; line-height: 28px; max-width: 52ch; }
   .top-links a[aria-current="page"]::after { transform: scaleX(1); }
@@ -207,7 +207,7 @@
   .work .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
   .work:hover .tile img { transform: scale(1.03); }
   .work:focus-visible { outline: 1px solid var(--lime); outline-offset: 6px; border-radius: 8px; }
-  .work .text { display: flex; justify-content: space-between; gap: 20px; padding: 0 4px; }
+  .work .text { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 0 4px; }
   .work .pun { color: var(--lime); font-weight: 700; font-size: 14px; line-height: 22px; }
   .work h2 { font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.01em; }   /* Heading 4 */
   .work .meta { color: var(--mute); font-size: 14px; line-height: 22px; text-align: right; white-space: nowrap; }
@@ -279,41 +279,21 @@
 <main>
   <section class="page-head">
     <h1>Selected work</h1>
-    <p class="lede">Useful technology we have built for businesses: what was in the way, what changed and what it made room for.</p>
   </section>
 
   <section id="work">
-    <div class="work-head"><h2 class="label">Case studies</h2><span class="label">3 projects</span></div>
     <div class="works">
       <a class="work" href="kindeum.html">
-        <div class="tile"><img src="img/kd/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Retype each order</span></p></div>
-        <div class="text">
-          <div>
-            <p class="pun">Muchless repetition.</p>
-            <h2>Stock that keeps itself</h2>
-          </div>
-          <p class="meta">kin+deum<br>2026</p>
-        </div>
+        <div class="tile"><img src="img/kd/cover.jpg" alt=""></div>
+        <div class="text"><h2>Kinventory</h2><p class="meta">2026</p></div>
       </a>
       <a class="work" href="brand-guideline-portal.html">
-        <div class="tile"><img src="img/bp/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Send the latest PDF</span></p></div>
-        <div class="text">
-          <div>
-            <p class="pun">Muchless ‘Which version?’</p>
-            <h2>One live brand guideline</h2>
-          </div>
-          <p class="meta">Designally<br>2026</p>
-        </div>
+        <div class="tile"><img src="img/bp/cover.jpg" alt=""></div>
+        <div class="text"><h2>Brand Guideline Portal</h2><p class="meta">2026</p></div>
       </a>
       <a class="work" href="article-studio.html">
-        <div class="tile"><img src="img/as/cover.jpg" alt=""><p class="step" aria-hidden="true"><span>Start from a blank page</span></p></div>
-        <div class="text">
-          <div>
-            <p class="pun">Muchless blank page.</p>
-            <h2>The draft you edit, not the blank page</h2>
-          </div>
-          <p class="meta">Designally<br>2026</p>
-        </div>
+        <div class="tile"><img src="img/as/cover.jpg" alt=""></div>
+        <div class="text"><h2>Article Studio</h2><p class="meta">2026</p></div>
       </a>
     </div>
   </section>

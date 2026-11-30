@@ -83,7 +83,7 @@
     ctx.clearRect(0, 0, w, h);
     for (let r = 0; r < rows; r++) {
       // colour by height: lime on the dark top, blending to ink on the light lime foot
-      const k = 0;   // the card is Ink throughout now, so pixels are always lime
+      const k = 1;   // light card: resting and lit pixels are ink so they show
       const col = LIME.map((v, j) => Math.round(v + (INK[j] - v) * k)).join(",");
       const rest = k < 0.5 ? "rgba(255,255,255,0.07)" : "rgba(34,37,34,0.08)";
       for (let c = 0; c < cols; c++) {
