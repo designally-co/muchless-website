@@ -81,7 +81,7 @@
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
   const build = (link, wordmark) => {
-    const svg = el("svg", { viewBox: VIEW, width: "120", height: "29.65", class: "mark", role: "img", "aria-label": "Muchless", overflow: "visible" });
+    const svg = el("svg", { viewBox: VIEW, width: "120", height: "29.65", class: "mark", role: "img", "aria-label": "muchless", overflow: "visible" });
     const g = el("g", { fill: "currentColor" });
     // one line, one eraser, one name: each is moved or reshaped, never swapped,
     // so there is nothing to jump between frames

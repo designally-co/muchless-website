@@ -11,7 +11,7 @@ def header(cur):
     return f'''<header class="top">
   <div class="top-bar">
   <div class="top-left">
-    <a class="logo" href="index.html" aria-label="Muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+    <a class="logo" href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="muchless"></a>
   </div>
   <nav class="top-links" aria-label="Main">
     {links}
@@ -32,7 +32,7 @@ def header(cur):
 FOOTER = '''<footer class="site-foot">
   <div class="foot-in">
     <div>
-      <a href="index.html" aria-label="Muchless home"><img class="mark" src="img/muchless-logo-paper.svg" alt="Muchless"></a>
+      <a href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-paper.svg" alt="muchless"></a>
       <p>AI, design and automation for business.</p>
     </div>
     <nav aria-label="Footer">
@@ -50,7 +50,7 @@ FOOTER = '''<footer class="site-foot">
     </nav>
   </div>
   <div class="foot-base">
-    <span>&copy; 2026 Muchless</span>
+    <span>&copy; 2026 muchless</span>
     <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
   </div>
 </footer>'''
@@ -77,11 +77,11 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Skeleton page: structure and draft copy from the brand guide. Dashed boxes (.sk) are content still to design. -->
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 <link rel="stylesheet" href="transitions.css">
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
-<script src="site.js" defer></script>
+<script src="site.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=5">
 </head>
 <body>
@@ -136,7 +136,7 @@ AREAS = [
          outcome="A shared picture of how the work runs, a short list of changes ranked by value and effort, and a clear first step.",
          get=["A map of the current workflow", "Where time and effort go", "A ranked list of opportunities", "A recommended first project with scope and cost", "Questions still to answer"],
          case=("kindeum.html", "Kinventory")),
-    dict(slug="ai-integration", name="AI integration", pun="Muchless hunting for answers.",
+    dict(slug="ai-integration", name="AI integration", pun="muchless hunting for answers.",
          promise="AI where it helps, grounded in your own information.",
          desc="Put AI where it helps: drafting, searching your own documents, sorting requests and answering routine questions.",
          img="img/hero/03-assistant.jpg", alt="Kinventory with the assistant panel open",
@@ -144,7 +144,7 @@ AREAS = [
          outcome="Answers and drafts that come from your own data, in the tools your team already uses, with clear limits on what the AI does by itself.",
          get=["A working AI feature inside your workflow", "Connection to your documents or data", "Review steps for anything that matters", "Running-cost estimate", "Guidance for your team"],
          case=("article-studio.html", "Article Studio")),
-    dict(slug="workflow-automation", name="Workflow automation and connected systems", pun="Muchless repetition.",
+    dict(slug="workflow-automation", name="Workflow automation and connected systems", pun="muchless repetition.",
          promise="Information that moves by itself.",
          desc="Connect the tools you already use so information moves by itself instead of being copied by hand.",
          img="img/hero/01-orders.jpg", alt="Kinventory orders at every stage",
@@ -160,7 +160,7 @@ AREAS = [
          outcome="A tool built around your process, that your team can use from day one and that you fully own.",
          get=["A working web or mobile app", "A design your team has tested", "Hosting set up in your accounts", "Code, data and access in your hands", "Documentation and handover"],
          case=("brand-guideline-portal.html", "Brand Guideline Portal")),
-    dict(slug="ux-ui", name="Product and UX/UI improvement", pun="Muchless “What do I do next?”",
+    dict(slug="ux-ui", name="Product and UX/UI improvement", pun="muchless “What do I do next?”",
          promise="Products people can use without asking for help.",
          desc="Make an existing product or internal tool clearer, so people finish tasks without asking for help.",
          img="img/hero/10-brand-portal.jpg", alt="Brand Guideline Portal access screen",
@@ -168,7 +168,7 @@ AREAS = [
          outcome="Clearer flows, fewer support questions and a design system your team can keep using.",
          get=["Usability review with findings", "Redesigned key flows", "Interface design and prototype", "Design system basics", "Support for your developers"],
          case=("brand-guideline-portal.html", "Brand Guideline Portal")),
-    dict(slug="ongoing-care", name="Ongoing care and improvement", pun="Muchless “Any update?”",
+    dict(slug="ongoing-care", name="Ongoing care and improvement", pun="muchless “Any update?”",
          promise="Keep it running, and keep it improving.",
          desc="Keep what we build running, measured and improving after launch.",
          img="img/kd/cover.jpg", alt="Kinventory",
@@ -198,7 +198,7 @@ body += f'''
   <section class="sec areas-sec">
     <div class="sec-head areas-aside">
       <p class="label">Service areas</p>
-      <h2>What Muchless can bring to either.</h2>
+      <h2>What muchless can bring to either.</h2>
       <nav aria-label="Service areas">
         <ol class="area-nav">
 {nav}
@@ -216,7 +216,7 @@ body += sec("How we work together", "Three ways to work with us.", '''      <div
         <article class="card"><h3>Ongoing care</h3><p>We keep what we built running and improving after launch, month to month.</p><ul class="ticks small"><li>Monitoring and fixes</li><li>Monthly improvements</li><li>Pause or stop anytime</li></ul>''' + sk("Monthly fee (still to agree)") + '''</article>
       </div>
       <a class="more-link" href="how-we-work.html">How a project runs &rarr;</a>''')
-page("services.html", "Services | Muchless", "AI, design and automation for business: discovery, AI integration, workflow automation, custom apps, UX/UI and ongoing care.", "services.html", body)
+page("services.html", "Services | muchless", "AI, design and automation for business: discovery, AI integration, workflow automation, custom apps, UX/UI and ongoing care.", "services.html", body)
 
 # ---------- Service detail pages ----------
 for i, a in enumerate(AREAS):
@@ -230,7 +230,7 @@ for i, a in enumerate(AREAS):
     body += sec("In practice", "See it in a real project.", f'      <a class="card" href="{a["case"][0]}"><p class="label">Case study</p><h3>{a["case"][1]}</h3>' + sk("Case cover") + '</a>')
     body += sec("Other services", "Often paired with", '      <div class="grid three">\n' + "\n".join(
         f'        <a class="card" href="services/{b["slug"]}.html"><p class="pun">{b["pun"]}</p><h3>{b["name"]}</h3></a>' for b in others) + "\n      </div>")
-    page(f'services/{a["slug"]}.html', f'{a["name"]} | Muchless', a["desc"], "services.html", body, base="../")
+    page(f'services/{a["slug"]}.html', f'{a["name"]} | muchless', a["desc"], "services.html", body, base="../")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -268,24 +268,24 @@ body += sec("Is it a fit?", "Good to know before we talk.", '''      <div class=
         <article class="card"><h3>Worth a careful conversation</h3>''' + sk("Approach-cautiously list from the brand guide") + '''</article>
       </div>''')
 body += sec("Questions", "Answers before the call.", f'      <div class="faq">\n{faq_html}\n      </div>\n      <p>Still have a question? <a class="inline" href="contact.html">Send us a message</a>.</p>')
-page("how-we-work.html", "How we work | Muchless", "How a Muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", body)
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", body)
 
 # ---------- About ----------
-body = head('About <span class="brand">Muchless</span>', "A small, trusted studio that combines business understanding, AI and thoughtful design.")
-body += sec("Our story", "Why we started Muchless.", sk("Founding story", "tall"))
+body = head('About <span class="brand">muchless</span>', "A small, trusted studio that combines business understanding, AI and thoughtful design.")
+body += sec("Our story", "Why we started muchless.", sk("Founding story", "tall"))
 body += sec("Purpose", "Why we exist.", sk("Purpose, belief and promise"))
 body += sec("Values", "What we hold to.", '      <div class="grid">\n' + "\n".join(sk(f"Value {i}") for i in range(1, 6)) + '\n      </div>')
 body += sec("In practice", "How the values show up in the work.", sk("Seven ways we put the values into practice", "tall"))
-body += sec("The name", "Why Muchless.", '      <p>Much more from much less: less repetition, less searching, less waiting, and more of what matters.</p>')
+body += sec("The name", "Why muchless.", '      <p>Much more from much less: less repetition, less searching, less waiting, and more of what matters.</p>')
 body += sec("Founders", "Who you'll work with.", '      <div class="grid">\n' + "\n".join(sk("Founder photo, name and role") for _ in range(2)) + '\n      </div>')
 body += sec("Selected work", "What we've built.", '''      <div class="grid three">
-        <a class="card" href="kindeum.html"><p class="pun">Muchless repetition.</p><h3>Kinventory</h3></a>
-        <a class="card" href="brand-guideline-portal.html"><p class="pun">Muchless ‘Which version?’</p><h3>Brand Guideline Portal</h3></a>
-        <a class="card" href="article-studio.html"><p class="pun">Muchless blank page.</p><h3>Article Studio</h3></a>
+        <a class="card" href="kindeum.html"><p class="pun">muchless repetition.</p><h3>Kinventory</h3></a>
+        <a class="card" href="brand-guideline-portal.html"><p class="pun">muchless ‘Which version?’</p><h3>Brand Guideline Portal</h3></a>
+        <a class="card" href="article-studio.html"><p class="pun">muchless blank page.</p><h3>Article Studio</h3></a>
       </div>
       <a class="more-link" href="work.html">All work &rarr;</a>''')
 body += sec("Ambition", "Where we're going.", sk("A small, trusted studio"))
-page("about.html", "About | Muchless", "Muchless is a small, trusted studio combining business understanding, AI and thoughtful design.", "about.html", body)
+page("about.html", "About | muchless", "muchless is a small, trusted studio combining business understanding, AI and thoughtful design.", "about.html", body)
 
 # ---------- Contact ----------
 body = head("Book a conversation", "Book a call, or send us a message. Either way, we'll tell you honestly whether we can help.")
@@ -349,7 +349,7 @@ body += '''
     }
   </script>
 '''
-page("contact.html", "Book a conversation | Muchless", "Book a call or send Muchless a message about your workflow or your idea.", "contact.html", body, closing=False)
+page("contact.html", "Book a conversation | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", body, closing=False)
 
 # ---------- Thanks ----------
 body = head("Thank you.", "We've received your message.")
@@ -359,21 +359,21 @@ body += sec("What happens next", "Three short steps.", '''      <ol class="steps
         <li><h3>We talk</h3><p>A short conversation to agree a sensible first step.</p></li>
       </ol>''')
 body += sec("Meanwhile", "See what we've built.", '      <div class="actions"><a class="btn btn-line" href="work.html">View the work</a></div>')
-page("thanks.html", "Thank you | Muchless", "Your message has reached Muchless.", "", body, closing=False)
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", body, closing=False)
 
 # ---------- Privacy / Terms ----------
 for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     body = head(t, "Last updated: to be confirmed.")
     body += '  <div class="prose">\n' + sk(f"{t} text to be written") + '\n  </div>\n'
-    page(f, f"{t} | Muchless", f"Muchless {t.lower()}.", "", body, closing=False)
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", body, closing=False)
 
 # ---------- 404 ----------
-body = head("Muchless page.", "This one doesn't exist. Try one of these instead.")
+body = head("muchless page.", "This one doesn't exist. Try one of these instead.")
 body += '''  <div class="actions" style="padding-bottom:96px">
     <a class="btn btn-lime" href="index.html">Home</a>
     <a class="btn btn-line" href="work.html">Work</a>
     <a class="btn btn-line" href="services.html">Services</a>
   </div>
 '''
-page("404.html", "Page not found | Muchless", "Page not found.", "", body, closing=False)
+page("404.html", "Page not found | muchless", "Page not found.", "", body, closing=False)
 print("ok")

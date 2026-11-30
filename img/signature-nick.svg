@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 0 180 90" fill="none" stroke="#222522" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Mock signature for "Nick" (placeholder until the real signature is scanned) -->
+  <!-- N -->
+  <path d="M84 66 C86 52 88 40 90 30 C96 42 104 56 112 66 C113 52 115 38 118 26"/>
+  <!-- i -->
+  <path d="M124 52 C125 58 126 63 128 66"/>
+  <circle cx="125.5" cy="42" r="1.6" fill="#222522" stroke="none"/>
+  <!-- c -->
+  <path d="M146 52 C140 48 133 54 135 61 C137 67 145 66 149 62"/>
+  <!-- k, with a long finishing stroke -->
+  <path d="M156 30 C157 44 158 56 159 66"/>
+  <path d="M159 56 C165 50 170 46 174 44 C168 50 164 54 162 56 C168 60 174 64 182 66 C196 69 214 62 228 50"/>
+  <!-- underline flourish -->
+  <path d="M76 80 C110 76 160 74 216 72"/>
+</svg>

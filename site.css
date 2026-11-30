@@ -238,4 +238,4 @@ a.card:hover { background: var(--raise-2); }
 /* docked: the logo is narrower than the button, so centring the links in the dock leaves a wider gap on the
      left (105px vs 33px). Nudge them left so the space either side of the links looks even. */
   .top-links { transition: transform .55s var(--ease); }
-  @media (min-width: 768px) { .top.docked .top-links { transform: translateX(-36px); } }
+  @media (min-width: 768px) { .top.docked .top-links { transform: translateX(var(--nudge, -36px)); } }

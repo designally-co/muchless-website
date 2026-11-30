@@ -25,6 +25,16 @@
     document.querySelectorAll(".area").forEach((el) => io.observe(el));
   }
 
+  // Docked header: centring the links leaves unequal space either side, because the logo (96px
+  // when docked) is narrower than the button. Shift the links by half the difference so the
+  // gaps match, whatever the button's width ends up being once the font has loaded.
+  {
+    const bar = document.querySelector(".top");
+    const cta = bar && bar.querySelector(".top-cta");
+    const setNudge = () => { if (cta && cta.offsetWidth) bar.style.setProperty("--nudge", ((96 - cta.offsetWidth) / 2).toFixed(1) + "px"); };
+    setNudge(); document.fonts && document.fonts.ready.then(setNudge); addEventListener("resize", setNudge);
+  }
+
   const more = document.querySelector(".more");
   if (!more) return;
   const btn = more.querySelector(".more-btn");
