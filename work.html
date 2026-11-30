@@ -250,7 +250,7 @@
 
   /* ===== Work list: one wide card per case study =====
      Text on the left (client, service tags, a two-tone title), the cover on the right. */
-  .wk-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; padding: 72px 24px 64px; max-width: calc(1800px + 48px); margin: 0 auto; }
+  .wk-head { display: grid; grid-template-columns: 1fr; align-items: end; gap: 40px; padding: 72px 24px 64px; max-width: calc(1800px + 48px); margin: 0 auto; }
   .wk-head h1 { font-weight: 800; font-size: clamp(40px, 3.6vw + 10px, 68px); line-height: 1.04; letter-spacing: -0.035em; }
   .wk-head h1 span { display: block; color: #848784; }
   .wk-head .side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
@@ -266,16 +266,16 @@
   .case-text { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 0; }
   .case-client { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
   .case-client .ini { width: 32px; height: 32px; border-radius: 8px; background: #222522; color: #c2f03c; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
-  .app-logo { width: 32px; height: 32px; flex: none; border-radius: 8px; }
+  .app-logo { width: 40px; height: 40px; flex: none; border-radius: 10px; object-fit: contain; }   /* as the reference: 40px, 10px corners */
   .app-logo.ph { border: 1.5px dashed #a8aca8; }   /* placeholder: the portal has no app icon yet */
   .case-client .yr { color: #848784; font-weight: 600; }
   .case-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
-  .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .case-tags li { list-style: none; padding: 4px 10px; border-radius: 6px; background: #f2f3f2; font-size: 13px; font-weight: 600; color: #4b4e4b; transition: background .3s ease, box-shadow .3s ease; }
   .case-row h2 { font-weight: 800; font-size: clamp(26px, 1.4vw + 14px, 40px); line-height: 1.12; letter-spacing: -0.03em; }
   .case-row h2 span { display: block; color: #848784; }
-  .case-go { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: #f2f3f2; color: #222522; transition: background .25s, transform .35s var(--ease); }
-  .case-go svg { width: 16px; height: 16px; }
+  .case-go { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(0, 0, 0, .04); color: #222522; transition: background .25s, transform .35s var(--ease); }
+  .case-go svg { width: 22px; height: 22px; }
   .case-row:hover .case-go { background: var(--lime); transform: translate(2px, -2px); }
   .case-shot { height: 100%; overflow: hidden; border-radius: 10px; background: #f2f3f2; }
   .case-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
@@ -287,13 +287,14 @@
   }
   @media (max-width: 1199px) {
     .case-row { grid-template-columns: 1fr; height: auto; }
-    .case-shot { order: -1; height: auto; aspect-ratio: 16 / 10; }
+    .case-shot { height: auto; aspect-ratio: 674 / 436; }   /* as the reference: the image follows the text */
   }
   @media (max-width: 767px) {
     .wk-head { padding: 32px 4px 40px; }
-    .cases { padding: 0 0 64px; }
+    .cases { padding: 0 4px 64px; }
     .case-row { padding: 16px; gap: 24px; }
-    .case-text { gap: 28px; }
+    .case-text { gap: 32px; }
+    .wk-head h1 { font-size: 36px; line-height: 1.08; }
   }
   /* docked: the logo is narrower than the button, so centring the links in the dock leaves a wider gap on the
      left (105px vs 33px). Nudge them left so the space either side of the links looks even. */
@@ -304,7 +305,7 @@
 <link rel="expect" href="#work" blocking="render">
 <script src="transitions.js?v=2"></script>
 <script src="logo.js"></script>
-<link rel="stylesheet" href="type.css?v=1">
+<link rel="stylesheet" href="type.css?v=5">
 </head>
 <body>
 
@@ -338,9 +339,6 @@
 <main>
   <section class="wk-head">
     <h1>Selected work<span>built around how each business works.</span></h1>
-    <div class="side">
-      <p>Custom tools, connected systems and AI that removed repeated work for real teams.</p>
-    </div>
   </section>
 
   <section id="work" aria-label="Case studies">
@@ -349,8 +347,8 @@
         <div class="case-text">
           <p class="case-client"><img class="app-logo" src="img/logos/kinventory.svg" alt="" width="32" height="32"></p>
           <div class="case-foot">
-            <div><ul class="case-tags"><li>Workflow automation</li><li>AI integration</li><li>Custom apps</li></ul><h2>Kinventory<span>Stock that keeps itself</span></h2></div>
-            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+            <div><ul class="case-tags"><li>Workflow automation</li><li>AI integration</li><li>Custom apps</li></ul><h2>Kinventory<span>Stock that keeps&nbsp;itself</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="case-shot"><img src="img/kd/cover.jpg" alt="" width="2130" height="1198" loading="lazy"></div>
@@ -359,8 +357,8 @@
         <div class="case-text">
           <p class="case-client"><span class="app-logo ph" aria-hidden="true"></span></p>
           <div class="case-foot">
-            <div><ul class="case-tags"><li>Custom apps</li><li>UX/UI</li></ul><h2>Brand Guideline Portal<span>One live guideline instead of a PDF</span></h2></div>
-            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+            <div><ul class="case-tags"><li>Custom apps</li><li>UX/UI</li></ul><h2>Brand Guideline Portal<span>One live guideline instead of a&nbsp;PDF</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="case-shot"><img src="img/bp/cover.jpg" alt="" width="2130" height="1420" loading="lazy"></div>
@@ -369,8 +367,8 @@
         <div class="case-text">
           <p class="case-client"><img class="app-logo" src="img/logos/article-studio.svg" alt="" width="32" height="32"></p>
           <div class="case-foot">
-            <div><ul class="case-tags"><li>AI integration</li><li>Custom apps</li></ul><h2>Article Studio<span>The draft you edit, not the blank page</span></h2></div>
-            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+            <div><ul class="case-tags"><li>AI integration</li><li>Custom apps</li></ul><h2>Article Studio<span>The draft you edit, not the blank&nbsp;page</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="case-shot"><img src="img/as/cover.jpg" alt="" width="2130" height="1430" loading="lazy"></div>

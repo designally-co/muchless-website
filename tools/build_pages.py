@@ -82,7 +82,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
 <script src="site.js" defer></script>
-<link rel="stylesheet" href="type.css?v=1">
+<link rel="stylesheet" href="type.css?v=5">
 </head>
 <body>
 

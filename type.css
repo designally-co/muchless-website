@@ -29,7 +29,7 @@
 .case-row h2, .story-line, .area h3, .way h3 {
   font-weight: 400; letter-spacing: -0.035em; line-height: 1.15;
 }
-.case-row h2 { font-size: var(--t-h2); line-height: 1.2; }
+.case-row h2 { font-size: clamp(1.75rem, 2.6vw, 40px); line-height: 1.2; letter-spacing: -0.04em; max-width: 14em; }
 .story-line { font-size: clamp(30px, 1.8vw + 14px, 44px); }
 .way h3, .area h3 { font-size: clamp(24px, .8vw + 16px, 32px); }
 
@@ -50,6 +50,8 @@
   font-weight: 500; letter-spacing: -0.01em;
 }
 .top-links { font-size: var(--t-ui); }
+/* Mulish runs lighter than Inter, so header links and button labels sit at 600 to match the reference's 500 */
+.top-links, .top-cta, .btn, .cbtn, .hs-btn, .wk-cta, .after-cta .b, .tabs button { font-weight: 600; }
 
 /* ---- labels, wordplay lines, meta ---- */
 .label, .meta dt, .story-gone small, .first .when, .steps li::before, .steps-row li::after, .crumb,
@@ -59,5 +61,13 @@
 
 /* ---- tags: pills, regular weight ---- */
 .case-tags li, .costs li {
-  font-size: var(--t-small); font-weight: 400; border-radius: 999px; padding: 4px 12px;
+  display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+  font-size: var(--t-small); line-height: 20px; font-weight: 400; letter-spacing: -0.01em;
 }
+.case-tags li { background: #fafafa; color: #222522; }
+
+/* no widows: headings and their grey second lines wrap in balanced lines */
+h1, h2, h3, h1 span, h2 span, .story-line { text-wrap: balance; }
+
+/* phones: page titles at the reference's 36px */
+@media (max-width: 767px) { .wk-head h1, .page-head h1 { font-size: 36px; line-height: 1.08; } }
