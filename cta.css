@@ -176,3 +176,137 @@
 .cta-shelf { display: none; }
 /* the clean display (no shelf; the stand ends on its own foot): the screen sits a little higher in the taller image */
 .cta-device .mon-screen { top: 2.77%; height: 70.55%; }
+
+/* graphic under the text: logo, line, reassurance and button first, then the display and its reel on the
+   lit wall, which fades in from the light card and runs to the bottom edge */
+.cta-art { order: 1; }
+.cta-copy .cta-logo { position: relative; z-index: 1; height: 30px; margin: 0 0 clamp(24px, 3vw, 40px); }
+@media (max-width: 767px) { .cta-copy .cta-logo { height: 24px; } }
+.cta-card { padding-bottom: 0; }
+.cta-art { padding-bottom: clamp(32px, 4vw, 64px); }
+.cta-art::before { top: -48px; bottom: 0;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 40%); mask-image: linear-gradient(transparent 0, #000 40%); }
+
+/* one row, left aligned: the logo, line, reassurance and button on the left; the display and its reel on the
+   right, on the lit wall that fades in from the text side and runs to the card's top, right and bottom edges */
+.cta-card { text-align: left; justify-items: stretch; }
+.cta-copy { align-items: flex-start; }
+.cta-copy h2 { white-space: normal; max-width: 12ch; }
+.cta-btns { justify-content: flex-start; }
+@media (min-width: 900px) {
+  .cta-card { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 32px;
+    padding-bottom: var(--pad-top); }
+  .cta-art { order: 1; padding: 0; }
+  .cta-reel { left: 0; right: calc(-1 * var(--pad)); top: 0; bottom: 0; }
+  .cta-art::before { top: calc(-1 * var(--pad-top)); bottom: calc(-1 * var(--pad-top)); left: -10%; right: calc(-1 * var(--pad));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+  .cta-reel { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 84%, transparent 100%); }
+}
+@media (max-width: 899px) {
+  .cta-card { padding-bottom: 0; }
+  .cta-art { padding-bottom: clamp(32px, 4vw, 64px); }
+}
+/* the wall runs the other way: the card's own colour on the text side, darkening toward the right edge */
+@media (min-width: 900px) {
+  .cta-art::before { -webkit-mask-image: none; mask-image: none; left: -60%;
+    background:
+      linear-gradient(62deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .45) 47%, rgba(255, 255, 255, 0) 56%),
+      linear-gradient(90deg, #f4f5f4 0%, #f4f5f4 18%, #e3e5e3 45%, #c6c9c6 75%, #a2a5a2 100%); }
+}
+.cta-copy { position: relative; z-index: 2; }
+/* a bigger display in the one-row layout, with a wider column for it */
+@media (min-width: 900px) {
+  .cta-card { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+  .cta-device { width: min(100%, 560px); }
+}
+/* even padding all round the one-row banner, matching its sides */
+@media (min-width: 900px) {
+  .cta-card { padding: var(--pad); }
+  .cta-art::before { top: calc(-1 * var(--pad)); bottom: calc(-1 * var(--pad)); }
+}
+@media (max-width: 899px) {
+  .cta-card { padding-top: var(--pad); }
+}
+/* shorter fades so the bigger neighbours stay visible on both sides */
+@media (min-width: 900px) {
+  .cta-reel { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); }
+}
+/* the display sits a little lower in its column */
+@media (min-width: 900px) { .cta-device { margin-top: 40px; } }
+/* fade only on the text side; on the right the screens run off the card edge */
+@media (min-width: 900px) {
+  .cta-reel { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 10%); }
+}
+
+/* scene polish (desktop): a smoother wall with a soft pool of light behind the display, a gentle darkening
+   into the bottom-right corner, a soft shadow cast by the display onto the wall, and a contact shadow under its foot */
+@media (min-width: 900px) {
+  .cta-art::before { background:
+      radial-gradient(34% 58% at 64% 44%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 72%),
+      radial-gradient(70% 90% at 100% 100%, rgba(34, 37, 34, .16), rgba(34, 37, 34, 0) 70%),
+      linear-gradient(180deg, rgba(34, 37, 34, 0) 62%, rgba(34, 37, 34, .06) 100%),
+      linear-gradient(62deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .3) 48%, rgba(255, 255, 255, 0) 56%),
+      linear-gradient(90deg, #f4f5f4 0%, #f4f5f4 20%, #e9ebe9 42%, #d4d7d4 68%, #b7bab7 100%); }
+}
+.cta-device::before { content: ""; position: absolute; z-index: 0; left: 1%; right: 1%; top: 1%; height: 75%;
+  border-radius: 1.2%; pointer-events: none;
+  box-shadow: 0 46px 70px -28px rgba(34, 37, 34, .38), 0 14px 26px -14px rgba(34, 37, 34, .22); }
+.cta-device::after { content: ""; position: absolute; z-index: 0; left: 26%; right: 26%; bottom: -10px; height: 20px;
+  pointer-events: none; background: radial-gradient(50% 50% at 50% 50%, rgba(34, 37, 34, .32), rgba(34, 37, 34, 0)); }
+
+/* desktop: the wall is painted on the whole card instead of a box behind the graphic, so there is no seam
+   beside the text: every layer is the card's own colour on the left and only deepens toward the right */
+@media (min-width: 900px) {
+  .cta-art::before { content: none; }
+  .cta-card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(26% 52% at 66% 46%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 72%),
+      radial-gradient(45% 80% at 100% 100%, rgba(34, 37, 34, .16), rgba(34, 37, 34, 0) 70%),
+      radial-gradient(40% 30% at 78% 100%, rgba(34, 37, 34, .07), rgba(34, 37, 34, 0) 100%),
+      linear-gradient(62deg, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, .3) 65%, rgba(255, 255, 255, 0) 72%),
+      linear-gradient(90deg, #f4f5f4 0%, #f4f5f4 38%, #e9ebe9 56%, #d4d7d4 78%, #b7bab7 100%); }
+}
+/* the text block sits on the card's bottom padding, so its bottom margin matches the left */
+@media (min-width: 900px) { .cta-copy { align-self: end; } }
+/* the logo pinned top-left, the text pinned to the bottom: the copy column fills the card's height */
+@media (min-width: 900px) {
+  .cta-copy { align-self: stretch; }
+  .cta-copy .cta-logo { margin-bottom: auto; }
+}
+/* phones: no dark wall or fade on the left (no text sits beside the graphic here); the wall matches desktop's,
+   light on the left and deepening to the right, and the screens run straight off both edges */
+@media (max-width: 899px) {
+  .cta-art::before { background:
+      radial-gradient(40% 60% at 50% 46%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 72%),
+      linear-gradient(90deg, #eef0ee 0%, #e4e6e4 45%, #cfd2cf 80%, #bcbfbc 100%); }
+  .cta-reel { -webkit-mask-image: none; mask-image: none; }
+}
+/* phones: no wall gradient at all; the graphic sits on the card's own light colour */
+@media (max-width: 899px) { .cta-art::before { content: none; } }
+/* phones: the graphic first, the logo, line, reassurance and button under it */
+@media (max-width: 899px) {
+  .cta-art { order: -1; padding-bottom: 0; }
+  .cta-card { padding-bottom: var(--pad); }
+}
+/* phones: tighter banner padding */
+@media (max-width: 899px) { .cta-card { --pad: 24px; padding: var(--pad); gap: 28px; } }
+/* phones: the logo stays top-left, above the graphic; the text follows under the graphic */
+@media (max-width: 899px) {
+  .cta-copy { display: contents; }
+  .cta-copy .cta-logo { order: -2; justify-self: start; margin: 0; }
+  .cta-copy h2, .cta-copy p, .cta-btns { position: relative; z-index: 2; }
+  .cta-copy h2 { margin-bottom: -12px; }
+  .cta-copy p { margin-bottom: -4px; }
+}
+/* phones: a clear rhythm — logo, 24 to the graphic, 36 to the line, 16 to the reassurance, 24 to the button */
+@media (max-width: 899px) {
+  .cta-card { gap: 0; }
+  .cta-copy .cta-logo { margin: 0 0 24px; }
+  .cta-art { margin-bottom: 36px; }
+  .cta-copy h2 { margin: 0 0 16px; }
+  .cta-copy p { margin: 0 0 24px; }
+  .cta-btns { margin-top: 0; }
+}

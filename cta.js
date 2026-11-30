@@ -53,7 +53,7 @@
     const room = Math.min(sr.left - r.left, r.right - sr.right) - bezel - 18;
     // on phones there is no room beside the display, so the neighbours keep a readable size and run off the edges
     const phone = innerWidth < 768;
-    const floor = phone ? .42 : .1;
+    const floor = phone ? .42 : .45;   // keep the neighbours readable; extra ones run into the fade
     s = Math.min(.6, Math.max(floor, (room - 3 * GAP) / (w * (1 + R + R * R + .5 * R * R * R))));
     cards.forEach((c) => { c.style.width = w + "px"; });
     track.style.left = sr.left - r.left + "px";
