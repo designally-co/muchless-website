@@ -13,6 +13,18 @@
     update();
   }
 
+  // Service areas: highlight the area in view in the sticky list.
+  const links = document.querySelectorAll(".area-nav a");
+  if (links.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle("on", a.dataset.area === e.target.dataset.area));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll(".area").forEach((el) => io.observe(el));
+  }
+
   const more = document.querySelector(".more");
   if (!more) return;
   const btn = more.querySelector(".more-btn");

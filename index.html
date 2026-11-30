@@ -192,6 +192,23 @@
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
 
   /* work list */
+  /* belief statement: the words darken from grey to ink as it scrolls through the
+     middle of the screen (script at the end); signed by the founders below */
+  .belief { max-width: 1280px; margin: 0 auto; padding: 160px 24px 120px; display: grid; grid-template-columns: 1fr 2fr; gap: 72px; }
+  .belief-text { display: flex; flex-direction: column; gap: 28px; }
+  .belief-text p { font-size: clamp(22px, 1.4vw + 12px, 32px); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; max-width: 30ch; }
+  .belief .w { color: #c9ccc9; transition: color .25s linear; }
+  .belief .w.on { color: #222522; }
+  .belief .w.on.brand { color: #6f9a0b; }
+  .belief-sign { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 16px; }
+  .sig { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--mute); }
+  .sig-mark { width: 160px; height: 56px; border-bottom: 1.5px solid #222522; display: grid; place-items: end start;
+    font-size: 12px; color: #848784; padding-bottom: 4px; }   /* placeholder: replace with the signature SVG */
+  .sig strong { color: #222522; font-size: 15px; margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { .belief .w { color: #222522; transition: none; } }
+  @media (max-width: 1023px) { .belief { grid-template-columns: 1fr; gap: 24px; padding: 96px 24px 72px; } }
+  @media (max-width: 767px) { .belief { padding: 72px 4px 56px; } }
+
   /* homepage sections (skeleton): label + heading left, content right.
      Dashed .hs-sk boxes are content still to design. */
   .hs { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
@@ -207,7 +224,7 @@
   .hs-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; background: var(--raise); line-height: 1.5; }
   .hs-card h3 { font-size: 20px; line-height: 26px; font-weight: 700; }
   .hs-card p { color: var(--mute); }
-  .hs-card .pun { font-weight: 700; color: #6f9a0b; }
+  .hs-card .pun { font-weight: 700; color: #5a7d08; }
   .hs-card .go { margin-top: auto; padding-top: 8px; font-weight: 700; }
   .hs-sk { display: grid; place-items: center; min-height: 220px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 12px;
     color: #848784; font-size: 14px; font-weight: 600; text-align: center; }
@@ -215,6 +232,7 @@
   .hs-close h2 { font-size: clamp(36px, 3.6vw + 8px, 64px); line-height: 1.05; letter-spacing: -0.03em; max-width: 18ch; }
   .hs-btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-weight: 700; background: var(--lime); color: #222522; }
   .hs-btn:hover { background: #d4f983; }
+  .reassure { color: var(--mute); font-size: 15px; max-width: 46ch; }
   .hs-btn.line { background: none; box-shadow: inset 0 0 0 1px #222522; }
   .hs-btn.line:hover { background: var(--raise); }
   @media (max-width: 1023px) { .hs-sec { grid-template-columns: 1fr; gap: 32px; } .hs-grid.three { grid-template-columns: 1fr 1fr; } }
@@ -353,6 +371,21 @@
 
 
 
+  <!-- Belief statement (draft copy from the brand guide's purpose and promise).
+       Each paragraph is split into words by the script below. -->
+  <section class="belief" aria-label="What we believe">
+    <p class="label" style="color:#848784">What we believe</p>
+    <div class="belief-text">
+      <p data-reveal>Most businesses don't need more software. They need the work they already do to take less effort.</p>
+      <p data-reveal>So we start with how your business actually runs, then design and build what removes the repeated steps, the searching and the waiting.</p>
+      <p data-reveal>Useful technology, built around your business. Much more from <span data-brand>Muchless</span>.</p>
+      <div class="belief-sign">
+        <div class="sig"><span class="sig-mark">Signature</span><strong>Founder name</strong><span>Founder, Muchless</span></div>
+        <div class="sig"><span class="sig-mark">Signature</span><strong>Founder name</strong><span>Founder, Muchless</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Homepage sections (skeleton, following the brand guide's homepage order).
        Dashed boxes are content still to design. -->
   <div class="hs">
@@ -396,6 +429,7 @@
         <a class="hs-btn" href="contact.html?path=workflow">Discuss your workflow</a>
         <a class="hs-btn line" href="contact.html?path=idea">Discuss your idea</a>
       </div>
+      <p class="reassure">A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
     </section>
   </div>
 </main>
@@ -414,6 +448,41 @@
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
+  }
+
+  // Belief statement: split into words, then darken each word as the text
+  // passes the middle of the screen. Reduced motion shows it all at once (CSS).
+  {
+    const paras = [...document.querySelectorAll("[data-reveal]")];
+    const words = [];
+    paras.forEach((p) => {
+      const brand = p.querySelector("[data-brand]")?.textContent;
+      const parts = p.textContent.trim().split(/\s+/);
+      p.textContent = "";
+      parts.forEach((t, i) => {
+        const w = document.createElement("span");
+        w.className = "w" + (brand && t.startsWith(brand) ? " brand" : "");
+        w.textContent = t;
+        p.append(w, i < parts.length - 1 ? " " : "");
+        words.push(w);
+      });
+    });
+    if (words.length) {
+      let ticking = false;
+      const paint = () => {
+        ticking = false;
+        // progress runs 0 → 1 while the text moves from 85% to 35% of the screen height,
+        // and lights that share of the words, one word at a time
+        const box = words[0].closest(".belief-text").getBoundingClientRect();
+        const start = innerHeight * 0.85, end = innerHeight * 0.35;
+        const p = Math.min(1, Math.max(0, (start - box.top) / (start - end + box.height * 0.6)));
+        const n = Math.round(p * words.length);
+        words.forEach((w, i) => w.classList.toggle("on", i < n));
+      };
+      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+      addEventListener("resize", paint);
+      paint();
+    }
   }
 
   // More menu: the button toggles it; Escape, a click outside or a link closes it.

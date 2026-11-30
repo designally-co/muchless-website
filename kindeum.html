@@ -222,6 +222,28 @@
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
   }
+
+  /* services row in the meta list, and related cases + closing action after the case */
+  .meta { row-gap: 16px; }
+  .meta .wide { grid-column: 1 / -1; }
+  .meta .wide a { text-decoration: underline; text-underline-offset: 3px; }
+  .after { padding: 96px var(--pad, 20px) 96px; border-top: 1px solid var(--line); margin-top: 96px; }
+  .after-in { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  .after h2 { font-weight: 800; font-size: clamp(28px, 2vw + 12px, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+  .related { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .related a { display: flex; flex-direction: column; gap: 12px; }
+  .related .tile { aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: var(--raise, #f2f3f2); }
+  .related img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1); }
+  .related a:hover img { transform: scale(1.03); }
+  .related .rp { font-weight: 700; font-size: 14px; color: #5a7d08; }
+  .related h3 { font-size: 22px; font-weight: 700; }
+  .after-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 64px; }
+  .after-cta h2 { font-size: clamp(36px, 3.6vw + 8px, 64px); line-height: 1.05; letter-spacing: -0.03em; }
+  .after-cta .row-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .after-cta .b { display: inline-block; padding: 14px 22px; border-radius: 8px; font-weight: 700; background: #c2f03c; color: #222522; }
+  .after-cta .b.line { background: none; box-shadow: inset 0 0 0 1px #222522; }
+  .after-cta p { color: #4b4e4b; font-size: 15px; }
+  @media (max-width: 767px) { .related { grid-template-columns: 1fr; } .after { padding: 56px 12px; margin-top: 56px; } }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="preload" as="image" href="img/kd/cover.jpg" fetchpriority="high">
@@ -257,6 +279,7 @@
         <div><dt>Client</dt><dd>kin+deum</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
         <div><dt>Industry</dt><dd>Food &amp; drink</dd></div>
+        <div class="wide"><dt>Services</dt><dd><a href="services/ai-integration.html">AI integration</a>, <a href="services/workflow-automation.html">Workflow automation</a>, <a href="services/custom-apps.html">Custom apps</a></dd></div>
       </dl>
     </div>
 
@@ -367,6 +390,23 @@
     </div>
   </div>
 </main>
+
+<!-- Related case studies and the closing action -->
+<section class="after" aria-label="More work">
+  <div class="after-in">
+    <h2>Related case studies</h2>
+    <div class="related">
+      <a href="brand-guideline-portal.html"><div class="tile"><img src="img/bp/cover.jpg" alt="" loading="lazy"></div><p class="rp">Muchless ‘Which version?’</p><h3>Brand Guideline Portal</h3></a>
+      <a href="article-studio.html"><div class="tile"><img src="img/as/cover.jpg" alt="" loading="lazy"></div><p class="rp">Muchless blank page.</p><h3>Article Studio</h3></a>
+    </div>
+    <div class="after-cta">
+      <h2>Much more within reach.</h2>
+      <div class="row-btns"><a class="b" href="contact.html?path=workflow">Discuss your workflow</a><a class="b line" href="contact.html?path=idea">Discuss your idea</a></div>
+      <p>A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
+    </div>
+  </div>
+</section>
+
 
 <script>
   // Accordions: each opens and closes on its own.
