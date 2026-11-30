@@ -192,51 +192,162 @@
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
 
   /* work list */
-  /* belief statement: the words darken from grey to ink as it scrolls through the
-     middle of the screen (script at the end); signed by the founders below */
-  .belief { max-width: 1280px; margin: 0 auto; padding: 160px 24px 120px; display: grid; grid-template-columns: 1fr 2fr; gap: 72px; }
-  .belief-text { display: flex; flex-direction: column; gap: 28px; }
-  .belief-text p { font-size: clamp(22px, 1.4vw + 12px, 32px); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; max-width: 30ch; }
+  /* ===== Homepage sections below the hero =====
+     One world with the hero: white ground, Ink type in Mulish 800, product screens in a
+     4px white frame, Lime as the single accent. The brand idea is erasing work: lists of
+     chores get struck through, new capabilities get a lime mark. */
+  ::selection { background: #c2f03c; color: #222522; }
+  .hp { padding: 0 24px; }
+  .hp-in { max-width: 1352px; margin: 0 auto; }
+  .hp h2, .why h2, .close h2 { font-weight: 800; font-size: clamp(34px, 3vw + 12px, 60px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+  .hp .intro, .why .intro { font-size: 18px; line-height: 28px; color: var(--mute); max-width: 44ch; }
+  .arr { width: 16px; height: 16px; flex: none; transition: transform .35s var(--ease); }
+  .go { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+  a:hover .arr, a:focus-visible .arr { transform: translateX(4px); }
+  .go span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease); padding-bottom: 2px; }
+  a:hover .go span, .go:hover span, a:focus-visible .go span { background-size: 100% 2px; }
+
+  /* the strike: a line drawn through a phrase, left to right */
+  .strike { position: relative; }
+  .strike::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 3px; background: #222522;
+    transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease); }
+  /* the mark: a lime band drawn behind a phrase */
+  .mark-on { background: linear-gradient(#c2f03c, #c2f03c) 0 85% / 0 40% no-repeat; transition: background-size .55s var(--ease); }
+
+  /* 1. what we believe: the words darken as the text scrolls through (script at the end) */
+  .belief { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; padding: 176px 0 160px; }
+  .belief-sign { display: flex; flex-direction: column; gap: 32px; align-self: end; }
+  .belief-text { display: flex; flex-direction: column; gap: 32px; }
+  .belief-text p { font-size: clamp(26px, 1.6vw + 14px, 42px); line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; max-width: 24ch; }
   .belief .w { color: #c9ccc9; transition: color .25s linear; }
   .belief .w.on { color: #222522; }
   .belief .w.on.brand { color: #6f9a0b; }
-  .belief-sign { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 16px; }
-  .sig { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--mute); }
-  .sig-mark { width: 160px; height: 56px; border-bottom: 1.5px solid #222522; display: grid; place-items: end start;
-    font-size: 12px; color: #848784; padding-bottom: 4px; }   /* placeholder: replace with the signature SVG */
-  .sig strong { color: #222522; font-size: 15px; margin-top: 8px; }
+  .sig { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--mute); }
+  .sig-mark { width: 168px; height: 52px; border-bottom: 1.5px solid #222522; display: grid; place-items: end start;
+    font-size: 12px; color: #848784; padding-bottom: 4px; margin-bottom: 10px; }   /* placeholder: replace with the signature SVG */
+  .sig strong { color: #222522; font-size: 15px; }
   @media (prefers-reduced-motion: reduce) { .belief .w { color: #222522; transition: none; } }
-  @media (max-width: 1023px) { .belief { grid-template-columns: 1fr; gap: 24px; padding: 96px 24px 72px; } }
-  @media (max-width: 767px) { .belief { padding: 72px 4px 56px; } }
 
-  /* homepage sections (skeleton): label + heading left, content right.
-     Dashed .hs-sk boxes are content still to design. */
-  .hs { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-  .hs-sec { display: grid; grid-template-columns: 1fr 2fr; gap: 72px; padding: 56px 0 96px; border-top: 1px solid rgba(34,37,34,.12); }
-  .hs-sec:first-child { border-top: 0; }
-  .hs-head { display: flex; flex-direction: column; gap: 12px; }
-  .hs-head .label { color: #848784; }
-  .hs h2 { font-weight: 800; font-size: clamp(28px, 2vw + 12px, 40px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
-  .hs-body { display: flex; flex-direction: column; gap: 24px; }
-  .hs-body > p { font-size: 18px; line-height: 28px; color: var(--mute); max-width: 60ch; }
-  .hs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .hs-grid.three { grid-template-columns: repeat(3, 1fr); }
-  .hs-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; background: var(--raise); line-height: 1.5; }
-  .hs-card h3 { font-size: 20px; line-height: 26px; font-weight: 700; }
-  .hs-card p { color: var(--mute); }
-  .hs-card .pun { font-weight: 700; color: #5a7d08; }
-  .hs-card .go { margin-top: auto; padding-top: 8px; font-weight: 700; }
-  .hs-sk { display: grid; place-items: center; min-height: 220px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 12px;
-    color: #848784; font-size: 14px; font-weight: 600; text-align: center; }
-  .hs-close { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 96px 0; border-top: 1px solid rgba(34,37,34,.12); }
-  .hs-close h2 { font-size: clamp(36px, 3.6vw + 8px, 64px); line-height: 1.05; letter-spacing: -0.03em; max-width: 18ch; }
-  .hs-btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-weight: 700; background: var(--lime); color: #222522; }
-  .hs-btn:hover { background: #d4f983; }
-  .reassure { color: var(--mute); font-size: 15px; max-width: 46ch; }
-  .hs-btn.line { background: none; box-shadow: inset 0 0 0 1px #222522; }
-  .hs-btn.line:hover { background: var(--raise); }
-  @media (max-width: 1023px) { .hs-sec { grid-template-columns: 1fr; gap: 32px; } .hs-grid.three { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 767px) { .hs { padding: 0 4px; } .hs-grid, .hs-grid.three { grid-template-columns: 1fr; } .hs-sec { padding: 40px 0 56px; } }
+  /* 2. two ways to start: two halves, one erases work, one adds a capability */
+  .ways { padding: 120px 0 152px; border-top: 1px solid rgba(34,37,34,.12); }
+  .ways > .hp-in > h2 { max-width: 15ch; margin-bottom: 72px; }
+  .ways-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1.5px solid #222522; }
+  .way { display: flex; flex-direction: column; gap: 20px; padding: 40px 48px 8px 0; }
+  .way + .way { padding: 40px 0 8px 48px; border-left: 1px solid rgba(34,37,34,.16); }
+  .way h3 { font-size: clamp(24px, 1vw + 16px, 32px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+  .way > p { color: var(--mute); font-size: 17px; line-height: 27px; max-width: 40ch; }
+  .way ul { list-style: none; display: flex; flex-direction: column; border-top: 1px solid rgba(34,37,34,.12); margin-top: 8px; }
+  .way li { padding: 14px 0; border-bottom: 1px solid rgba(34,37,34,.12); font-size: 17px; font-weight: 600; }
+  .way li span { display: inline; }
+  .way .go { margin-top: 20px; }
+  .way:hover .strike::after, .way:focus-within .strike::after { transform: scaleX(1); }
+  .way:hover .mark-on, .way:focus-within .mark-on { background-size: 100% 40%; }
+  .way li:nth-child(2) .strike::after, .way li:nth-child(2) .mark-on { transition-delay: .08s; }
+  .way li:nth-child(3) .strike::after, .way li:nth-child(3) .mark-on { transition-delay: .16s; }
+  .way li:nth-child(4) .strike::after, .way li:nth-child(4) .mark-on { transition-delay: .24s; }
+  @media (hover: none) { .way .strike::after { transform: scaleX(1); } .way .mark-on { background-size: 100% 40%; } }
+
+  /* 3. three stories: one row per case; the step it removed is struck through */
+  .stories { padding: 120px 0 72px; border-top: 1px solid rgba(34,37,34,.12); }
+  .stories-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 88px; }
+  .stories-head h2 { max-width: 14ch; }
+  .story { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; padding-bottom: 112px; }
+  .story:nth-child(even) { grid-template-columns: 7fr 5fr; }
+  .story:nth-child(even) .story-text { order: 2; }
+  .story-text { display: flex; flex-direction: column; gap: 20px; }
+  .story-line { font-size: clamp(30px, 2.2vw + 12px, 48px); line-height: 1.06; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+  .story-gone { display: flex; flex-direction: column; gap: 6px; font-size: 17px; font-weight: 700; }
+  .story-gone small { font-size: 13px; font-weight: 700; color: #848784; letter-spacing: .02em; }
+  .story-desc { color: var(--mute); font-size: 17px; line-height: 27px; max-width: 42ch; }
+  .story-meta { display: flex; gap: 8px; font-size: 14px; color: var(--mute); }
+  .story-meta strong { color: #222522; }
+  .story-shot { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 14px; border: 4px solid #ffffff;
+    background: var(--raise); box-shadow: 0 0 0 1px rgba(34,37,34,.1), 0 24px 48px -28px rgba(34,37,34,.35); }
+  .story-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .story:hover .story-shot img { transform: scale(1.025); }
+  .story:hover .strike::after, .story:focus-within .strike::after { transform: scaleX(1); }
+  @media (hover: none) { .story .strike::after { transform: scaleX(1); } }
+
+  /* 4. why muchless: an Ink band */
+  .why { margin: 0 -20px; padding: 136px 44px 144px; background: #222522; color: #ffffff; }
+  .why .hp-in { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; }
+  .why h2 { max-width: 12ch; }
+  .why .intro { color: rgba(255,255,255,.72); margin-top: 24px; }
+  .why ol { list-style: none; display: flex; flex-direction: column; }
+  .why li { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 32px 0; border-top: 1px solid rgba(255,255,255,.16); }
+  .why li:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
+  .why h3 { font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+  .why h3 em { font-style: normal; color: #c2f03c; }
+  .why li p { color: rgba(255,255,255,.72); font-size: 17px; line-height: 27px; }
+  .why ::selection { background: #c2f03c; color: #222522; }
+
+  /* 5. how a project starts */
+  .start { padding: 136px 0 152px; }
+  .start-head { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; margin-bottom: 80px; }
+  .start-head .intro { align-self: end; }
+  .first { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 88px; }
+  .first > div { display: flex; flex-direction: column; gap: 10px; padding: 32px; border-radius: 14px; background: #f4f5f4; }
+  .first h3 { font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+  .first p { color: var(--mute); font-size: 17px; line-height: 27px; max-width: 40ch; }
+  .first .when { font-size: 14px; font-weight: 700; color: #5a7d08; }
+  .steps-row { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .steps-row li { counter-increment: s; position: relative; padding-top: 28px; display: flex; flex-direction: column; gap: 6px; }
+  .steps-row li::before { content: ""; position: absolute; left: 0; right: -20px; top: 0; height: 1.5px; background: #222522; }
+  .steps-row li:last-child::before { right: 0; }
+  .steps-row li::after { content: counter(s); position: absolute; left: 0; top: -13px; width: 26px; height: 26px; border-radius: 50%;
+    background: #ffffff; box-shadow: inset 0 0 0 1.5px #222522; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+  .steps-row h3 { font-size: 17px; font-weight: 800; margin-top: 8px; }
+  .steps-row p { font-size: 15px; line-height: 23px; color: var(--mute); }
+  .costs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; margin-top: 88px;
+    padding-top: 32px; border-top: 1px solid rgba(34,37,34,.12); }
+  .costs p { font-size: 17px; font-weight: 700; }
+  .costs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .costs li { padding: 8px 14px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(34,37,34,.2); font-size: 15px; font-weight: 600; }
+
+  /* 6. closing: a Lime band */
+  .close { margin: 0 -20px -40px; padding: 152px 44px 136px; background: #c2f03c; color: #222522; }
+  .close .hp-in { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .close h2 { font-size: clamp(44px, 5vw + 8px, 96px); line-height: .98; letter-spacing: -0.04em; max-width: 12ch; }
+  .close .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cbtn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 8px; font-size: 16px; font-weight: 700;
+    background: #222522; color: #ffffff; transition: background .2s; }
+  .cbtn:hover { background: #000000; }
+  .cbtn.line { background: none; color: #222522; box-shadow: inset 0 0 0 1.5px #222522; }
+  .cbtn.line:hover { background: rgba(34,37,34,.08); }
+  .cbtn:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+  .reassure { font-size: 16px; color: #222522; max-width: 46ch; }
+  .close ::selection { background: #222522; color: #c2f03c; }
+
+  @media (max-width: 1023px) {
+    .belief, .start-head, .why .hp-in { grid-template-columns: 1fr; gap: 40px; }
+    .belief-sign { order: 2; flex-direction: row; flex-wrap: wrap; gap: 40px; }
+    .story, .story:nth-child(even) { grid-template-columns: 1fr; gap: 32px; }
+    .story:nth-child(even) .story-text { order: 0; }
+    .story-shot { order: -1; }
+    .steps-row { grid-template-columns: repeat(3, 1fr); row-gap: 48px; }
+    .steps-row li:nth-child(3n)::before { right: 0; }
+  }
+  @media (max-width: 767px) {
+    .hp { padding: 0 4px; }
+    .belief { padding: 104px 0 96px; }
+    .ways, .stories { padding-top: 80px; }
+    .ways { padding-bottom: 96px; }
+    .ways > .hp-in > h2 { margin-bottom: 40px; }
+    .ways-grid { grid-template-columns: 1fr; }
+    .way, .way + .way { padding: 32px 0 24px; border-left: 0; }
+    .way + .way { border-top: 1.5px solid #222522; margin-top: 32px; }
+    .stories-head { flex-direction: column; align-items: start; margin-bottom: 48px; }
+    .story { padding-bottom: 80px; }
+    .why { margin: 0 -12px; padding: 88px 16px 96px; }
+    .why li { grid-template-columns: 1fr; gap: 8px; }
+    .start { padding: 88px 0 96px; }
+    .first { grid-template-columns: 1fr; margin-bottom: 64px; }
+    .first > div { padding: 24px; }
+    .steps-row { grid-template-columns: 1fr; row-gap: 32px; }
+    .steps-row li::before { right: 0; }
+    .costs { margin-top: 64px; }
+    .close { margin: 0 -12px -24px; padding: 96px 16px 88px; }
+  }
   .work-head {
     display: flex; justify-content: space-between; align-items: baseline;
     margin-top: 80px; border-top: 1px solid var(--line); padding: 16px 4px 24px;
@@ -371,67 +482,149 @@
 
 
 
-  <!-- Belief statement (draft copy from the brand guide's purpose and promise).
+  <!-- 1. What we believe: draft copy from the brand guide's purpose and promise.
        Each paragraph is split into words by the script below. -->
-  <section class="belief" aria-label="What we believe">
-    <p class="label" style="color:#848784">What we believe</p>
+  <div class="hp">
+  <section class="belief hp-in" aria-label="What we believe">
+    <div class="belief-sign">
+      <div class="sig"><span class="sig-mark">Signature</span><strong>Founder name</strong><span>Founder, Muchless</span></div>
+      <div class="sig"><span class="sig-mark">Signature</span><strong>Founder name</strong><span>Founder, Muchless</span></div>
+    </div>
     <div class="belief-text">
       <p data-reveal>Most businesses don't need more software. They need the work they already do to take less effort.</p>
       <p data-reveal>So we start with how your business actually runs, then design and build what removes the repeated steps, the searching and the waiting.</p>
       <p data-reveal>Useful technology, built around your business. Much more from <span data-brand>Muchless</span>.</p>
-      <div class="belief-sign">
-        <div class="sig"><span class="sig-mark">Signature</span><strong>Founder name</strong><span>Founder, Muchless</span></div>
-        <div class="sig"><span class="sig-mark">Signature</span><strong>Founder name</strong><span>Founder, Muchless</span></div>
+    </div>
+  </section>
+  </div>
+
+  <!-- 2. Two ways to start -->
+  <section class="ways hp" aria-labelledby="ways-h">
+    <div class="hp-in">
+      <h2 id="ways-h">Most projects start with one of two needs.</h2>
+      <div class="ways-grid">
+        <a class="way" href="contact.html?path=workflow">
+          <h3>Improve how work gets done</h3>
+          <p>Your team loses hours to steps nobody should have to repeat. We take them out.</p>
+          <ul aria-label="Work we take out">
+            <li><span class="strike">Typing the same order into three systems</span></li>
+            <li><span class="strike">Answering the same question every day</span></li>
+            <li><span class="strike">Hunting for the latest version of a file</span></li>
+            <li><span class="strike">Chasing updates by email</span></li>
+          </ul>
+          <span class="go"><span>Discuss your workflow</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+        </a>
+        <a class="way" href="contact.html?path=idea">
+          <h3>Build a useful new capability</h3>
+          <p>You have an idea that would let the business do something new. We design and build it.</p>
+          <ul aria-label="Capabilities we add">
+            <li><span class="mark-on">A portal your clients log in to</span></li>
+            <li><span class="mark-on">An assistant that answers from your own documents</span></li>
+            <li><span class="mark-on">A booking tool shaped around how you work</span></li>
+            <li><span class="mark-on">An internal app your team wishes existed</span></li>
+          </ul>
+          <span class="go"><span>Discuss your idea</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Homepage sections (skeleton, following the brand guide's homepage order).
-       Dashed boxes are content still to design. -->
-  <div class="hs">
-    <section class="hs-sec">
-      <div class="hs-head"><p class="label">Two ways to start</p><h2>Most projects start with one of two needs.</h2></div>
-      <div class="hs-body"><div class="hs-grid">
-        <a class="hs-card" href="services.html"><h3>Improve how work gets done</h3><p>Less repetition, fewer scattered tools, less copying between systems.</p><span class="go">Discuss your workflow &rarr;</span></a>
-        <a class="hs-card" href="services.html"><h3>Build a useful new capability</h3><p>A tool, product or service that lets the business do something new.</p><span class="go">Discuss your idea &rarr;</span></a>
-      </div></div>
-    </section>
-
-    <section class="hs-sec">
-      <div class="hs-head"><p class="label">Three stories</p><h2>What much less looks like in practice.</h2></div>
-      <div class="hs-body"><div class="hs-grid three">
-        <a class="hs-card" href="kindeum.html"><p class="pun">Muchless repetition.</p><h3>Kinventory</h3><div class="hs-sk">Cover</div></a>
-        <a class="hs-card" href="brand-guideline-portal.html"><p class="pun">Muchless &ldquo;What do I do next?&rdquo;</p><h3>Brand Guideline Portal</h3><div class="hs-sk">Cover</div></a>
-        <a class="hs-card" href="article-studio.html"><p class="pun">Much more within reach.</p><h3>Article Studio</h3><div class="hs-sk">Cover</div></a>
-      </div></div>
-    </section>
-
-    <section class="hs-sec">
-      <div class="hs-head"><p class="label">Why Muchless</p><h2>Built around how your business works.</h2></div>
-      <div class="hs-body"><div class="hs-grid three">
-        <div class="hs-card"><h3>Connected to the business</h3><p>We start with how the work runs, not with a technology.</p></div>
-        <div class="hs-card"><h3>A manageable commitment</h3><p>A focused first step, with clear scope and clear costs.</p></div>
-        <div class="hs-card"><h3>Designed for everyday use</h3><p>Tools your team will actually want to use.</p></div>
-      </div></div>
-    </section>
-
-    <section class="hs-sec">
-      <div class="hs-head"><p class="label">How a project starts</p><h2>Start small, see it work, then grow.</h2></div>
-      <div class="hs-body">
-        <div class="hs-sk">First step, the six delivery steps in brief, and the three separate costs</div>
-        <a class="hs-btn line" href="how-we-work.html" style="align-self:flex-start">How we work</a>
+  <!-- 3. Three stories -->
+  <section class="stories hp" aria-labelledby="stories-h">
+    <div class="hp-in">
+      <div class="stories-head">
+        <h2 id="stories-h">What much less looks like.</h2>
+        <a class="go" href="work.html"><span>All work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
       </div>
-    </section>
+      <div class="story-list">
+        <article class="story">
+          <div class="story-text">
+            <p class="story-line">Muchless repetition.</p>
+            <p class="story-gone"><small>Taken out</small><span><span class="strike">Typing each order three times</span></span></p>
+            <p class="story-desc">Kinventory reads orders straight from email, picks stock by best-before date and drafts the invoice in Xero.</p>
+            <p class="story-meta"><strong>Kinventory</strong> for kin+deum &middot; Food &amp; drink</p>
+            <a class="go" href="kindeum.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+          </div>
+          <a class="story-shot" href="kindeum.html" tabindex="-1" aria-hidden="true"><img src="img/kd/cover.jpg" alt="" width="2130" height="1198" loading="lazy"></a>
+        </article>
+        <article class="story">
+          <div class="story-text">
+            <p class="story-line">Muchless &lsquo;Which version?&rsquo;</p>
+            <p class="story-gone"><small>Taken out</small><span><span class="strike">Emailing PDFs that go out of date</span></span></p>
+            <p class="story-desc">Each client's brand guideline is now one live page, always the current version, open with an access code.</p>
+            <p class="story-meta"><strong>Brand Guideline Portal</strong> for Designally &middot; Design studio</p>
+            <a class="go" href="brand-guideline-portal.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+          </div>
+          <a class="story-shot" href="brand-guideline-portal.html" tabindex="-1" aria-hidden="true"><img src="img/bp/cover.jpg" alt="" width="2130" height="1420" loading="lazy"></a>
+        </article>
+        <article class="story">
+          <div class="story-text">
+            <p class="story-line">Muchless blank page.</p>
+            <p class="story-gone"><small>Taken out</small><span><span class="strike">Starting every article from nothing</span></span></p>
+            <p class="story-desc">Article Studio researches, drafts and illustrates an article in Designally's voice, then publishes it to their Knowledge Hub.</p>
+            <p class="story-meta"><strong>Article Studio</strong> for Designally &middot; Design studio</p>
+            <a class="go" href="article-studio.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+          </div>
+          <a class="story-shot" href="article-studio.html" tabindex="-1" aria-hidden="true"><img src="img/as/cover.jpg" alt="" width="2130" height="1430" loading="lazy"></a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section class="hs-close">
-      <h2>Much more within reach.</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <a class="hs-btn" href="contact.html?path=workflow">Discuss your workflow</a>
-        <a class="hs-btn line" href="contact.html?path=idea">Discuss your idea</a>
+  <!-- 4. Why Muchless -->
+  <section class="why" aria-labelledby="why-h">
+    <div class="hp-in">
+      <div>
+        <h2 id="why-h">Built around how your business works.</h2>
+        <p class="intro">Not a software vendor and not a design agency. A small studio that understands the business first.</p>
+      </div>
+      <ol>
+        <li><h3>Connected to the <em>business</em></h3><p>We start with how the work actually runs and who does it, then choose the technology. Never the other way round.</p></li>
+        <li><h3>A manageable <em>commitment</em></h3><p>A focused first step with a clear scope, a fixed fee and costs you can see before you agree.</p></li>
+        <li><h3>Designed for <em>everyday use</em></h3><p>Tools your team understands on day one, because we design them with the people who will use them.</p></li>
+        <li><h3>Yours to <em>keep</em></h3><p>Code, data and accounts in your name, with documentation and a clear handover.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. How a project starts -->
+  <section class="start hp" aria-labelledby="start-h">
+    <div class="hp-in">
+      <div class="start-head">
+        <h2 id="start-h">Start small, see it work, then grow.</h2>
+        <p class="intro">Every project begins with one focused piece of work, so you see the value before you commit to more.</p>
+      </div>
+      <div class="first">
+        <div><p class="when">When the need is clear</p><h3>A focused first project</h3><p>One piece of work with an agreed outcome, scope and fee, chosen to prove its value quickly.</p></div>
+        <div><p class="when">When questions remain</p><h3>A short paid assessment or prototype</h3><p>We answer the important questions first, so you can decide on a full build with confidence.</p></div>
+      </div>
+      <ol class="steps-row" aria-label="How every project runs">
+        <li><h3>Understand</h3><p>How the work runs today.</p></li>
+        <li><h3>Define</h3><p>The outcome and the scope.</p></li>
+        <li><h3>Design</h3><p>With the people who'll use it.</p></li>
+        <li><h3>Build and test</h3><p>In small steps, with real work.</p></li>
+        <li><h3>Introduce</h3><p>Launch and hand over.</p></li>
+        <li><h3>Review</h3><p>Check it against what we agreed.</p></li>
+      </ol>
+      <div class="costs">
+        <p>Three separate costs, never mixed together</p>
+        <ul><li>Project fee</li><li>Running costs</li><li>Ongoing care</li></ul>
+        <a class="go" href="how-we-work.html"><span>How we work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Closing action -->
+  <section class="close" aria-labelledby="close-h">
+    <div class="hp-in">
+      <h2 id="close-h">Much more within reach.</h2>
+      <div class="btns">
+        <a class="cbtn" href="contact.html?path=workflow">Discuss your workflow <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+        <a class="cbtn line" href="contact.html?path=idea">Discuss your idea</a>
       </div>
       <p class="reassure">A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
-    </section>
-  </div>
+    </div>
+  </section>
 </main>
 
 <script>
