@@ -17,12 +17,12 @@ def header(cur):
     {links}
   </nav>
   <div class="top-right">
-  <a class="top-cta" href="contact.html">Book a conversation</a>
+  <a class="top-cta" href="contact.html">Book a call</a>
   <div class="more">
-    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu"><span class="mb-l"></span><span class="mb-l"></span></button>
     <nav class="more-menu" id="more-menu">
       {menu}
-      <a href="contact.html">Book a conversation</a>
+      <a href="contact.html">Book a call</a>
     </nav>
   </div>
   </div>
@@ -85,7 +85,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <script src="logo.js"></script>
 <script src="site.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=8">
-<link rel="stylesheet" href="buttons.css?v=3">
+<link rel="stylesheet" href="buttons.css?v=10">
 <link rel="stylesheet" href="cta.css?v=50">
 <script src="cta.js?v=14" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
@@ -102,6 +102,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 </main>
 
 {FOOTER}
+<script src="hide-header.js?v=1" defer></script>
 </body>
 </html>
 '''
@@ -281,7 +282,7 @@ body += sec("Ambition", "Where we're going.", sk("A small, trusted studio"))
 page("about.html", "About | muchless", "muchless is a small, trusted studio combining business understanding, AI and thoughtful design.", "about.html", body)
 
 # ---------- Contact ----------
-body = head("Book a conversation", "Book a call, or send us a message. Either way, we'll tell you honestly whether we can help.")
+body = head("Book a call", "Book a call, or send us a message. Either way, we'll tell you honestly whether we can help.")
 body += '''
   <section class="sec">
     <div class="sec-head">
@@ -342,7 +343,7 @@ body += '''
     }
   </script>
 '''
-page("contact.html", "Book a conversation | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", body, closing=False)
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", body, closing=False)
 
 # ---------- Thanks ----------
 body = head("Thank you.", "We've received your message.")

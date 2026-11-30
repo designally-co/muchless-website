@@ -187,7 +187,7 @@
 <header class="top">
   <a class="logo" href="/" aria-label="Muchless home" data-intro><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="Muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
   <div class="more">
-    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu"><span class="mb-l"></span><span class="mb-l"></span></button>
     <nav class="more-menu" id="more-menu">
       <a href="#work">Works</a>
       <a href="#">Services</a>
@@ -264,5 +264,6 @@
   document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
 
 </script>
+<script src="hide-header.js?v=1" defer></script>
 </body>
 </html>

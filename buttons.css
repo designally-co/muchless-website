@@ -44,3 +44,68 @@
 
 /* small: the header's size, for buttons that sit beside a heading */
 .btn-sm, .svc-all { padding: 10px 16px; font-size: 14px; line-height: 18px; }
+
+/* the phone menu button: a 40px tap target with two drawn lines that turn into a cross when open;
+   soft grey on the light header, translucent white on the dark docked header */
+.top .more-btn { position: relative; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px;
+  background: #f2f3f2; color: #222522; cursor: pointer; transition: background-color .2s ease; }
+.top .more-btn:hover { background: #e8eae8; }
+.top .more-btn .mb-l { position: absolute; left: 12px; right: 12px; height: 1.75px; border-radius: 2px; background: currentColor;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.top .more-btn .mb-l:first-child { top: 16px; }
+.top .more-btn .mb-l:last-child { top: 22.25px; }
+.top .more-btn[aria-expanded="true"] .mb-l:first-child { transform: translateY(3.125px) rotate(45deg); }
+.top .more-btn[aria-expanded="true"] .mb-l:last-child { transform: translateY(-3.125px) rotate(-45deg); }
+.top.docked .more-btn { background: rgba(255, 255, 255, .1); color: #ffffff; }
+.top.docked .more-btn:hover { background: rgba(255, 255, 255, .18); }
+.top .more-btn:focus-visible { outline: 2px solid #c2f03c; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .top .more-btn .mb-l { transition: none; } }
+
+/* phones: a roomier header — bigger logo, more padding, and a 44px menu button; the docked pill grows to match */
+@media (max-width: 767px) {
+  .top .top-bar { padding: 20px; }
+  .top .top-bar .mark { width: 132px; }
+  .top .more-btn { width: 44px; height: 44px; }
+  .top .more-btn .mb-l { left: 13px; right: 13px; height: 2px; }
+  .top .more-btn .mb-l:first-child { top: 18px; }
+  .top .more-btn .mb-l:last-child { top: 24px; }
+  .top .more-btn[aria-expanded="true"] .mb-l:first-child { transform: translateY(3px) rotate(45deg); }
+  .top .more-btn[aria-expanded="true"] .mb-l:last-child { transform: translateY(-3px) rotate(-45deg); }
+  .top.docked .top-bar { padding: 10px 10px 10px 20px; }
+  .top.docked .top-bar .mark { width: 118px; }
+}
+
+/* phones, after Bricx: a 76px bar with 20px sides, the wordmark at a calmer size, and a round 44px menu button
+   (Bricx uses full-round 44px controls in its header); the docked pill keeps the same proportions */
+@media (max-width: 767px) {
+  .top .top-bar { padding: 16px 20px; min-height: 76px; align-items: center; }
+  .top .top-bar .mark { width: 116px; }
+  .top .more-btn { border-radius: 999px; }
+  .top.docked .top-bar { padding: 8px 8px 8px 20px; min-height: 0; }
+  .top.docked .top-bar .mark { width: 108px; }
+}
+
+/* phones, after Bricx: the lime "Book a conversation" pill sits in the header beside the round menu button */
+@media (max-width: 767px) {
+  .top .top-right { gap: 8px; }
+  .top .top-right .top-cta { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px;
+    font-size: 14px; line-height: 1; font-weight: 600; white-space: nowrap; }
+}
+@media (max-width: 359px) { .top .top-right .top-cta { padding: 0 14px; font-size: 13px; } .top .top-bar .mark { width: 100px; } }
+@media (max-width: 767px) {
+  .top.docked .top-right .top-cta { padding: 0 14px; }
+  .top.docked .top-bar .mark { width: 100px; }
+  .top.docked .top-bar { gap: 8px; }
+}
+
+/* phones: the header slides out of view while scrolling down (hide-header.js) */
+@media (max-width: 767px) {
+  .top { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .top.top-hidden { transform: translateY(-120%); }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .top { transition: none; } }
+/* very narrow phones: a slightly smaller wordmark and pill so the header fits */
+@media (max-width: 389px) { .top .top-right .top-cta { padding: 0 14px; font-size: 13px; } .top .top-bar .mark { width: 100px; } .top .top-bar { padding-left: 16px; padding-right: 16px; } }
+
+/* no round or pill buttons anywhere: the phone header's button and menu button use the system's 8px corners */
+.top .more-btn, .top .top-right .top-cta { border-radius: 8px; }

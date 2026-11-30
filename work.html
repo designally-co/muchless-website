@@ -279,7 +279,7 @@
 <script src="logo.js"></script>
 <link rel="stylesheet" href="cards.css?v=1">
 <link rel="stylesheet" href="type.css?v=8">
-<link rel="stylesheet" href="buttons.css?v=3">
+<link rel="stylesheet" href="buttons.css?v=10">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
 </head>
@@ -297,15 +297,15 @@
     <a href="about.html">About</a>
   </nav>
   <div class="top-right">
-  <a class="top-cta" href="contact.html">Book a conversation</a>
+  <a class="top-cta" href="contact.html">Book a call</a>
   <div class="more">
-    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu"><span class="mb-l"></span><span class="mb-l"></span></button>
     <nav class="more-menu" id="more-menu">
       <a href="work.html" aria-current="page">Work</a>
       <a href="services.html">Services</a>
       <a href="how-we-work.html">How we work</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Book a conversation</a>
+      <a href="contact.html">Book a call</a>
     </nav>
   </div>
   </div>
@@ -392,5 +392,6 @@
   document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
 
 </script>
+<script src="hide-header.js?v=1" defer></script>
 </body>
 </html>
