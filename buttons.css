@@ -41,3 +41,6 @@
   outline: 2px solid #222522; outline-offset: 3px;
 }
 .why .btn-light:focus-visible, .tile .btn-light:focus-visible { outline-color: #ffffff; }
+
+/* small: the header's size, for buttons that sit beside a heading */
+.btn-sm, .svc-all { padding: 10px 16px; font-size: 14px; line-height: 18px; }

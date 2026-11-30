@@ -1,0 +1,45 @@
+/* Services menu, after the Bricx header: hovering (or focusing) "Services" opens a panel under the
+   header with the six service areas (ungrouped, as in the brand strategy) and an "Explore all services" bar. */
+
+.svc-menu {
+  position: absolute; top: calc(100% + 4px);
+  left: max(44px, calc((100% - 1800px) / 2)); right: max(44px, calc((100% - 1800px) / 2));
+  background: #ffffff; border-radius: 14px; overflow: hidden; pointer-events: auto;
+  box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 24px 48px -20px rgba(34, 37, 34, .28);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .2s ease, transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .3s;
+}
+.top.menu-open .svc-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .3s cubic-bezier(.22, 1, .36, 1); }
+.svc-menu-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 12px 8px; }
+.svc-menu-grid a { height: 100%; display: grid; grid-template-columns: 18px 1fr; align-content: start; column-gap: 12px; row-gap: 2px; padding: 14px 16px; margin: 0; border-radius: 6px; background: #f6f7f6; color: #222522; transition: background .2s; }
+.svc-menu-grid a:hover, .svc-menu-grid a:focus-visible { background: #eef0ee; outline: none; }   /* each service in its own box */
+.svc-menu-grid svg { width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: #222522; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc-menu-grid strong { font-size: 14.5px; line-height: 21px; font-weight: 500; letter-spacing: -0.01em; }
+.svc-menu-grid small { grid-column: 2; font-size: 13px; line-height: 18px; color: rgba(34, 37, 34, .5); }
+.svc-menu-foot { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 0 12px 12px; padding: 14px; border-radius: 6px; background: #f6f7f6;   /* a full-width box like the services above; corners nest inside the panel's 14px (14 - 8 padding ≈ 6) */
+  font-size: 14px; font-weight: 500; color: #222522; transition: background .2s; }
+.svc-menu-foot:hover { background: #eef0ee; }
+.svc-menu-foot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+/* the nav link shows it is open */
+.top.menu-open .top-links a[data-menu]::after { transform: scaleX(1); }
+
+/* the panel takes the width of the header it hangs from: the full header's content width at the
+   top of the page, the dock's width once the header has collapsed. Its colours follow the header:
+   white under the light header, Ink under the dark dock. */
+.top.docked .svc-menu {
+  top: calc(100% + 6px); left: max(16px, calc(50% - 390px)); right: max(16px, calc(50% - 390px));
+  background: rgba(34, 37, 34, .96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 48px -20px rgba(0, 0, 0, .5);
+}
+.top.docked .svc-menu-grid { padding: 10px 10px 6px; gap: 6px; }
+.top.docked .svc-menu-grid a { padding: 12px; column-gap: 10px; background: rgba(255, 255, 255, .06); }
+.top.docked .svc-menu-grid a { color: #ffffff; }
+.top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible { background: rgba(255, 255, 255, .12); }
+.top.docked .svc-menu-grid svg { stroke: #ffffff; }
+.top.docked .svc-menu-grid strong { font-size: 13.5px; line-height: 19px; }
+.top.docked .svc-menu-grid small { color: rgba(255, 255, 255, .55); font-size: 12px; line-height: 16px; }
+.top.docked .svc-menu-foot { margin: 0 10px 10px; padding: 12px; background: rgba(255, 255, 255, .06); color: #ffffff; }
+.top.docked .svc-menu-foot:hover { background: rgba(255, 255, 255, .12); }
+
+@media (max-width: 1023px) { .svc-menu { display: none; } }
