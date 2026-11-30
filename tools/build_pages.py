@@ -85,7 +85,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <link rel="stylesheet" href="type.css?v=6">
 <link rel="stylesheet" href="buttons.css?v=3">
 <link rel="stylesheet" href="menu.css?v=8">
-<script src="menu.js?v=4" defer></script>
+<script src="menu.js?v=6" defer></script>
 </head>
 <body>
 
@@ -130,78 +130,61 @@ def ticks(items):
     return '      <ul class="ticks">\n' + "\n".join(f"        <li>{i}</li>" for i in items) + "\n      </ul>"
 
 # ---------- service areas (one source for the overview and the detail pages) ----------
+# Service areas: short names and one-line descriptions condensed from the brand guide; the guide's full
+# "what it covers" text is kept as each service page's intro. Source: the guide's own words (chapter 05, "Service area"
+# table). Headlines are the guide's illustrative marketing lines (chapter 06), used only where the
+# guide gives one for that area. Nothing else is invented here; what the guide does not cover is left out.
 AREAS = [
-    dict(slug="discovery", name="Discovery and planning", pun="Much more clarity before you commit.",
-         promise="Know what to change first, and what can wait.",
-         desc="Map how the work runs today, find where time goes and agree what is worth changing first.",
-         img="img/hero/05-team-projects.jpg", alt="Brand portal: all projects",
-         how="We sit with the people who do the work, follow a few real tasks from start to finish and look at the tools and data involved. Then we agree together which changes are worth making first.",
-         outcome="A shared picture of how the work runs, a short list of changes ranked by value and effort, and a clear first step.",
-         get=["A map of the current workflow", "Where time and effort go", "A ranked list of opportunities", "A recommended first project with scope and cost", "Questions still to answer"],
-         case=("kindeum.html", "Kinventory")),
-    dict(slug="ai-integration", name="AI integration", pun="muchless hunting for answers.",
-         promise="AI where it helps, grounded in your own information.",
-         desc="Put AI where it helps: drafting, searching your own documents, sorting requests and answering routine questions.",
-         img="img/hero/03-assistant.jpg", alt="Kinventory with the assistant panel open",
-         how="We start from a task people repeat or a question they keep asking, connect AI to the information it needs, and keep a person in the loop wherever a decision matters.",
-         outcome="Answers and drafts that come from your own data, in the tools your team already uses, with clear limits on what the AI does by itself.",
-         get=["A working AI feature inside your workflow", "Connection to your documents or data", "Review steps for anything that matters", "Running-cost estimate", "Guidance for your team"],
-         case=("article-studio.html", "Article Studio")),
-    dict(slug="workflow-automation", name="Workflow automation and connected systems", pun="muchless repetition.",
-         promise="Information that moves by itself.",
-         desc="Connect the tools you already use so information moves by itself instead of being copied by hand.",
-         img="img/hero/01-orders.jpg", alt="Kinventory orders at every stage",
-         how="We trace where the same information is typed twice, connect the systems involved and automate the steps that follow a rule, leaving exceptions to people.",
-         outcome="Fewer manual steps, fewer copying errors and a record of what happened at each step.",
-         get=["Connections between your existing tools", "Automated steps with clear rules", "Alerts for exceptions", "A log of what ran and when", "Documentation and access"],
-         case=("kindeum.html", "Kinventory")),
-    dict(slug="custom-apps", name="Custom apps and business tools", pun="Much more within reach.",
-         promise="The tool your team keeps wishing existed.",
-         desc="Build the tool your team keeps wishing existed, shaped around how you actually work.",
-         img="img/hero/08-frame-6.jpg", alt="Article Studio researching a topic",
-         how="We design with the people who will use it, build in small steps and test with real work before anything is launched.",
-         outcome="A tool built around your process, that your team can use from day one and that you fully own.",
-         get=["A working web or mobile app", "A design your team has tested", "Hosting set up in your accounts", "Code, data and access in your hands", "Documentation and handover"],
-         case=("brand-guideline-portal.html", "Brand Guideline Portal")),
-    dict(slug="ux-ui", name="Product and UX/UI improvement", pun="muchless “What do I do next?”",
-         promise="Products people can use without asking for help.",
-         desc="Make an existing product or internal tool clearer, so people finish tasks without asking for help.",
-         img="img/hero/10-brand-portal.jpg", alt="Brand Guideline Portal access screen",
-         how="We watch people use the product, find where they hesitate or get stuck, and redesign those moments first.",
-         outcome="Clearer flows, fewer support questions and a design system your team can keep using.",
-         get=["Usability review with findings", "Redesigned key flows", "Interface design and prototype", "Design system basics", "Support for your developers"],
-         case=("brand-guideline-portal.html", "Brand Guideline Portal")),
-    dict(slug="ongoing-care", name="Ongoing care and improvement", pun="muchless “Any update?”",
-         promise="Keep it running, and keep it improving.",
-         desc="Keep what we build running, measured and improving after launch.",
-         img="img/kd/cover.jpg", alt="Kinventory",
-         how="After handover we monitor what we built, fix what breaks and agree a small list of improvements each month.",
-         outcome="Tools that stay reliable as your business changes, without needing to start a new project each time.",
-         get=["Monitoring and fixes", "Monthly improvement plan", "Updates to connected services", "Usage and running-cost review", "A direct contact"],
-         case=("kindeum.html", "Kinventory")),
+    dict(slug="discovery", name="Discovery and planning", short_desc="Define a practical project from a real problem.", pun="",
+         covers="Understand a problem or opportunity, identify useful applications of technology and define a practical project.",
+         img="img/hero/05-team-projects.jpg", alt="Brand portal: all projects", case=("kindeum.html", "Kinventory")),
+    dict(slug="ai-integration", name="AI integration", short_desc="Bring AI into documents, knowledge and content.", pun="",
+         covers="Bring AI into business activities such as handling documents, using internal knowledge or producing content.",
+         img="img/hero/03-assistant.jpg", alt="Kinventory with the assistant panel open", case=("article-studio.html", "Article Studio")),
+    dict(slug="workflow-automation", name="Workflow automation", short_desc="Connect your tools and automate repeated steps.", pun="muchless repetition.",
+         covers="Connect existing tools and automate repeated steps, follow-ups and information handoffs.",
+         img="img/hero/01-orders.jpg", alt="Kinventory orders at every stage", case=("kindeum.html", "Kinventory")),
+    dict(slug="custom-apps", name="Custom apps", short_desc="Build internal tools, portals and customer apps.", pun="Much more within reach.",
+         covers="Design and build internal tools, operational apps, portals and useful customer-facing capabilities.",
+         img="img/hero/08-frame-6.jpg", alt="Article Studio researching a topic", case=("brand-guideline-portal.html", "Brand Guideline Portal")),
+    dict(slug="ux-ui", name="UX/UI improvement", short_desc="Improve an existing app’s usability and journeys.", pun="muchless “What do I do next?”",
+         covers="Improve an existing app’s usability, interface, user journeys and supporting functionality.",
+         img="img/hero/10-brand-portal.jpg", alt="Brand Guideline Portal access screen", case=("brand-guideline-portal.html", "Brand Guideline Portal")),
+    dict(slug="ongoing-care", name="Ongoing care", short_desc="Agreed maintenance and support after handover.", pun="",
+         covers="Supports these services through an agreed maintenance or continuing arrangement.",
+         img="img/kd/cover.jpg", alt="Kinventory", case=("kindeum.html", "Kinventory")),
 ]
+COMBINE = "A project may combine several service areas according to the business need."
+AFTER_HANDOVER = ("Every project should establish what happens after handover. Agree the period and process for correcting issues "
+    "against the delivered scope, along with account access, documentation and responsibility for running the solution. "
+    "Offer ongoing care where useful, with clear coverage, support hours and response expectations. New functionality and "
+    "further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.")
+
+def pun_html(a, cls="pun"):
+    return f'<p class="{cls}">{a["pun"]}</p>' if a["pun"] else ""
 
 # ---------- Services overview ----------
 nav = "\n".join(f'          <li><a href="services/{a["slug"]}.html" data-area="{i+1}"><span>{i+1:02d}</span>{a["name"]}</a></li>' for i, a in enumerate(AREAS))
 panels = "\n".join(f'''        <article class="area" id="area-{i+1}" data-area="{i+1}">
           <figure><img src="{a["img"]}" alt="{a["alt"]}" loading="lazy"></figure>
-          <p class="pun">{a["pun"]}</p>
+          {pun_html(a)}
           <h3>{a["name"]}</h3>
-          <p>{a["desc"]}</p>
+          <p>{a["short_desc"]}</p>
           <a class="more-link" href="services/{a["slug"]}.html">More about this service &rarr;</a>
         </article>''' for i, a in enumerate(AREAS))
-body = head("Services", "Two ways to start, six areas of work. Every project begins with how your business runs, not with a technology.")
+body = head("Services", "Clear, descriptive service areas, and two ways to start a project.")
 body += sec("Two ways to start", "Most projects start with one of two needs.", '''      <div class="grid">
-        <article class="card"><h3>Improve how work gets done</h3><p>Your team loses time to repeated steps, scattered information or tools that don't talk to each other.</p><a class="more-link" href="contact.html?path=workflow">Discuss your workflow &rarr;</a></article>
-        <article class="card"><h3>Build a useful new capability</h3><p>You have an idea for a tool, product or service that would let the business do something new.</p><a class="more-link" href="contact.html?path=idea">Discuss your idea &rarr;</a></article>
-      </div>''')
+        <article class="card"><h3>Improve how work gets done</h3><p>Help an established business simplify a process, connect its tools or improve an existing system. Depending on the problem, the work could include workflow design, automation, integrations, interface improvements or new functionality.</p><a class="more-link" href="contact.html?path=workflow">Discuss your workflow &rarr;</a></article>
+        <article class="card"><h3>Build a useful new capability</h3><p>Help a business turn an idea into a practical tool or experience. The work could include a custom business app, an AI-assisted tool, a client portal or a new customer-facing service.</p><a class="more-link" href="contact.html?path=idea">Discuss your idea &rarr;</a></article>
+      </div>
+      <p>Both begin with a focused first project. Projects may address both needs. The scope follows the business need.</p>''')
 body += f'''
   <!-- Service areas: the list stays put on the left while the areas scroll past
        on the right; the area in view is highlighted (site.js). Each links to its own page. -->
   <section class="sec areas-sec">
     <div class="sec-head areas-aside">
       <p class="label">Service areas</p>
-      <h2>What muchless can bring to either.</h2>
+      <h2>The capabilities we can bring to the project.</h2>
       <nav aria-label="Service areas">
         <ol class="area-nav">
 {nav}
@@ -210,30 +193,33 @@ body += f'''
     </div>
     <div class="areas">
 {panels}
+      <p>{COMBINE}</p>
     </div>
   </section>
 '''
-body += sec("How we work together", "Three ways to work with us.", '''      <div class="grid three">
-        <article class="card"><h3>A focused first project</h3><p>One piece of work with a clear goal, scope and cost, chosen to prove its value quickly.</p><ul class="ticks small"><li>Agreed scope and timeline</li><li>Fixed project fee</li><li>Full handover</li></ul>''' + sk("Price from (still to agree)") + '''</article>
-        <article class="card"><h3>A paid assessment or prototype</h3><p>A short piece of work to answer the important questions before you commit to a full build.</p><ul class="ticks small"><li>Workflow map or working prototype</li><li>Recommendation and estimate</li><li>Credited if you go ahead</li></ul>''' + sk("Price from (still to agree)") + '''</article>
-        <article class="card"><h3>Ongoing care</h3><p>We keep what we built running and improving after launch, month to month.</p><ul class="ticks small"><li>Monitoring and fixes</li><li>Monthly improvements</li><li>Pause or stop anytime</li></ul>''' + sk("Monthly fee (still to agree)") + '''</article>
+body += sec("The first step", "How a project begins.", '''      <div class="grid">
+        <article class="card"><h3>A focused first project</h3><p>Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.</p></article>
+        <article class="card"><h3>A short, paid assessment or prototype</h3><p>When important questions remain, we can first offer a short, paid assessment or prototype with defined outputs. That assessment should leave the client with a clearer process, recommended approach, feasibility findings and a proposed next step.</p></article>
       </div>
+''' + sk("Pricing amounts, payment milestones and support terms (still to agree)") + '''
       <a class="more-link" href="how-we-work.html">How a project runs &rarr;</a>''')
-page("services.html", "Services | muchless", "AI, design and automation for business: discovery, AI integration, workflow automation, custom apps, UX/UI and ongoing care.", "services.html", body)
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body)
 
 # ---------- Service detail pages ----------
 for i, a in enumerate(AREAS):
     others = [b for b in AREAS if b is not a][:3]
-    body = head(a["name"], a["promise"], crumb=f'<a href="services.html">Services</a> / {a["name"]}</p><p class="pun-l">{a["pun"]}')
+    crumb = f'<a href="services.html">Services</a> / {a["name"]}' + (f'</p><p class="pun-l">{a["pun"]}' if a["pun"] else "")
+    body = head(a["name"], a["covers"], crumb=crumb)
     body += f'''  <figure class="detail-shot"><img src="{a["img"]}" alt="{a["alt"]}"></figure>
 '''
-    body += sec("01", "How it works", f'      <p>{a["how"]}</p>')
-    body += sec("02", "The outcome", f'      <p>{a["outcome"]}</p>')
-    body += sec("03", "What you get", ticks(a["get"]))
+    if a["slug"] == "ongoing-care":
+        body += sec("After handover", "What happens after handover.", f'      <p>{AFTER_HANDOVER}</p>')
+    else:
+        body += sec("Scope", "Combined to fit the need.", f'      <p>{COMBINE}</p>')
     body += sec("In practice", "See it in a real project.", f'      <a class="card" href="{a["case"][0]}"><p class="label">Case study</p><h3>{a["case"][1]}</h3>' + sk("Case cover") + '</a>')
-    body += sec("Other services", "Often paired with", '      <div class="grid three">\n' + "\n".join(
-        f'        <a class="card" href="services/{b["slug"]}.html"><p class="pun">{b["pun"]}</p><h3>{b["name"]}</h3></a>' for b in others) + "\n      </div>")
-    page(f'services/{a["slug"]}.html', f'{a["name"]} | muchless', a["desc"], "services.html", body, base="../")
+    body += sec("Other services", "Other service areas", '      <div class="grid three">\n' + "\n".join(
+        f'        <a class="card" href="services/{b["slug"]}.html">{pun_html(b)}<h3>{b["name"]}</h3></a>' for b in others) + "\n      </div>")
+    page(f'services/{a["slug"]}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),

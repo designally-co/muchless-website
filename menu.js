@@ -13,14 +13,14 @@
     app: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/>',
     care: '<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
   };
-  // The six service areas, in the brand strategy's order. The strategy does not group them, so the menu does not either.
+  // The service areas with the brand guide's names and "what it covers" text, in the guide's order, ungrouped as the guide has them.
   const items = [
-    ["discovery", "map", "Discovery and planning", "Know what to change first, and what can wait."],
-    ["ai-integration", "spark", "AI integration", "Answers from your own documents and data."],
-    ["workflow-automation", "flow", "Workflow automation", "Information that moves by itself."],
-    ["custom-apps", "app", "Custom apps and business tools", "The tool your team keeps wishing for."],
-    ["ux-ui", "layout", "Product and UX/UI improvement", "Clear enough to use without asking."],
-    ["ongoing-care", "care", "Ongoing care", "Running, measured and improving."],
+    ["discovery", "map", "Discovery and planning", "Define a practical project from a real problem."],
+    ["ai-integration", "spark", "AI integration", "Bring AI into documents, knowledge and content."],
+    ["workflow-automation", "flow", "Workflow automation", "Connect your tools and automate repeated steps."],
+    ["custom-apps", "app", "Custom apps", "Build internal tools, portals and customer apps."],
+    ["ux-ui", "layout", "UX/UI improvement", "Improve an existing app’s usability and journeys."],
+    ["ongoing-care", "care", "Ongoing care", "Agreed maintenance and support after handover."],
   ];
   const panel = document.createElement("div");
   panel.className = "svc-menu";
