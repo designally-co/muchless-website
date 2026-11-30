@@ -1,0 +1,65 @@
+// Phone menu, after Bricx: the menu opens as a full-width card under the header. Services expands in place
+// to list the six service areas (names from the brand guide) and "Explore all services". "Book a call"
+// lives in the header, so it isn't repeated in the menu.
+(() => {
+  const menu = document.getElementById("more-menu");
+  if (!menu) return;
+  const book = [...menu.querySelectorAll("a")].find((a) => /book a call/i.test(a.textContent));
+  if (book) book.remove();
+  const svc = [...menu.querySelectorAll("a")].find((a) => /services\.html$/.test(a.getAttribute("href") || ""));
+  if (!svc) return;
+  // the same icons as the desktop Services menu (menu.js)
+  const icon = {
+    map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+    flow: '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+    app: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/>',
+    care: '<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
+  };
+  // names and short descriptions as in the desktop Services menu (menu.js), from the brand guide
+  const areas = [
+    ["discovery", "map", "Discovery and planning", "Define a practical project from a real problem."],
+    ["ai-integration", "spark", "AI integration", "Bring AI into documents, knowledge and content."],
+    ["workflow-automation", "flow", "Workflow automation", "Connect your tools and automate repeated steps."],
+    ["custom-apps", "app", "Custom apps", "Build internal tools, portals and customer apps."],
+    ["ux-ui", "layout", "UX/UI improvement", "Improve an existing app\u2019s usability and journeys."],
+    ["ongoing-care", "care", "Ongoing care", "Agreed maintenance and support after handover."],
+  ];
+  const wrap = document.createElement("div");
+  wrap.className = "mm-group";
+  wrap.innerHTML =
+    '<button class="mm-toggle" type="button" aria-expanded="false" aria-controls="mm-svc">Services' +
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>' +
+    '<div class="mm-sub" id="mm-svc"><div>' +
+    areas.map(([slug, ic, name, tag]) => `<a href="services/${slug}.html"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[ic]}</svg><strong>${name}</strong><small>${tag}</small></a>`).join("") +
+    '<a class="mm-all" href="services.html">Explore all services <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>';
+  svc.replaceWith(wrap);
+  const t = wrap.querySelector(".mm-toggle");
+  t.addEventListener("click", () => {
+    const open = !wrap.classList.contains("open");
+    wrap.classList.toggle("open", open);
+    t.setAttribute("aria-expanded", String(open));
+  });
+  // dim the page behind the open menu (tapping the dimmed page closes it, via the existing outside-tap handler)
+  const more = menu.closest(".more");
+  if (more) new MutationObserver(() => document.body.classList.toggle("menu-dim", more.classList.contains("open")))
+    .observe(more, { attributes: true, attributeFilter: ["class"] });
+  // a tap on the dimmed page only closes the menu; it must not also open whatever is underneath
+  if (more) {
+    let swallow = false;
+    document.addEventListener("pointerdown", (e) => {
+      swallow = document.body.classList.contains("menu-dim") && !more.contains(e.target);
+      if (swallow) {   // close it here (not via a synthetic click, which the guard below would swallow)
+        e.stopPropagation();
+        more.classList.remove("open");
+        more.querySelector(".more-btn").setAttribute("aria-expanded", "false");
+      }
+    }, true);
+    ["pointerup", "click"].forEach((type) => document.addEventListener(type, (e) => {
+      if (!swallow) return;
+      e.preventDefault(); e.stopPropagation();
+      if (type === "click") swallow = false;
+    }, true));
+  }
+})();

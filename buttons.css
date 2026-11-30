@@ -98,14 +98,104 @@
   .top.docked .top-bar { gap: 8px; }
 }
 
-/* phones: the header slides out of view while scrolling down (hide-header.js) */
-@media (max-width: 767px) {
-  .top { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
-  .top.top-hidden { transform: translateY(-120%); }
-}
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .top { transition: none; } }
+/* every screen: the header slides out of view while scrolling down and back on scroll up (hide-header.js) */
+.top { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+.top.top-hidden { transform: translateY(-120%); }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }
 /* very narrow phones: a slightly smaller wordmark and pill so the header fits */
 @media (max-width: 389px) { .top .top-right .top-cta { padding: 0 14px; font-size: 13px; } .top .top-bar .mark { width: 100px; } .top .top-bar { padding-left: 16px; padding-right: 16px; } }
 
 /* no round or pill buttons anywhere: the phone header's button and menu button use the system's 8px corners */
 .top .more-btn, .top .top-right .top-cta { border-radius: 8px; }
+
+/* phones, after Bricx: no dark pill. When the header comes back on scroll up it is the same full-width light bar,
+   over a soft white fade so the content behind it doesn't clash with the logo and buttons */
+@media (max-width: 767px) {
+  .top.docked .top-bar { width: 100%; margin: 0; padding: 16px 20px; min-height: 76px; border-radius: 0;
+    background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #222522; }
+  .top.docked .top-bar .mark { width: 116px; filter: none; }
+  .top.docked .logo { color: #222522; }
+  .top.docked .more-btn { background: #f2f3f2; color: #222522; border-color: transparent; }
+  .top.docked .more-btn:hover { background: #e8eae8; }
+  .top.docked .top-right .top-cta { padding: 0 18px; }
+  .top::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 104px; pointer-events: none; z-index: -1;
+    background: linear-gradient(#ffffff 0%, rgba(255, 255, 255, .92) 55%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0; transition: opacity .3s ease; }
+  .top.docked::before { opacity: 1; }
+}
+@media (max-width: 389px) {
+  .top.docked .top-bar { padding-left: 16px; padding-right: 16px; }
+  .top.docked .top-bar .mark { width: 100px; }
+  .top.docked .top-right .top-cta { padding: 0 14px; }
+}
+
+/* the menu button is white, with a hairline edge so it still reads on the white header */
+.top .more-btn, .top.docked .more-btn { background: #ffffff; color: #222522; box-shadow: 0 0 0 1px rgba(34, 37, 34, .12); }
+.top .more-btn:hover, .top.docked .more-btn:hover { background: #f6f7f6; }
+
+/* phones, after Bricx: the menu opens as a full-width white card under the header, 52px rows with hairline
+   dividers; Services expands in place to show the service areas */
+.mm-group, .mm-toggle, .mm-sub { display: none; }
+@media (max-width: 767px) {
+  .top .more { position: static; }
+  .top .more-menu { position: fixed; left: 20px; right: 20px; top: 76px; min-width: 0; padding: 0; border: 0; border-radius: 12px;
+    background: #ffffff; box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 24px 48px -20px rgba(34, 37, 34, .3);
+    max-height: calc(100svh - 96px); overflow: auto; display: flex; flex-direction: column; }
+  .top .more-menu > a, .top .mm-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 52px;
+    padding: 0 20px; border: 0; border-top: 1px solid rgba(34, 37, 34, .08); border-radius: 0; background: none;
+    font: inherit; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #222522; text-align: left; cursor: pointer; }
+  .top .more-menu > :first-child, .top .more-menu > :first-child .mm-toggle { border-top: 0; }
+  .top .more-menu > a:hover, .top .mm-toggle:hover { background: #f6f7f6; }
+  .mm-group { display: block; border-top: 1px solid rgba(34, 37, 34, .08); }
+  .mm-group .mm-toggle { border-top: 0; }
+  .mm-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .3s ease; opacity: .6; }
+  .mm-group.open .mm-toggle svg { transform: rotate(180deg); }
+  .mm-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1); }
+  .mm-group.open .mm-sub { grid-template-rows: 1fr; }
+  .mm-sub > div { overflow: hidden; display: flex; flex-direction: column; }
+  .mm-sub a { padding: 10px 20px; font-size: 16px; line-height: 22px; color: #4b4e4b; border-radius: 0; }
+  .mm-sub a:hover { background: #f6f7f6; color: #222522; }
+  .mm-sub a:last-child { margin-bottom: 10px; }
+  .mm-sub .mm-all { color: #222522; font-weight: 500; }
+}
+@media (max-width: 767px) {
+  .mm-sub a { display: flex; align-items: center; gap: 12px; }
+  .mm-sub a svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .mm-sub .mm-all { padding-left: 50px; }
+}
+
+/* phones: the Services list uses the desktop menu's containers — each service in its own soft box with its icon,
+   name and line, and a full-width "Explore all services" box under them */
+@media (max-width: 767px) {
+  .mm-sub > div { gap: 6px; padding: 0 10px; }
+  .mm-sub a, .mm-sub a:last-child { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; row-gap: 2px; align-items: start;
+    margin: 0; padding: 12px; border-radius: 6px; background: #f6f7f6; color: #222522; }
+  .mm-sub a:hover { background: #eef0ee; }
+  .mm-sub a svg { width: 18px; height: 18px; margin-top: 2px; stroke: #222522; }
+  .mm-sub strong { font-size: 15px; line-height: 21px; font-weight: 500; letter-spacing: -0.01em; }
+  .mm-sub small { grid-column: 2; font-size: 13px; line-height: 18px; color: rgba(34, 37, 34, .55); }
+  .mm-sub .mm-all { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px; margin-bottom: 10px;
+    font-size: 15px; font-weight: 500; color: #222522; }
+  .mm-sub .mm-all svg { width: 14px; height: 14px; margin: 0; stroke-width: 1.8; }
+}
+@media (max-width: 767px) {
+  /* no dividers between the rows; rows never squash when the menu scrolls */
+  .top .more-menu > a, .top .mm-toggle, .mm-group { border-top: 0; flex-shrink: 0; }
+  .top .more-menu { padding: 6px 0; }
+  .mm-sub a.mm-all { display: flex; grid-template-columns: none; justify-content: center; align-items: center; gap: 8px; }
+}
+@media (max-width: 767px) {
+  /* no grey band behind the rows: on touch the hover state stuck on "Services" after a tap */
+  .top .more-menu > a:hover, .top .mm-toggle:hover, .top .mm-toggle:focus { background: none; }
+  .top .mm-toggle:focus-visible, .top .more-menu > a:focus-visible { outline: 2px solid #c2f03c; outline-offset: -2px; }
+}
+@media (max-width: 767px) {
+  /* the phone menu still scrolls when Services is open, but without a visible scrollbar */
+  .top .more-menu { scrollbar-width: none; -ms-overflow-style: none; }
+  .top .more-menu::-webkit-scrollbar { display: none; }
+}
+
+/* phones: the page darkens a little behind the open menu */
+body::after { content: ""; position: fixed; inset: 0; z-index: 9; background: rgba(34, 37, 34, .28);
+  opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+@media (max-width: 767px) { body.menu-dim::after { opacity: 1; pointer-events: auto; } }

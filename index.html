@@ -154,7 +154,7 @@
     position: relative; width: 100%; overflow-x: clip; overflow-y: visible;
   }
   .screens-track {
-    display: flex; gap: 20px; width: max-content;
+    display: flex; gap: 32px; width: max-content;
     will-change: transform;                     /* moved by screens.js: drifts, and can be dragged */
   }
   .screens { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -594,7 +594,7 @@
     .btn { text-align: center; padding: 13px 18px; font-size: 15px; }
     /* phones: bigger, whole screens; they may run below the first screenful */
     .screens figure { height: 560px; border-width: 3px; border-radius: 10px; }
-    .screens-track { gap: 12px; }
+    .screens-track { gap: 20px; }
   }
 
   /* keep the two sides of the header equal while it shrinks into the dock, so the links stay centred
@@ -613,7 +613,7 @@
 <script src="logo.js"></script>
 <script src="screens.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=8">
-<link rel="stylesheet" href="buttons.css?v=10">
+<link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
 <link rel="stylesheet" href="cta.css?v=50">
@@ -1049,6 +1049,7 @@
   document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
 
 </script>
-<script src="hide-header.js?v=1" defer></script>
+<script src="hide-header.js?v=2" defer></script>
+<script src="mobile-menu.js?v=6" defer></script>
 </body>
 </html>
