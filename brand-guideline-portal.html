@@ -245,6 +245,7 @@
   /* proof: a space for evidence still to collect (quote or measured result) */
   .acc-in .slot { margin-top: 12px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--mute); font-size: 14px; }
   .meta .rel { display: block; color: var(--mute); font-size: 14px; line-height: 20px; }
+  .acc-in ul a { text-decoration: underline; text-underline-offset: 3px; }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="preload" as="image" href="img/bp/cover.jpg" fetchpriority="high">
@@ -272,15 +273,13 @@
   <aside class="side">
     <div class="intro">
       <div class="head">
-        <p class="pun">Muchless ‘Which version?’</p>
-        <h1>One live brand guideline</h1>
+        <h1>Brand Guideline Portal</h1>
         <p>We built Designally the Brand Guideline Portal, so each client's brand guideline is a live page instead of a PDF.</p>
       </div>
       <dl class="meta">
         <div><dt>Client</dt><dd>Designally<span class="rel">Muchless’s sister studio</span></dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
         <div><dt>Industry</dt><dd>Design studio</dd></div>
-        <div class="wide"><dt>Services</dt><dd><a href="services/custom-apps.html">Custom apps</a>, <a href="services/ux-ui.html">UX/UI</a></dd></div>
       </dl>
     </div>
 
@@ -309,6 +308,15 @@
         <div class="acc-b"><div class="acc-in"><div>
           <p><strong>Working demonstration.</strong> One access code opens a client's live guideline. When the studio changes a section in the editor and publishes, the client's page shows the change, with no new file to send.</p>
           <p class="slot">Measured result: guidelines published since launch (source and period)</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Services<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <ul>
+            <li><a href="services/custom-apps.html">Custom apps</a></li>
+            <li><a href="services/ux-ui.html">UX/UI</a></li>
+          </ul>
         </div></div></div>
       </div>
     </div>

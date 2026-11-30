@@ -248,6 +248,7 @@
   /* proof: a space for evidence still to collect (quote or measured result) */
   .acc-in .slot { margin-top: 12px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--mute); font-size: 14px; }
   .meta .rel { display: block; color: var(--mute); font-size: 14px; line-height: 20px; }
+  .acc-in ul a { text-decoration: underline; text-underline-offset: 3px; }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="preload" as="image" href="img/kd/cover.jpg" fetchpriority="high">
@@ -275,15 +276,13 @@
   <aside class="side">
     <div class="intro">
       <div class="head">
-        <p class="pun">Muchless repetition.</p>
-        <h1>Stock that keeps itself</h1>
+        <h1>Kinventory</h1>
         <p>Kinventory runs the wholesale side of kin+deum: orders read from email, stock held by batch and best-before date, invoices drafted in Xero.</p>
       </div>
       <dl class="meta">
         <div><dt>Client</dt><dd>kin+deum</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
         <div><dt>Industry</dt><dd>Food &amp; drink</dd></div>
-        <div class="wide"><dt>Services</dt><dd><a href="services/ai-integration.html">AI integration</a>, <a href="services/workflow-automation.html">Workflow automation</a>, <a href="services/custom-apps.html">Custom apps</a></dd></div>
       </dl>
     </div>
 
@@ -312,6 +311,16 @@
         <div class="acc-b"><div class="acc-in"><div>
           <p><strong>Working demonstration.</strong> One purchase order arrives by email and becomes an order with its lines filled in, a delivery request to the warehouse and an invoice draft in Xero, with nothing typed twice. The screens below show each step.</p>
           <p class="slot">Team observation: a quote from kin+deum's ops lead (needs their confirmation)</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Services<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <ul>
+            <li><a href="services/ai-integration.html">AI integration</a></li>
+            <li><a href="services/workflow-automation.html">Workflow automation</a></li>
+            <li><a href="services/custom-apps.html">Custom apps</a></li>
+          </ul>
         </div></div></div>
       </div>
     </div>

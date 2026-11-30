@@ -329,6 +329,7 @@
   /* proof: a space for evidence still to collect (quote or measured result) */
   .acc-in .slot { margin-top: 12px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--mute); font-size: 14px; }
   .meta .rel { display: block; color: var(--mute); font-size: 14px; line-height: 20px; }
+  .acc-in ul a { text-decoration: underline; text-underline-offset: 3px; }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="preload" as="image" href="img/as/cover.jpg" fetchpriority="high">
@@ -356,15 +357,13 @@
   <aside class="side">
     <div class="intro">
       <div class="head">
-        <p class="pun">Muchless blank page.</p>
-        <h1>The draft you edit, not the blank page</h1>
+        <h1>Article Studio</h1>
         <p>We built Designally's Article Studio. It researches, drafts and illustrates an article in their voice, then publishes it to their Knowledge Hub.</p>
       </div>
       <dl class="meta">
         <div><dt>Client</dt><dd>Designally<span class="rel">Muchless’s sister studio</span></dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
         <div><dt>Industry</dt><dd>Design studio</dd></div>
-        <div class="wide"><dt>Services</dt><dd><a href="services/ai-integration.html">AI integration</a>, <a href="services/custom-apps.html">Custom apps</a></dd></div>
       </dl>
     </div>
 
@@ -393,6 +392,15 @@
         <div class="acc-b"><div class="acc-in"><div>
           <p><strong>Working demonstration.</strong> Give Article Studio a topic and it researches the web, drafts in Designally's voice and lists the sources it used. The team edits, checks the brand and publishes to the Knowledge Hub.</p>
           <p class="slot">Measured result: articles published per month before and after, or time per article (source and period)</p>
+        </div></div></div>
+      </div>
+      <div class="acc">
+        <button class="acc-h" type="button" aria-expanded="false">Services<span class="plus" aria-hidden="true"></span></button>
+        <div class="acc-b"><div class="acc-in"><div>
+          <ul>
+            <li><a href="services/ai-integration.html">AI integration</a></li>
+            <li><a href="services/custom-apps.html">Custom apps</a></li>
+          </ul>
         </div></div></div>
       </div>
     </div>
