@@ -172,3 +172,7 @@
   .cta-device { width: 54%; }
   .cta-shelf { height: calc((100vw - 32px) * .54 * 127 / 1886); }
 }
+/* no shelf: the stand meets the wall's lower edge */
+.cta-shelf { display: none; }
+/* the clean display (no shelf; the stand ends on its own foot): the screen sits a little higher in the taller image */
+.cta-device .mon-screen { top: 2.77%; height: 70.55%; }
