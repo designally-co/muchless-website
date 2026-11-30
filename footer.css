@@ -1,0 +1,42 @@
+/* Footer, after Bricx: the logo and one statement line on the left, link columns on the right, then the muchless
+   wordmark set very large and faint across the full width, and the copyright line. Light, like the rest. */
+footer.site-foot { margin: 0; padding: 96px var(--pad, 44px) 32px; border: 0; background: #ffffff; color: #222522;
+  display: block; font-size: 15px; overflow: hidden; }
+.site-foot .foot-in { max-width: 1800px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 2fr; gap: 64px; }
+.site-foot .foot-brand .mark { display: block; width: 120px; height: auto; }
+.site-foot .foot-line { margin-top: 20px; max-width: 18ch; font-size: clamp(22px, .8vw + 16px, 28px); line-height: 1.2; font-weight: 500;
+  letter-spacing: -0.02em; color: #222522; }
+.site-foot .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.site-foot .foot-cols nav { display: flex; flex-direction: column; gap: 10px; }
+.site-foot .foot-cols h3 { margin: 0 0 6px; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgba(34, 37, 34, .45); }
+.site-foot .foot-cols a { font-size: 15px; line-height: 1.4; color: #222522; text-decoration: none; transition: color .2s; }
+.site-foot .foot-cols a:hover { color: rgba(34, 37, 34, .55); }
+.site-foot .foot-mark { max-width: 1800px; margin: 96px auto 0; line-height: 0; }
+.site-foot .foot-mark img { display: block; width: 100%; height: auto; opacity: .07; }
+.site-foot .foot-base { max-width: 1800px; margin: 24px auto 0; padding: 0; border: 0; display: flex; justify-content: space-between;
+  font-size: 13px; color: rgba(34, 37, 34, .5); }
+@media (max-width: 1023px) {
+  .site-foot .foot-in { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 767px) {
+  footer.site-foot { padding: 64px 16px 24px; }
+  .site-foot .foot-cols { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .site-foot .foot-mark { margin-top: 56px; }
+}
+/* readable greys: column labels and the copyright line at #6b6e6b (about 5:1 on white) */
+.site-foot .foot-cols h3, .site-foot .foot-base { color: #6b6e6b; }
+.site-foot .foot-cols a:hover { color: #4b4e4b; }
+/* no big wordmark: the copyright line sits under the columns */
+.site-foot .foot-base { margin-top: 72px; padding-top: 20px; border-top: 1px solid rgba(34, 37, 34, .1); }
+@media (max-width: 767px) { .site-foot .foot-base { margin-top: 48px; } }
+/* the pixel wordmark the eraser rubs out (footer-pixels.js) */
+.site-foot .foot-pix { max-width: 1800px; margin: 72px auto 0; line-height: 0; }
+.site-foot .foot-pix canvas { display: block; }
+@media (max-width: 767px) { .site-foot .foot-pix { margin-top: 48px; } }
+/* the cursor is the eraser over the pixel wordmark (drawn on the canvas), so hide the system one there */
+.site-foot .foot-pix canvas { cursor: none; touch-action: pan-y; }
+/* the pixel wordmark runs edge to edge across the whole screen */
+.site-foot .foot-pix { max-width: none; width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; }
+/* edge to edge without the scrollbar offset: cancel the footer's own side padding instead of using 100vw */
+.site-foot .foot-pix { width: auto; margin-left: calc(-1 * var(--pad, 44px)); margin-right: calc(-1 * var(--pad, 44px)); }
+@media (max-width: 767px) { .site-foot .foot-pix { margin-left: -16px; margin-right: -16px; } }

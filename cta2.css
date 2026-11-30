@@ -1,0 +1,112 @@
+/* Final call to action, version 2: the laptop mockup scene. The photo fills the card (a laptop on a dark bench
+   against a soft wall). The logo, line, reassurance and button sit on the plain wall to the left, and the
+   laptop's screen plays our product screens (cta2.js). Phones: the scene on top, the text under it. */
+
+.cta { padding: 0 0 96px; }
+.cta.hp { padding: 24px 24px 72px; }
+.cta-card { position: relative; overflow: hidden; isolation: isolate; max-width: 1800px; margin: 0 auto; border-radius: 18px;
+  background: #d9d6c4; color: #222522; aspect-ratio: 2000 / 980; }
+.cta-art { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 2000 / 1125; z-index: 0; }
+.scene-photo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
+.scene-screen { position: absolute; z-index: 0; left: 33.8%; top: 18.13%; width: 50.6%; height: 58.04%; overflow: hidden; background: #ffffff; }
+.scene-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left;
+  opacity: 0; transform: scale(1.03); transition: opacity .8s ease, transform 3.2s ease-out; }
+.scene-screen img.on { opacity: 1; transform: none; }
+
+.cta-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; height: 100%;
+  width: 31%; min-width: 300px; padding: clamp(32px, 4vw, 64px); }
+.cta-logo { display: block; height: 30px; width: auto; margin-bottom: auto; }
+.cta-copy h2 { margin-top: 24px; font-size: clamp(36px, 2.4vw + 14px, 64px); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; color: #222522; text-wrap: balance; }
+.cta-copy p { margin-top: 18px; font-size: clamp(16px, .3vw + 14px, 18px); line-height: 1.5; color: rgba(34, 37, 34, .72); max-width: 32ch; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+@media (max-width: 1100px) and (min-width: 768px) {
+  .cta-card { aspect-ratio: auto; height: 620px; }
+  .cta-art { left: auto; width: 1102px; right: -180px; }
+}
+@media (max-width: 767px) {
+  .cta { padding: 0 0 56px; }
+  .cta.hp { padding: 8px 4px 32px; }
+  .cta-card { aspect-ratio: auto; display: flex; flex-direction: column; border-radius: 14px; background: #f4f5f4; }
+  .cta-art { position: relative; order: -1; width: 100%; }
+  .cta-copy { width: 100%; min-width: 0; height: auto; padding: 24px; }
+  .cta-logo { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-screen img { transition: none; transform: none; } }
+
+/* smaller: a shorter card; the scene shrinks to the right three quarters and fades into a matching wall on the left */
+@media (min-width: 1101px) {
+  .cta-card { aspect-ratio: 2000 / 720; background: linear-gradient(180deg, #e6e2cf 0%, #d3d0bd 60%, #bdbaa8 100%); }
+  .cta-art { left: auto; right: 0; width: 76%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+  .cta-copy { width: 34%; }
+  .cta-copy h2 { font-size: clamp(32px, 1.8vw + 14px, 52px); }
+}
+
+/* much smaller: a low strip; the laptop is centred in the right part and the bench is cropped */
+@media (min-width: 1101px) {
+  .cta-card { aspect-ratio: 2000 / 540; }
+  .cta-art { left: auto; right: 0; bottom: auto; top: 50%; width: 62%; transform: translateY(-50%); }
+  .cta-copy { width: 40%; padding: 36px 44px; }
+  .cta-logo { height: 26px; }
+  .cta-copy h2 { margin-top: 16px; font-size: clamp(30px, 1.2vw + 16px, 42px); }
+  .cta-copy p { margin-top: 10px; font-size: 16px; max-width: 40ch; }
+  .cta-btns { margin-top: 18px; }
+}
+
+/* green: the banner is brand lime; the laptop and bench (wall removed from the mockup) sit straight on it.
+   On lime, the main button turns ink so it stands out (as the button system does on the lime band). */
+.cta-card, .cta-card[class] { background: #c2f03c; }
+@media (min-width: 1101px) { .cta-card { background: #c2f03c; } .cta-art { -webkit-mask-image: none; mask-image: none; } }
+@media (max-width: 767px) { .cta-card { background: #c2f03c; } }
+.cta .btn-primary { background: #222522; color: #ffffff; }
+.cta .btn-primary:hover { background: #000000; }
+.cta .btn-primary:focus-visible { outline-color: #222522; }
+.cta-copy p { color: rgba(34, 37, 34, .78); }
+/* a soft lime gradient: brand lime on the text side, easing to a paler lime behind the laptop */
+.cta-card, .cta-card[class] { background: linear-gradient(110deg, #c2f03c 0%, #cdf35c 40%, #e3f9a6 100%); }
+@media (min-width: 1101px) { .cta-card { background: linear-gradient(110deg, #c2f03c 0%, #cdf35c 40%, #e3f9a6 100%); } }
+@media (max-width: 767px) { .cta-card { background: linear-gradient(180deg, #e3f9a6 0%, #cdf35c 50%, #c2f03c 100%); } }
+/* a smaller laptop that stands on its bench at the bottom edge, legs showing; phones: the graphic under the text */
+@media (min-width: 1101px) {
+  .cta-art { top: auto; bottom: 0; right: 4%; width: 46%; transform: none; }
+}
+@media (max-width: 767px) {
+  .cta-art { order: 1; width: 112%; margin: -8px 0 0 -6%; }
+  .cta-copy { padding-bottom: 8px; }
+}
+/* the scene sits in the bottom-right corner so the bench runs off the card's right edge instead of stopping short */
+@media (min-width: 1101px) { .cta-art { right: 0; } }
+@media (max-width: 767px) { .cta-art { align-self: flex-end; margin: -8px 0 0 0; width: 112%; flex: none; } }
+
+/* the guide's photography mood ("Type, light & material", "Objects & systems"): a flat chartreuse surface, a black
+   object, and hard light from the top left that throws one crisp shadow down and to the right. No soft gradient. */
+.cta-card, .cta-card[class] { background: #c2f03c; }
+@media (min-width: 1101px) { .cta-card { background: #c2f03c; } }
+@media (max-width: 767px) { .cta-card { background: #c2f03c; } }
+.scene-photo { filter: contrast(1.08) drop-shadow(34px 26px 0 rgba(34, 37, 34, .22)) drop-shadow(10px 8px 6px rgba(34, 37, 34, .18)); }
+/* a broad, hard-edged fall of light across the surface, as through a window */
+.cta-card::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0) 0 46%, rgba(255, 255, 255, .22) 46% 62%, rgba(255, 255, 255, 0) 62%); }
+@media (max-width: 767px) { .scene-photo { filter: contrast(1.08) drop-shadow(18px 14px 0 rgba(34, 37, 34, .22)); } }
+/* cast the shadow from the laptop as a whole (photo and screen together), so none of it falls inside the screen */
+.scene-photo { filter: contrast(1.08); }
+.cta-art { filter: drop-shadow(34px 26px 0 rgba(34, 37, 34, .2)) drop-shadow(8px 6px 6px rgba(34, 37, 34, .16)); }
+@media (max-width: 767px) { .scene-photo { filter: contrast(1.08); } .cta-art { filter: drop-shadow(18px 14px 0 rgba(34, 37, 34, .2)); } }
+/* type sizes: larger on desktop, smaller on phones */
+@media (min-width: 1101px) {
+  .cta-card { aspect-ratio: 2000 / 600; }
+  .cta-copy h2 { font-size: clamp(40px, 1.6vw + 24px, 60px); line-height: 1.02; }
+  .cta-copy p { font-size: 18px; }
+}
+@media (max-width: 767px) {
+  .cta-copy h2 { font-size: 32px; line-height: 1.08; margin-top: 18px; }
+  .cta-copy p { font-size: 15px; margin-top: 12px; }
+  .cta-btns { margin-top: 20px; }
+}
+/* a bigger laptop on desktop; the empty top of the scene is cropped by the card, the bench still reaches the floor */
+@media (min-width: 1101px) { .cta-art { width: 60%; } }
+/* the window light: one clean band falling from the top left onto the wall behind the laptop (where the shadow
+   says the light comes from), kept clear of the text, with slightly softened edges */
+.cta-card::after { background: linear-gradient(118deg, rgba(255, 255, 255, 0) 0 54%, rgba(255, 255, 255, .26) 56% 70%, rgba(255, 255, 255, 0) 72%); }
+@media (max-width: 767px) { .cta-card::after { background: linear-gradient(150deg, rgba(255, 255, 255, 0) 0 50%, rgba(255, 255, 255, .22) 53% 68%, rgba(255, 255, 255, 0) 71%); } }
