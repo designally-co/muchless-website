@@ -83,6 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <script src="logo.js"></script>
 <script src="site.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=6">
+<link rel="stylesheet" href="buttons.css?v=2">
 </head>
 <body>
 

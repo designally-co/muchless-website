@@ -1,0 +1,43 @@
+/* muchless buttons: one shape, three colours, each with one job.
+   - Primary (lime): the one main action in a view. At most one per screen; the header's button counts.
+   - Ink: a strong secondary action on a light background. Also used on the lime band, where lime would vanish.
+   - Light (white): actions on dark backgrounds or over images.
+   Ink and white never sit side by side. "Read more" links stay as plain text links.
+   Loaded last on every page, so it also restyles the page-specific button classes listed below. */
+
+.btn-primary, .btn-ink, .btn-light,
+.btn, .btn-lime, .btn-line, .cbtn, .svc-all, .after-cta .b, .hs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 22px; border: 0; border-radius: 8px; box-shadow: none;
+  font-family: inherit; font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer; transition: background-color .2s ease, color .2s ease;
+}
+
+/* primary: lime with ink text */
+.btn-primary, .btn-lime, .cbtn:not(.line), .after-cta .b:not(.line), .hs-btn:not(.line) { background: #c2f03c; color: #222522; }
+.btn-primary:hover, .btn-lime:hover, .cbtn:not(.line):hover, .after-cta .b:not(.line):hover, .hs-btn:not(.line):hover { background: #d4f983; }
+
+/* ink: ink with white text */
+.btn-ink, .btn-line, .cbtn.line, .svc-all, .after-cta .b.line, .hs-btn.line { background: #222522; color: #ffffff; }
+.btn-ink:hover, .btn-line:hover, .cbtn.line:hover, .svc-all:hover, .after-cta .b.line:hover, .hs-btn.line:hover { background: #000000; }
+
+/* the closing lime band: its main button turns ink so it stands out from the band */
+.close .cbtn:not(.line) { background: #222522; color: #ffffff; }
+.close .cbtn:not(.line):hover { background: #000000; }
+.close .cbtn.line { background: transparent; color: #222522; padding-left: 8px; padding-right: 8px; box-shadow: none;
+  text-decoration: underline; text-underline-offset: 4px; }   /* the second action becomes a text link, so ink and white never pair */
+.close .cbtn.line:hover { background: transparent; color: #000000; }
+
+/* light: white with ink text, for dark backgrounds and images */
+.btn-light { background: #ffffff; color: #222522; }
+.btn-light:hover { background: #f2f3f2; }
+
+/* the header button keeps its compact size */
+.top-cta { padding: 10px 16px; border-radius: 8px; font-size: 14px; line-height: 18px; font-weight: 600; background: #c2f03c; color: #222522; }
+.top-cta:hover { background: #d4f983; }
+
+.btn-primary:focus-visible, .btn-ink:focus-visible, .btn-light:focus-visible, .btn:focus-visible,
+.cbtn:focus-visible, .svc-all:focus-visible, .after-cta .b:focus-visible, .top-cta:focus-visible {
+  outline: 2px solid #222522; outline-offset: 3px;
+}
+.why .btn-light:focus-visible, .tile .btn-light:focus-visible { outline-color: #ffffff; }
