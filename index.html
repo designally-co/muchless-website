@@ -597,6 +597,8 @@
      left (105px vs 33px). Nudge them left so the space either side of the links looks even. */
   .top-links { transition: transform .55s var(--ease); }
   @media (min-width: 768px) { .top.docked .top-links { transform: translateX(var(--nudge, -36px)); } }
+  .cta.hp { padding: 24px 24px 72px; }
+  @media (max-width: 767px) { .cta.hp { padding: 8px 4px 32px; } }
 </style>
 <link rel="stylesheet" href="transitions.css?v=2">
 <link rel="expect" href="#hero" blocking="render">
@@ -607,6 +609,8 @@
 <link rel="stylesheet" href="buttons.css?v=3">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
+<link rel="stylesheet" href="cta.css?v=29">
+<script src="cta.js?v=12" defer></script>
 </head>
 <body>
 
@@ -783,7 +787,7 @@
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-3" role="region" aria-labelledby="svc-h-3"><div class="acc-panel-in">
-            <div class="acc-shot"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"></div>
+            <div class="acc-shot"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div>
             <div class="acc-copy">
               <p>Build internal tools, portals and customer apps.</p>
               <a href="services/custom-apps.html">Explore Custom apps</a>
@@ -863,15 +867,15 @@
     </div>
   </section>
 
-  <!-- 6. Closing action -->
-  <section class="close" aria-labelledby="close-h">
-    <div class="hp-in">
-      <h2 id="close-h">Much more within reach.</h2>
-      <div class="btns">
-        <a class="cbtn" href="contact.html?path=workflow">Discuss your workflow <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-        <a class="cbtn line" href="contact.html?path=idea">Discuss your idea</a>
+  <!-- 6. Closing action: the shared banner (cta.css) -->
+  <section class="cta hp" aria-labelledby="cta-h">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <h2 id="cta-h">Much more <span>within reach.</span></h2>
+        <p>A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
+        <div class="cta-btns"><a class="btn-primary" href="contact.html?path=workflow">Discuss your workflow</a><a class="btn-ink" href="contact.html?path=idea">Discuss your idea</a></div>
       </div>
-      <p class="reassure">A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
+      <div class="cta-art"><img class="cta-logo" src="img/muchless-logo-ink.svg" alt="muchless" width="140" height="35"><div class="cta-device" aria-hidden="true"><div class="mon-screen"><img class="on" src="img/hero/01-orders.jpg" alt="" loading="lazy"><img src="img/hero/10-brand-portal.jpg" alt="" loading="lazy"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div><img class="mon-photo" src="img/cta/display.png" alt="" width="1200" height="909" loading="lazy"></div><div class="cta-shelf"></div></div>
     </div>
   </section>
 </main>

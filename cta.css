@@ -1,0 +1,174 @@
+/* Final call to action, shared by every page. A light card in the content column, with the brand
+   line, the reassurance and two buttons on the left; on the right the logo's eraser, in Ink, draws a
+   lime line once when the banner scrolls into view (cta.js). Lime + Ink buttons on a light ground, per buttons.css. */
+
+.cta { padding: 0 0 96px; }   /* gutters come from the page container */
+.cta-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  max-width: 1800px; margin: 0 auto; border-radius: 18px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: end; gap: 56px; min-height: clamp(440px, 36vw, 620px);
+  padding: clamp(40px, 5vw, 88px); background: #f4f5f4; color: #222522;   /* light theme */
+}
+.cta-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.cta-copy h2 {
+  font-size: clamp(40px, 3.4vw + 14px, 80px); line-height: 1.02; font-weight: 500; letter-spacing: -0.04em;
+  max-width: 11ch; text-wrap: balance; color: #222522;
+}
+.cta-copy h2 span { color: #557607; }   /* deeper lime: lime itself is too pale on a light ground */
+.cta-copy p { font-size: clamp(17px, .3vw + 15px, 19px); line-height: 1.5; color: #4b4e4b; max-width: 40ch; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+
+/* a desktop monitor rising from the bottom edge of the card: dark bezel, the product screens cycling
+   inside it (cta.js), and the stand running off the bottom of the card */
+.cta-art { position: relative; align-self: stretch; min-height: 300px; }
+.cta-device { position: absolute; right: 0; bottom: calc(-1 * clamp(40px, 5vw, 88px)); width: min(100%, 720px); }
+.mon { padding: 2.1%; border-radius: 14px; background: #181918;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 28px 50px -28px rgba(34, 37, 34, .55); }
+.mon-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 5px; background: #ffffff; }
+.mon-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left;
+  opacity: 0; transform: scale(1.02); transition: opacity .9s ease, transform 3.4s ease-out; }
+.mon-screen img.on { opacity: 1; transform: scale(1); }
+.mon-neck { width: 24%; height: 96px; margin: 0 auto; border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #8f918f 0%, #c9cbc9 30%, #e3e5e3 50%, #c4c6c4 70%, #8c8e8c 100%);
+  box-shadow: inset 0 14px 14px -10px rgba(0, 0, 0, .35); }
+@media (prefers-reduced-motion: reduce) { .mon-screen img { transition: none; transform: none; } }
+
+@media (max-width: 900px) {
+  .cta-card { grid-template-columns: 1fr; min-height: 0; }
+  .cta-art { min-height: 0; } .cta-device { position: relative; bottom: auto; margin-bottom: calc(-1 * clamp(40px, 5vw, 88px)); width: 100%; }
+}
+@media (max-width: 767px) {
+  .cta { padding: 0 0 56px; }
+  .cta-card { border-radius: 14px; gap: 32px; }
+}
+
+/* centred layout: the monitor on top, the line, reassurance and buttons centred under it */
+.cta-card { grid-template-columns: 1fr; justify-items: center; align-items: start; text-align: center; gap: 48px; min-height: 0; }
+.cta-art { order: -1; width: 100%; min-height: 0; display: flex; justify-content: center; }
+.cta-device { position: relative; right: auto; bottom: auto; margin: 0; width: min(100%, 680px); }
+.mon-neck { height: 40px; }
+.cta-copy { align-items: center; }
+.cta-copy h2 { max-width: 14ch; }
+.cta-btns { justify-content: center; }
+@media (max-width: 900px) { .cta-device { margin: 0; } }
+
+/* carousel: each screen slides in from the right and pushes the last one out to the left */
+.mon-screen img { opacity: 1; transform: translateX(100%); transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
+.mon-screen img.on { transform: translateX(0); }
+.mon-screen img.out { transform: translateX(-100%); }
+.mon-screen img.reset { transition: none; }
+@media (prefers-reduced-motion: reduce) { .mon-screen img { transition: none; } }
+
+/* reel: the screens wait in a line on either side of the monitor and step through it, right to left.
+   The monitor is just a frame; the screen inside it is whichever card of the reel sits behind it (cta.js). */
+.cta-card { --pad: clamp(40px, 5vw, 88px); }
+.cta-art { position: relative; }
+.cta-device { z-index: 1; }
+.cta.reel .mon { padding: 0; background: none; border: clamp(8px, 1.4vw, 14px) solid #181918; border-radius: 16px; }
+.cta.reel .mon-screen { background: transparent; border-radius: 2px; }
+.cta.reel .mon-screen img { display: none; }
+.cta-reel { position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); overflow: hidden; pointer-events: none; }
+.cta-track { position: absolute; left: 0; display: flex; gap: var(--gap, 56px); will-change: transform;
+  transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+.cta-track.jump { transition: none; }
+.cta-track img { flex: none; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 10px;
+  opacity: .5; transform: scale(.88); box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 18px 36px -24px rgba(34, 37, 34, .45);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.65, 0, .35, 1), border-radius .9s; }
+.cta-track img.on { opacity: 1; transform: none; border-radius: 2px; box-shadow: none; }
+.cta-track.jump img { transition: none; }
+@media (max-width: 767px) { .cta-card { --gap: 28px; } }
+/* smaller waiting screens; they shrink about their centres, so the gap between cards can close up */
+.cta-card { --gap: 0px; }
+.cta-track img { transform: scale(.6); }
+.cta-track img.on { transform: none; }
+/* two and a half screens wait on each side: cards are placed one by one (cta.js), small and close
+   together in the line, full size in the frame */
+.cta-device { width: min(100%, 600px); }
+.cta-track { display: block; transition: none; }
+.cta-track img { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; opacity: .75;
+  transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .9s ease, border-radius .9s, box-shadow .9s; }
+.cta-track img.on { opacity: 1; }
+.cta-track img.jump { transition: none; }
+.cta-device { width: min(100%, 480px); }
+.cta.reel .mon { border-width: 6px; border-radius: 10px; }
+
+/* the stand: a brushed-aluminium neck that widens slightly toward the bottom, on a flat foot with a soft
+   contact shadow, so the monitor stands on the card rather than floating */
+.cta-device .mon-neck { position: relative; width: 20%; height: 52px; border-radius: 0;
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #8a8c8a 0%, #c6c8c6 22%, #e6e8e6 50%, #c2c4c2 78%, #868886 100%);
+  box-shadow: none; }
+.cta-device .mon-neck::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px;
+  background: linear-gradient(rgba(0, 0, 0, .28), rgba(0, 0, 0, 0)); }   /* shade under the screen */
+.mon-foot { position: relative; width: 40%; height: 9px; margin: 0 auto; border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(90deg, #9a9c9a 0%, #d4d6d4 25%, #eceeec 50%, #d0d2d0 75%, #969896 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 2px rgba(0, 0, 0, .18); }
+.mon-foot::after { content: ""; position: absolute; left: -6%; right: -6%; top: 100%; height: 12px;
+  background: radial-gradient(50% 100% at 50% 0, rgba(34, 37, 34, .28), rgba(34, 37, 34, 0)); }
+
+/* the display from the Figma mockup (img/cta/display.png): a photo of the monitor and its stand with the
+   screen cut out. The reel shows through the cut-out; the stand rests on a metal shelf running the width of the card. */
+.cta-art { flex-direction: column; align-items: center; }
+.cta-device { position: relative; width: min(100%, 520px); }
+.cta-device .mon-photo { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none; }
+.cta-device .mon-screen { position: absolute; z-index: 0; left: 2.07%; top: 2.8%; width: 95.86%; height: 71.29%;
+  aspect-ratio: auto; border-radius: 0; background: #e9eae9; overflow: hidden; }
+.cta.reel .mon-screen { background: transparent; }
+.cta-track img { aspect-ratio: 1808 / 1018; }
+.cta-track img.on { border-radius: 0; }
+.cta-shelf { position: relative; z-index: 1; align-self: stretch; margin: 0 calc(-1 * var(--pad));
+  height: calc(min(100vw - 32px, 520px) * 127 / 1886); background: url("img/cta/shelf.png") 0 0 / 100% 100% no-repeat; }
+/* the line on one line; it may wrap only on narrow screens */
+.cta-copy h2 { max-width: none; white-space: nowrap; }
+@media (max-width: 767px) { .cta-copy h2 { white-space: normal; } }
+
+/* the scene behind the display, after the mockup's metal scene: light falls from the right across a soft
+   grey wall, with a faint lime glow behind the screen; the shelf casts a shadow on the light floor below */
+.cta-art::before { content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: calc(-1 * var(--pad)); bottom: 0; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad));
+  background:
+    radial-gradient(38% 60% at 50% 48%, rgba(194, 240, 60, .22), rgba(194, 240, 60, 0) 70%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .55) 60%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(108deg, #9fa29f 0%, #c9ccc9 28%, #e6e8e6 55%, #f6f7f6 100%); }
+.cta-reel { z-index: 0; }
+.cta-shelf::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 56px; pointer-events: none;
+  background: linear-gradient(rgba(34, 37, 34, .16), rgba(34, 37, 34, 0)); }
+.cta-track img { box-shadow: 0 0 0 1px rgba(34, 37, 34, .1), 0 20px 34px -18px rgba(34, 37, 34, .55); }
+/* the muchless logo above the line */
+.cta-logo { display: block; height: 28px; width: auto; margin-bottom: 4px; }
+@media (max-width: 767px) { .cta-logo { height: 24px; } }
+/* a smaller display, so more screens fit in the line on each side */
+.cta-device { width: min(100%, 400px); }
+.cta-shelf { height: calc(min(100vw - 32px, 400px) * 127 / 1886); }
+/* a faster slide show: a step every 2s, each slide .7s */
+.cta-track img { transition: transform .7s cubic-bezier(.65, 0, .35, 1), opacity .7s ease, border-radius .7s, box-shadow .7s; }
+.cta-track img.jump { transition: none; }
+/* the logo sits above the display, on the wall */
+.cta-art .cta-logo { position: relative; z-index: 1; height: 30px; margin: 0 0 28px; }
+@media (max-width: 767px) { .cta-art .cta-logo { height: 24px; margin-bottom: 20px; } }
+/* the logo at the top of the banner, with room between it and the display */
+.cta-art .cta-logo { margin-bottom: clamp(40px, 5vw, 80px); }
+/* less room above the logo: a shorter top padding, which the scene behind follows */
+.cta-card { --pad-top: clamp(24px, 2.6vw, 40px); padding-top: var(--pad-top); }
+.cta-art::before { top: calc(-1 * var(--pad-top)); }
+/* the line of screens fades out toward both ends of the card */
+.cta-reel { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+/* no shadows on the screens in the line */
+.cta-track img, .cta-track img.on { box-shadow: none; }
+/* no lime glow behind the display: just the lit grey wall */
+.cta-art::before { background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .55) 60%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(108deg, #9fa29f 0%, #c9ccc9 28%, #e6e8e6 55%, #f6f7f6 100%); }
+/* phones: a narrower display leaves room for its neighbours to show */
+@media (max-width: 767px) {
+  .cta-device { width: 66%; }
+  .cta-shelf { height: calc((100vw - 32px) * .66 * 127 / 1886); }
+  .cta-reel { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+}
+@media (max-width: 767px) {
+  .cta-device { width: 54%; }
+  .cta-shelf { height: calc((100vw - 32px) * .54 * 127 / 1886); }
+}

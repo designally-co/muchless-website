@@ -10,13 +10,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Skeleton page: structure and draft copy from the brand guide. Dashed boxes (.sk) are content still to design. -->
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <link rel="stylesheet" href="transitions.css?v=2">
-<script src="transitions.js?v=4"></script>
+<script src="transitions.js"></script>
 <script src="logo.js"></script>
 <script src="site.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=7">
 <link rel="stylesheet" href="buttons.css?v=3">
+<link rel="stylesheet" href="cta.css?v=29">
+<script src="cta.js?v=12" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
 </head>
@@ -82,13 +84,15 @@
     </div>
   </section>
 
-  <section class="closing">
-    <h2>Much more within reach.</h2>
-    <div class="actions">
-      <a class="btn btn-lime" href="contact.html?path=workflow">Discuss your workflow</a>
-      <a class="btn btn-line" href="contact.html?path=idea">Discuss your idea</a>
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <h2 id="cta-h">Much more <span>within reach.</span></h2>
+        <p>A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
+        <div class="cta-btns"><a class="btn-primary" href="contact.html?path=workflow">Discuss your workflow</a><a class="btn-ink" href="contact.html?path=idea">Discuss your idea</a></div>
+      </div>
+      <div class="cta-art"><img class="cta-logo" src="img/muchless-logo-ink.svg" alt="muchless" width="140" height="35"><div class="cta-device" aria-hidden="true"><div class="mon-screen"><img class="on" src="img/hero/01-orders.jpg" alt="" loading="lazy"><img src="img/hero/10-brand-portal.jpg" alt="" loading="lazy"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div><img class="mon-photo" src="img/cta/display.png" alt="" width="1200" height="909" loading="lazy"></div><div class="cta-shelf"></div></div>
     </div>
-    <p class="reassure">A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
   </section>
 </div>
 </main>
@@ -96,7 +100,7 @@
 <footer class="site-foot">
   <div class="foot-in">
     <div>
-      <a href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-paper.svg" alt="muchless"></a>
+      <a href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="muchless"></a>
       <p>AI, design and automation for business.</p>
     </div>
     <nav aria-label="Footer">

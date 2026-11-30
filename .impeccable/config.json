@@ -71,6 +71,27 @@
         ],
         "createdAt": "2026-11-27T10:33:27.348Z",
         "reason": "Claude: measured in the browser against the hero gradient at each element's position: h1 16.2:1, lede 11.6:1, ghost button 13.4:1; the text sits on the dark top of an ink-to-grey gradient whose light end is behind the screens only"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T07:30:33.653Z",
+        "reason": "Claude: false positive measured in the browser: .cta-card has 40-88px padding from cta.css (an external stylesheet the static scan doesn't apply), and .acc-list's rows are buttons with 26px vertical padding under a hairline divider"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "article-studio.html",
+          "brand-guideline-portal.html",
+          "index.html",
+          "kindeum.html"
+        ],
+        "createdAt": "2026-11-30T07:37:44.808Z",
+        "reason": "Claude: the final banner's monitor cross-fades three product screens (cta.js); the two waiting screens sit at opacity 0 by design and each takes its turn on screen every 3.4s"
       }
     ]
   }

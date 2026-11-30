@@ -14,7 +14,7 @@
   right that scrolls past it. Full-width tiles are 16:9, pairs are 4:5.
   The app screens in img/ are stand-ins until the Figma screens replace them.
 -->
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <style>
   :root {
     /* muchless palette */
@@ -349,6 +349,8 @@
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="site.js?v=2" defer></script>
 <script src="menu.js?v=6" defer></script>
+<link rel="stylesheet" href="cta.css?v=29">
+<script src="cta.js?v=12" defer></script>
 </head>
 <body>
 
@@ -476,11 +478,16 @@
         <span class="rt-top"><span class="rt-id"><img class="rt-logo" src="img/logos/article-studio.svg" alt="" width="40" height="40"><span><strong>Article Studio</strong><small>AI writing studio</small></span></span><span class="rt-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </a>
     </div>
-    <div class="after-cta">
-      <h2>Much more within reach.</h2>
-      <div class="row-btns"><a class="b" href="contact.html?path=workflow">Discuss your workflow</a><a class="b line" href="contact.html?path=idea">Discuss your idea</a></div>
-      <p>A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
+    <section class="cta" aria-labelledby="cta-h">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <h2 id="cta-h">Much more <span>within reach.</span></h2>
+        <p>A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
+        <div class="cta-btns"><a class="btn-primary" href="contact.html?path=workflow">Discuss your workflow</a><a class="btn-ink" href="contact.html?path=idea">Discuss your idea</a></div>
+      </div>
+      <div class="cta-art"><img class="cta-logo" src="img/muchless-logo-ink.svg" alt="muchless" width="140" height="35"><div class="cta-device" aria-hidden="true"><div class="mon-screen"><img class="on" src="img/hero/01-orders.jpg" alt="" loading="lazy"><img src="img/hero/10-brand-portal.jpg" alt="" loading="lazy"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div><img class="mon-photo" src="img/cta/display.png" alt="" width="1200" height="909" loading="lazy"></div><div class="cta-shelf"></div></div>
     </div>
+  </section>
   </div>
 </section>
 
@@ -488,7 +495,7 @@
 <footer class="site-foot">
   <div class="foot-in">
     <div>
-      <a href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-paper.svg" alt="muchless"></a>
+      <a href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="muchless"></a>
       <p>AI, design and automation for business.</p>
     </div>
     <nav aria-label="Footer">

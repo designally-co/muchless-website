@@ -176,15 +176,15 @@ main { padding: 160px var(--pad) 0; }
 .prose p { color: var(--mute); }
 
 /* footer */
-.site-foot { margin-top: 0; padding: 56px var(--pad) 40px; background: var(--ink); color: #ffffff; }
+.site-foot { margin-top: 0; padding: 56px var(--pad) 40px; background: #ffffff; color: #222522; border-top: 1px solid rgba(34,37,34,.12); }   /* light theme */
 .foot-in { max-width: 1800px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 40px; }
 .foot-in .mark { width: 120px; }
-.foot-in p { color: rgba(255,255,255,.7); margin-top: 12px; max-width: 32ch; }
+.foot-in p { color: #4b4e4b; margin-top: 12px; max-width: 32ch; }
 .foot-in nav { display: flex; flex-direction: column; gap: 8px; }
-.foot-in nav a:hover { color: var(--lime); }
-.foot-in h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 4px; }
-.foot-base { max-width: 1800px; margin: 48px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.16);
-  display: flex; justify-content: space-between; gap: 16px; color: rgba(255,255,255,.55); font-size: 14px; }
+.foot-in nav a:hover { color: #5a7d08; }
+.foot-in h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #6b6e6b; margin-bottom: 4px; }
+.foot-base { max-width: 1800px; margin: 48px auto 0; padding-top: 16px; border-top: 1px solid rgba(34,37,34,.12);
+  display: flex; justify-content: space-between; gap: 16px; color: #6b6e6b; font-size: 14px; }
 .foot-base nav { display: flex; gap: 20px; }
 
 /* tablet */
