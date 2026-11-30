@@ -12,7 +12,7 @@
 .more-btn { view-transition-name: site-menu; }
 
 /* case pages: the first image and the title are the landing spots for the card */
-.case .media > .row:first-child .tile { view-transition-name: case-cover; }
+.case .media:not(.gallery) > .row:first-child .tile { view-transition-name: case-cover; }
 .case .head h1 { view-transition-name: case-title; }
 
 /* the rest of the page: old lifts away, new settles in */

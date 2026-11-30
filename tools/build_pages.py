@@ -78,11 +78,11 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Skeleton page: structure and draft copy from the brand guide. Dashed boxes (.sk) are content still to design. -->
 <link rel="stylesheet" href="site.css?v=5">
-<link rel="stylesheet" href="transitions.css">
+<link rel="stylesheet" href="transitions.css?v=2">
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
 <script src="site.js?v=2" defer></script>
-<link rel="stylesheet" href="type.css?v=6">
+<link rel="stylesheet" href="type.css?v=7">
 <link rel="stylesheet" href="buttons.css?v=3">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>

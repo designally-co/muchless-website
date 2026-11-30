@@ -78,3 +78,13 @@ h1, h2, h3, h1 span, h2 span, .story-line { text-wrap: balance; }
 .top.docked img.mark { filter: brightness(0) invert(1); }
 .top.docked .more-btn { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, .3); }
 .top.docked .top-links a:focus-visible, .top.docked .logo:focus-visible { outline-color: #ffffff; }
+
+/* smoother docking: the full header has no background of its own, so there is no white block to
+   shrink; the dock's Ink fades in as it narrows, and text, logo and outline colours ease with it */
+.top:not(.docked) .top-bar { background: transparent; box-shadow: none; }
+.top .top-bar {
+  transition: width .6s cubic-bezier(.22, 1, .36, 1), margin .6s cubic-bezier(.22, 1, .36, 1), padding .6s cubic-bezier(.22, 1, .36, 1),
+    border-radius .6s cubic-bezier(.22, 1, .36, 1), background-color .45s ease .1s, box-shadow .45s ease .1s, color .35s ease;
+}
+.top .logo, .top .top-links a, .top .more-btn { transition: color .35s ease, background-color .35s ease, border-color .35s ease; }
+.top img.mark { transition: filter .35s ease, width .6s cubic-bezier(.22, 1, .36, 1); }
