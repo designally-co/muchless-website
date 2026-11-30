@@ -174,7 +174,6 @@
     font-weight: 800; font-size: clamp(44px, 5.4vw + 6px, 84px);
     line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance;
   }
-  .hero h1 .brand { color: #6f9a0b; }   /* deeper lime: about 3.3:1 on white, enough for large headline text */
   .hero .lede { font-size: 18px; line-height: 28px; max-width: 44ch; color: #4b4e4b; }
   .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 4px; }
   .btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-size: 16px; line-height: 20px; font-weight: 700; transition: background .2s, border-color .2s; }
@@ -286,12 +285,17 @@
   .belief-text p { font-size: clamp(26px, 1.6vw + 14px, 42px); line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; max-width: 24ch; }
   .belief .w { color: #c9ccc9; transition: color .25s linear; }
   .belief .w.on { color: #222522; }
-  .belief .w.on.brand { color: #6f9a0b; }
   .sig { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--mute); }
   .sig-mark { width: 168px; height: 52px; border-bottom: 1.5px solid #222522; display: grid; place-items: end start;
     font-size: 12px; color: #848784; padding-bottom: 4px; margin-bottom: 10px; }   /* placeholder: replace with the signature SVG */
   .sig strong { color: #222522; font-size: 15px; }
-  .sig-img { width: 160px; height: auto; margin: 0 0 8px -10px; }   /* mock signature: replace img/signature-nick.svg with the real one */
+  .sig-img { width: 160px; height: auto; margin: 0 0 8px -10px; }
+  /* Nick's signature waits until every word of the belief is lit, then writes itself left to right
+     and his name and title fade in under it (script below adds .wait, then .on) */
+  .sig.wait .sig-img { clip-path: inset(0 100% 0 0); transition: clip-path 1.3s cubic-bezier(.45, 0, .2, 1); }
+  .sig.wait strong, .sig.wait span { opacity: 0; transform: translateY(4px); transition: opacity .5s ease, transform .5s ease; }
+  .sig.wait.on .sig-img { clip-path: inset(0 0 0 0); }
+  .sig.wait.on strong, .sig.wait.on span { opacity: 1; transform: none; transition-delay: .9s; }   /* mock signature: replace img/signature-nick.svg with the real one */
   @media (prefers-reduced-motion: reduce) { .belief .w { color: #222522; transition: none; } }
 
   /* 2. two ways to start: two halves, one erases work, one adds a capability */
@@ -605,12 +609,14 @@
 <script src="transitions.js?v=4"></script>
 <script src="logo.js"></script>
 <script src="screens.js?v=2" defer></script>
-<link rel="stylesheet" href="type.css?v=7">
+<link rel="stylesheet" href="type.css?v=8">
 <link rel="stylesheet" href="buttons.css?v=3">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
 <link rel="stylesheet" href="cta.css?v=50">
 <script src="cta.js?v=14" defer></script>
+<script src="why.js?v=1" defer></script>
+<link rel="stylesheet" href="why.css?v=3">
 </head>
 <body>
 
@@ -828,14 +834,13 @@
   <section class="why" aria-labelledby="why-h">
     <div class="hp-in">
       <div>
-        <h2 id="why-h">Built around how your business works.</h2>
-        <p class="intro">Not a software vendor and not a design agency. A small studio that understands the business first.</p>
+        <h2 id="why-h">More capacity for the business and more time for the people running it.</h2>
+        <p class="intro">The improvement could make operations easier, give the team a capability it previously lacked or create room to pursue another priority.</p>
       </div>
       <ol>
-        <li><h3>Connected to the <em>business</em></h3><p>We start with how the work actually runs and who does it, then choose the technology. Never the other way round.</p></li>
-        <li><h3>A manageable <em>commitment</em></h3><p>A focused first step with a clear scope, a fixed fee and costs you can see before you agree.</p></li>
-        <li><h3>Designed for <em>everyday use</em></h3><p>Tools your team understands on day one, because we design them with the people who will use them.</p></li>
-        <li><h3>Yours to <em>keep</em></h3><p>Code, data and accounts in your name, with documentation and a clear handover.</p></li>
+        <li><h3>We connect the solution to the <em>business</em>.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits. That can involve connecting existing tools, improving a system or building something new.</p></li>
+        <li><h3>We make the commitment <em>manageable</em>.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach. Clear project fees, running costs and responsibilities help the client decide with confidence.</p></li>
+        <li><h3>We design for <em>everyday use</em>.</h3><p>We consider how people understand, navigate and use the solution. Clear actions, consistent interfaces and reliable behaviour help the improvement become part of the working day.</p></li>
       </ol>
     </div>
   </section>
@@ -844,23 +849,23 @@
   <section class="start hp" aria-labelledby="start-h">
     <div class="hp-in">
       <div class="start-head">
-        <h2 id="start-h">Start small, see it work, then grow.</h2>
-        <p class="intro">Every project begins with one focused piece of work, so you see the value before you commit to more.</p>
+        <h2 id="start-h">A focused first project.</h2>
+        <p class="intro">Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.</p>
       </div>
       <div class="first">
-        <div><p class="when">When the need is clear</p><h3>A focused first project</h3><p>One piece of work with an agreed outcome, scope and fee, chosen to prove its value quickly.</p></div>
-        <div><p class="when">When questions remain</p><h3>A short paid assessment or prototype</h3><p>We answer the important questions first, so you can decide on a full build with confidence.</p></div>
+        <div><p class="when">When the need is clear</p><h3>We can propose the project directly.</h3><p>An initial conversation establishes whether we can help.</p></div>
+        <div><p class="when">When important questions remain</p><h3>A short, paid assessment or prototype</h3><p>That assessment should leave the client with a clearer process, recommended approach, feasibility findings and a proposed next step.</p></div>
       </div>
       <ol class="steps-row" aria-label="How every project runs">
-        <li><h3>Understand</h3><p>How the work runs today.</p></li>
-        <li><h3>Define</h3><p>The outcome and the scope.</p></li>
-        <li><h3>Design</h3><p>With the people who'll use it.</p></li>
-        <li><h3>Build and test</h3><p>In small steps, with real work.</p></li>
-        <li><h3>Introduce</h3><p>Launch and hand over.</p></li>
-        <li><h3>Review</h3><p>Check it against what we agreed.</p></li>
+        <li><h3>Understand</h3><p>Examine the current situation and agree what should improve.</p></li>
+        <li><h3>Define</h3><p>Confirm the scope, responsibilities, fee and expected running costs.</p></li>
+        <li><h3>Design</h3><p>Make the proposed experience tangible enough to review.</p></li>
+        <li><h3>Build and test</h3><p>Develop the solution and check it against the real workflow.</p></li>
+        <li><h3>Introduce and hand over</h3><p>Help the team begin using it and establish ongoing ownership.</p></li>
+        <li><h3>Review</h3><p>Assess the improvement and identify any worthwhile next step.</p></li>
       </ol>
       <div class="costs">
-        <p>Three separate costs, never mixed together</p>
+        <p>Clients should see three separate costs</p>
         <ul><li>Project fee</li><li>Running costs</li><li>Ongoing care</li></ul>
         <a class="go" href="how-we-work.html"><span>How we work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
       </div>
@@ -914,6 +919,9 @@
       });
     });
     if (words.length) {
+      // the signature appears only once all the text is lit
+      const sig = matchMedia("(prefers-reduced-motion: reduce)").matches ? null : document.querySelector(".belief .sig");
+      if (sig) sig.classList.add("wait");
       let ticking = false;
       const paint = () => {
         ticking = false;
@@ -927,6 +935,7 @@
         const p = Math.min(1, Math.max(0, -pin.top / (travel * 0.85)));
         const n = Math.round(p * words.length);
         words.forEach((w, i) => w.classList.toggle("on", i < n));
+        if (sig) sig.classList.toggle("on", n >= words.length);
       };
       addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
       addEventListener("resize", paint);
