@@ -7,16 +7,16 @@
   const cardFor = (url) => {
     if (!url) return null;
     const path = new URL(url, location.href).pathname;
-    return [...document.querySelectorAll("a.work")]
+    return [...document.querySelectorAll("a.work, a.case-row")]
       .find((a) => new URL(a.href).pathname === path) || null;
   };
 
   const name = (card) => {
-    card.querySelector(".tile").style.viewTransitionName = "case-cover";
+    card.querySelector(".tile, .case-shot").style.viewTransitionName = "case-cover";
     card.querySelector("h2").style.viewTransitionName = "case-title";
   };
   const unname = (card) => {
-    card.querySelector(".tile").style.viewTransitionName = "";
+    card.querySelector(".tile, .case-shot").style.viewTransitionName = "";
     card.querySelector("h2").style.viewTransitionName = "";
   };
 

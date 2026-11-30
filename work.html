@@ -7,7 +7,7 @@
 <meta name="description" content="Muchless combines business understanding, AI and thoughtful design to connect tools, improve how work gets done and create new capabilities.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
   Generic homepage: a working index for the case studies on the local dev server.
   The hero and layout are placeholders until the homepage is designed.
@@ -74,7 +74,7 @@
     pointer-events: auto;
     /* logo | links (centred) | call to action */
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
-    width: 100%; margin: 0 auto; padding: 36px 44px 24px;   /* expanded header: room above and at the sides */
+    width: 100%; margin: 0 auto; padding: 36px max(44px, calc((100% - 1800px) / 2)) 24px;   /* expanded header: lines up with the 1800px content column */
     background: var(--bg); border-radius: 0;
     transition: width .55s var(--ease), margin .55s var(--ease), padding .55s var(--ease),
       border-radius .55s var(--ease), background-color .3s ease, box-shadow .4s ease;
@@ -247,11 +247,64 @@
   /* keep the two sides of the header equal while it shrinks into the dock, so the links stay centred
      and don't step sideways when the button column reaches its own width */
   @media (min-width: 1024px) { .top-left, .top-right { min-width: 172px; } }
+
+  /* ===== Work list: one wide card per case study =====
+     Text on the left (client, service tags, a two-tone title), the cover on the right. */
+  .wk-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; padding: 72px 24px 64px; max-width: calc(1800px + 48px); margin: 0 auto; }
+  .wk-head h1 { font-weight: 800; font-size: clamp(40px, 3.6vw + 10px, 68px); line-height: 1.04; letter-spacing: -0.035em; }
+  .wk-head h1 span { display: block; color: #848784; }
+  .wk-head .side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
+  .wk-head .side p { color: var(--mute); max-width: 34ch; font-size: 16px; line-height: 25px; }
+  .wk-cta { display: inline-block; padding: 12px 18px; border-radius: 8px; background: var(--lime); color: #222522; font-weight: 700; font-size: 15px; transition: background .2s; }
+  .wk-cta:hover { background: #d4f983; }
+  .cases { list-style: none; display: flex; flex-direction: column; gap: 20px; max-width: calc(1800px + 48px); margin: 0 auto; padding: 0 24px 120px; }
+  .case-row { display: grid; grid-template-columns: minmax(0, 1fr) 700px; gap: 40px; height: 495px; padding: 28px; border-radius: 10px;
+    background: #ffffff; box-shadow: inset 0 0 0 1px #dcdde0; transition: box-shadow .3s ease, background .3s ease; }
+  .case-row:hover { background: #f9faf9; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .14); }
+  .case-row:hover .case-tags li { background: #ffffff; }   /* chips stay visible on the hover tint */
+  .case-row:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+  .case-text { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 0; }
+  .case-client { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+  .case-client .ini { width: 32px; height: 32px; border-radius: 8px; background: #222522; color: #c2f03c; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+  .app-logo { width: 32px; height: 32px; flex: none; border-radius: 8px; }
+  .app-logo.ph { border: 1.5px dashed #a8aca8; }   /* placeholder: the portal has no app icon yet */
+  .case-client .yr { color: #848784; font-weight: 600; }
+  .case-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .case-tags li { list-style: none; padding: 4px 10px; border-radius: 6px; background: #f2f3f2; font-size: 13px; font-weight: 600; color: #4b4e4b; transition: background .3s ease, box-shadow .3s ease; }
+  .case-row h2 { font-weight: 800; font-size: clamp(26px, 1.4vw + 14px, 40px); line-height: 1.12; letter-spacing: -0.03em; }
+  .case-row h2 span { display: block; color: #848784; }
+  .case-go { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: #f2f3f2; color: #222522; transition: background .25s, transform .35s var(--ease); }
+  .case-go svg { width: 16px; height: 16px; }
+  .case-row:hover .case-go { background: var(--lime); transform: translate(2px, -2px); }
+  .case-shot { height: 100%; overflow: hidden; border-radius: 10px; background: #f2f3f2; }
+  .case-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .case-row:hover .case-shot img { transform: scale(1.03); }
+  @media (max-width: 1023px) {
+    .wk-head { grid-template-columns: 1fr; }
+    .wk-head .side { align-items: flex-start; text-align: left; }
+
+  }
+  @media (max-width: 1199px) {
+    .case-row { grid-template-columns: 1fr; height: auto; }
+    .case-shot { order: -1; height: auto; aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 767px) {
+    .wk-head { padding: 32px 4px 40px; }
+    .cases { padding: 0 0 64px; }
+    .case-row { padding: 16px; gap: 24px; }
+    .case-text { gap: 28px; }
+  }
+  /* docked: the logo is narrower than the button, so centring the links in the dock leaves a wider gap on the
+     left (105px vs 33px). Nudge them left so the space either side of the links looks even. */
+  .top-links { transition: transform .55s var(--ease); }
+  @media (min-width: 768px) { .top.docked .top-links { transform: translateX(-36px); } }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="expect" href="#work" blocking="render">
-<script src="transitions.js"></script>
+<script src="transitions.js?v=2"></script>
 <script src="logo.js"></script>
+<link rel="stylesheet" href="type.css?v=1">
 </head>
 <body>
 
@@ -283,25 +336,46 @@
 </header>
 
 <main>
-  <section class="page-head">
-    <h1>Selected work</h1>
+  <section class="wk-head">
+    <h1>Selected work<span>built around how each business works.</span></h1>
+    <div class="side">
+      <p>Custom tools, connected systems and AI that removed repeated work for real teams.</p>
+    </div>
   </section>
 
-  <section id="work">
-    <div class="works">
-      <a class="work" href="kindeum.html">
-        <div class="tile"><img src="img/kd/cover.jpg" alt=""></div>
-        <div class="text"><h2>Kinventory</h2><p class="meta">2026</p></div>
-      </a>
-      <a class="work" href="brand-guideline-portal.html">
-        <div class="tile"><img src="img/bp/cover.jpg" alt=""></div>
-        <div class="text"><h2>Brand Guideline Portal</h2><p class="meta">2026</p></div>
-      </a>
-      <a class="work" href="article-studio.html">
-        <div class="tile"><img src="img/as/cover.jpg" alt=""></div>
-        <div class="text"><h2>Article Studio</h2><p class="meta">2026</p></div>
-      </a>
-    </div>
+  <section id="work" aria-label="Case studies">
+    <ul class="cases">
+      <li><a class="case-row" href="kindeum.html">
+        <div class="case-text">
+          <p class="case-client"><img class="app-logo" src="img/logos/kinventory.svg" alt="" width="32" height="32"></p>
+          <div class="case-foot">
+            <div><ul class="case-tags"><li>Workflow automation</li><li>AI integration</li><li>Custom apps</li></ul><h2>Kinventory<span>Stock that keeps itself</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+          </div>
+        </div>
+        <div class="case-shot"><img src="img/kd/cover.jpg" alt="" width="2130" height="1198" loading="lazy"></div>
+      </a></li>
+      <li><a class="case-row" href="brand-guideline-portal.html">
+        <div class="case-text">
+          <p class="case-client"><span class="app-logo ph" aria-hidden="true"></span></p>
+          <div class="case-foot">
+            <div><ul class="case-tags"><li>Custom apps</li><li>UX/UI</li></ul><h2>Brand Guideline Portal<span>One live guideline instead of a PDF</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+          </div>
+        </div>
+        <div class="case-shot"><img src="img/bp/cover.jpg" alt="" width="2130" height="1420" loading="lazy"></div>
+      </a></li>
+      <li><a class="case-row" href="article-studio.html">
+        <div class="case-text">
+          <p class="case-client"><img class="app-logo" src="img/logos/article-studio.svg" alt="" width="32" height="32"></p>
+          <div class="case-foot">
+            <div><ul class="case-tags"><li>AI integration</li><li>Custom apps</li></ul><h2>Article Studio<span>The draft you edit, not the blank page</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
+          </div>
+        </div>
+        <div class="case-shot"><img src="img/as/cover.jpg" alt="" width="2130" height="1430" loading="lazy"></div>
+      </a></li>
+    </ul>
   </section>
 
 </main>
@@ -310,7 +384,7 @@
   // Full header at the top; a centred dock once the page title scrolls under it.
   {
     const top = document.querySelector(".top");
-    const marker = document.querySelector(".page-head h1");
+    const marker = document.querySelector(".wk-head h1");
     const headerH = top.offsetHeight;
     let ticking = false;
     const update = () => {

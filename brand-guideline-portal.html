@@ -7,7 +7,7 @@
 <meta name="description" content="Muchless built Designally the Brand Guideline Portal, so each client's brand guideline is a live page instead of a PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
   Case-study detail page, laid out after g-w.studio/en/projects/verified:
   a sticky left column (title, facts, accordions) and a stack of media on the
@@ -26,7 +26,7 @@
     --raise-2: #282b28;
     --gap: 20px;
     --pad: 20px;
-    --top: 112px;
+    --top: 120px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   /* Light theme (experiment): remove data-theme="light" from <html> to go back to dark.
@@ -59,10 +59,24 @@
   a { color: inherit; text-decoration: none; }
 
   /* header */
-  .top {
-    position: fixed; inset: 0 0 auto 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px var(--pad);
+  /* the site header, always in its full form here (no dock): logo | links | call to action */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 10; background: var(--bg); }
+  .top-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 36px max(44px, calc((100% - 1800px) / 2)) 24px; }
+  .top-left { display: flex; align-items: center; }
+  .top-links { display: flex; gap: 32px; font-size: 16px; font-weight: 700; }
+  .top-links a { position: relative; padding: 4px 0; white-space: nowrap; }
+  .top-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor;
+    transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .top-links a:hover::after, .top-links a:focus-visible::after, .top-links a[aria-current="page"]::after { transform: scaleX(1); }
+  .top-right { display: flex; align-items: center; justify-content: flex-end; }
+  .top-cta { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--lime); color: #222522;
+    font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; transition: background .2s; }
+  .top-cta:hover { background: #d4f983; }
+  .top-right .more { display: none; }
+  @media (max-width: 767px) {
+    .top-bar { grid-template-columns: 1fr auto; padding: 16px; }
+    .top-links, .top-cta { display: none; }
+    .top-right .more { display: block; }
   }
   .mark { width: 120px; height: auto; }
 
@@ -99,6 +113,7 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gap);
     padding: var(--top) var(--pad) 28px;
+    max-width: calc(1800px + 2 * var(--pad) + 8px); margin: 0 auto;   /* content column 1800px wide, like every page */
   }
   .side {
     grid-column: 1 / -1;
@@ -225,7 +240,7 @@
   .meta .wide { grid-column: 1 / -1; }
   .meta .wide a { text-decoration: underline; text-underline-offset: 3px; }
   .after { padding: 96px var(--pad, 20px) 96px; border-top: 1px solid var(--line); margin-top: 96px; }
-  .after-in { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+  .after-in { max-width: 1800px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
   .after h2 { font-weight: 800; font-size: clamp(28px, 2vw + 12px, 40px); line-height: 1.1; letter-spacing: -0.02em; }
   .related { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .related a { display: flex; flex-direction: column; gap: 12px; }
@@ -246,17 +261,31 @@
   .acc-in .slot { margin-top: 12px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--mute); font-size: 14px; }
   .meta .rel { display: block; color: var(--mute); font-size: 14px; line-height: 20px; }
   .acc-in ul a { text-decoration: underline; text-underline-offset: 3px; }
+  /* desktop: the same 44px gutters and 1800px content column as every other page */
+  @media (min-width: 1024px) { .case { padding-left: 40px; padding-right: 40px; max-width: calc(1800px + 88px); } }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="preload" as="image" href="img/bp/cover.jpg" fetchpriority="high">
 <link rel="expect" href="#cover" blocking="render">
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
+<link rel="stylesheet" href="type.css?v=1">
 </head>
 <body>
 
 <header class="top">
-  <a class="logo" href="/" aria-label="Muchless home"><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="Muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+  <div class="top-bar">
+  <div class="top-left">
+    <a class="logo" href="index.html" aria-label="Muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+  </div>
+  <nav class="top-links" aria-label="Main">
+    <a href="work.html" aria-current="page">Work</a>
+    <a href="services.html">Services</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-right">
+  <a class="top-cta" href="contact.html">Book a conversation</a>
   <div class="more">
     <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
     <nav class="more-menu" id="more-menu">
@@ -266,6 +295,8 @@
       <a href="about.html">About</a>
       <a href="contact.html">Book a conversation</a>
     </nav>
+  </div>
+  </div>
   </div>
 </header>
 

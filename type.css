@@ -1,0 +1,63 @@
+/* Muchless type scale, after the Bricx reference: regular-weight headlines with tight
+   tracking, hierarchy from size and a 60% grey second line instead of heavy weight,
+   medium weight for interface text. Mulish stays the brand face.
+   Loaded last on every page, so it overrides each page's own weights and sizes. */
+
+:root {
+  --t-display: clamp(40px, 2.8vw + 14px, 60px);   /* page titles (Bricx 52) */
+  --t-h2: clamp(30px, 1.6vw + 16px, 44px);        /* section and card titles (Bricx 40) */
+  --t-h3: clamp(20px, .4vw + 16px, 22px);         /* small headings */
+  --t-lead: clamp(18px, .4vw + 14px, 21px);       /* intro text (Bricx 21) */
+  --t-body: 16px;                                 /* body (Bricx 16 / 24) */
+  --t-ui: 15px;                                   /* nav, buttons */
+  --t-small: 14px;                                /* tags, meta (Bricx 14) */
+}
+
+/* ---- display: page titles and the closing line ---- */
+.hero h1, .wk-head h1, .page-head h1, .head h1 {
+  font-weight: 400; letter-spacing: -0.04em; line-height: 1.06;
+}
+.wk-head h1, .page-head h1 { font-size: var(--t-display); }
+.head h1 { font-size: clamp(30px, 1.2vw + 20px, 40px); line-height: 1.1; }
+.hp h2, .why h2, .close h2, .sec h2, .after h2, .closing h2, .after-cta h2 {
+  font-weight: 400; letter-spacing: -0.035em; line-height: 1.1;
+}
+.hp h2, .why h2, .sec h2, .after h2 { font-size: var(--t-h2); }
+.close h2, .closing h2, .after-cta h2 { font-size: clamp(40px, 3.4vw + 12px, 76px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; }
+
+/* ---- card and row titles ---- */
+.case-row h2, .story-line, .area h3, .way h3 {
+  font-weight: 400; letter-spacing: -0.035em; line-height: 1.15;
+}
+.case-row h2 { font-size: var(--t-h2); line-height: 1.2; }
+.story-line { font-size: clamp(30px, 1.8vw + 14px, 44px); }
+.way h3, .area h3 { font-size: clamp(24px, .8vw + 16px, 32px); }
+
+/* ---- small headings ---- */
+.why h3, .first h3, .card h3, .related h3, .steps-row h3, .steps h3, .prose h2, .faq-item summary {
+  font-weight: 500; letter-spacing: -0.01em;
+}
+
+/* ---- running text ---- */
+.belief-text p { font-weight: 400; letter-spacing: -0.02em; line-height: 1.3; }
+.hero .lede, .hp .intro, .why .intro, .page-head .lede, .wk-head .side p { font-size: var(--t-lead); line-height: 1.4; letter-spacing: -0.01em; }
+.way li, .story-gone, .costs p, .sig strong { font-weight: 500; }
+.story-meta strong { font-weight: 600; }
+
+/* ---- interface text ---- */
+.top-links, .top-cta, .btn, .cbtn, .hs-btn, .go, .wk-cta, .more-link, .inline, .tabs button, .area-nav a,
+.after-cta .b, .acc-h, .more-detail summary, .field label, .field legend, .case-go {
+  font-weight: 500; letter-spacing: -0.01em;
+}
+.top-links { font-size: var(--t-ui); }
+
+/* ---- labels, wordplay lines, meta ---- */
+.label, .meta dt, .story-gone small, .first .when, .steps li::before, .steps-row li::after, .crumb,
+.case-client, .pun, .card .pun, .area .pun, .pun-l, .related .rp, .work .pun {
+  font-weight: 500;
+}
+
+/* ---- tags: pills, regular weight ---- */
+.case-tags li, .costs li {
+  font-size: var(--t-small); font-weight: 400; border-radius: 999px; padding: 4px 12px;
+}
