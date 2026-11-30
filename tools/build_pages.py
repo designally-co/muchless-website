@@ -84,7 +84,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <script src="site.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=6">
 <link rel="stylesheet" href="buttons.css?v=3">
-<link rel="stylesheet" href="menu.css?v=8">
+<link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
 </head>
 <body>

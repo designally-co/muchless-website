@@ -3,7 +3,7 @@
 
 .svc-menu {
   position: absolute; top: calc(100% + 4px);
-  left: max(44px, calc((100% - 1800px) / 2)); right: max(44px, calc((100% - 1800px) / 2));
+  left: max(16px, calc(50% - 390px)); right: max(16px, calc(50% - 390px));   /* always the dock's width (780px), centred */
   background: #ffffff; border-radius: 14px; overflow: hidden; pointer-events: auto;
   box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 24px 48px -20px rgba(34, 37, 34, .28);
   opacity: 0; visibility: hidden; transform: translateY(-6px);
@@ -24,22 +24,24 @@
 /* the nav link shows it is open */
 .top.menu-open .top-links a[data-menu]::after { transform: scaleX(1); }
 
-/* the panel takes the width of the header it hangs from: the full header's content width at the
-   top of the page, the dock's width once the header has collapsed. Its colours follow the header:
-   white under the light header, Ink under the dark dock. */
+/* the panel is always the dock's width; its colours follow the header: white under the light
+   header, Ink under the dark dock. */
 .top.docked .svc-menu {
-  top: calc(100% + 6px); left: max(16px, calc(50% - 390px)); right: max(16px, calc(50% - 390px));
+  top: calc(100% + 6px);
   background: rgba(34, 37, 34, .96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 48px -20px rgba(0, 0, 0, .5);
 }
-.top.docked .svc-menu-grid { padding: 10px 10px 6px; gap: 6px; }
-.top.docked .svc-menu-grid a { padding: 12px; column-gap: 10px; background: rgba(255, 255, 255, .06); }
+.svc-menu-grid { padding: 10px 10px 6px; gap: 6px; }
+.svc-menu-grid a { padding: 12px; column-gap: 10px; }
+.top.docked .svc-menu-grid a { background: rgba(255, 255, 255, .06); }
 .top.docked .svc-menu-grid a { color: #ffffff; }
 .top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible { background: rgba(255, 255, 255, .12); }
 .top.docked .svc-menu-grid svg { stroke: #ffffff; }
-.top.docked .svc-menu-grid strong { font-size: 13.5px; line-height: 19px; }
-.top.docked .svc-menu-grid small { color: rgba(255, 255, 255, .55); font-size: 12px; line-height: 16px; }
-.top.docked .svc-menu-foot { margin: 0 10px 10px; padding: 12px; background: rgba(255, 255, 255, .06); color: #ffffff; }
+.svc-menu-grid strong { font-size: 13.5px; line-height: 19px; }
+.svc-menu-grid small { font-size: 12px; line-height: 16px; }
+.top.docked .svc-menu-grid small { color: rgba(255, 255, 255, .55); }
+.svc-menu-foot { margin: 0 10px 10px; padding: 12px; }
+.top.docked .svc-menu-foot { background: rgba(255, 255, 255, .06); color: #ffffff; }
 .top.docked .svc-menu-foot:hover { background: rgba(255, 255, 255, .12); }
 
 @media (max-width: 1023px) { .svc-menu { display: none; } }
