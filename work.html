@@ -93,7 +93,7 @@
   .top-right .more { display: none; }
   /* the dock */
   .top.docked .top-bar {
-    width: min(720px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
+    width: min(780px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
     border-radius: 12px; background: rgba(255, 255, 255, .86);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     box-shadow: 0 0 0 1px rgba(34, 37, 34, .1);   /* a thin outline only, no drop shadow */
@@ -243,6 +243,10 @@
     .top-left .mark { width: 104px; }
     .page-head { padding-top: 24px; }
   }
+
+  /* keep the two sides of the header equal while it shrinks into the dock, so the links stay centred
+     and don't step sideways when the button column reaches its own width */
+  @media (min-width: 1024px) { .top-left, .top-right { min-width: 172px; } }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="expect" href="#work" blocking="render">

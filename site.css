@@ -39,6 +39,7 @@ p { text-wrap: pretty; }
     border-radius .55s var(--ease), background-color .3s ease, box-shadow .4s ease;
 }
 .top-left { display: flex; align-items: center; }
+@media (min-width: 1024px) { .top-left, .top-right { min-width: 172px; } }   /* equal sides: no sideways step while docking */
 .mark { width: 120px; height: auto; transition: width .55s var(--ease); }
 .top-links { display: flex; gap: 32px; font-size: 16px; font-weight: 700; }
 .top-links a { position: relative; padding: 4px 0; white-space: nowrap; }
@@ -51,7 +52,7 @@ p { text-wrap: pretty; }
 .top-cta:hover { background: #d4f983; }
 .top-right .more { display: none; }
 .top.docked .top-bar {
-  width: min(720px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
+  width: min(780px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
   border-radius: 12px; background: rgba(255, 255, 255, .86);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   box-shadow: 0 0 0 1px rgba(34, 37, 34, .1);

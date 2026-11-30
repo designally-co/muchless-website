@@ -95,7 +95,7 @@
   .top:not(.docked) .top-bar { background: transparent; }   /* the hero runs up behind the expanded header */
   /* the dock */
   .top.docked .top-bar {
-    width: min(720px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
+    width: min(780px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
     border-radius: 12px; background: rgba(255, 255, 255, .86);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     box-shadow: 0 0 0 1px rgba(34, 37, 34, .1);   /* a thin outline only, no drop shadow */
@@ -260,10 +260,22 @@
   .go span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease); padding-bottom: 2px; }
   a:hover .go span, .go:hover span, a:focus-visible .go span { background-size: 100% 2px; }
 
-  /* the strike: a line drawn through a phrase, left to right */
-  .strike { position: relative; }
-  .strike::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 3px; background: #222522;
-    transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease); }
+  /* the eraser: the brand's eraser sweeps across a phrase and rubs it out, leaving a faint
+     trace. It runs once, when the phrase scrolls into view (script at the end). */
+  .hp .erase { position: relative; display: inline-block; }
+  .erase::before { content: attr(data-t) / ""; position: absolute; inset: 0; color: #222522; opacity: .26; white-space: inherit; }   /* the trace */
+  .erase .t { position: relative; display: inline-block; }
+  .erase::after { content: ""; position: absolute; left: 0; top: 50%; width: 1.35em; height: 1.2em; margin: -.78em 0 0 -.35em;
+    background: #222522; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -183 201 183'%3E%3Cpath fill-rule='evenodd' d='M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0ZM22.63 -59.78L60.81 -97.97L115.97 -42.81L89.15 -16L66.41 -16Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -183 201 183'%3E%3Cpath fill-rule='evenodd' d='M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0ZM22.63 -59.78L60.81 -97.97L115.97 -42.81L89.15 -16L66.41 -16Z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; pointer-events: none; }
+  .erase.go-erase .t { animation: erase-clip .9s cubic-bezier(.45, 0, .25, 1) calc(var(--i, 0) * .22s) both; }
+  .erase.go-erase::after { animation: erase-move .9s cubic-bezier(.45, 0, .25, 1) calc(var(--i, 0) * .22s) both; }
+  @keyframes erase-clip { 0%, 8% { clip-path: inset(-20% 0 -20% 0); } 88%, 100% { clip-path: inset(-20% 0 -20% 100%); } }
+  @keyframes erase-move { 0% { left: 0; opacity: 0; transform: rotate(-8deg); } 8% { left: 0; opacity: 1; }
+    50% { transform: rotate(6deg) translateY(-6%); } 88% { left: 100%; opacity: 1; transform: rotate(-4deg); } 100% { left: 100%; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .erase.go-erase .t { animation: none; clip-path: inset(0 0 0 100%); }
+    .erase.go-erase::after { animation: none; }
+  }
   /* the mark: a lime band drawn behind a phrase */
   .mark-on { background: linear-gradient(#c2f03c, #c2f03c) 0 85% / 0 40% no-repeat; transition: background-size .55s var(--ease); }
 
@@ -291,14 +303,13 @@
   .way > p { color: var(--mute); font-size: 17px; line-height: 27px; max-width: 40ch; }
   .way ul { list-style: none; display: flex; flex-direction: column; border-top: 1px solid rgba(34,37,34,.12); margin-top: 8px; }
   .way li { padding: 14px 0; border-bottom: 1px solid rgba(34,37,34,.12); font-size: 17px; font-weight: 600; }
-  .way li span { display: inline; }
+  .way li .mark-on { display: inline; }
   .way .go { margin-top: 20px; }
-  .way:hover .strike::after, .way:focus-within .strike::after { transform: scaleX(1); }
   .way:hover .mark-on, .way:focus-within .mark-on { background-size: 100% 40%; }
-  .way li:nth-child(2) .strike::after, .way li:nth-child(2) .mark-on { transition-delay: .08s; }
-  .way li:nth-child(3) .strike::after, .way li:nth-child(3) .mark-on { transition-delay: .16s; }
-  .way li:nth-child(4) .strike::after, .way li:nth-child(4) .mark-on { transition-delay: .24s; }
-  @media (hover: none) { .way .strike::after { transform: scaleX(1); } .way .mark-on { background-size: 100% 40%; } }
+  .way li:nth-child(2) .mark-on { transition-delay: .08s; }
+  .way li:nth-child(3) .mark-on { transition-delay: .16s; }
+  .way li:nth-child(4) .mark-on { transition-delay: .24s; }
+  @media (hover: none) { .way .mark-on { background-size: 100% 40%; } }
 
   /* 3. three stories: one row per case; the step it removed is struck through */
   .stories { padding: 120px 0 72px; border-top: 1px solid rgba(34,37,34,.12); }
@@ -318,8 +329,6 @@
     background: var(--raise); box-shadow: 0 0 0 1px rgba(34,37,34,.1), 0 24px 48px -28px rgba(34,37,34,.35); }
   .story-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
   .story:hover .story-shot img { transform: scale(1.025); }
-  .story:hover .strike::after, .story:focus-within .strike::after { transform: scaleX(1); }
-  @media (hover: none) { .story .strike::after { transform: scaleX(1); } }
 
   /* 4. why muchless: an Ink band */
   .why { margin: 0 -20px; padding: 136px 44px 144px; background: #222522; color: #ffffff; }
@@ -460,6 +469,10 @@
     .screens figure { height: 240px; border-width: 3px; border-radius: 10px; }
     .screens-track { gap: 12px; }
   }
+
+  /* keep the two sides of the header equal while it shrinks into the dock, so the links stay centred
+     and don't step sideways when the button column reaches its own width */
+  @media (min-width: 1024px) { .top-left, .top-right { min-width: 172px; } }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="expect" href="#hero" blocking="render">
@@ -560,10 +573,10 @@
           <h3>Improve how work gets done</h3>
           <p>Your team loses hours to steps nobody should have to repeat. We take them out.</p>
           <ul aria-label="Work we take out">
-            <li><span class="strike">Typing the same order into three systems</span></li>
-            <li><span class="strike">Answering the same question every day</span></li>
-            <li><span class="strike">Hunting for the latest version of a file</span></li>
-            <li><span class="strike">Chasing updates by email</span></li>
+            <li><span class="erase" style="--i:0" data-t="Typing the same order into three systems"><span class="t">Typing the same order into three systems</span></span></li>
+            <li><span class="erase" style="--i:1" data-t="Answering the same question every day"><span class="t">Answering the same question every day</span></span></li>
+            <li><span class="erase" style="--i:2" data-t="Hunting for the latest version of a file"><span class="t">Hunting for the latest version of a file</span></span></li>
+            <li><span class="erase" style="--i:3" data-t="Chasing updates by email"><span class="t">Chasing updates by email</span></span></li>
           </ul>
           <span class="go"><span>Discuss your workflow</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span>
         </a>
@@ -593,7 +606,7 @@
         <article class="story">
           <div class="story-text">
             <p class="story-line">Muchless repetition.</p>
-            <p class="story-gone"><small>Taken out</small><span><span class="strike">Typing each order three times</span></span></p>
+            <p class="story-gone"><small>Taken out</small><span><span class="erase" data-t="Typing each order three times"><span class="t">Typing each order three times</span></span></span></p>
             <p class="story-desc">Kinventory reads orders straight from email, picks stock by best-before date and drafts the invoice in Xero.</p>
             <p class="story-meta"><strong>Kinventory</strong> for kin+deum &middot; Food &amp; drink</p>
             <a class="go" href="kindeum.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
@@ -603,7 +616,7 @@
         <article class="story">
           <div class="story-text">
             <p class="story-line">Muchless &lsquo;Which version?&rsquo;</p>
-            <p class="story-gone"><small>Taken out</small><span><span class="strike">Emailing PDFs that go out of date</span></span></p>
+            <p class="story-gone"><small>Taken out</small><span><span class="erase" data-t="Emailing PDFs that go out of date"><span class="t">Emailing PDFs that go out of date</span></span></span></p>
             <p class="story-desc">Each client's brand guideline is now one live page, always the current version, open with an access code.</p>
             <p class="story-meta"><strong>Brand Guideline Portal</strong> for Designally &middot; Design studio</p>
             <a class="go" href="brand-guideline-portal.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
@@ -613,7 +626,7 @@
         <article class="story">
           <div class="story-text">
             <p class="story-line">Muchless blank page.</p>
-            <p class="story-gone"><small>Taken out</small><span><span class="strike">Starting every article from nothing</span></span></p>
+            <p class="story-gone"><small>Taken out</small><span><span class="erase" data-t="Starting every article from nothing"><span class="t">Starting every article from nothing</span></span></span></p>
             <p class="story-desc">Article Studio researches, drafts and illustrates an article in Designally's voice, then publishes it to their Knowledge Hub.</p>
             <p class="story-meta"><strong>Article Studio</strong> for Designally &middot; Design studio</p>
             <a class="go" href="article-studio.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
@@ -767,6 +780,16 @@
     const loop = () => { angle += 0.0034; render(); raf = requestAnimationFrame(loop); };
     new IntersectionObserver((es) => es.forEach((e) => { cancelAnimationFrame(raf); if (e.isIntersecting) raf = requestAnimationFrame(loop); })).observe(canvas);
   });
+
+  // Eraser: each phrase marked .erase is rubbed out once, when it scrolls into view.
+  {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll(".erase").forEach((el) => el.classList.add("go-erase"));
+      io.unobserve(e.target);
+    }), { threshold: 0.6 });
+    document.querySelectorAll(".way ul, .story-gone").forEach((el) => io.observe(el));
+  }
 
   // More menu: the button toggles it; Escape, a click outside or a link closes it.
   const more = document.querySelector(".more");
