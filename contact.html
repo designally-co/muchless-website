@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a conversation | Muchless</title>
+<meta name="description" content="Discuss your workflow or your idea with Muchless.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Skeleton page: structure and draft copy from the brand guide. Dashed boxes (.sk) are content still to design. -->
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="transitions.css">
+<script src="transitions.js"></script>
+<script src="logo.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-bar">
+  <div class="top-left">
+    <a class="logo" href="index.html" aria-label="Muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
+  </div>
+  <nav class="top-links" aria-label="Main">
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-right">
+  <a class="top-cta" href="contact.html">Book a conversation</a>
+  <div class="more">
+    <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
+    <nav class="more-menu" id="more-menu">
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Book a conversation</a>
+    </nav>
+  </div>
+  </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="page-head">
+    <h1>Book a conversation</h1>
+    <p class="lede">Tell us what's in the way. We'll reply within two working days with whether we can help and a sensible first step.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><p class="label">Your message</p><h2>Where would you like to start?</h2></div>
+    <div class="sec-body">
+      <form class="form" action="thanks.html" method="get">
+        <fieldset class="field full paths">
+          <legend class="label" style="grid-column:1/-1;margin-bottom:4px">Choose a path</legend>
+          <label class="path"><input type="radio" name="path" value="workflow" checked><strong>Discuss your workflow</strong><span>Improve how work gets done</span></label>
+          <label class="path"><input type="radio" name="path" value="idea"><strong>Discuss your idea</strong><span>Build a useful new capability</span></label>
+        </fieldset>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field full"><label for="f-what">What's in the way, or what would you like to build?</label><textarea id="f-what" name="what" required></textarea></div>
+        <div class="field"><label for="f-who">Who decides?</label><input id="f-who" name="who"></div>
+        <div class="field"><label for="f-when">When would you like to start?</label><select id="f-when" name="when"><option>As soon as possible</option><option>In the next three months</option><option>Later this year</option><option>Just exploring</option></select></div>
+        <div class="field full"><button class="btn btn-lime" type="submit" style="border:0;cursor:pointer;justify-self:start">Send</button></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Preselect the path from ?path=workflow|idea
+    { const p = new URLSearchParams(location.search).get("path");
+      const r = p && document.querySelector(`input[name=path][value="${p}"]`); if (r) r.checked = true; }
+  </script>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div>
+      <a href="index.html" aria-label="Muchless home"><img class="mark" src="img/muchless-logo-paper.svg" alt="Muchless"></a>
+      <p>AI, design and automation for business.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h3>Explore</h3>
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+    </nav>
+    <nav aria-label="Contact">
+      <h3>Start</h3>
+      <a href="contact.html?path=workflow">Discuss your workflow</a>
+      <a href="contact.html?path=idea">Discuss your idea</a>
+      <a href="mailto:hello@muchless.example">hello@muchless.example</a>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <span>&copy; 2026 Muchless</span>
+    <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</footer>
+</body>
+</html>

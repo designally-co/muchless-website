@@ -95,7 +95,7 @@
   .top:not(.docked) .top-bar { background: transparent; }   /* the hero runs up behind the expanded header */
   /* the dock */
   .top.docked .top-bar {
-    width: min(640px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
+    width: min(720px, calc(100% - 32px)); margin-top: 12px; padding: 8px 8px 8px 16px;
     border-radius: 12px; background: rgba(255, 255, 255, .86);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     box-shadow: 0 0 0 1px rgba(34, 37, 34, .1);   /* a thin outline only, no drop shadow */
@@ -192,8 +192,33 @@
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
 
   /* work list */
-  .placeholder { margin-top: 24px; min-height: 160vh; border: 1px dashed var(--line); border-radius: 24px;
-    display: grid; place-items: start center; padding: 96px 24px 24px; color: var(--mute); }
+  /* homepage sections (skeleton): label + heading left, content right.
+     Dashed .hs-sk boxes are content still to design. */
+  .hs { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .hs-sec { display: grid; grid-template-columns: 1fr 2fr; gap: 72px; padding: 56px 0 96px; border-top: 1px solid rgba(34,37,34,.12); }
+  .hs-sec:first-child { border-top: 0; }
+  .hs-head { display: flex; flex-direction: column; gap: 12px; }
+  .hs-head .label { color: #848784; }
+  .hs h2 { font-weight: 800; font-size: clamp(28px, 2vw + 12px, 40px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .hs-body { display: flex; flex-direction: column; gap: 24px; }
+  .hs-body > p { font-size: 18px; line-height: 28px; color: var(--mute); max-width: 60ch; }
+  .hs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .hs-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .hs-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; background: var(--raise); line-height: 1.5; }
+  .hs-card h3 { font-size: 20px; line-height: 26px; font-weight: 700; }
+  .hs-card p { color: var(--mute); }
+  .hs-card .pun { font-weight: 700; color: #6f9a0b; }
+  .hs-card .go { margin-top: auto; padding-top: 8px; font-weight: 700; }
+  .hs-sk { display: grid; place-items: center; min-height: 220px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 12px;
+    color: #848784; font-size: 14px; font-weight: 600; text-align: center; }
+  .hs-close { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 96px 0; border-top: 1px solid rgba(34,37,34,.12); }
+  .hs-close h2 { font-size: clamp(36px, 3.6vw + 8px, 64px); line-height: 1.05; letter-spacing: -0.03em; max-width: 18ch; }
+  .hs-btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-weight: 700; background: var(--lime); color: #222522; }
+  .hs-btn:hover { background: #d4f983; }
+  .hs-btn.line { background: none; box-shadow: inset 0 0 0 1px #222522; }
+  .hs-btn.line:hover { background: var(--raise); }
+  @media (max-width: 1023px) { .hs-sec { grid-template-columns: 1fr; gap: 32px; } .hs-grid.three { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .hs { padding: 0 4px; } .hs-grid, .hs-grid.three { grid-template-columns: 1fr; } .hs-sec { padding: 40px 0 56px; } }
   .work-head {
     display: flex; justify-content: space-between; align-items: baseline;
     margin-top: 80px; border-top: 1px solid var(--line); padding: 16px 4px 24px;
@@ -268,19 +293,21 @@
     <a class="logo" href="/" aria-label="Muchless home" data-intro><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="Muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="Muchless"></a>
   </div>
   <nav class="top-links" aria-label="Main">
-    <a href="work.html">Works</a>
-    <a href="#">Services</a>
-    <a href="#">About</a>
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="how-we-work.html">How we work</a>
+    <a href="about.html">About</a>
   </nav>
   <div class="top-right">
-  <a class="top-cta" href="#">Book a call</a>
+  <a class="top-cta" href="contact.html">Book a conversation</a>
   <div class="more">
     <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu">···</button>
     <nav class="more-menu" id="more-menu">
-      <a href="work.html">Works</a>
-      <a href="#">Services</a>
-      <a href="#">About</a>
-      <a href="#">Book a call</a>
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Book a conversation</a>
     </nav>
   </div>
   </div>
@@ -326,11 +353,51 @@
 
 
 
-  <!-- Placeholder: makes the page long enough to see the docked header.
-       Replace with the real sections as they are designed. -->
-  <section class="placeholder" aria-label="Sections to come">
-    <p class="label">Next sections go here</p>
-  </section>
+  <!-- Homepage sections (skeleton, following the brand guide's homepage order).
+       Dashed boxes are content still to design. -->
+  <div class="hs">
+    <section class="hs-sec">
+      <div class="hs-head"><p class="label">Two ways to start</p><h2>Most projects start with one of two needs.</h2></div>
+      <div class="hs-body"><div class="hs-grid">
+        <a class="hs-card" href="services.html"><h3>Improve how work gets done</h3><p>Less repetition, fewer scattered tools, less copying between systems.</p><span class="go">Discuss your workflow &rarr;</span></a>
+        <a class="hs-card" href="services.html"><h3>Build a useful new capability</h3><p>A tool, product or service that lets the business do something new.</p><span class="go">Discuss your idea &rarr;</span></a>
+      </div></div>
+    </section>
+
+    <section class="hs-sec">
+      <div class="hs-head"><p class="label">Three stories</p><h2>What much less looks like in practice.</h2></div>
+      <div class="hs-body"><div class="hs-grid three">
+        <a class="hs-card" href="kindeum.html"><p class="pun">Muchless repetition.</p><h3>Kinventory</h3><div class="hs-sk">Cover</div></a>
+        <a class="hs-card" href="brand-guideline-portal.html"><p class="pun">Muchless &ldquo;What do I do next?&rdquo;</p><h3>Brand Guideline Portal</h3><div class="hs-sk">Cover</div></a>
+        <a class="hs-card" href="article-studio.html"><p class="pun">Much more within reach.</p><h3>Article Studio</h3><div class="hs-sk">Cover</div></a>
+      </div></div>
+    </section>
+
+    <section class="hs-sec">
+      <div class="hs-head"><p class="label">Why Muchless</p><h2>Built around how your business works.</h2></div>
+      <div class="hs-body"><div class="hs-grid three">
+        <div class="hs-card"><h3>Connected to the business</h3><p>We start with how the work runs, not with a technology.</p></div>
+        <div class="hs-card"><h3>A manageable commitment</h3><p>A focused first step, with clear scope and clear costs.</p></div>
+        <div class="hs-card"><h3>Designed for everyday use</h3><p>Tools your team will actually want to use.</p></div>
+      </div></div>
+    </section>
+
+    <section class="hs-sec">
+      <div class="hs-head"><p class="label">How a project starts</p><h2>Start small, see it work, then grow.</h2></div>
+      <div class="hs-body">
+        <div class="hs-sk">First step, the six delivery steps in brief, and the three separate costs</div>
+        <a class="hs-btn line" href="how-we-work.html" style="align-self:flex-start">How we work</a>
+      </div>
+    </section>
+
+    <section class="hs-close">
+      <h2>Much more within reach.</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="hs-btn" href="contact.html?path=workflow">Discuss your workflow</a>
+        <a class="hs-btn line" href="contact.html?path=idea">Discuss your idea</a>
+      </div>
+    </section>
+  </div>
 </main>
 
 <script>
