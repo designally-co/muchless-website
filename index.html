@@ -387,6 +387,68 @@
     .tile-top { left: 16px; right: 16px; top: 16px; }
   }
 
+
+  /* services: an accordion after the Bricx homepage. Heading in two tones (grey, then ink) with a note
+     and a dark pill on the right; rows with a number, the name and a plus; the open row shows a screen,
+     a short description, a list and a link. */
+  .services { padding-top: 120px; padding-bottom: 136px; }
+  .svc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 48px; }
+  .svc-head h2 { font-size: clamp(32px, 1.6vw + 22px, 48px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; max-width: 12em; }
+  .svc-head h2 span { display: block; color: rgba(34, 37, 34, .38); }
+  .svc-side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
+  .svc-side p { color: #7d807d; font-size: 15px; line-height: 20.6px; max-width: 30ch; }
+  .svc-all { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 8px; background: #c2f03c; color: #222522;   /* the site's lime button */
+    font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; transition: background .2s; }
+  .svc-all:hover { background: #d4f983; }
+  .svc-all:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+  .acc-list { list-style: none; border-top: 1px solid #e6e7e9; }
+  .acc-item { border-bottom: 1px solid #e6e7e9; }
+  .acc-row { display: flex; align-items: center; gap: 40px; width: 100%; padding: 26px 20px; background: none; border: 0; cursor: pointer;
+    font: inherit; color: #222522; text-align: left; }
+  .acc-n { font-size: 18px; font-weight: 500; letter-spacing: -0.04em; min-width: 40px; }
+  .acc-name { flex: 1; font-size: clamp(24px, .8vw + 18px, 32px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.08; }
+  .acc-row:hover .acc-name { color: #4b4e4b; }
+  .acc-row:focus-visible { outline: 2px solid #222522; outline-offset: -2px; border-radius: 8px; }
+  .acc-ico { position: relative; width: 22px; height: 22px; flex: none; }
+  .acc-ico svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #222522; stroke-width: 1.6; }
+  .acc-ico .ring { opacity: 0; transform: rotate(-90deg); }
+  .acc-ico .ring circle { stroke-dasharray: 50.27; stroke-dashoffset: 50.27; stroke-linecap: round; }
+  .acc-item.open .acc-ico .plus { opacity: 0; }
+  .acc-item.open .acc-ico .ring { opacity: 1; }
+  .acc-list.auto .acc-item.open .ring circle { animation: ring-fill var(--dur, 7s) linear forwards; }
+  .acc-list.paused .acc-item.open .ring circle { animation-play-state: paused; }
+  .acc-list:not(.auto) .acc-item.open .acc-ico .ring circle { stroke-dashoffset: 0; }
+  .acc-list:not(.auto) .acc-item.open .acc-ico .ring { opacity: 0; }
+  .acc-list:not(.auto) .acc-item.open .acc-ico .plus { opacity: 1; transform: rotate(45deg); }
+  .acc-ico .plus { transition: transform .3s var(--ease), opacity .2s; }
+  @keyframes ring-fill { to { stroke-dashoffset: 0; } }
+  .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+  .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+  .acc-panel-in { overflow: hidden; display: grid; grid-template-columns: minmax(0, 524px) minmax(0, 491px); gap: 80px; padding: 0 20px; }
+  .acc-item.open .acc-panel-in { padding-bottom: 32px; padding-top: 8px; }
+  .acc-shot { aspect-ratio: 524 / 327; border-radius: 10px; overflow: hidden; background: #f2f3f2; }
+  .acc-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .acc-copy { display: flex; flex-direction: column; gap: 24px; padding-top: 4px; }
+  .acc-copy p { font-size: 18px; line-height: 25px; letter-spacing: -0.02em; }
+  .acc-copy ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .acc-copy li { position: relative; padding-left: 16px; font-size: 18px; line-height: 25px; letter-spacing: -0.02em; color: rgba(34, 37, 34, .6); }
+  .acc-copy li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+  .acc-copy a { align-self: flex-start; font-size: 18px; letter-spacing: -0.02em; text-decoration: underline; text-underline-offset: 3px; margin-top: 8px; }
+  .acc-copy a:hover { color: #4b4e4b; }
+  @media (max-width: 1023px) {
+    .acc-panel-in { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 767px) {
+    .services { padding-top: 64px; padding-bottom: 88px; }
+    .svc-head { flex-direction: column; margin-bottom: 28px; }
+    .svc-side { align-items: flex-start; text-align: left; }
+    .acc-row { gap: 16px; padding: 20px 4px; }
+    .acc-n { font-size: 15px; min-width: 32px; }
+    .acc-panel-in { padding: 0 4px; }
+    .acc-copy p, .acc-copy li, .acc-copy a { font-size: 16px; line-height: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .acc-panel { transition: none; } }
+
   /* 4. why muchless: an Ink band */
   .why { margin: 0 -20px; padding: 136px 44px 144px; background: #222522; color: #ffffff; }
   .why .hp-in { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; }
@@ -540,7 +602,7 @@
 <script src="transitions.js?v=3"></script>
 <script src="logo.js"></script>
 <script src="screens.js?v=2" defer></script>
-<link rel="stylesheet" href="type.css?v=5">
+<link rel="stylesheet" href="type.css?v=6">
 </head>
 <body>
 
@@ -657,6 +719,106 @@
           </span>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- 4. Services, after the Bricx homepage: an accordion of the six service areas. One area is open
+       at a time; the open one advances by itself (a ring fills as it waits) until a visitor chooses one. -->
+  <section class="services hp" aria-labelledby="services-h">
+    <div class="hp-in">
+      <div class="svc-head">
+        <h2 id="services-h"><span>One partner for</span> much less work</h2>
+        <div class="svc-side">
+          <p>Six areas of work, from a first map of how things run to care after launch.</p>
+          <a class="svc-all" href="services.html">Explore all services</a>
+        </div>
+      </div>
+      <ul class="acc-list">
+        <li class="acc-item open">
+          <button class="acc-row" type="button" aria-expanded="true" aria-controls="svc-0" id="svc-h-0">
+            <span class="acc-n">(01)</span><span class="acc-name">Discovery and planning</span>
+            <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
+          </button>
+          <div class="acc-panel" id="svc-0" role="region" aria-labelledby="svc-h-0"><div class="acc-panel-in">
+            <div class="acc-shot"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div>
+            <div class="acc-copy">
+              <p>Before anything is built, we map how the work runs today and agree what is worth changing first.</p>
+              <ul><li>How the work runs today, step by step</li><li>Where time and effort go</li><li>A ranked list of opportunities</li><li>A first project with scope and cost</li></ul>
+              <a href="services/discovery.html">Explore Discovery and planning</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-1" id="svc-h-1">
+            <span class="acc-n">(02)</span><span class="acc-name">AI integration</span>
+            <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
+          </button>
+          <div class="acc-panel" id="svc-1" role="region" aria-labelledby="svc-h-1"><div class="acc-panel-in">
+            <div class="acc-shot"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"></div>
+            <div class="acc-copy">
+              <p>AI where it helps: drafting, searching your own documents, sorting requests and answering routine questions.</p>
+              <ul><li>Answers from your own documents and data</li><li>Drafts in your voice, with sources</li><li>Review steps for anything that matters</li><li>Running costs you can see up front</li></ul>
+              <a href="services/ai-integration.html">Explore AI integration</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-2" id="svc-h-2">
+            <span class="acc-n">(03)</span><span class="acc-name">Workflow automation</span>
+            <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
+          </button>
+          <div class="acc-panel" id="svc-2" role="region" aria-labelledby="svc-h-2"><div class="acc-panel-in">
+            <div class="acc-shot"><img src="img/hero/01-orders.jpg" alt="" loading="lazy"></div>
+            <div class="acc-copy">
+              <p>We connect the tools you already use, so information moves by itself instead of being copied by hand.</p>
+              <ul><li>Connections between your existing tools</li><li>Steps that run on clear rules</li><li>Alerts for the exceptions</li><li>A log of what ran and when</li></ul>
+              <a href="services/workflow-automation.html">Explore Workflow automation</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-3" id="svc-h-3">
+            <span class="acc-n">(04)</span><span class="acc-name">Custom apps and business tools</span>
+            <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
+          </button>
+          <div class="acc-panel" id="svc-3" role="region" aria-labelledby="svc-h-3"><div class="acc-panel-in">
+            <div class="acc-shot"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"></div>
+            <div class="acc-copy">
+              <p>The tool your team keeps wishing existed, designed with the people who will use it and built around how you work.</p>
+              <ul><li>Web and mobile apps</li><li>Designed and tested with your team</li><li>Hosted in your own accounts</li><li>Code, data and access in your hands</li></ul>
+              <a href="services/custom-apps.html">Explore Custom apps and business tools</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-4" id="svc-h-4">
+            <span class="acc-n">(05)</span><span class="acc-name">Product and UX/UI improvement</span>
+            <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
+          </button>
+          <div class="acc-panel" id="svc-4" role="region" aria-labelledby="svc-h-4"><div class="acc-panel-in">
+            <div class="acc-shot"><img src="img/hero/10-brand-portal.jpg" alt="" loading="lazy"></div>
+            <div class="acc-copy">
+              <p>We make an existing product or internal tool clearer, so people finish tasks without asking for help.</p>
+              <ul><li>Usability review with findings</li><li>Redesigned key flows</li><li>Interface design and prototype</li><li>Design system basics</li></ul>
+              <a href="services/ux-ui.html">Explore Product and UX/UI improvement</a>
+            </div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-5" id="svc-h-5">
+            <span class="acc-n">(06)</span><span class="acc-name">Ongoing care</span>
+            <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
+          </button>
+          <div class="acc-panel" id="svc-5" role="region" aria-labelledby="svc-h-5"><div class="acc-panel-in">
+            <div class="acc-shot"><img src="img/kd/cover.jpg" alt="" loading="lazy"></div>
+            <div class="acc-copy">
+              <p>After launch we keep what we built running, measured and improving, month to month.</p>
+              <ul><li>Monitoring and fixes</li><li>A monthly improvement plan</li><li>Usage and running-cost review</li><li>A direct contact</li></ul>
+              <a href="services/ongoing-care.html">Explore Ongoing care</a>
+            </div>
+          </div></div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -825,6 +987,39 @@
     const cta = bar && bar.querySelector(".top-cta");
     const setNudge = () => { if (cta && cta.offsetWidth) bar.style.setProperty("--nudge", ((96 - cta.offsetWidth) / 2).toFixed(1) + "px"); };
     setNudge(); document.fonts && document.fonts.ready.then(setNudge); addEventListener("resize", setNudge);
+  }
+
+  // Services accordion: one area open at a time. It advances by itself every few seconds while in
+  // view (a ring fills in place of the plus), pauses on hover or focus, and stops once someone
+  // chooses an area. Reduced motion: no auto-advance.
+  {
+    const list = document.querySelector(".acc-list");
+    if (list) {
+      const items = [...list.querySelectorAll(".acc-item")];
+      const DUR = 7000;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let i = 0, timer = 0, left = DUR, started = 0, visible = false, hover = false;
+      let auto = !still && matchMedia("(min-width: 768px)").matches;   // on phones the page would jump as panels change height, so no auto-advance
+      list.style.setProperty("--dur", DUR / 1000 + "s");
+      const open = (n) => {
+        items.forEach((it, k) => { it.classList.toggle("open", k === n); it.querySelector(".acc-row").setAttribute("aria-expanded", String(k === n)); });
+        i = n;
+        // restart the ring
+        const c = items[n].querySelector(".ring circle"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
+      };
+      const schedule = () => { clearTimeout(timer); if (!auto || !visible || hover) return; started = Date.now(); timer = setTimeout(() => { left = DUR; open((i + 1) % items.length); schedule(); }, left); };
+      const pause = () => { if (!auto) return; clearTimeout(timer); left = Math.max(300, left - (Date.now() - started)); list.classList.add("paused"); };
+      const resume = () => { if (!auto) return; list.classList.remove("paused"); schedule(); };
+      if (auto) list.classList.add("auto");
+      items.forEach((it, k) => it.querySelector(".acc-row").addEventListener("click", () => {
+        auto = false; clearTimeout(timer); list.classList.remove("auto", "paused");
+        if (it.classList.contains("open")) { it.classList.remove("open"); it.querySelector(".acc-row").setAttribute("aria-expanded", "false"); }
+        else open(k);
+      }));
+      list.addEventListener("pointerenter", () => { hover = true; pause(); });
+      list.addEventListener("pointerleave", () => { hover = false; resume(); });
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { list.classList.remove("paused"); left = DUR; open(i); schedule(); } else pause(); }, { threshold: 0.35 }).observe(list);
+    }
   }
 
   // More menu: the button toggles it; Escape, a click outside or a link closes it.

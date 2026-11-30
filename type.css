@@ -71,3 +71,10 @@ h1, h2, h3, h1 span, h2 span, .story-line { text-wrap: balance; }
 
 /* phones: page titles at the reference's 36px */
 @media (max-width: 767px) { .wk-head h1, .page-head h1 { font-size: 36px; line-height: 1.08; } }
+
+/* collapsed header in dark mode: an Ink dock with white text and logo; the lime button stays */
+.top.docked .top-bar { background: rgba(34, 37, 34, .92); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); color: #ffffff; }
+.top.docked .logo, .top.docked .top-links a { color: #ffffff; }
+.top.docked img.mark { filter: brightness(0) invert(1); }
+.top.docked .more-btn { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, .3); }
+.top.docked .top-links a:focus-visible, .top.docked .logo:focus-visible { outline-color: #ffffff; }
