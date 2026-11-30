@@ -244,6 +244,10 @@
   .after-cta .b.line { background: none; box-shadow: inset 0 0 0 1px #222522; }
   .after-cta p { color: #4b4e4b; font-size: 15px; }
   @media (max-width: 767px) { .related { grid-template-columns: 1fr; } .after { padding: 56px 12px; margin-top: 56px; } }
+
+  /* proof: a space for evidence still to collect (quote or measured result) */
+  .acc-in .slot { margin-top: 12px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--mute); font-size: 14px; }
+  .meta .rel { display: block; color: var(--mute); font-size: 14px; line-height: 20px; }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="preload" as="image" href="img/kd/cover.jpg" fetchpriority="high">
@@ -300,18 +304,14 @@
       <div class="acc">
         <button class="acc-h" type="button" aria-expanded="false">Gain<span class="plus" aria-hidden="true"></span></button>
         <div class="acc-b"><div class="acc-in"><div>
-          <p>An order is entered once. The warehouse request and the Xero invoice draft come from it, and any stock figure can be traced back to the movements behind it.</p>
+          <p>The ops lead enters each order once instead of three times, and no longer chases the warehouse or the invoice separately. When someone asks about stock, the team can show exactly where the number comes from.</p>
         </div></div></div>
       </div>
       <div class="acc">
-        <button class="acc-h" type="button" aria-expanded="false">Services<span class="plus" aria-hidden="true"></span></button>
+        <button class="acc-h" type="button" aria-expanded="false">Proof<span class="plus" aria-hidden="true"></span></button>
         <div class="acc-b"><div class="acc-in"><div>
-          <ul>
-            <li>Product design</li>
-            <li>Web app</li>
-            <li>AI email reading</li>
-            <li>Xero integration</li>
-          </ul>
+          <p><strong>Working demonstration.</strong> One purchase order arrives by email and becomes an order with its lines filled in, a delivery request to the warehouse and an invoice draft in Xero, with nothing typed twice. The screens below show each step.</p>
+          <p class="slot">Team observation: a quote from kin+deum's ops lead (needs their confirmation)</p>
         </div></div></div>
       </div>
     </div>

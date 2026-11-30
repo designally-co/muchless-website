@@ -241,6 +241,10 @@
   .after-cta .b.line { background: none; box-shadow: inset 0 0 0 1px #222522; }
   .after-cta p { color: #4b4e4b; font-size: 15px; }
   @media (max-width: 767px) { .related { grid-template-columns: 1fr; } .after { padding: 56px 12px; margin-top: 56px; } }
+
+  /* proof: a space for evidence still to collect (quote or measured result) */
+  .acc-in .slot { margin-top: 12px; padding: 12px 14px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--mute); font-size: 14px; }
+  .meta .rel { display: block; color: var(--mute); font-size: 14px; line-height: 20px; }
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="preload" as="image" href="img/bp/cover.jpg" fetchpriority="high">
@@ -273,7 +277,7 @@
         <p>We built Designally the Brand Guideline Portal, so each client's brand guideline is a live page instead of a PDF.</p>
       </div>
       <dl class="meta">
-        <div><dt>Client</dt><dd>Designally</dd></div>
+        <div><dt>Client</dt><dd>Designally<span class="rel">Muchless’s sister studio</span></dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
         <div><dt>Industry</dt><dd>Design studio</dd></div>
         <div class="wide"><dt>Services</dt><dd><a href="services/custom-apps.html">Custom apps</a>, <a href="services/ux-ui.html">UX/UI</a></dd></div>
@@ -297,16 +301,14 @@
       <div class="acc">
         <button class="acc-h" type="button" aria-expanded="false">Gain<span class="plus" aria-hidden="true"></span></button>
         <div class="acc-b"><div class="acc-in"><div>
-          <p>Each client opens one page that is always the current version, with the logo files beside the rules. The studio changes a section instead of laying out a new PDF.</p>
+          <p>Clients stop asking which file is the latest: they open one page and find the rules and the logo files together. The studio changes a section instead of laying out a new PDF.</p>
         </div></div></div>
       </div>
       <div class="acc">
-        <button class="acc-h" type="button" aria-expanded="false">Services<span class="plus" aria-hidden="true"></span></button>
+        <button class="acc-h" type="button" aria-expanded="false">Proof<span class="plus" aria-hidden="true"></span></button>
         <div class="acc-b"><div class="acc-in"><div>
-          <ul>
-            <li>Product design</li>
-            <li>Web app</li>
-          </ul>
+          <p><strong>Working demonstration.</strong> One access code opens a client's live guideline. When the studio changes a section in the editor and publishes, the client's page shows the change, with no new file to send.</p>
+          <p class="slot">Measured result: guidelines published since launch (source and period)</p>
         </div></div></div>
       </div>
     </div>
