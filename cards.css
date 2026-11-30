@@ -1,0 +1,32 @@
+/* Case study cards, after the Bricx case studies page: one wide card per project, text on the left
+   (app logo, service tags, a two-tone title, arrow), the cover on the right. Used on Work and the homepage.
+   Below 1200px the card stacks with the image after the text, as the reference does on phones. */
+.case-row { display: grid; grid-template-columns: minmax(0, 1fr) 700px; gap: 40px; height: 495px; padding: 28px; border-radius: 10px;
+  background: #ffffff; box-shadow: inset 0 0 0 1px #dcdde0; transition: box-shadow .3s ease, background .3s ease; }
+.case-row:hover { background: #f9faf9; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .14); }
+.case-row:hover .case-tags li { background: #ffffff; }   /* chips stay visible on the hover tint */
+.case-row:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+.case-text { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 0; }
+.case-client { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.app-logo { width: 40px; height: 40px; flex: none; border-radius: 10px; object-fit: contain; }   /* as the reference: 40px, 10px corners */
+.app-logo.ph { border: 1.5px dashed #a8aca8; }   /* placeholder: the portal has no app icon yet */
+.case-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.case-tags li { list-style: none; padding: 4px 10px; border-radius: 6px; background: #f2f3f2; font-size: 13px; font-weight: 600; color: #4b4e4b; transition: background .3s ease, box-shadow .3s ease; }
+.case-row h2 { font-weight: 800; font-size: clamp(26px, 1.4vw + 14px, 40px); line-height: 1.12; letter-spacing: -0.03em; }
+.case-row h2 span { display: block; color: #848784; }
+.case-go { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(0, 0, 0, .04); color: #222522; transition: background .25s, transform .35s var(--ease); }
+.case-go svg { width: 22px; height: 22px; }
+.case-row:hover .case-go { background: var(--lime); transform: translate(2px, -2px); }
+.case-shot { height: 100%; overflow: hidden; border-radius: 10px; background: #f2f3f2; }
+.case-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.case-row:hover .case-shot img { transform: scale(1.03); }
+
+@media (max-width: 1199px) {
+  .case-row { grid-template-columns: 1fr; height: auto; }
+  .case-shot { height: auto; aspect-ratio: 674 / 436; }
+}
+@media (max-width: 767px) {
+  .case-row { padding: 16px; gap: 24px; }
+  .case-text { gap: 32px; }
+}

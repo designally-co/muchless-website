@@ -313,7 +313,8 @@
 
   /* 3. three stories: one row per case; the step it removed is struck through */
   .stories { padding-top: 120px; padding-bottom: 72px; border-top: 1px solid rgba(34,37,34,.12); }
-  .stories-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 88px; }
+  .stories-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 56px; }
+  .stories .cases { list-style: none; display: flex; flex-direction: column; gap: 20px; }
   .stories-head h2 { max-width: 14ch; }
   .story { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; padding-bottom: 112px; }
   .story:nth-child(even) { grid-template-columns: 7fr 5fr; }
@@ -329,6 +330,44 @@
     background: var(--raise); box-shadow: 0 0 0 1px rgba(34,37,34,.1), 0 24px 48px -28px rgba(34,37,34,.35); }
   .story-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
   .story:hover .story-shot img { transform: scale(1.025); }
+
+
+  /* the work, as project tiles: the cover fills each tile, with the app's logo, name and a short
+     description over it top-left and an arrow top-right (after the Bricx homepage) */
+  .stories-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }
+  .stories-head h2 { max-width: none; }
+  .stories-head h2 span { color: #848784; }
+  .stories-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; text-align: right; }
+  .stories-side p { color: #848784; font-size: 14px; line-height: 20px; max-width: 34ch; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { position: relative; display: block; aspect-ratio: 867 / 800; overflow: hidden; border-radius: 16px; background: #f2f3f2; isolation: isolate; }
+  .tile.wide { grid-column: 1 / -1; aspect-ratio: 1746 / 760; }
+  .tile-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); z-index: -1; }
+  .tile:hover .tile-img { transform: scale(1.03); }
+  .tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: 0; pointer-events: none; }
+  .tile.dark::before { background: linear-gradient(rgba(0, 0, 0, .62), rgba(0, 0, 0, .25) 55%, rgba(0, 0, 0, 0)); }
+  .tile.light::before { background: linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, 0)); }
+  .tile-top { position: absolute; left: 28px; right: 28px; top: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; z-index: 1; }
+  .tile-id { display: flex; align-items: center; gap: 10px; }
+  .tile-logo { width: 40px; height: 40px; flex: none; border-radius: 10px; }
+  .tile-logo.ph { border: 1.5px dashed currentColor; opacity: .5; }
+  .tile-id strong { display: block; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .tile-id small { display: block; font-size: 14px; line-height: 20px; opacity: .72; }
+  .tile.dark .tile-top { color: #ffffff; }
+  .tile.light .tile-top { color: #222522; }
+  .tile-go { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; transition: background .25s, transform .35s var(--ease); }
+  .tile.dark .tile-go { background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .tile.light .tile-go { background: rgba(34, 37, 34, .06); }
+  .tile-go svg { width: 22px; height: 22px; }
+  .tile:hover .tile-go { background: #c2f03c; color: #222522; transform: translate(2px, -2px); }
+  .tile:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+  @media (max-width: 767px) {
+    .stories-head { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
+    .stories-side { align-items: flex-start; text-align: left; }
+    .tiles { grid-template-columns: 1fr; }
+    .tile, .tile.wide { aspect-ratio: 4 / 5; border-radius: 14px; }
+    .tile-top { left: 16px; right: 16px; top: 16px; }
+  }
 
   /* 4. why muchless: an Ink band */
   .why { margin: 0 -20px; padding: 136px 44px 144px; background: #222522; color: #ffffff; }
@@ -480,7 +519,7 @@
 </style>
 <link rel="stylesheet" href="transitions.css">
 <link rel="expect" href="#hero" blocking="render">
-<script src="transitions.js"></script>
+<script src="transitions.js?v=3"></script>
 <script src="logo.js"></script>
 <script src="screens.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=5">
@@ -600,44 +639,38 @@
     </div>
   </section>
 
-  <!-- 3. Three stories -->
+  <!-- 3. The work: a two-column grid of project tiles, after the Bricx homepage -->
   <section class="stories hp" aria-labelledby="stories-h">
     <div class="hp-in">
       <div class="stories-head">
-        <h2 id="stories-h">What much less looks like.</h2>
-        <a class="go" href="work.html"><span>All work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+        <h2 id="stories-h">What much less <span>looks like</span></h2>
+        <div class="stories-side">
+          <p>Custom tools, connected systems and AI for kin+deum and Designally.</p>
+          <a class="go" href="work.html"><span>All work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+        </div>
       </div>
-      <div class="story-list">
-        <article class="story">
-          <div class="story-text">
-            <p class="story-line">Muchless repetition.</p>
-            <p class="story-gone"><small>Taken out</small><span><span class="erase" data-t="Typing each order three times"><span class="t">Typing each order three times</span></span></span></p>
-            <p class="story-desc">Kinventory reads orders straight from email, picks stock by best-before date and drafts the invoice in Xero.</p>
-            <p class="story-meta"><strong>Kinventory</strong> for kin+deum &middot; Food &amp; drink</p>
-            <a class="go" href="kindeum.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-          </div>
-          <a class="story-shot" href="kindeum.html" tabindex="-1" aria-hidden="true"><img src="img/kd/cover.jpg" alt="" width="2130" height="1198" loading="lazy"></a>
-        </article>
-        <article class="story">
-          <div class="story-text">
-            <p class="story-line">Muchless &lsquo;Which version?&rsquo;</p>
-            <p class="story-gone"><small>Taken out</small><span><span class="erase" data-t="Emailing PDFs that go out of date"><span class="t">Emailing PDFs that go out of date</span></span></span></p>
-            <p class="story-desc">Each client's brand guideline is now one live page, always the current version, open with an access code.</p>
-            <p class="story-meta"><strong>Brand Guideline Portal</strong> for Designally &middot; Design studio</p>
-            <a class="go" href="brand-guideline-portal.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-          </div>
-          <a class="story-shot" href="brand-guideline-portal.html" tabindex="-1" aria-hidden="true"><img src="img/bp/cover.jpg" alt="" width="2130" height="1420" loading="lazy"></a>
-        </article>
-        <article class="story">
-          <div class="story-text">
-            <p class="story-line">Muchless blank page.</p>
-            <p class="story-gone"><small>Taken out</small><span><span class="erase" data-t="Starting every article from nothing"><span class="t">Starting every article from nothing</span></span></span></p>
-            <p class="story-desc">Article Studio researches, drafts and illustrates an article in Designally's voice, then publishes it to their Knowledge Hub.</p>
-            <p class="story-meta"><strong>Article Studio</strong> for Designally &middot; Design studio</p>
-            <a class="go" href="article-studio.html"><span>View the project</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-          </div>
-          <a class="story-shot" href="article-studio.html" tabindex="-1" aria-hidden="true"><img src="img/as/cover.jpg" alt="" width="2130" height="1430" loading="lazy"></a>
-        </article>
+      <div class="tiles">
+        <a class="tile dark" href="kindeum.html">
+          <img class="tile-img" style="object-position: center 85%" src="img/kd/cover.jpg" alt="" width="2130" height="1198" loading="lazy">
+          <span class="tile-top">
+            <span class="tile-id"><img class="tile-logo" src="img/logos/kinventory.svg" alt="" width="40" height="40"><span><strong>Kinventory</strong><small>Inventory and orders</small></span></span>
+            <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </a>
+        <a class="tile light" href="brand-guideline-portal.html">
+          <img class="tile-img" src="img/bp/cover.jpg" alt="" width="2130" height="1420" loading="lazy">
+          <span class="tile-top">
+            <span class="tile-id"><span class="tile-logo ph" aria-hidden="true"></span><span><strong>Brand Guideline Portal</strong><small>Live brand guidelines</small></span></span>
+            <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </a>
+        <a class="tile dark wide" href="article-studio.html">
+          <img class="tile-img" src="img/as/cover.jpg" alt="" width="2130" height="1430" loading="lazy">
+          <span class="tile-top">
+            <span class="tile-id"><img class="tile-logo" src="img/logos/article-studio.svg" alt="" width="40" height="40"><span><strong>Article Studio</strong><small>AI writing studio</small></span></span>
+            <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -793,7 +826,7 @@
       e.target.querySelectorAll(".erase").forEach((el) => el.classList.add("go-erase"));
       io.unobserve(e.target);
     }), { threshold: 0.6 });
-    document.querySelectorAll(".way ul, .story-gone").forEach((el) => io.observe(el));
+    document.querySelectorAll(".way ul").forEach((el) => io.observe(el));
   }
 
   // More menu: the button toggles it; Escape, a click outside or a link closes it.
