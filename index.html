@@ -340,6 +340,11 @@
 
   /* the belief statement holds the screen until it has fully revealed: its wrapper is taller
      than the screen and the section sticks to the top while the wrapper scrolls past */
+  /* a soft neutral wash from the top of the page that fades out by the hero heading */
+  .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 400px; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, #f3f4f3 0%, #f8f9f8 50%, rgba(255, 255, 255, 0) 100%); }
+  .hero > * { position: relative; z-index: 1; }
+  @media (max-width: 767px) { .hero::before { height: 300px; } }
   .belief-pin { height: 300vh; }
   /* on tall screens the centred statement left a big empty gap under the hero; start it near the top instead */
   .belief-pin .belief { align-content: start !important; padding-top: clamp(112px, 16vh, 220px) !important; }
@@ -386,12 +391,38 @@
   .tile-go svg { width: 22px; height: 22px; }
   .tile:hover .tile-go { background: #c2f03c; color: #222522; transform: translate(2px, -2px); }
   .tile:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+  /* covers at their original 3:2 rather than square, all the same height */
+  .tiles { align-items: start; }
+  .tile, .tile.wide { aspect-ratio: auto; }
+  .tile-img { position: relative; inset: auto; display: block; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }   /* all one ratio: 3:2, the covers' own shape (Kinventory's 16:9 is cropped a touch) */
+  /* logo, the two lines of text and the arrow button share one height (44px) */
+  .tile-logo, .tile-go { width: 44px; height: 44px; }
+  .tile-id strong { line-height: 24px; }
+  .tile-id small { line-height: 20px; }
   @media (max-width: 767px) {
     .stories-head { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
     .stories-side { align-items: flex-start; text-align: left; }
     .tiles { grid-template-columns: 1fr; }
-    .tile, .tile.wide { aspect-ratio: 4 / 5; border-radius: 14px; }
+    .tile, .tile.wide { aspect-ratio: auto; border-radius: 14px; }
     .tile-top { left: 16px; right: 16px; top: 16px; }
+  }
+  /* phones, after the Bricx homepage: the cover sits in its own rounded card, and the app logo, name, line and an
+     arrow button sit under it on the page rather than over the image */
+  @media (max-width: 767px) {
+    .tiles { gap: 32px; }
+    .tile, .tile.wide, .tile.dark, .tile.light { aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; isolation: auto; }
+    .tile::before { content: none; }
+    .tile-img { position: relative; inset: auto; z-index: auto; display: block; width: 100%; height: auto; aspect-ratio: 7 / 5;
+      border-radius: 14px; background: #f2f3f2; }   /* the site's phone card corner */
+    .tile:hover .tile-img { transform: none; }
+    .tile-top, .tile.dark .tile-top, .tile.light .tile-top { position: static; margin-top: 12px; align-items: center; color: #222522; }
+    .tile-id { gap: 10px; }
+    .tile-go svg { width: 18px; height: 18px; }
+    .tile-logo { width: 44px; height: 44px; border-radius: 10px; background: none; padding: 0; box-shadow: none; }
+    .tile-id strong { font-size: 18px; line-height: 22px; font-weight: 600; }
+    .tile-id small { margin-top: 4px; font-size: 14px; line-height: 18px; color: rgba(34, 37, 34, .5); opacity: 1; }
+    .tile-go, .tile.dark .tile-go, .tile.light .tile-go { width: 44px; height: 44px; border-radius: 8px; background: rgba(34, 37, 34, .05); color: #222522;
+      -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
 
 
@@ -399,7 +430,7 @@
      and a dark pill on the right; rows with a number, the name and a plus; the open row shows a screen,
      a short description, a list and a link. */
   .services { padding-top: 120px; padding-bottom: 136px; }
-  .svc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; margin-bottom: 48px; }
+  .svc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 40px; }   /* heading and side block share a bottom edge, as in the Work head */
   .svc-head h2 { font-size: clamp(32px, 1.6vw + 22px, 48px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; max-width: 12em; }
   .svc-head h2 span { display: block; color: rgba(34, 37, 34, .38); }
   .svc-side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
@@ -447,7 +478,7 @@
   }
   @media (max-width: 767px) {
     .services { padding-top: 64px; padding-bottom: 88px; }
-    .svc-head { flex-direction: column; margin-bottom: 28px; }
+    .svc-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
     .svc-side { align-items: flex-start; text-align: left; }
     .acc-row { gap: 16px; padding: 20px 4px; }
     .acc-n { font-size: 15px; min-width: 32px; }
@@ -519,6 +550,8 @@
     .hp { padding: 0 4px; }
     .belief { padding: 104px 0 96px; }
     .ways, .stories { padding-top: 80px; }
+    .stories { padding-bottom: 72px; }   /* the phone .hp padding above had reset it to 0, so the last case study touched Services */
+    .services { padding-bottom: 88px; }   /* same reset had removed this too */
     .ways { padding-bottom: 96px; }
     .ways > .hp-in > h2 { margin-bottom: 40px; }
     .ways-grid { grid-template-columns: 1fr; }
@@ -606,6 +639,27 @@
   @media (min-width: 768px) { .top.docked .top-links { transform: translateX(var(--nudge, -36px)); } }
   .cta.hp { padding: 24px 24px 72px; }
   @media (max-width: 767px) { .cta.hp { padding: 8px 4px 32px; } }
+  /* Why, after Bricx's "Why Bricx for your product": a white section with one large statement, then the reasons
+     in columns split by hairlines, each with a large faint number, a title and a short line */
+  .why { margin: 0; padding: 120px 0 128px; background: #ffffff; color: #222522; counter-reset: why; }
+  .why .hp-in { display: block; }
+  .why h2 { max-width: 26ch; font-size: clamp(28px, 1.2vw + 20px, 40px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #222522; }
+  .why .intro { max-width: 52ch; margin-top: 20px; color: rgba(34, 37, 34, .55); }
+  .why ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 72px; }
+  .why li { display: block; padding: 0 40px; border: 0; border-left: 1px solid rgba(34, 37, 34, .1); counter-increment: why; }
+  .why li:first-child { padding-left: 0; border-left: 0; }
+  .why li:last-child { border-bottom: 0; }
+  .why li::before { content: counter(why, decimal-leading-zero); display: block; margin-bottom: 20px;
+    font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; color: rgba(34, 37, 34, .12); }
+  .why h3 { font-size: 22px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: #222522; }
+  .why h3 em { font-style: normal; }
+  .why li p { margin-top: 12px; font-size: 16px; line-height: 1.55; color: rgba(34, 37, 34, .55); max-width: 36ch; }
+  @media (max-width: 899px) {
+    .why { padding: 88px 0 96px; }
+    .why ol { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+    .why li, .why li:first-child { padding: 0; border-left: 0; }
+    .why li::before { font-size: 44px; margin-bottom: 14px; }
+  }
 </style>
 <link rel="stylesheet" href="transitions.css?v=2">
 <link rel="expect" href="#hero" blocking="render">
@@ -616,10 +670,8 @@
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
-<link rel="stylesheet" href="cta.css?v=50">
+<link rel="stylesheet" href="cta.css?v=63">
 <script src="cta.js?v=14" defer></script>
-<script src="why.js?v=1" defer></script>
-<link rel="stylesheet" href="why.css?v=3">
 </head>
 <body>
 
@@ -744,7 +796,7 @@
   <section class="services hp" aria-labelledby="services-h">
     <div class="hp-in">
       <div class="svc-head">
-        <h2 id="services-h"><span>Service areas</span> the capabilities we can bring to the project</h2>
+        <h2 id="services-h">Services</h2>
         <div class="svc-side">
           <p>A project may combine several service areas according to the business need.</p>
           <a class="svc-all" href="services.html">Explore all services</a>

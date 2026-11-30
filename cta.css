@@ -310,3 +310,48 @@
   .cta-copy p { margin: 0 0 24px; }
   .cta-btns { margin-top: 0; }
 }
+
+/* a livelier scene (desktop): the brand's neutral greys, with soft daylight falling through a
+   window onto it from the top right — two blurred, slanted panes of light behind the display. The text side
+   stays the card's own colour so it still reads as one surface. */
+@media (min-width: 900px) {
+  .cta-card { background: #f4f5f4; }
+  .cta-card::before { background:
+      radial-gradient(26% 52% at 66% 46%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 72%),
+      radial-gradient(45% 80% at 100% 100%, rgba(34, 37, 34, .08), rgba(34, 37, 34, 0) 70%),
+      linear-gradient(90deg, rgba(194, 240, 60, 0) 45%, rgba(194, 240, 60, .06) 75%, rgba(194, 240, 60, .1) 100%),   /* a touch of brand lime in the wall, strongest at the far edge */
+      linear-gradient(90deg, #f4f5f4 0%, #f4f5f4 36%, #eceeec 55%, #dcdfdc 78%, #cbcecb 100%); }
+  .cta-art::before { content: ""; position: absolute; z-index: 0; pointer-events: none; -webkit-mask-image: none; mask-image: none;
+    top: calc(-1 * var(--pad)); bottom: calc(-1 * var(--pad)); left: 18%; right: calc(-1 * var(--pad));
+    /* two window panes: plain stripes, slanted with a skew and softened with a blur (no clip-path shape) */
+    background:
+      linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, .7) 8% 26%, transparent 26% 34%, rgba(255, 255, 255, .7) 34% 52%, transparent 52%),
+      linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0));
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, .45));
+    mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, .45));
+    transform: skewX(-24deg); transform-origin: top; filter: blur(22px); opacity: .9; }
+}
+/* no window light on the wall */
+@media (min-width: 900px) { .cta-art::before { content: none; } }
+
+/* just white: no wall gradient or tint; a hairline edge keeps the card visible on the white page */
+.cta-card { background: #ffffff; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .1); }
+.cta-card::before, .cta-art::before { content: none; }
+/* white fading into a soft grey: white behind the text, soft grey toward the display's side */
+.cta-card { background: linear-gradient(180deg, #ffffff 0%, #f1f2f1 100%); }
+@media (min-width: 900px) { .cta-card { background: linear-gradient(90deg, #ffffff 0%, #ffffff 35%, #eef0ee 100%); } }
+/* lighter grey end */
+.cta-card { background: linear-gradient(180deg, #ffffff 0%, #f7f8f7 100%); }
+@media (min-width: 900px) { .cta-card { background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #f6f7f6 100%); } }
+/* the grey end is #f7f7f7 */
+.cta-card { background: linear-gradient(180deg, #ffffff 0%, #f7f7f7 100%); }
+@media (min-width: 900px) { .cta-card { background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #f7f7f7 100%); } }
+/* the grey end is #f4f4f4 */
+.cta-card { background: linear-gradient(180deg, #ffffff 0%, #f4f4f4 100%); }
+@media (min-width: 900px) { .cta-card { background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #f4f4f4 100%); } }
+/* #f7f7f7 behind the text, easing to #f4f4f4 behind the graphic */
+.cta-card { background: linear-gradient(180deg, #f4f4f4 0%, #f4f4f4 45%, #f7f7f7 75%); }   /* phones: graphic on top, text under it */
+@media (min-width: 900px) { .cta-card { background: linear-gradient(90deg, #f7f7f7 0%, #f7f7f7 35%, #f4f4f4 60%, #f4f4f4 100%); } }
+/* back to the original flat light grey, no gradient, no outline */
+.cta-card, .cta-card[class] { background: #f4f5f4; box-shadow: none; }
+@media (min-width: 900px) { .cta-card { background: #f4f5f4; } }
