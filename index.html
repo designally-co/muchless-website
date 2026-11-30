@@ -660,6 +660,156 @@
     .why li, .why li:first-child { padding: 0; border-left: 0; }
     .why li::before { font-size: 44px; margin-bottom: 14px; }
   }
+  /* How a project starts, after Bricx's "How product design runs with us": a centred heading, then the six steps
+     as cards that alternate either side of a centre line; the line fills in as the reader scrolls */
+  .start-head { display: block; max-width: 760px; margin: 0 auto 72px; text-align: center; }
+  .start-head h2 { margin: 0 auto; }
+  .start-head .intro { margin: 20px auto 0; max-width: 56ch; }
+  .steps-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; row-gap: 24px;
+    max-width: 1140px; margin: 72px auto 0; counter-reset: s; --p: 0; }
+  .steps-row::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(34, 37, 34, .1); }
+  .steps-row::after { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: calc(var(--p) * 100%); background: #222522; }
+  .steps-row li { counter-increment: s; position: relative; display: block; padding: 24px 28px 28px; border-radius: 12px; background: #f6f7f6; }
+  .steps-row li:nth-child(odd) { grid-column: 2; }
+  .steps-row li:nth-child(even) { grid-column: 1; }
+  .steps-row li:nth-child(1) { grid-row: 1; } .steps-row li:nth-child(2) { grid-row: 2; } .steps-row li:nth-child(3) { grid-row: 3; }
+  .steps-row li:nth-child(4) { grid-row: 4; } .steps-row li:nth-child(5) { grid-row: 5; } .steps-row li:nth-child(6) { grid-row: 6; }
+  .steps-row li::before { content: "(" counter(s, decimal-leading-zero) ")"; position: static; display: block; height: auto; width: auto;
+    background: none; margin-bottom: 18px; font-size: 15px; font-weight: 500; color: rgba(34, 37, 34, .35); }
+  .steps-row li::after { content: none; }
+  .steps-row h3 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+  .steps-row p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: rgba(34, 37, 34, .55); }
+  @media (max-width: 899px) {
+    .steps-row { grid-template-columns: 1fr; row-gap: 16px; padding-left: 28px; margin-top: 48px; }
+    .steps-row::before, .steps-row::after { left: 6px; }
+    .steps-row li:nth-child(n) { grid-column: 1; grid-row: auto; }
+    .start-head { text-align: left; margin-bottom: 48px; }
+    .start-head .intro { margin-left: 0; }
+  }
+  /* the three costs, from the guide's "Make the total cost clear": a centred title and three cards like the steps,
+     then a single link button to How we work */
+  .start .costs { display: block; margin: 120px auto 0; padding: 0; border: 0; max-width: 1140px; text-align: center; }
+  .start .costs .costs-h { font-size: clamp(24px, .8vw + 18px, 32px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+  .start .costs .costs-intro { margin-top: 12px; color: rgba(34, 37, 34, .55); font-size: 17px; }
+  .start .costs ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0 0; padding: 0; text-align: left; }
+  .start .costs li { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 8px; height: auto; padding: 24px 28px 28px; border: 0; box-shadow: none; border-radius: 12px; background: #f6f7f6;
+    font-size: 16px; line-height: 1.5; }
+  .start .costs li strong { font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: #222522; }
+  .start .costs li span { color: rgba(34, 37, 34, .55); }
+  .start .costs .costs-go { margin-top: 40px; }
+  @media (max-width: 899px) {
+    .start .costs { margin-top: 88px; text-align: left; }
+    .start .costs ul { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+    .start .costs .costs-go { margin-top: 28px; }
+  }
+  /* How, trimmed for the homepage: heading, intro, the two ways to begin, then a link to the full How we work page */
+  .start .start-go { display: flex; justify-content: center; margin-top: 40px; }
+  @media (max-width: 899px) { .start .start-go { justify-content: flex-start; margin-top: 28px; } }
+  /* How, in motion: when the section comes into view a single line drops from the intro and forks toward the two
+     ways to begin; each card rises in as its branch reaches it, then the How we work button follows */
+  .start .fork { display: block; width: 100%; height: 96px; margin: 8px 0 0; overflow: visible; }
+  .start .fork path { fill: none; stroke: #222522; stroke-width: 1.5; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .start .first { margin-top: 0; margin-bottom: 0; }
+  .start.armed .first > div, .start.armed .start-go { opacity: 0; transform: translateY(18px); }
+  .start .first > div, .start .start-go { transition: opacity .7s ease, transform .8s cubic-bezier(.22, 1, .36, 1); }
+  .start.play .fork path:nth-child(1) { transition: stroke-dashoffset .45s ease-in; stroke-dashoffset: 0; }
+  .start.play .fork path:nth-child(2), .start.play .fork path:nth-child(3) { transition: stroke-dashoffset .7s cubic-bezier(.22, 1, .36, 1) .4s; stroke-dashoffset: 0; }
+  .start.play .first > div, .start.play .start-go { opacity: 1; transform: none; }
+  .start.play .first > div:nth-child(1) { transition-delay: .9s; }
+  .start.play .first > div:nth-child(2) { transition-delay: 1.05s; }
+  .start.play .start-go { transition-delay: 1.35s; }
+  @media (max-width: 899px) { .start .fork { display: none; }
+    .start.play .first > div:nth-child(1) { transition-delay: .1s; } .start.play .first > div:nth-child(2) { transition-delay: .25s; }
+    .start.play .start-go { transition-delay: .45s; } }
+  @media (prefers-reduced-motion: reduce) { .start .fork path { stroke-dashoffset: 0; } }
+  /* How, in more motion: each card shows its route at work. Left, a proposal fills itself in, its four
+     agreements ticking off in lime. Right, a prototype screen assembles, then the assessment's four outputs
+     (the guide's: clearer process, recommended approach, feasibility findings, next step) arrive under it. */
+  .start .first > div { gap: 10px; }
+  .viz { position: relative; height: 196px; margin-bottom: 14px; border-radius: 10px; background: #ffffff; overflow: hidden;
+    display: grid; place-items: center; }
+  .doc { width: min(78%, 320px); padding: 18px 20px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 12px 24px -16px rgba(34, 37, 34, .3); background: #fff; }
+  .doc-bar { display: block; width: 46%; height: 8px; border-radius: 4px; background: #222522; }
+  .doc-line { display: block; width: 72%; height: 6px; margin-top: 8px; border-radius: 3px; background: #e6e8e6; }
+  .doc ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
+  .doc li { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 16px; color: #222522; }
+  .doc b { position: relative; flex: none; width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgba(34, 37, 34, .25); transition: background .3s ease, box-shadow .3s ease; }
+  .doc b::after { content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid #222522; border-width: 0 1.75px 1.75px 0;
+    transform: rotate(45deg) scale(0); transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+  .proto { position: relative; width: min(78%, 320px); height: 104px; border-radius: 8px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 12px 24px -16px rgba(34, 37, 34, .3); }
+  .proto i { position: absolute; display: block; border-radius: 4px; background: #e6e8e6; transform-origin: left; }
+  .p-top { left: 10px; right: 10px; top: 10px; height: 10px; background: #222522 !important; }
+  .p-side { left: 10px; top: 28px; bottom: 10px; width: 22%; }
+  .p-a { left: calc(22% + 18px); right: 10px; top: 28px; height: 22px; background: #c2f03c !important; }
+  .p-b { left: calc(22% + 18px); right: 38%; top: 56px; height: 12px; }
+  .p-c { left: calc(22% + 18px); right: 20%; top: 74px; height: 12px; }
+  .outs { list-style: none; position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; }
+  .outs li { padding: 4px 8px; border-radius: 6px; background: #f4f5f4; font-size: 12px; line-height: 16px; color: #222522; }
+  .viz-proto { place-items: start center; padding-top: 14px; }
+
+  /* resting states before the section plays */
+  .start.armed .doc li { opacity: 0; transform: translateY(6px); }
+  .start.armed .proto i { transform: scaleX(0); }
+  .start.armed .outs li { opacity: 0; transform: translateY(6px) scale(.96); }
+  .doc li, .outs li { transition: opacity .45s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
+  .proto i { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+
+  /* the sequence */
+  .start.play .doc li, .start.play .outs li { opacity: 1; transform: none; }
+  .start.play .proto i { transform: none; }
+  .start.play .doc b { background: #c2f03c; box-shadow: inset 0 0 0 1.5px #c2f03c; }
+  .start.play .doc b::after { transform: rotate(45deg) scale(1); }
+  .start.play .doc li:nth-child(1) { transition-delay: 1.25s; } .start.play .doc li:nth-child(1) b, .start.play .doc li:nth-child(1) b::after { transition-delay: 1.55s; }
+  .start.play .doc li:nth-child(2) { transition-delay: 1.45s; } .start.play .doc li:nth-child(2) b, .start.play .doc li:nth-child(2) b::after { transition-delay: 1.75s; }
+  .start.play .doc li:nth-child(3) { transition-delay: 1.65s; } .start.play .doc li:nth-child(3) b, .start.play .doc li:nth-child(3) b::after { transition-delay: 1.95s; }
+  .start.play .doc li:nth-child(4) { transition-delay: 1.85s; } .start.play .doc li:nth-child(4) b, .start.play .doc li:nth-child(4) b::after { transition-delay: 2.15s; }
+  .start.play .p-top { transition-delay: 1.35s; } .start.play .p-side { transition-delay: 1.5s; } .start.play .p-a { transition-delay: 1.65s; }
+  .start.play .p-b { transition-delay: 1.8s; } .start.play .p-c { transition-delay: 1.9s; }
+  .start.play .outs li:nth-child(1) { transition-delay: 2.15s; } .start.play .outs li:nth-child(2) { transition-delay: 2.3s; }
+  .start.play .outs li:nth-child(3) { transition-delay: 2.45s; } .start.play .outs li:nth-child(4) { transition-delay: 2.6s; }
+  .start.play .start-go { transition-delay: 2.7s; }
+  /* the two travelling dots that run down the fork */
+  .start .fork .dot { fill: #222522; opacity: 0; }
+  .start.play .fork .dot { animation: forkdot 1.1s cubic-bezier(.45, 0, .2, 1) .1s both; }
+  @keyframes forkdot { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
+  @media (max-width: 899px) { .viz { height: 176px; } .viz-proto { height: 212px; } }
+  /* Services, after Bricx: the open area plays a short reel of its screens (each wipes in over the last, left to
+     right), the ring around the + fills over the whole reel, and then the next area opens. The copy is the guide's
+     own "what it covers" line for the area. */
+  .acc-shot { position: relative; }
+  .acc-shot img { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.65, 0, .35, 1); }
+  .acc-shot img.on { clip-path: inset(0 0 0 0); }
+  .acc-shot img.under { clip-path: inset(0 0 0 0); transition: none; }
+  .acc-shot img.reset { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .acc-shot img { transition: none; } }
+  /* A focused first project, after Bricx's "Three days, with the #1 rated team" banner: one wide photo card with the
+     headline, the guide's first-step line and a How we work button sitting on its darker left side */
+  .start { padding-top: 120px; padding-bottom: 120px; }
+  .offer { position: relative; overflow: hidden; isolation: isolate; border-radius: 18px; background: #222522; min-height: clamp(380px, 32vw, 520px);
+    display: flex; align-items: flex-end; }
+  .offer-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; }
+  .offer::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(20, 22, 20, .78) 0%, rgba(20, 22, 20, .55) 38%, rgba(20, 22, 20, 0) 70%),
+                linear-gradient(0deg, rgba(20, 22, 20, .45), rgba(20, 22, 20, 0) 55%); }
+  .offer-copy { max-width: 560px; padding: clamp(32px, 4.5vw, 64px); color: #ffffff; }
+  .offer-copy h2 { font-size: clamp(28px, 1.4vw + 18px, 40px); line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: #ffffff; }
+  .offer-copy p { margin-top: 14px; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, .78); max-width: 46ch; }
+  .offer-copy .btn-light { margin-top: 28px; }
+  @media (max-width: 767px) {
+    .start { padding-top: 72px; padding-bottom: 72px; }
+    .offer { border-radius: 14px; min-height: 520px; }
+    .offer-img { object-position: 70% 80%; }
+    .offer::before { background: linear-gradient(0deg, rgba(20, 22, 20, .85) 0%, rgba(20, 22, 20, .55) 50%, rgba(20, 22, 20, .1) 100%); }
+    .offer-copy { padding: 24px; }
+  }
+  /* desktop: the photo fills the right two thirds; the text sits on a calm ink panel that melts into it */
+  @media (min-width: 768px) {
+    .offer { background: #1c1e1c; }
+    .offer-img { left: 30%; width: 70%; object-position: 40% 60%; }
+    .offer::before { background: linear-gradient(90deg, #1c1e1c 0%, #1c1e1c 30%, rgba(28, 30, 28, .6) 40%, rgba(28, 30, 28, 0) 56%); }
+  }
 </style>
 <link rel="stylesheet" href="transitions.css?v=2">
 <link rel="expect" href="#hero" blocking="render">
@@ -809,9 +959,9 @@
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-0" role="region" aria-labelledby="svc-h-0"><div class="acc-panel-in">
-            <div class="acc-shot"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div>
+            <div class="acc-shot"><img class="on" src="img/hero/05-team-projects.jpg" alt="" loading="lazy"><img src="img/bp/section.jpg" alt="" loading="lazy"><img src="img/as/sources.jpg" alt="" loading="lazy"></div>
             <div class="acc-copy">
-              <p>Define a practical project from a real problem.</p>
+              <p>Understand a problem or opportunity, identify useful applications of technology and define a practical project.</p>
               <a href="services/discovery.html">Explore Discovery and planning</a>
             </div>
           </div></div>
@@ -822,9 +972,9 @@
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-1" role="region" aria-labelledby="svc-h-1"><div class="acc-panel-in">
-            <div class="acc-shot"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"></div>
+            <div class="acc-shot"><img class="on" src="img/hero/03-assistant.jpg" alt="" loading="lazy"><img src="img/as/draft.jpg" alt="" loading="lazy"><img src="img/kd/assistant.jpg" alt="" loading="lazy"></div>
             <div class="acc-copy">
-              <p>Bring AI into documents, knowledge and content.</p>
+              <p>Bring AI into business activities such as handling documents, using internal knowledge or producing content.</p>
               <a href="services/ai-integration.html">Explore AI integration</a>
             </div>
           </div></div>
@@ -835,9 +985,9 @@
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-2" role="region" aria-labelledby="svc-h-2"><div class="acc-panel-in">
-            <div class="acc-shot"><img src="img/hero/01-orders.jpg" alt="" loading="lazy"></div>
+            <div class="acc-shot"><img class="on" src="img/hero/01-orders.jpg" alt="" loading="lazy"><img src="img/kd/xero.jpg" alt="" loading="lazy"><img src="img/kd/order-capture.jpg" alt="" loading="lazy"></div>
             <div class="acc-copy">
-              <p>Connect your tools and automate repeated steps.</p>
+              <p>Connect existing tools and automate repeated steps, follow-ups and information handoffs.</p>
               <a href="services/workflow-automation.html">Explore Workflow automation</a>
             </div>
           </div></div>
@@ -848,9 +998,9 @@
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-3" role="region" aria-labelledby="svc-h-3"><div class="acc-panel-in">
-            <div class="acc-shot"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div>
+            <div class="acc-shot"><img class="on" src="img/hero/08-frame-6.jpg" alt="" loading="lazy"><img src="img/as/editor.jpg" alt="" loading="lazy"><img src="img/kd/dashboard.jpg" alt="" loading="lazy"></div>
             <div class="acc-copy">
-              <p>Build internal tools, portals and customer apps.</p>
+              <p>Design and build internal tools, operational apps, portals and useful customer-facing capabilities.</p>
               <a href="services/custom-apps.html">Explore Custom apps</a>
             </div>
           </div></div>
@@ -861,9 +1011,9 @@
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-4" role="region" aria-labelledby="svc-h-4"><div class="acc-panel-in">
-            <div class="acc-shot"><img src="img/hero/10-brand-portal.jpg" alt="" loading="lazy"></div>
+            <div class="acc-shot"><img class="on" src="img/hero/10-brand-portal.jpg" alt="" loading="lazy"><img src="img/bp/editor.jpg" alt="" loading="lazy"><img src="img/kd/order-after.jpg" alt="" loading="lazy"></div>
             <div class="acc-copy">
-              <p>Improve an existing app’s usability and journeys.</p>
+              <p>Improve an existing app’s usability, interface, user journeys and supporting functionality.</p>
               <a href="services/ux-ui.html">Explore UX/UI improvement</a>
             </div>
           </div></div>
@@ -874,9 +1024,9 @@
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-5" role="region" aria-labelledby="svc-h-5"><div class="acc-panel-in">
-            <div class="acc-shot"><img src="img/kd/cover.jpg" alt="" loading="lazy"></div>
+            <div class="acc-shot"><img class="on" src="img/kd/cover.jpg" alt="" loading="lazy"><img src="img/bp/published.jpg" alt="" loading="lazy"><img src="img/as/publish.jpg" alt="" loading="lazy"></div>
             <div class="acc-copy">
-              <p>Agreed maintenance and support after handover.</p>
+              <p>Supports these services through an agreed maintenance or continuing arrangement.</p>
               <a href="services/ongoing-care.html">Explore Ongoing care</a>
             </div>
           </div></div>
@@ -901,32 +1051,6 @@
   </section>
 
   <!-- 5. How a project starts -->
-  <section class="start hp" aria-labelledby="start-h">
-    <div class="hp-in">
-      <div class="start-head">
-        <h2 id="start-h">A focused first project.</h2>
-        <p class="intro">Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.</p>
-      </div>
-      <div class="first">
-        <div><p class="when">When the need is clear</p><h3>We can propose the project directly.</h3><p>An initial conversation establishes whether we can help.</p></div>
-        <div><p class="when">When important questions remain</p><h3>A short, paid assessment or prototype</h3><p>That assessment should leave the client with a clearer process, recommended approach, feasibility findings and a proposed next step.</p></div>
-      </div>
-      <ol class="steps-row" aria-label="How every project runs">
-        <li><h3>Understand</h3><p>Examine the current situation and agree what should improve.</p></li>
-        <li><h3>Define</h3><p>Confirm the scope, responsibilities, fee and expected running costs.</p></li>
-        <li><h3>Design</h3><p>Make the proposed experience tangible enough to review.</p></li>
-        <li><h3>Build and test</h3><p>Develop the solution and check it against the real workflow.</p></li>
-        <li><h3>Introduce and hand over</h3><p>Help the team begin using it and establish ongoing ownership.</p></li>
-        <li><h3>Review</h3><p>Assess the improvement and identify any worthwhile next step.</p></li>
-      </ol>
-      <div class="costs">
-        <p>Clients should see three separate costs</p>
-        <ul><li>Project fee</li><li>Running costs</li><li>Ongoing care</li></ul>
-        <a class="go" href="how-we-work.html"><span>How we work</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-      </div>
-    </div>
-  </section>
-
   <!-- 6. Closing action: the shared banner (cta.css) -->
   <section class="cta hp" aria-labelledby="cta-h">
     <div class="cta-card">
@@ -1062,14 +1186,33 @@
     const list = document.querySelector(".acc-list");
     if (list) {
       const items = [...list.querySelectorAll(".acc-item")];
-      const DUR = 7000;
+      const STEP = 2600, DUR = STEP * 3;   // three screens per area, then the next area (as Bricx's reel)
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let i = 0, timer = 0, left = DUR, started = 0, visible = false, hover = false;
       let auto = !still && matchMedia("(min-width: 768px)").matches;   // on phones the page would jump as panels change height, so no auto-advance
       list.style.setProperty("--dur", DUR / 1000 + "s");
+      // the reel inside the open area: each screen wipes in over the previous one
+      let reelTimer = 0;
+      const reel = (it, restart) => {
+        clearInterval(reelTimer);
+        const shots = [...it.querySelectorAll(".acc-shot img")];
+        if (shots.length < 2 || still) return;
+        if (restart) shots.forEach((im, k) => { im.classList.add("reset"); im.classList.remove("under"); im.classList.toggle("on", k === 0); void im.offsetWidth; im.classList.remove("reset"); });
+        let k = 0;
+        reelTimer = setInterval(() => {
+          if (!visible || hover) return;
+          const prev = shots[k]; k = (k + 1) % shots.length; const next = shots[k];
+          shots.forEach((im) => im.classList.remove("under"));
+          prev.classList.add("under");
+          next.classList.add("reset"); next.classList.remove("on"); void next.offsetWidth; next.classList.remove("reset");
+          next.classList.add("on");
+          setTimeout(() => { prev.classList.remove("on", "under"); }, 950);
+        }, STEP);
+      };
       const open = (n) => {
         items.forEach((it, k) => { it.classList.toggle("open", k === n); it.querySelector(".acc-row").setAttribute("aria-expanded", String(k === n)); });
         i = n;
+        reel(items[n], true);
         // restart the ring
         const c = items[n].querySelector(".ring circle"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
       };
@@ -1103,5 +1246,7 @@
 </script>
 <script src="hide-header.js?v=2" defer></script>
 <script src="mobile-menu.js?v=6" defer></script>
+
+
 </body>
 </html>
