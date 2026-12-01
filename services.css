@@ -2037,3 +2037,14 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-sheet.s1 { background: #f3f4f3; box-shadow: 0 0 0 1px rgba(34, 37, 34, .1), 0 12px 24px -12px rgba(34, 37, 34, .3); }
 .fp-sheet.s2 { background: #e6e8e6; box-shadow: 0 0 0 1px rgba(34, 37, 34, .12), 0 18px 32px -14px rgba(34, 37, 34, .35); }
 .fp-pack > .fp-doc { box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 10px 20px -10px rgba(34, 37, 34, .3); }
+
+/* no outlines: the documents, sheets and tabs are told apart by fill colour instead. Documents sit on the panel grey,
+   the sheets under the assessment step down to darker greys, the tabs are a lighter step. */
+.fp-doc, .fp-path .fp-doc, .fp-pack > .fp-doc { background: #f4f5f4; box-shadow: none; }
+.fp-sheet, .fp-sheet.s1, .fp-sheet.s2 { box-shadow: none; }
+.fp-sheet.s1 { background: #e8eae8; }
+.fp-sheet.s2 { background: #dcdfdc; }
+.fp-if { background: #f4f5f4; box-shadow: none; }
+.fp-path.b .fp-if b { background: #e3e5e3; }
+.fp-outs svg { background: #e3e5e3; }
+.fp-row, .fp-outs li { border-top-color: rgba(34, 37, 34, .07); }
