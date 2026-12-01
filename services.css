@@ -741,3 +741,6 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 .svx-inc.drag .svx-inc-fill { transition: none; }
 /* square ends: the system has no rounded bars */
 .svx-inc-tab::before, .svx-inc-fill, .svx-inc-tab:first-child::before, .svx-inc-tab:first-child .svx-inc-fill, .svx-inc-tab:last-child::before, .svx-inc-tab:last-child .svx-inc-fill { border-radius: 0; }
+/* all three case studies, two to a row */
+.svx-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+@media (max-width: 767px) { .svx-cases { grid-template-columns: 1fr; } }

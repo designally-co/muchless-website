@@ -307,7 +307,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=60")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=61")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -327,8 +327,8 @@ for i, a in enumerate(AREAS):
     body += (f'  <section class="svx-sec svx-inc">\n      <h2>{title}</h2>\n'
              f'      <div class="svx-inc-tabs" role="tablist" style="--n:{len(PARTS[sl])}">{tabs}</div>\n'
              f'      <div class="svx-inc-body">{panes}</div>\n  </section>\n')
-    body += ('  <section class="svx-sec">\n' + hd("See it in real projects.", "Custom tools, connected systems and AI for kin+deum and Designally.", btn("work.html", "All work"))
-             + cases_html(USED_IN[sl]) + '  </section>\n')
+    body += ('  <section class="svx-sec">\n' + hd("See it in real projects.")
+             + cases_html(["kin", "bp", "as"]) + '  </section>\n')
     steps = "".join(f'<li class="svx-card"><span class="n">({k+1:02d})</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(STEPS))
     body += ('  <section class="svx-sec">\n' + hd("Six steps, every project.", "Clear steps, clear commitments and clear costs, from the first conversation to after handover.", btn("how-we-work.html", "How we work"))
              + f'      <ol class="svx-cards six">{steps}</ol>\n  </section>\n')
@@ -337,7 +337,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=60")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=61")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
