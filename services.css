@@ -885,3 +885,12 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-explore .svx-preview { clip-path: inset(0 round 14px); isolation: isolate; }
 .svx-card-media { clip-path: inset(0 round 14px); isolation: isolate; }
 .svx-card-media video { border-radius: 14px; }
+
+/* What it covers: no timer bar; the parts' names stay as plain tabs (current in ink, underlined) and arrows beside
+   the content move through them */
+.svx-inc-tab::before, .svx-inc-fill { display: none; }
+.svx-inc-tabs { cursor: auto; margin-bottom: 48px; border-bottom: 1px solid rgba(34, 37, 34, .1); }
+.svx-inc-tab { padding-bottom: 16px; }
+.svx-inc-tab.on { box-shadow: inset 0 -2px 0 #222522; }
+.svx-inc-pane .txt { display: flex; flex-direction: column; }
+.svx-inc-nav { margin-top: auto; padding-top: 32px; }

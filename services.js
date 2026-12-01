@@ -70,37 +70,17 @@
     new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: 0.2 }).observe(v);
   });
 
-  // "What it covers" on service pages, after Bricx: clicking a part shows its pane. Under the tabs runs the site's
-  // timer bar: the current part's segment fills with lime, then the next part follows (while on screen, until a click).
+  // "What it covers" on service pages: the parts' names across the top (click one), and previous/next arrows beside
+  // the content to move through them
   [].forEach.call(document.querySelectorAll(".svx-inc"), function (sec) {
-    var tabs = [].slice.call(sec.querySelectorAll(".svx-inc-tab")), panes = [].slice.call(sec.querySelectorAll(".svx-inc-pane"));
-    var cur = 0, t = 0, seen = false, touched = false, STEP = 4500;
+    var tabs = [].slice.call(sec.querySelectorAll(".svx-inc-tab")), panes = [].slice.call(sec.querySelectorAll(".svx-inc-pane")), cur = 0, n = tabs.length;
     var show = function (k) {
-      cur = k;
-      tabs.forEach(function (b, i) { b.classList.toggle("on", i === k); b.setAttribute("aria-selected", i === k ? "true" : "false"); });
-      panes.forEach(function (p, i) { p.classList.toggle("on", i === k); });
+      cur = (k + n) % n;
+      tabs.forEach(function (b, i) { b.classList.toggle("on", i === cur); b.setAttribute("aria-selected", i === cur ? "true" : "false"); });
+      panes.forEach(function (p, i) { p.classList.toggle("on", i === cur); });
     };
-    var step = function () {
-      clearTimeout(t);
-      if (still || touched || !seen) { sec.classList.remove("run"); return; }
-      sec.classList.remove("run"); void sec.offsetWidth; sec.classList.add("run");
-      t = setTimeout(function () { show((cur + 1) % tabs.length); step(); }, STEP);
-    };
-    tabs.forEach(function (b, i) { b.addEventListener("click", function () { touched = true; clearTimeout(t); sec.classList.remove("run"); show(i); }); });
-    // the bar can be dragged: press anywhere along it and slide to scrub through the parts
-    var bar = sec.querySelector(".svx-inc-tabs"), dragging = false;
-    var pick = function (x) {
-      for (var i = 0; i < tabs.length; i++) { var r = tabs[i].getBoundingClientRect(); if (x >= r.left && x <= r.right) { if (i !== cur) show(i); return; } }
-    };
-    bar.addEventListener("pointerdown", function (e) {
-      if (e.button) return;
-      dragging = true; touched = true; clearTimeout(t); sec.classList.remove("run"); sec.classList.add("drag");
-      bar.setPointerCapture(e.pointerId); pick(e.clientX);
-    });
-    bar.addEventListener("pointermove", function (e) { if (dragging) pick(e.clientX); });
-    var end = function () { dragging = false; sec.classList.remove("drag"); };
-    bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; step(); }, { threshold: .4 }).observe(sec);
+    tabs.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
+    [].forEach.call(sec.querySelectorAll(".svx-inc-nav .svx-car-btn"), function (b) { b.addEventListener("click", function () { show(cur + +b.dataset.dir); }); });
   });
 
   // the six steps: the centre line fills as the list scrolls past the middle of the screen
