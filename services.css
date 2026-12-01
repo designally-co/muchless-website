@@ -1803,3 +1803,43 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* loop: at the end of each cycle the pieces sink back down before the sequence plays again */
 @keyframes exSink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(80px); } }
 .v-bento .hw-g.leave .ex-stage > *, .v-bento .hw-g.leave .ex-stage .tool { animation: exSink .45s cubic-bezier(.5, 0, .75, 0) forwards !important; }
+
+/* ===== A focused first project (unslop): the right column is a desk (the panel grey) with a calendar invite at the
+   top and the two outcomes as real documents below it: a single proposal page, and a stacked assessment pack with
+   its four outputs ticked. The last output carries the page's lime square. ===== */
+.hw-decide { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 72px; align-items: start; }
+.hw-decide .lead { font-size: 17px; }
+.fp { position: relative; display: flex; flex-direction: column; align-items: center; padding: 48px 48px 56px; border-radius: 20px; background: #f4f5f4; }
+.fp-invite { display: flex; align-items: center; gap: 16px; width: min(440px, 100%); padding: 16px 20px 16px 16px; border-radius: 14px; background: #222522; color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .12), 0 20px 40px -20px rgba(0, 0, 0, .5); }
+.fp-date { display: grid; place-items: center; flex: none; width: 52px; height: 56px; border-radius: 10px; background: #fff; color: #222522; }
+.fp-date small { font-size: 11px; font-weight: 600; color: #e5484d; margin-top: 6px; } .fp-date b { font-size: 22px; font-weight: 600; line-height: 1; margin-bottom: 8px; }
+.fp-inv-t { display: flex; flex-direction: column; gap: 4px; }
+.fp-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255, 255, 255, .6); }
+.fp-meta svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.fp-inv-t strong { font-size: 16px; line-height: 1.4; font-weight: 500; text-wrap: balance; }
+.fp-lines { display: block; width: 100%; height: 48px; overflow: visible; }
+.fp-lines path { fill: none; stroke: rgba(34, 37, 34, .25); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.fp-paths { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; width: 100%; align-items: start; }
+.fp-path { display: flex; flex-direction: column; gap: 12px; }
+.fp-if { font-size: 14px; font-weight: 500; color: #4b4e4b; }
+.fp-doc { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 12px; background: #fff;
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 16px 32px -20px rgba(34, 37, 34, .35); }
+.fp-doc-h { margin-bottom: 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.fp-row { display: grid; grid-template-columns: 72px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(34, 37, 34, .08); font-size: 14px; }
+.fp-row em { font-style: normal; color: #848784; } .fp-row span { color: #222522; }
+.fp-cap { margin-top: 8px; font-size: 15px; line-height: 1.45; color: #4b4e4b; }
+.fp-path.b .fp-cap { margin: 0 0 4px; }
+.fp-pack { position: relative; }
+.fp-sheet { position: absolute; inset: 0; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .08); }
+.fp-sheet.s1 { transform: translate(8px, 8px); opacity: .85; } .fp-sheet.s2 { transform: translate(16px, 16px); opacity: .6; }
+.fp-outs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fp-outs li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(34, 37, 34, .08); font-size: 15px; color: #222522; }
+.fp-outs svg { flex: none; width: 20px; height: 20px; padding: 3px; border-radius: 6px; background: #eef0ee; fill: none; stroke: #222522; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fp-outs li.last svg { background: #c2f03c; }
+@media (max-width: 1023px) { .hw-decide { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 767px) {
+  .fp { padding: 24px 16px 32px; }
+  .fp-lines { display: none; }
+  .fp-paths { grid-template-columns: 1fr; gap: 32px; margin-top: 24px; }
+}
