@@ -1096,3 +1096,5 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .hw .hw-first .svx-hd h1 { max-width: 18ch; font-size: var(--t-display); font-weight: 400; line-height: 1.06; letter-spacing: -0.04em; }
 /* delivery steps get the FAQ's proportions: 5 parts side, 7 parts steps */
 @media (min-width: 1024px) { .hw-del { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+/* 30/70: the side column and the content, for the delivery steps and the FAQ */
+@media (min-width: 1024px) { .hw-del, .svx-faq { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); } }

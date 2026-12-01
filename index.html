@@ -1011,6 +1011,8 @@
     body main .stories-side, body main .svc-side { align-items: flex-start; text-align: left; }
     body main .stories-side p, body main .svc-side p, body main .why .why-sub { text-align: left; }
   }
+  /* FAQ at 30/70, as the services pages and How we work */
+  @media (min-width: 900px) { body main .faqs .hp-in { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); } }
 </style>
 <link rel="stylesheet" href="transitions.css?v=2">
 <link rel="expect" href="#hero" blocking="render">
