@@ -1773,3 +1773,12 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way:nth-child(1):hover .wf.ex-stage { transform: rotateX(22deg) rotateY(-12deg) rotateZ(6deg) translate3d(0, 8px, 0) scale(1.06); }
 /* the new client row leads the list, so the window can sink past the card's bottom edge */
 .v-bento .hw-way .wf .t3 { top: 250px; }
+
+/* Clients status as real table badges: every row's status is a small badge (neutral for existing clients), and
+   Sarah's turns from a grey "Pending" badge to a lime "Confirmed" badge with a check, the same lime as her booking */
+.sh-r:not(.hd):not(.new) > span:nth-child(2) { justify-self: start; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px;
+  background: #eef0ee; color: #4b4e4b; font-size: 12px; font-weight: 500; }
+.v-bento .hw-way .sh-r .state > span { height: 24px; padding: 0 8px; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 6px; }
+.sh-r .state .pend { background: #eef0ee; color: #848784; }
+.sh-r .state .ok { background: #c2f03c; color: #222522; }
+.sh-r .state .ok i { width: 12px; height: 12px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 5' fill='none' stroke='%23222522' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
