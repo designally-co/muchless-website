@@ -2102,3 +2102,14 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
    a clipboard list for the assessment), both on the same light tile */
 .fp-path.a .fp-if b, .fp-path.b .fp-if b { background: #f0f1f0; }
 .fp-path.a .fp-if svg, .fp-path.b .fp-if svg { width: 18px; height: 18px; fill: none; stroke: #222522; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* colour for the two routes, so the section feels alive: the clear route is lime (a lime check tile, a pale lime wash
+   at the top of the proposal); the route with questions is a warm sand (a sand "?" tile, a sand wash on the
+   assessment and sand sheets under it). The invite stays ink, the lines stay neutral. */
+.fp-path.a .fp-if b { background: #c2f03c; } .fp-path.a .fp-if svg { stroke: #222522; stroke-width: 2; }
+.fp-path.b .fp-if b { background: #fbe4c9; } .fp-path.b .fp-if svg { stroke: #7f4511; stroke-width: 2; } .fp-path.b .fp-if svg circle { fill: #7f4511; }
+.fp-path.a .fp-doc { background: linear-gradient(180deg, #f3fbd6 0%, #ffffff 46%); }
+.fp-path.b .fp-pack > .fp-doc { background: linear-gradient(180deg, #fdf0e1 0%, #ffffff 46%); }
+.fp-sheet.s1 { background: #fae6cf; }
+.fp-sheet.s2 { background: #f5d8b8; }
+.fp-outs li:not(.last) svg { background: #fbe9d4; stroke: #7f4511; }
