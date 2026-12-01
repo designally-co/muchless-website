@@ -1720,3 +1720,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ph-foot .state .ok { gap: 8px; background: #222522; color: #fff; }
 .ph-foot .state .ok i { width: 18px; height: 18px; border-radius: 50%;
   background: #c2f03c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5' fill='none' stroke='%23222522' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+/* ink card: the bottom bloom is neutral (a lifted grey), not lime */
+.v-bento .hw-way:nth-child(1) { background:
+  radial-gradient(95% 75% at 50% 112%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .14) 32%, rgba(255, 255, 255, .04) 60%, transparent 82%),
+  linear-gradient(180deg, #0f100f 0%, #1a1c1a 50%, #232623 100%); }
