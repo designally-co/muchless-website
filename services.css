@@ -1247,3 +1247,22 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 @media (max-width: 640px) {
   .ct-form, .ct-paths, .ct-more-in { grid-template-columns: 1fr; }
 }
+
+/* Two ways, colour pass: the stage sits on a pale lime ground, and the example content carries real colour that
+   means something (booking types, file types, and citation numbers that match their source). The chrome stays
+   neutral, and the booked slot is the one solid lime. */
+.ex-stage { background: #eef5d9; }
+.hw-way:nth-child(2) .ex-stage { background: #e8f0d0; }
+.hw-way-txt span { max-width: 44ch; }
+.av { background: #f6cfae; color: #6a3a14; }
+.cal-ev.sky { background: #dcebfb; color: #1d4f85; }
+.cal-ev.sand { background: #fbe9d4; color: #7f4511; }
+.cal-ev.lilac { background: #ece7fb; color: #4a3a86; }
+.cal-ev.new { background: #c2f03c; color: #222522; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .2); }
+.cal-ev.new b { font-weight: 600; }
+.src { grid-template-columns: 28px 1fr 8px; }
+.src .ft { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; font-size: 9px; font-weight: 700; letter-spacing: 0; color: #fff; }
+.src.pdf .ft, .dr-l sup.pdf { background: #e5484d; } .src.doc .ft, .dr-l sup.doc { background: #2f6fde; } .src.txt .ft, .dr-l sup.txt { background: #6b6e6b; }
+.dr-l sup { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 4px; vertical-align: 1px; font-size: 10px; font-weight: 600; color: #fff; }
+.dr-h { font-size: 18px; }
+.dr-l { font-size: 14px; }
