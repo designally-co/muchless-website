@@ -518,3 +518,17 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-explore .svx-panel-grid a.on strong { color: #c2f03c; }
   .svx-explore .svx-panel-grid a.on::after { background: rgba(194, 240, 60, .3); }
 }
+
+/* no line timer: the current tab is a button whose lime fill runs left to right while it waits */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel { padding: 6px; }
+  .svx-explore .svx-panel-grid { gap: 4px; }
+  .svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on { padding: 8px 14px; border-radius: 8px; overflow: hidden; }
+  .svx-explore .svx-panel-grid a:hover { background: rgba(255, 255, 255, .08); }
+  .svx-explore .svx-panel-grid a::after { content: none; }
+  .svx-explore .svx-panel-grid strong { position: relative; z-index: 1; }
+  .svx-explore .svx-panel-grid .svx-bar { inset: 0; width: auto; height: auto; border-radius: 8px; background: rgba(194, 240, 60, .22); z-index: 0; transform: scaleX(0); }
+  .svx-explore .svx-panel-grid a.on .svx-bar { transform: scaleX(1); }
+  .svx-explore.run .svx-panel-grid a.on .svx-bar { animation: svxFillLR 7s linear forwards; }
+}
+@keyframes svxFillLR { from { transform: scaleX(0); } to { transform: scaleX(1); } }
