@@ -1632,3 +1632,12 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way .wf .t2.win { box-shadow: 0 2px 4px rgba(var(--sh), calc(.2 * var(--sha))), 0 18px 36px -12px rgba(var(--sh), calc(.45 * var(--sha))); }
 .v-bento .hw-way .wf .t3.win { box-shadow: 0 4px 8px rgba(var(--sh), calc(.22 * var(--sha))), 0 32px 64px -16px rgba(var(--sh), calc(.6 * var(--sha))); }
 .v-bento .hw-way .id .src { box-shadow: 0 2px 4px rgba(var(--sh), calc(.18 * var(--sha))), 0 20px 40px -12px rgba(var(--sh), calc(.5 * var(--sha))); }
+
+/* lime card spacing: the picture starts right under the text (it no longer sinks to the bottom of a card that the
+   ink card made taller), and the files + phone pair sits centred in the card instead of hugging the right edge */
+.v-bento .hw-way-img.hw-g { flex: 1; margin-top: 0; display: flex; }
+.v-bento .hw-way .ex-stage { flex: 1; height: auto; min-height: 460px; }
+@media (min-width: 768px) {
+  .phone { right: auto; top: 8px; width: min(380px, calc(100% - 240px)); left: calc(max(0px, 50% - 310px) + 200px); }
+  .v-bento .hw-way .id .srcs { left: max(0px, calc(50% - 310px)); top: 104px; }
+}
