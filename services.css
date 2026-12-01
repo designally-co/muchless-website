@@ -620,3 +620,10 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-area-top > div:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) { .svx-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .svx-shots .svx-shot:nth-child(n+2) { display: flex; } .svx-shots .svx-shot { padding: 8px; } }
+
+/* two screens per area; the grid follows: name and button over the first screen, What it covers over the second */
+.svx-shots, .svx-area-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.svx-area-top > div:first-child { grid-column: 1; }
+.svx-area-top > div:last-child { grid-column: 2; }
+@media (max-width: 1023px) { .svx-area-top { grid-template-columns: 1fr; } .svx-area-top > div:first-child, .svx-area-top > div:last-child { grid-column: 1; } }
+@media (max-width: 767px) { .svx-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
