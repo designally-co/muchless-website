@@ -833,8 +833,11 @@
     .qa summary { padding: 18px 18px; font-size: 16px; }
     .qa p { padding: 0 18px 20px; font-size: 15px; }
   }
+  /* service screens change with the square-pixel swap (pixels.js): no wipe */
+  .acc-shot img, .acc-shot img.on, .acc-shot img.under { clip-path: none; transition: none; opacity: 0; }
+  .acc-shot img.on { opacity: 1; }
 </style>
-<link rel="stylesheet" href="transitions.css?v=2">
+<link rel="stylesheet" href="transitions.css?v=3">
 <link rel="expect" href="#hero" blocking="render">
 <script src="transitions.js?v=4"></script>
 <script src="logo.js"></script>
@@ -843,9 +846,10 @@
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
-<link rel="stylesheet" href="cta2.css?v=14">
-<script src="cta2.js?v=2" defer></script>
+<link rel="stylesheet" href="cta2.css?v=15">
+<script src="cta2.js?v=3" defer></script>
 <link rel="stylesheet" href="footer.css?v=7">
+<script src="pixels.js?v=3"></script>
 </head>
 <body>
 
@@ -1280,12 +1284,9 @@
         let k = 0;
         reelTimer = setInterval(() => {
           if (!visible || hover) return;
-          const prev = shots[k]; k = (k + 1) % shots.length; const next = shots[k];
-          shots.forEach((im) => im.classList.remove("under"));
-          prev.classList.add("under");
-          next.classList.add("reset"); next.classList.remove("on"); void next.offsetWidth; next.classList.remove("reset");
-          next.classList.add("on");
-          setTimeout(() => { prev.classList.remove("on", "under"); }, 950);
+          const shot = it.querySelector(".acc-shot"); k = (k + 1) % shots.length; const now = k;
+          const show = () => shots.forEach((im, n) => im.classList.toggle("on", n === now));
+          if (window.PX) PX.swap(shot, show); else show();
         }, STEP);
       };
       const open = (n) => {
