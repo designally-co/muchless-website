@@ -1625,3 +1625,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way .wf .t1 { filter: brightness(.97); }
 @media (min-width: 768px) { .v-bento .hw-way .id .srcs { right: auto; left: max(0px, calc(100% - 600px)); } }
 @media (min-width: 768px) { .phone { width: min(360px, calc(100% - 240px)); } }
+
+/* no outlines: the card's hairline and the windows' 1px rings are gone; depth comes from the shadows alone */
+.v-bento .hw-way::after { content: none; }
+.v-bento .hw-way .wf .t1, .v-bento .hw-way .wf .t1.win { box-shadow: 0 1px 2px rgba(var(--sh), calc(.18 * var(--sha))), 0 8px 20px -8px rgba(var(--sh), calc(.35 * var(--sha))); }
+.v-bento .hw-way .wf .t2.win { box-shadow: 0 2px 4px rgba(var(--sh), calc(.2 * var(--sha))), 0 18px 36px -12px rgba(var(--sh), calc(.45 * var(--sha))); }
+.v-bento .hw-way .wf .t3.win { box-shadow: 0 4px 8px rgba(var(--sh), calc(.22 * var(--sha))), 0 32px 64px -16px rgba(var(--sh), calc(.6 * var(--sha))); }
+.v-bento .hw-way .id .src { box-shadow: 0 2px 4px rgba(var(--sh), calc(.18 * var(--sha))), 0 20px 40px -12px rgba(var(--sh), calc(.5 * var(--sha))); }
