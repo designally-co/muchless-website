@@ -338,8 +338,7 @@ for i, a in enumerate(AREAS):
     # either side of a centre line; the line fills as the reader scrolls (services.js)
     steps = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(STEPS))
     body += ('  <section class="svx-sec svx-run">\n      <div class="svx-run-hd"><h2>Six steps, every project.</h2>'
-             '<p>Clear steps, clear commitments and clear costs, from the first conversation to after handover.</p>'
-             + btn("how-we-work.html", "How we work") + '</div>\n'
+             '<p>Clear steps, clear commitments and clear costs, from the first conversation to after handover.</p></div>\n'
              f'      <ol class="svx-steps">{steps}</ol>\n  </section>\n')
     body += costs_sec()
     others = "".join(f'<a class="svx-card" href="services/{b["slug"]}.html"><h3>{b["name"]}</h3><p>{b["covers"]}</p><span class="arr">Explore {b["name"]} &rarr;</span></a>' for b in AREAS if b is not a)
