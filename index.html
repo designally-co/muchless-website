@@ -1515,7 +1515,7 @@
       for (var i = 0; i < N; i++) {
         var t = Math.max(0, Math.min(1, (front - i) / 16)), c = o.chars[i];
         c.style.opacity = (0.16 + 0.84 * Math.min(1, t * 2)).toFixed(3);
-        var m = t < 0.6 ? 0 : (t - 0.6) / 0.4;
+        var m = t < 0.3 ? 0 : (t - 0.3) / 0.7;
         if (t === 0 || t === 1) c.style.removeProperty("color");
         else c.style.setProperty("color", "rgb(" + L.map(function (v, j) { return Math.round(v + (o.K[j] - v) * m); }).join(",") + ")", "important");
       }
