@@ -633,3 +633,7 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-area-top > div:first-child { grid-column: 1 / span 2; }
   .svx-area-top > div:last-child { grid-column: 3; }
 }
+
+/* a lime fade rising from the bottom of the clip frame, under the tabs */
+.svx-explore .svx-preview::after { content: "" !important; position: absolute; left: 0; right: 0; bottom: 0; top: auto; height: 45%; z-index: 3; pointer-events: none;
+  background: linear-gradient(0deg, rgba(194, 240, 60, .7) 0%, rgba(194, 240, 60, .28) 40%, rgba(194, 240, 60, 0) 100%) !important; }
