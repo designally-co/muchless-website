@@ -1968,3 +1968,31 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-if svg circle { fill: #222522; stroke: none; }
 .fp-path.a .fp-if b { background: #222522; } .fp-path.a .fp-if svg { stroke: #fff; }
 @media (max-width: 767px) { .fp-tree .arm.r { display: none; } .fp-tree .arm.l { left: 50%; border-top-width: 0; border-radius: 0; } }
+
+/* longer connector: a 96px stem and 80px arms down to the possibilities, then 96px down to the documents */
+.fp-tree { height: 176px; }
+.fp-tree .stem { height: 96px; }
+.fp-tree .knot { top: 92px; }
+.fp-tree .arm { top: 96px; }
+.fp-down { height: 96px; }
+/* the two documents, improved: the same height and structure (letterhead, title, the guide's line as a subtitle, the
+   content, an action in the footer) so they read as a pair; a larger title; the proposal's terms as a quiet table;
+   the action as the system's button: ink for the direct proposal, outlined for the assessment */
+.fp-paths { align-items: stretch; }
+.fp-path { height: 100%; }
+.fp-path .fp-doc, .fp-path .fp-pack { flex: 1; }
+.fp-pack { display: flex; } .fp-pack > .fp-doc { flex: 1; }
+.fp-doc { gap: 0; padding: 24px 28px 24px; border-radius: 14px; }
+.fp-doc-top { margin-bottom: 20px; }
+.fp-doc-h { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.fp-doc .fp-cap { margin: 6px 0 20px; font-size: 15px; color: #6b6e6b; }
+.fp-rows { display: flex; flex-direction: column; }
+.fp-row { grid-template-columns: 96px 1fr; padding: 12px 0; font-size: 15px; }
+.fp-outs li { padding: 12px 0; }
+.fp-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 20px; }
+.fp-foot small { font-size: 13px; color: #848784; }
+.fp-btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 8px; background: #222522; color: #fff; font-size: 14px; font-weight: 600; }
+.fp-btn.line { background: transparent; color: #222522; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .25); }
+.fp-sheet { border-radius: 14px; }
+@media (max-width: 767px) { .fp-tree { height: 96px; } .fp-tree .stem { height: 96px; } .fp-down { height: 48px; } }
+.fp-path.b .fp-doc .fp-cap { margin: 6px 0 20px; }
