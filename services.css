@@ -1691,3 +1691,18 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 
 /* rings removed: the bottom glow alone gives the ground its depth */
 .v-bento .hw-way:nth-child(n)::before { content: none; }
+
+/* dramatic: a deep top fading into a strong bloom from the bottom edge */
+.v-bento .hw-way:nth-child(1) { background:
+  radial-gradient(60% 50% at 50% 108%, rgba(214, 250, 110, .85), rgba(194, 240, 60, .45) 35%, rgba(194, 240, 60, .12) 65%, transparent 85%),
+  radial-gradient(120% 70% at 50% 120%, rgba(194, 240, 60, .18), transparent 70%),
+  linear-gradient(180deg, #111211 0%, #1c1e1c 45%, #232623 100%); }
+.v-bento .hw-way:nth-child(2) { background:
+  radial-gradient(60% 50% at 50% 108%, #ffffff, rgba(250, 255, 225, .85) 30%, rgba(236, 252, 170, .35) 60%, transparent 85%),
+  linear-gradient(180deg, #9fcb1c 0%, #b4e22c 40%, #c8f348 100%); }
+.v-bento .hw-way:nth-child(1) { background:
+  radial-gradient(95% 75% at 50% 112%, rgba(214, 250, 110, .9), rgba(194, 240, 60, .5) 30%, rgba(194, 240, 60, .14) 60%, transparent 82%),
+  linear-gradient(180deg, #0f100f 0%, #1a1c1a 50%, #232623 100%); }
+.v-bento .hw-way:nth-child(2) { background:
+  radial-gradient(95% 75% at 50% 112%, #ffffff, rgba(250, 255, 225, .9) 28%, rgba(236, 252, 170, .4) 58%, transparent 82%),
+  linear-gradient(180deg, #93bf14 0%, #addc26 45%, #c8f348 100%); }
