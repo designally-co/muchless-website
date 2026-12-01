@@ -879,3 +879,9 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-car-track .svx-card-media { aspect-ratio: 9 / 10; }
 @media (max-width: 1023px) { .svx-car-track .svx-card-v { flex-basis: 42%; } }
 @media (max-width: 767px) { .svx-car-track { gap: 16px; margin-right: -16px; padding-right: 16px; } .svx-car-track .svx-card-v { flex-basis: 78%; } .svx-car .svx-hd { flex-direction: row; } }
+/* playing video escapes a rounded overflow clip in Chrome: clip-path keeps the corners round */
+.svx-frame { clip-path: inset(0 round 14px); isolation: isolate; }
+.svx-frame video { border-radius: 14px; }
+.svx-explore .svx-preview { clip-path: inset(0 round 14px); isolation: isolate; }
+.svx-card-media { clip-path: inset(0 round 14px); isolation: isolate; }
+.svx-card-media video { border-radius: 14px; }
