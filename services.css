@@ -2081,3 +2081,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-date small { font-size: 12px; } .fp-date b { font-size: 24px; }
 @media (max-width: 767px) { .fp-where { display: none; } }
 .fp-people .pb svg { width: 14px; height: 14px; }
+/* more room between the two documents: a 72px gap, with the connector's landing points moved to match */
+@media (min-width: 768px) {
+  .hw-decide.full .fp-paths, .fp-paths { gap: 72px; }
+  .fp-tree { --c: calc((100% - 72px) / 4); }
+}
