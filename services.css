@@ -532,3 +532,10 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-explore.run .svx-panel-grid a.on .svx-bar { animation: svxFillLR 7s linear forwards; }
 }
 @keyframes svxFillLR { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* current tab: solid bright lime with ink text; the timer is a darker lime filling it left to right */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel-grid a.on, .svx-explore .svx-panel-grid a.on:hover { background: #c2f03c; }
+  .svx-explore .svx-panel-grid a.on strong { color: #222522; }
+  .svx-explore .svx-panel-grid .svx-bar { background: #9fcb22; border-radius: 0; }
+  .svx-explore .svx-panel-grid a.on .svx-bar { transform: scaleX(0); }
+}
