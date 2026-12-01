@@ -948,3 +948,5 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 @media (min-width: 1024px) { .svx-inc-pane .txt { display: block; align-self: center; } }
 /* small squares (part indicators, the sliding marker, the steps marker) get a slight 2px radius, not razor-sharp */
 .svx-inc-dot, .svx-inc-mark, .svx-dot { border-radius: 2px; }
+/* more room between the buttons and the squares; the squares keep their 8px spacing */
+.svx-inc-nav { gap: 24px; }
