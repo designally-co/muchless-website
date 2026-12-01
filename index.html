@@ -641,7 +641,7 @@
   @media (max-width: 767px) { .cta.hp { padding: 8px 4px 32px; } }
   /* Why, after Bricx's "Why Bricx for your product": a white section with one large statement, then the reasons
      in columns split by hairlines, each with a large faint number, a title and a short line */
-  .why { margin: 0; padding: 120px 0 128px; background: #ffffff; color: #222522; counter-reset: why; }
+  .why { margin: 0; padding: 120px 0 48px; background: #ffffff; color: #222522; counter-reset: why; }
   .why .hp-in { display: block; }
   .why h2 { max-width: 26ch; font-size: clamp(28px, 1.2vw + 20px, 40px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #222522; }
   .why .intro { max-width: 52ch; margin-top: 20px; color: rgba(34, 37, 34, .55); }
@@ -669,7 +669,7 @@
   .why.in li:nth-child(2) { transition-delay: .12s; } .why.in li:nth-child(3) { transition-delay: .24s; }
   .why li::before { content: none; }
   .why li, .why li:first-child { gap: 0; }
-  .why .v2 div, .why .v3 div { width: 100%; }
+  .why .v2 > .line, .why .v3 > .task, .why .v3 > .top { width: 100%; }
   .why h3 { margin-top: 32px; font-size: clamp(24px, .9vw + 18px, 32px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; }
   .why li p { margin-top: 14px; max-width: none; }
   .why .viz { position: relative; height: 232px; border-radius: 12px; background: #f6f7f6; overflow: hidden; }
@@ -710,11 +710,11 @@
   .why .v2 .total i:nth-child(3)::after { background: #c2f03c; animation: whySeg3 6s ease-in-out infinite; }
   .why .v2 .line { display: grid; grid-template-columns: 12px auto 1fr 16px; align-items: center; gap: 10px; font-size: 13px; color: #6b6e6b; }
   .why .v2 .line s { display: block; width: 12px; height: 12px; border-radius: 4px; text-decoration: none; }
-  .why .v2 .line:nth-of-type(1) s { background: #222522; } .why .v2 .line:nth-of-type(2) s { background: #8b8e8b; } .why .v2 .line:nth-of-type(3) s { background: #c2f03c; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .4); }
+  .why .v2 .line:nth-child(2) s { background: #222522; } .why .v2 .line:nth-child(3) s { background: #8b8e8b; } .why .v2 .line:nth-child(4) s { background: #c2f03c; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .4); }
   .why .v2 .line u { display: block; height: 6px; border-radius: 3px; background: #dfe1df; text-decoration: none; justify-self: end; width: 38%; }
   .why .v2 .line em { width: 16px; height: 16px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .3); position: relative; }
   .why .v2 .line em::after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid #222522; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
-  .why .v2 .line:nth-of-type(1) em::after { animation: whyTick1 6s ease-in-out infinite; } .why .v2 .line:nth-of-type(2) em::after { animation: whyTick2 6s ease-in-out infinite; } .why .v2 .line:nth-of-type(3) em::after { animation: whyTick3 6s ease-in-out infinite; }
+  .why .v2 .line:nth-child(2) em::after { animation: whyTick1 6s ease-in-out infinite; } .why .v2 .line:nth-child(3) em::after { animation: whyTick2 6s ease-in-out infinite; } .why .v2 .line:nth-child(4) em::after { animation: whyTick3 6s ease-in-out infinite; }
   .why .v2 .lines { display: flex; flex-direction: column; gap: 13px; }
   .why .v2 .lines { display: contents; }
   /* 3: a small app screen where the work gets ticked off by someone using it */
@@ -728,15 +728,15 @@
   .why .v3 .task em::after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid #222522; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
   .why .v3 .task u { display: block; height: 7px; border-radius: 4px; background: #dfe1df; text-decoration: none; flex: 1; max-width: 60%; }
   .why .v3 .task s { display: block; margin-left: auto; width: 26px; height: 10px; border-radius: 3px; background: #e6e8e6; text-decoration: none; }
-  .why .v3 .task:nth-of-type(1) em { animation: whyBox1 6s ease-in-out infinite; } .why .v3 .task:nth-of-type(1) em::after { animation: whyTick1 6s ease-in-out infinite; }
-  .why .v3 .task:nth-of-type(2) em { animation: whyBox2 6s ease-in-out infinite; } .why .v3 .task:nth-of-type(2) em::after { animation: whyTick2 6s ease-in-out infinite; }
-  .why .v3 .task:nth-of-type(3) em { animation: whyBox3 6s ease-in-out infinite; } .why .v3 .task:nth-of-type(3) em::after { animation: whyTick3 6s ease-in-out infinite; }
-  .why .v3 .task:nth-of-type(1) s { animation: whyChip1 6s ease-in-out infinite; } .why .v3 .task:nth-of-type(2) s { animation: whyChip2 6s ease-in-out infinite; } .why .v3 .task:nth-of-type(3) s { animation: whyChip3 6s ease-in-out infinite; }
+  .why .v3 .task:nth-child(2) em { animation: whyBox1 6s ease-in-out infinite; } .why .v3 .task:nth-child(2) em::after { animation: whyTick1 6s ease-in-out infinite; }
+  .why .v3 .task:nth-child(3) em { animation: whyBox2 6s ease-in-out infinite; } .why .v3 .task:nth-child(3) em::after { animation: whyTick2 6s ease-in-out infinite; }
+  .why .v3 .task:nth-child(4) em { animation: whyBox3 6s ease-in-out infinite; } .why .v3 .task:nth-child(4) em::after { animation: whyTick3 6s ease-in-out infinite; }
+  .why .v3 .task:nth-child(2) s { animation: whyChip1 6s ease-in-out infinite; } .why .v3 .task:nth-child(3) s { animation: whyChip2 6s ease-in-out infinite; } .why .v3 .task:nth-child(4) s { animation: whyChip3 6s ease-in-out infinite; }
   .why .v3 .prog { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 6px; border-radius: 3px; background: #e0e2e0; overflow: hidden; }
   .why .v3 .prog::after { content: ""; display: block; height: 100%; background: #222522; transform-origin: left; transform: scaleX(0); animation: whyProg 6s ease-in-out infinite; }
-  .why .v3 .cur { position: absolute; left: 22%; top: 70px; width: 16px; height: 16px; opacity: 0; animation: whyCur 6s ease-in-out infinite; }
+  .why .v3 .cur { position: absolute; left: 32px; top: 62px; width: 16px; height: 16px; opacity: 0; animation: whyCur 6s ease-in-out infinite; }
   .why .v3 .cur svg { width: 16px; height: 16px; display: block; filter: drop-shadow(0 1px 1px rgba(34, 37, 34, .35)); }
-  @keyframes whyCur { 0% { opacity: 0; top: 40px; } 8% { opacity: 1; top: 70px; } 14% { top: 70px; transform: scale(.85); } 18% { transform: scale(1); } 32% { top: 70px; } 38% { top: 118px; transform: scale(.85); } 42% { transform: scale(1); } 56% { top: 118px; } 62% { top: 166px; transform: scale(.85); } 66% { transform: scale(1); } 86% { opacity: 1; } 94%, 100% { opacity: 0; top: 166px; } }
+  @keyframes whyCur { 0% { opacity: 0; top: 34px; } 8% { opacity: 1; top: 62px; } 14% { top: 62px; transform: scale(.85); } 18% { transform: scale(1); } 32% { top: 62px; } 38% { top: 110px; transform: scale(.85); } 42% { transform: scale(1); } 56% { top: 110px; } 62% { top: 158px; transform: scale(.85); } 66% { transform: scale(1); } 86% { opacity: 1; } 94%, 100% { opacity: 0; top: 158px; } }
   @keyframes whyProg { 0%, 14% { transform: scaleX(0); } 24% { transform: scaleX(.33); } 48% { transform: scaleX(.66); } 72%, 92% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }
   @keyframes whyTick1 { 0%, 14% { opacity: 0 } 22%, 90% { opacity: 1 } 97%, 100% { opacity: 0 } }
   @keyframes whyBox1 { 0%, 14% { background: #fff } 22%, 90% { background: #c2f03c; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .5) } 97%, 100% { background: #fff } }
