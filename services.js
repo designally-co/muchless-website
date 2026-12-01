@@ -146,18 +146,20 @@
     }, { threshold: .4 }).observe(g);
   });
 
-  // How we work, first project: the scene builds as the reader scrolls through it. Each piece has a step (data-s); the
-  // section's scroll progress decides how many steps are shown, so scrolling back up takes them away again.
+  // How we work, first project: scrolling draws the scene. The line grows out of the calendar invite and splits to both
+  // sides (--l1 stem, --l2 bars, --l3 drops), the two conditions appear, a second line runs down from each (--l4), then
+  // the proposal, the assessment and its outputs arrive. Every piece is tied to the scroll position, so scrolling back
+  // up takes it away again.
   [].forEach.call(document.querySelectorAll(".fp.sc"), function (fp) {
-    var parts = [].slice.call(fp.querySelectorAll("[data-s]")), max = 0, tk = false;
-    parts.forEach(function (el) { max = Math.max(max, +el.dataset.s); });
-    if (still) { parts.forEach(function (el) { el.classList.add("in"); }); return; }
+    var parts = [].slice.call(fp.querySelectorAll("[data-at]")), tk = false;
+    var seg = [["--l1", 0.04, 0.14], ["--l2", 0.14, 0.26], ["--l3", 0.26, 0.34], ["--l4", 0.42, 0.54]];
+    if (still) { parts.forEach(function (el) { el.classList.add("in"); }); seg.forEach(function (x) { fp.style.setProperty(x[0], 1); }); return; }
     var paint = function () {
       tk = false;
       var r = fp.getBoundingClientRect(), vh = innerHeight;
-      var p = (vh * .85 - r.top) / (vh * .7);   // 0 when the panel's top reaches 85% down the screen, 1 at 15%
-      var step = Math.max(0, Math.min(max, Math.round(p * max + .5)));
-      parts.forEach(function (el) { el.classList.toggle("in", +el.dataset.s <= step); });
+      var p = Math.max(0, Math.min(1, (vh * .8 - r.top) / (vh * .75)));   // 0 when the panel's top is 80% down the screen
+      seg.forEach(function (x) { fp.style.setProperty(x[0], Math.max(0, Math.min(1, (p - x[1]) / (x[2] - x[1]))).toFixed(3)); });
+      parts.forEach(function (el) { el.classList.toggle("in", p >= +el.dataset.at); });
     };
     addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(paint); } }, { passive: true });
     addEventListener("resize", paint); paint();

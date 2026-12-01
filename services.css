@@ -1905,3 +1905,29 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp.sc .fp-outs li[data-s].in { transform: none; }
 .fp.sc .fp-outs li.last svg { background: #eef0ee; transition: background .3s ease .2s; }
 .fp.sc .fp-outs li.last.in svg { background: #c2f03c; }
+
+/* first project, drawn by scroll: the connector is built from thin bars that grow with --l1..--l4 (set by services.js)
+   rather than an SVG, so it stays crisp at any width. The bars land on the centres of the two columns
+   ((100% - 32px) / 4 in from each side, the gap being 32px). */
+.fp.sc [data-at] { opacity: 0; transform: translateY(24px); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
+.fp.sc [data-at].in { opacity: 1; transform: none; }
+.fp.sc .fp-outs li[data-at] { transform: translateX(-8px); } .fp.sc .fp-outs li[data-at].in { transform: none; }
+.fp.sc .fp-outs li.last svg { background: #eef0ee; transition: background .3s ease .2s; }
+.fp.sc .fp-outs li.last.in svg { background: #c2f03c; }
+.fp-lines { display: none; }
+.fp-tree { position: relative; width: 100%; height: 48px; --c: calc((100% - 32px) / 4); }
+.fp-tree i { position: absolute; background: rgba(34, 37, 34, .3); }
+.fp-tree .stem { left: 50%; top: 0; width: 1.5px; height: 24px; margin-left: -.75px; transform-origin: top; transform: scaleY(var(--l1, 0)); }
+.fp-tree .bar { top: 24px; height: 1.5px; } 
+.fp-tree .bar.l { right: 50%; left: var(--c); transform-origin: right; transform: scaleX(var(--l2, 0)); }
+.fp-tree .bar.r { left: 50%; right: var(--c); transform-origin: left; transform: scaleX(var(--l2, 0)); }
+.fp-tree .drop { top: 24px; width: 1.5px; height: 24px; transform-origin: top; transform: scaleY(var(--l3, 0)); }
+.fp-tree .drop.l { left: var(--c); margin-left: -.75px; } .fp-tree .drop.r { right: var(--c); margin-right: -.75px; }
+.fp-path { gap: 0; }
+.fp-path .fp-if { margin-bottom: 0; }
+.fp-down { align-self: center; display: block; width: 1.5px; height: 32px; background: rgba(34, 37, 34, .3); transform-origin: top; transform: scaleY(var(--l4, 0)); }
+.hw-decide.full .fp-paths { gap: 32px; }
+@media (max-width: 767px) {
+  .fp-tree .bar, .fp-tree .drop.r { display: none; } .fp-tree .drop.l { left: 50%; }
+  .fp-path + .fp-path { margin-top: 16px; }
+}
