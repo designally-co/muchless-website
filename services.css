@@ -1456,3 +1456,8 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .v-bento .hw-way .id .toast { left: 6%; top: 300px; }
 @media (max-width: 767px) { .v-bento .hw-way .id .draft { left: 24%; width: 110%; } .v-bento .hw-way .id .srcs { top: 150px; } .v-bento .hw-way .id .toast { top: 340px; } }
 @media (max-width: 767px) { .v-bento .hw-way .toast .cf-t small { display: none; } .v-bento .hw-way .id .srcs { top: 190px; width: 62%; } }
+
+/* first card on ink (the system's darkest colour) instead of a green outside the palette; same soft light, ink tones only */
+.v-bento .hw-way:nth-child(1) { background: radial-gradient(90% 70% at 85% 0%, rgba(255, 255, 255, .10), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(0, 0, 0, .35), transparent 70%),
+  linear-gradient(155deg, #2e322e 0%, #222522 55%, #171917 100%); }
+.v-bento .hw-way:nth-child(1) .win { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 24px 48px -20px rgba(0, 0, 0, .6); }
