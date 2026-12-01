@@ -903,3 +903,10 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-inc > h2 { margin-bottom: 64px; }
 /* text on the left again, image on the right */
 @media (min-width: 1024px) { .svx-inc-pane .svx-inc-shot { order: 0; } }
+/* image left, text right, previous/next stacked vertically at the right edge */
+@media (min-width: 1024px) {
+  .svx-inc-pane .svx-inc-shot { order: -1; }
+  .svx-inc-pane .txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 32px; align-content: start; }
+  .svx-inc-pane .txt h3, .svx-inc-pane .txt p { grid-column: 1; }
+  .svx-inc-nav { grid-column: 2; grid-row: 1 / -1; flex-direction: column; align-self: center; margin: 0; padding: 0; }
+}
