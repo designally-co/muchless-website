@@ -30,13 +30,6 @@ footer.site-foot { margin: 0; padding: 96px var(--pad, 44px) 32px; border: 0; ba
 .site-foot .foot-base { margin-top: 72px; padding-top: 20px; border-top: 1px solid rgba(34, 37, 34, .1); }
 @media (max-width: 767px) { .site-foot .foot-base { margin-top: 48px; } }
 /* the pixel wordmark the eraser rubs out (footer-pixels.js) */
-.site-foot .foot-pix { max-width: 1800px; margin: 72px auto 0; line-height: 0; }
-.site-foot .foot-pix canvas { display: block; }
-@media (max-width: 767px) { .site-foot .foot-pix { margin-top: 48px; } }
 /* the cursor is the eraser over the pixel wordmark (drawn on the canvas), so hide the system one there */
-.site-foot .foot-pix canvas { cursor: none; touch-action: pan-y; }
 /* the pixel wordmark runs edge to edge across the whole screen */
-.site-foot .foot-pix { max-width: none; width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; }
 /* edge to edge without the scrollbar offset: cancel the footer's own side padding instead of using 100vw */
-.site-foot .foot-pix { width: auto; margin-left: calc(-1 * var(--pad, 44px)); margin-right: calc(-1 * var(--pad, 44px)); }
-@media (max-width: 767px) { .site-foot .foot-pix { margin-left: -16px; margin-right: -16px; } }

@@ -66,7 +66,6 @@ FOOTER = '''<footer class="site-foot">
       </nav>
     </div>
   </div>
-  <div class="foot-pix" aria-hidden="true"></div>
   <div class="foot-base"><span>&copy; 2026 muchless</span></div>
 </footer>'''
 
@@ -120,7 +119,6 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 {FOOTER}
 <script src="hide-header.js?v=2" defer></script>
 <script src="mobile-menu.js?v=6" defer></script>
-<script src="footer-pixels.js?v=6" defer></script>
 </body>
 </html>
 '''
