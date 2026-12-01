@@ -2053,3 +2053,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-sheet.s1 { background: #f1f2f1; }
 .fp-sheet.s2 { background: #eaecea; }
 .fp-path.b .fp-if b, .fp-outs svg { background: #eceeec; }
+/* more air around the lists inside the documents: 32px from the subtitle, 40px before the footer */
+.fp-doc .fp-cap, .fp-path.b .fp-doc .fp-cap { margin-bottom: 32px; }
+.fp-rows, .fp-outs { margin-bottom: 40px; }
