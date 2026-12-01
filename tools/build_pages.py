@@ -34,6 +34,7 @@ FOOTER = '''<footer class="site-foot">
     <div class="foot-brand">
       <a href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="muchless"></a>
       <p class="foot-line">AI, design and automation for business.</p>
+      <p class="foot-copy">&copy; 2026 muchless</p>
     </div>
     <div class="foot-cols">
       <nav aria-label="Explore">
@@ -66,7 +67,6 @@ FOOTER = '''<footer class="site-foot">
       </nav>
     </div>
   </div>
-  <div class="foot-base"><span>&copy; 2026 muchless</span><button class="to-top" type="button">Back to top <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button></div>
 </footer>
 <script src="footer.js?v=1" defer></script>'''
 
@@ -106,7 +106,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=7" defer></script>
-<link rel="stylesheet" href="footer.css?v=8">{extra}
+<link rel="stylesheet" href="footer.css?v=9">{extra}
 </head>
 <body>
 
