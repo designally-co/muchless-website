@@ -290,13 +290,18 @@
   .hp { padding: 0 24px; }
   .wk-head { display: block; padding: 72px 24px 48px; }
   .wk-head h1 { font-size: var(--t-display); font-weight: 400; }
-  .wk-head .wk-lede { margin-top: 16px; max-width: 60ch; font-size: 18px; line-height: 1.5; color: #6b6e6b; }
+  /* heading structure as the homepage, after Bricx: a short claim on the left, a grey description on the right,
+     right-aligned to the heading's bottom edge; stacked on phones */
+  .wk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .wk-head h1 { max-width: 18ch; }
+  .wk-head .wk-lede { margin: 0; max-width: 34ch; font-size: 15px; line-height: 1.45; color: #6b6e6b; text-align: right; }
   .cases { gap: 24px; padding-bottom: 120px; }
   @media (max-width: 767px) {
     .hp { padding: 0 4px; }
     .wk-head { padding: 32px 4px 32px; }
     .wk-head h1 { font-size: 36px; }
-    .wk-head .wk-lede { font-size: 16px; }
+    .wk-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .wk-head .wk-lede { text-align: left; }
     .cases { gap: 16px; padding-bottom: 80px; }
   }
 </style>
@@ -332,8 +337,8 @@
 
 <main>
   <section class="wk-head">
-    <h1>Work</h1>
-    <p class="wk-lede">Built around how each business works.</p>
+    <h1>Built around how each business works.</h1>
+    <p class="wk-lede">Custom tools, connected systems and AI for kin+deum and Designally.</p>
   </section>
 
   <section id="work" aria-label="Case studies">
