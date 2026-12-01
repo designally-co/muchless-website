@@ -706,3 +706,8 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-inc-shot { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .svx-ruler i { transition: none; } .svx-inc-pane.on { animation: none; } }
+/* Bricx process images (local placeholders) fill the box edge to edge; our own screens, the live fallback, sit inset */
+.svx-inc-shot { padding: 0; overflow: hidden; }
+.svx-inc-shot img { object-fit: cover; border-radius: 0; }
+.svx-inc-shot.own { padding: 40px; }
+.svx-inc-shot.own img { object-fit: contain; border-radius: 8px; }
