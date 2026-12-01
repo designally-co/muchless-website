@@ -1678,3 +1678,16 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way:nth-child(2) { --ring: rgba(34, 37, 34, .2); }
 .v-bento .hw-way:nth-child(n)::before { background-image: repeating-radial-gradient(circle at var(--rx) var(--ry), transparent 0 62px, var(--ring) 62px 64px, transparent 64px 96px);
   -webkit-mask-image: radial-gradient(farthest-side circle at var(--rx) var(--ry), #000 35%, transparent 100%); mask-image: radial-gradient(farthest-side circle at var(--rx) var(--ry), #000 35%, transparent 100%); }
+
+/* a soft glow rising from the bottom edge behind each picture: lime on the ink card, a pale lime-white on the lime card */
+.v-bento .hw-way:nth-child(1) { background: radial-gradient(70% 55% at 50% 110%, rgba(194, 240, 60, .22), rgba(194, 240, 60, .06) 55%, transparent 80%),
+  radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, .06), transparent 70%), linear-gradient(160deg, #2e322e 0%, #232623 45%, #181a18 100%); }
+.v-bento .hw-way:nth-child(2) { background: radial-gradient(70% 55% at 50% 110%, rgba(250, 255, 225, .75), rgba(240, 252, 190, .25) 55%, transparent 80%),
+  radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, .32), transparent 70%), linear-gradient(160deg, #d4f76a 0%, #c2f03c 45%, #acd929 100%); }
+.v-bento .hw-way:nth-child(1) { background: radial-gradient(80% 60% at 50% 115%, rgba(194, 240, 60, .38), rgba(194, 240, 60, .1) 55%, transparent 85%),
+  radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, .06), transparent 70%), linear-gradient(160deg, #2e322e 0%, #232623 45%, #181a18 100%); }
+.v-bento .hw-way:nth-child(2) { background: radial-gradient(80% 60% at 50% 115%, rgba(252, 255, 236, .95), rgba(240, 252, 190, .4) 55%, transparent 85%),
+  radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, .32), transparent 70%), linear-gradient(160deg, #d4f76a 0%, #c2f03c 45%, #acd929 100%); }
+
+/* rings removed: the bottom glow alone gives the ground its depth */
+.v-bento .hw-way:nth-child(n)::before { content: none; }
