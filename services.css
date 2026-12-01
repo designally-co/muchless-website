@@ -1592,3 +1592,5 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .ph-isl { visibility: hidden; }
 .ph-status { height: 48px; padding: 4px 24px 0 30px; }
 @media (max-width: 767px) { .phone { width: 260px; } }
+/* status bar: the guide's own iPhone status bar (exported with the frame), at its place 2px below the screen top */
+img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-top: .45%; padding: 0; }
