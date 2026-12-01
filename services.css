@@ -2216,3 +2216,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 767px) { .hw-anat-body.one .hw-doc { padding: 24px 20px; } .hw-doc-parts { grid-template-columns: 1fr; } }
 /* seven parts in two columns: the last one spans the full width so no empty cell is left */
 .hw-doc-parts .hw-doc-part:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* the proposal card lists what every proposal defines (the guide's seven items, moved here from the removed
+   "What a project includes" section) */
+.fp-defs { list-style: none; margin: 0 0 40px; padding: 0; display: flex; flex-direction: column; }
+.fp-defs li { display: grid; grid-template-columns: 32px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid rgba(34, 37, 34, .07); font-size: 15px; line-height: 1.45; color: #222522; }
+.fp-defs li:first-child { border-top: 0; padding-top: 0; }
+.fp-defs b { font-size: 13px; font-weight: 500; color: #848784; font-variant-numeric: tabular-nums; padding-top: 1px; }
