@@ -1895,3 +1895,13 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .hw-decide.full .svx-hd { flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .hw-decide.full .svx-hd h2 { max-width: 20ch; }
 .hw-decide.full .svx-hd p { max-width: 52ch; text-align: center; }
+
+/* first project, scroll-built: each piece waits hidden until the reader's scroll reaches its step, then fades and
+   rises into place; scrolling back up hides it again. The last output's check turns lime as it arrives. */
+.fp.sc [data-s] { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
+.fp.sc [data-s].in { opacity: 1; transform: none; }
+.fp.sc .fp-lines[data-s] { transform: none; }
+.fp.sc .fp-outs li[data-s] { transform: translateX(-8px); }
+.fp.sc .fp-outs li[data-s].in { transform: none; }
+.fp.sc .fp-outs li.last svg { background: #eef0ee; transition: background .3s ease .2s; }
+.fp.sc .fp-outs li.last.in svg { background: #c2f03c; }

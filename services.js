@@ -146,6 +146,23 @@
     }, { threshold: .4 }).observe(g);
   });
 
+  // How we work, first project: the scene builds as the reader scrolls through it. Each piece has a step (data-s); the
+  // section's scroll progress decides how many steps are shown, so scrolling back up takes them away again.
+  [].forEach.call(document.querySelectorAll(".fp.sc"), function (fp) {
+    var parts = [].slice.call(fp.querySelectorAll("[data-s]")), max = 0, tk = false;
+    parts.forEach(function (el) { max = Math.max(max, +el.dataset.s); });
+    if (still) { parts.forEach(function (el) { el.classList.add("in"); }); return; }
+    var paint = function () {
+      tk = false;
+      var r = fp.getBoundingClientRect(), vh = innerHeight;
+      var p = (vh * .85 - r.top) / (vh * .7);   // 0 when the panel's top reaches 85% down the screen, 1 at 15%
+      var step = Math.max(0, Math.min(max, Math.round(p * max + .5)));
+      parts.forEach(function (el) { el.classList.toggle("in", +el.dataset.s <= step); });
+    };
+    addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener("resize", paint); paint();
+  });
+
   // the six steps: the centre line fills as the list scrolls past the middle of the screen
   [].forEach.call(document.querySelectorAll(".svx-steps"), function (ol) {
     var dot = document.createElement("i"); dot.className = "svx-dot"; dot.setAttribute("aria-hidden", "true"); ol.appendChild(dot);   // one dot rides the line
