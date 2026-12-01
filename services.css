@@ -1874,3 +1874,24 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @keyframes fpLime { from { background: #eef0ee; } to { background: #c2f03c; } }
 .fp.leave > * { animation: exSink .45s cubic-bezier(.5, 0, .75, 0) forwards !important; }
 .fp.done .fp-lines path { stroke-dasharray: none; }
+
+/* first project as a full-width section: heading and lead across the top (like the other sections), the desk panel
+   the full width below, its scene centred in a 1120px column with more room around it */
+.hw-decide.full { display: block; }
+.hw-decide.full .svx-hd p { max-width: 44ch; }
+.hw-decide.full .fp { padding: 72px 48px 80px; }
+.hw-decide.full .fp > * { width: 100%; max-width: 1120px; }
+.hw-decide.full .fp-invite { width: min(480px, 100%); }
+.hw-decide.full .fp-paths { gap: 32px; }
+@media (max-width: 767px) { .hw-decide.full .fp { padding: 24px 16px 32px; } }
+/* branch lines: solid, fading in (a dash-drawn line broke up under the stretched viewBox) */
+.fp .fp-lines path, .fp.play .fp-lines path { stroke-dasharray: none; }
+.fp.play .fp-lines { animation: exFade .4s ease .5s both; }
+@media (max-width: 767px) {
+  .hw-decide.full .fp-paths, .fp-paths { grid-template-columns: 1fr; gap: 32px; }
+  .hw-decide.full .svx-hd p { max-width: none; }
+}
+/* full-width first project: heading and lead centred above the panel */
+.hw-decide.full .svx-hd { flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.hw-decide.full .svx-hd h2 { max-width: 20ch; }
+.hw-decide.full .svx-hd p { max-width: 52ch; text-align: center; }
