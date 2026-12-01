@@ -448,7 +448,7 @@ ways = [("contact.html?path=workflow", "img/hero/01-orders.jpg", "Improve how wo
 hw += ('  <section class="svx-sec hw-first">\n' + hd("Two ways to start a project.", "Projects may address both needs. The scope follows the business need.").replace("<h2>", "<h1>").replace("</h2>", "</h1>")
        + '      <div class="hw-ways v-bento">' + "".join(
            f'<a class="hw-way" href="{h}"><span class="hw-way-img hw-g" aria-hidden="true">{HW_GFX[im]}</span>'
-           f'<span class="hw-way-txt"><strong>{t}</strong><span>{p}</span><em>{cta}</em></span></a>' for h, im, t, p, ex, cta in ways)
+           f'<span class="hw-way-txt"><strong>{t}</strong><span>{p}</span></span></a>' for h, im, t, p, ex, cta in ways)
        + '</div>\n'
        + '  </section>\n')
 
