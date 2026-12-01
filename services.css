@@ -1266,3 +1266,130 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .dr-l sup { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border-radius: 4px; vertical-align: 1px; font-size: 10px; font-weight: 600; color: #fff; }
 .dr-h { font-size: 18px; }
 .dr-l { font-size: 14px; }
+
+/* Two ways, after the bento reference: two cards side by side, each on a deep colour ground with soft light like
+   folded fabric (one hue, tone shifts only), the title and one line at the top left, and the example floating below
+   as glass panels that run off the bottom edge. */
+.hw-ways.v-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.v-bento .hw-way, .v-bento .hw-way:nth-child(2) { position: relative; display: block; min-height: 640px; padding: 0; border-radius: 20px; overflow: hidden; isolation: isolate; }
+.v-bento .hw-way:nth-child(1) { background: radial-gradient(90% 70% at 85% 0%, rgba(255, 255, 255, .16), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(0, 0, 0, .28), transparent 70%),
+  linear-gradient(155deg, #2f6139 0%, #1c3d24 55%, #11261a 100%); color: #fff; }
+.v-bento .hw-way:nth-child(2) { background: radial-gradient(90% 70% at 90% 0%, rgba(255, 255, 255, .45), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(60, 90, 0, .22), transparent 70%),
+  linear-gradient(155deg, #d9f86a 0%, #c2f03c 50%, #a5d21f 100%); color: #222522; }
+.v-bento .hw-way::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0) 0 120px, rgba(255, 255, 255, .05) 180px, rgba(0, 0, 0, .05) 260px, rgba(255, 255, 255, 0) 340px); }
+.v-bento .hw-way:hover { background-color: transparent; }
+.v-bento .hw-way .hw-way-txt, .v-bento .hw-way:nth-child(2) .hw-way-txt { position: relative; z-index: 2; gap: 12px; padding: 40px 40px 0; }
+.v-bento .hw-way-txt strong { font-size: clamp(28px, 1vw + 20px, 36px); line-height: 1.1; letter-spacing: -0.025em; }
+.v-bento .hw-way-txt span { max-width: 36ch; font-size: 17px; line-height: 1.5; color: inherit; opacity: .78; }
+.v-bento .hw-way-txt em { margin-top: 4px; font-size: 15px; color: inherit; }
+.v-bento .hw-way-img.hw-g { position: absolute; left: 40px; right: 40px; top: 230px; bottom: 0; }
+.v-bento .hw-way .ex-stage { display: block; height: 100%; min-height: 0; padding: 0; border-radius: 0; background: none; overflow: visible; }
+.v-bento .hw-way .ex-wire { display: none; }
+/* glass: translucent white over the colour, so the ground shows through */
+.v-bento .hw-way .win, .v-bento .hw-way .src { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 32px 64px -32px rgba(0, 0, 0, .5); }
+/* workflow: the calendar as the main window, the enquiry arriving over it as a notification */
+.v-bento .hw-way .wf .cal { position: absolute; left: 0; right: 0; top: 96px; bottom: -24px; border-radius: 14px 14px 0 0; }
+.v-bento .hw-way .wf .mail { position: absolute; left: -12px; top: 0; width: min(360px, 78%); z-index: 2; border-radius: 14px; background: rgba(255, 255, 255, .82); }
+.v-bento .hw-way .wf .mail .win-bar { display: none; }
+.v-bento .hw-way .wf .mail-head { padding: 14px 16px 6px; padding: 16px 16px 4px; }
+.v-bento .hw-way .cal-grid { grid-template-rows: 32px repeat(4, 48px); padding: 12px 16px 0; }
+.v-bento .hw-way .cal-foot { margin-top: 16px; padding: 16px; }
+/* idea: the draft as the main window, the approved sources stacked over its left edge */
+.v-bento .hw-way .id .draft { position: absolute; left: 64px; right: 0; top: 40px; bottom: -24px; border-radius: 14px 14px 0 0; }
+.v-bento .hw-way .id .srcs { position: absolute; left: -12px; top: 0; z-index: 2; width: min(240px, 52%); gap: 8px; }
+.v-bento .hw-way .src { padding: 10px 12px; border-radius: 12px; }
+.v-bento .hw-way .dr-body { padding: 24px 24px 20px; gap: 12px; }
+.v-bento .hw-way .dr-h { font-size: 20px; }
+.v-bento .hw-way .id .dr-body { padding-top: 132px; }
+@media (max-width: 1023px) {
+  .hw-ways.v-bento { grid-template-columns: 1fr; }
+  .v-bento .hw-way, .v-bento .hw-way:nth-child(2) { min-height: 600px; }
+}
+@media (max-width: 767px) {
+  .v-bento .hw-way .hw-way-txt, .v-bento .hw-way:nth-child(2) .hw-way-txt { padding: 28px 24px 0; }
+  .v-bento .hw-way-img.hw-g { left: 24px; right: 24px; top: 260px; }
+  .v-bento .hw-way .ex-stage { flex-direction: row; }
+  .v-bento .hw-way .wf .mail, .v-bento .hw-way .id .srcs { left: -8px; }
+}
+.v-bento .hw-way-img.hw-g { top: 250px; }
+
+/* ===== Two ways, version 2: light fragments (after the Fray reference). No card: the example floats on the page,
+   fading out at its edges, with the one element that matters outlined in ink over a lime hatch. Text sits below.
+   A dashed line splits the two. ===== */
+.hw-ways.v-light { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.v-light .hw-way, .v-light .hw-way:nth-child(2) { display: flex; flex-direction: column; gap: 0; padding: 0 48px; border-radius: 0; background: none; color: #222522; }
+.v-light .hw-way:first-child { padding-left: 0; }
+.v-light .hw-way:nth-child(2) { padding-right: 0; border-left: 1px dashed rgba(34, 37, 34, .2); }
+.v-light .hw-way:hover { background: none; }
+.v-light .hw-way .hw-way-txt, .v-light .hw-way:nth-child(2) .hw-way-txt { order: 1; gap: 8px; padding: 32px 0 0; }
+.v-light .hw-way-txt strong { font-size: clamp(22px, .5vw + 18px, 26px); }
+.v-light .hw-way-txt span { max-width: 40ch; font-size: 17px; color: #4b4e4b; }
+.v-light .hw-way-img.hw-g { position: relative; height: 380px; }
+.v-light .ex-stage { display: block; height: 100%; min-height: 0; padding: 0; border-radius: 0; background: none; overflow: visible;
+  -webkit-mask-image: radial-gradient(75% 80% at 45% 45%, #000 55%, transparent 100%); mask-image: radial-gradient(75% 80% at 45% 45%, #000 55%, transparent 100%); }
+.v-light .ex-wire { display: none; }
+.v-light .win, .v-light .src { box-shadow: 0 0 0 1px rgba(34, 37, 34, .06), 0 24px 48px -32px rgba(34, 37, 34, .25); }
+.v-light .wf .cal { position: absolute; left: 12%; right: -4%; top: 72px; bottom: -40px; }
+.v-light .wf .mail { position: absolute; left: 0; top: 0; width: min(320px, 70%); z-index: 2; }
+.v-light .wf .mail .win-bar { display: none; }
+.v-light .cal-grid { grid-template-rows: 32px repeat(4, 48px); }
+.v-light .id .draft { position: absolute; left: 30%; right: -4%; top: 24px; bottom: -40px; }
+.v-light .id .srcs { position: absolute; left: 0; top: 64px; width: min(240px, 46%); z-index: 2; }
+/* the highlight: ink outline with a lime hatch offset behind it */
+.v-light .cal-ev.new, .v-light .id .srcs { position: relative; }
+.v-light .cal-ev.new { z-index: 1; overflow: visible; box-shadow: 0 0 0 1.5px #222522; }
+.v-light .cal-ev.new::after, .v-light .id .srcs::after { content: ""; position: absolute; inset: 0; z-index: -1; transform: translate(-6px, 6px); border-radius: inherit;
+  background: repeating-linear-gradient(-45deg, #c2f03c 0 2px, transparent 2px 6px); box-shadow: 0 0 0 1px #c2f03c; }
+.v-light .id .srcs { padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px #222522; }
+.v-light .id .srcs .src { box-shadow: none; background: #f4f5f4; }
+.v-light .id .srcs::after { border-radius: 14px; }
+
+/* ===== Two ways, version 3: dark isometric (after the line-drawn hardware reference). Ink cards with a faint grid;
+   the example drawn as outlined plates laid flat in isometric view, every plate a hairline with a stacked edge for
+   depth, and one solid lime piece: the finished step. Text at the bottom. ===== */
+.hw-ways.v-iso { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.v-iso .hw-way, .v-iso .hw-way:nth-child(2) { position: relative; display: flex; flex-direction: column; gap: 0; min-height: 620px; padding: 0; border-radius: 20px; overflow: hidden; color: #fff;
+  background: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 120px 100%, #151715; }
+.v-iso .hw-way:hover { background-color: #1a1c1a; }
+.v-iso .hw-way .hw-way-txt, .v-iso .hw-way:nth-child(2) .hw-way-txt { order: 1; margin-top: auto; gap: 8px; padding: 0 40px 40px; }
+.v-iso .hw-way-txt strong { font-size: clamp(24px, .8vw + 18px, 32px); }
+.v-iso .hw-way-txt span { max-width: 38ch; font-size: 17px; color: rgba(255, 255, 255, .62); }
+.v-iso .hw-way-txt em { color: #fff; }
+.v-iso .hw-way-img.hw-g { position: relative; flex: 1; min-height: 400px; overflow: hidden; }
+.v-iso .ex-stage { position: absolute; left: 50%; top: 50%; width: 560px; height: 360px; min-height: 0; margin: -200px 0 0 -280px; padding: 0; border-radius: 0; background: none; overflow: visible;
+  transform: scale(1.2) rotateX(56deg) rotateZ(-42deg); transform-style: preserve-3d; }
+.v-iso .ex-wire { display: none; }
+.v-iso .win, .v-iso .src { background: #151715; color: rgba(255, 255, 255, .7); border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 10px 10px 0 -1px #151715, 10px 10px 0 0 rgba(255, 255, 255, .22); }
+.v-iso .win-bar { border-color: rgba(255, 255, 255, .14); } .v-iso .win-bar i { background: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); } .v-iso .win-bar em { color: rgba(255, 255, 255, .5); }
+.v-iso .who strong, .v-iso .dr-h, .v-iso .src strong { color: rgba(255, 255, 255, .85); }
+.v-iso .who small, .v-iso .mail-txt, .v-iso .dr-l, .v-iso .mail-head time, .v-iso .src small { color: rgba(255, 255, 255, .5); }
+.v-iso .av { background: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .7); }
+.v-iso .cal-day, .v-iso .cal-time { color: rgba(255, 255, 255, .4); border-color: rgba(255, 255, 255, .1); }
+.v-iso .cal-ev { background: none; color: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.v-iso .cal-foot, .v-iso .dr-foot { border-color: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .45); }
+.v-iso .state .pend { background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); color: rgba(255, 255, 255, .5); }
+.v-iso .state .ok { background: #c2f03c; color: #222522; } .v-iso .state .ok i { background: #222522; }
+.v-iso .src .ft, .v-iso .dr-l sup { background: none !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); color: rgba(255, 255, 255, .7); }
+.v-iso .src .tick { background: rgba(255, 255, 255, .5); }
+/* the lime piece: solid, with its own stacked edge so it reads as a raised block */
+.v-iso .cal-ev.new { background: #c2f03c; color: #222522; box-shadow: 4px 4px 0 0 #8fb81f, 0 0 0 1px #c2f03c; }
+.v-iso .wf .mail { position: absolute; left: 0; top: 0; width: 230px; }
+.v-iso .wf .mail .win-bar { display: none; }
+.v-iso .wf .cal { position: absolute; left: 270px; top: 40px; width: 300px; }
+.v-iso .cal-grid { grid-template-columns: 36px repeat(4, minmax(0, 1fr)); grid-template-rows: 24px repeat(4, 36px); }
+.v-iso .id .srcs { position: absolute; left: 0; top: 30px; width: 200px; }
+.v-iso .id .draft { position: absolute; left: 240px; top: 0; width: 320px; }
+.v-iso .id .dr-h { background: #c2f03c; color: #222522; margin: -4px -8px 4px; padding: 4px 8px; border-radius: 6px; box-shadow: 4px 4px 0 0 #8fb81f; }
+@media (max-width: 1023px) {
+  .hw-ways.v-light, .hw-ways.v-iso, .hw-ways.v-bento { grid-template-columns: 1fr; }
+  .v-light .hw-way, .v-light .hw-way:nth-child(2) { padding: 0 0 48px; border-left: 0; }
+  .v-light .hw-way:nth-child(2) { padding-top: 48px; border-top: 1px dashed rgba(34, 37, 34, .2); }
+}
+@media (max-width: 767px) {
+  .v-iso .ex-stage { transform: scale(.62) rotateX(56deg) rotateZ(-42deg); }
+  .v-light .hw-way-img.hw-g { height: 320px; }
+}
+.v-light .hw-way .ex-stage, .v-iso .hw-way .ex-stage, .v-bento .hw-way .ex-stage { background: none; }
