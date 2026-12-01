@@ -950,3 +950,5 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-inc-dot, .svx-inc-mark, .svx-dot { border-radius: 2px; }
 /* more room between the buttons and the squares; the squares keep their 8px spacing */
 .svx-inc-nav { gap: 24px; }
+/* What it covers heading on the left, on the image's edge */
+.svx-inc > h2 { text-align: left; margin-bottom: 48px; }
