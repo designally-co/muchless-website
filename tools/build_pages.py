@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=14" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=15" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -307,7 +307,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=54")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=55")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -316,16 +316,18 @@ for i, a in enumerate(AREAS):
     body += (f'  <section class="svx-top">\n    <div><p class="svx-crumb"><a href="services.html">Services</a> / {a["name"]}</p><h1>{a["name"]}</h1></div>\n'
              f'    <p class="svx-desc">{a["covers"]}</p>\n  </section>\n'
              f'  <figure class="svx-frame" aria-hidden="true"><video src="img/placeholder/{sl}.mp4" poster="{SHOTS[sl][0]}" muted loop playsinline preload="auto"></video></figure>\n')
-    if sl == "ongoing-care":
-        body += (f'  <section class="svx-sec svx-area svx-area-page">\n      <div class="svx-area-top">\n'
-                 f'        <div><h2>What happens after handover.</h2><p class="lead">Offered where useful. New functionality and further improvements can be scoped as subsequent projects.</p></div>\n'
-                 f'        <div><p class="svx-label">What it covers</p>{parts(sl)}</div>\n      </div>\n'
-                 + shots(sl, a["alt"]) + '  </section>\n')
-    else:
-        body += (f'  <section class="svx-sec svx-area svx-area-page">\n      <div class="svx-area-top">\n'
-                 f'        <div><h2>What {a["name"]} covers.</h2><p class="lead">{COMBINE}</p></div>\n'
-                 f'        <div><p class="svx-label">What it covers</p>{parts(sl)}</div>\n      </div>\n'
-                 + shots(sl, a["alt"]) + '  </section>\n')
+    # after Bricx's "What product design actually includes": the parts as tabs over a tick ruler that rises under
+    # the current one, then the part's name and the guide line on the left and a screen on the right
+    title = "What happens after handover." if sl == "ongoing-care" else f'What {a["name"]} covers.'
+    lead = ("Offered where useful. New functionality and further improvements can be scoped as subsequent projects."
+            if sl == "ongoing-care" else a["covers"])
+    tabs = "".join(f'<button type="button" role="tab" class="svx-inc-tab{" on" if k == 0 else ""}" aria-selected="{"true" if k == 0 else "false"}" data-k="{k}">{t}</button>' for k, t in enumerate(PARTS[sl]))
+    panes = "".join(f'<div class="svx-inc-pane{" on" if k == 0 else ""}" data-k="{k}"><div class="txt"><h3>{t}</h3><p>{lead}</p></div>'
+                    f'<figure class="svx-inc-shot"><img src="{SHOTS[sl][k % len(SHOTS[sl])]}" alt="" loading="lazy"></figure></div>' for k, t in enumerate(PARTS[sl]))
+    body += (f'  <section class="svx-sec svx-inc">\n      <h2>{title}</h2>\n'
+             f'      <div class="svx-inc-tabs" role="tablist" style="--n:{len(PARTS[sl])}">{tabs}</div>\n'
+             f'      <div class="svx-ruler" aria-hidden="true"></div>\n'
+             f'      <div class="svx-inc-body">{panes}</div>\n  </section>\n')
     body += ('  <section class="svx-sec">\n' + hd("See it in real projects.", "Custom tools, connected systems and AI for kin+deum and Designally.", btn("work.html", "All work"))
              + cases_html(USED_IN[sl]) + '  </section>\n')
     steps = "".join(f'<li class="svx-card"><span class="n">({k+1:02d})</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(STEPS))
@@ -336,7 +338,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=54")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=55")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),

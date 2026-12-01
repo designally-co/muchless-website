@@ -676,3 +676,33 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 .svx-area-page h2 { max-width: 18ch; }
 @media (max-width: 1023px) { .svx-frame { height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
 @media (max-width: 767px) { .svx-frame { aspect-ratio: 4 / 5; } }
+
+/* "What it covers" on service pages, after Bricx: centred heading, the parts as text tabs, a ruler of thin ticks
+   that rises under the current part, then the part on the left and its screen on the right */
+.svx-inc > h2 { text-align: center; max-width: none; margin-bottom: 56px; font-size: var(--t-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.035em; }
+.svx-inc-tabs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.svx-inc-tab { padding: 0 8px 16px; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 500; color: #8a8d8a; cursor: pointer; transition: color .2s; }
+.svx-inc-tab:hover { color: #4b4e4b; }
+.svx-inc-tab.on { color: #222522; }
+.svx-inc-tab:focus-visible { outline: 2px solid #222522; outline-offset: 2px; border-radius: 6px; }
+.svx-ruler { display: flex; align-items: flex-end; justify-content: space-between; height: 34px; margin-bottom: 56px; }
+.svx-ruler i { display: block; width: 1px; height: 10px; background: #222522; opacity: .35; transition: height .45s cubic-bezier(.22, 1, .36, 1), opacity .45s ease; }
+.svx-inc-pane { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 72px; align-items: stretch; }
+.svx-inc-pane.on { display: grid; animation: svxPane .5s ease; }
+@keyframes svxPane { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.svx-inc-pane h3 { font-size: clamp(22px, .5vw + 18px, 26px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.svx-inc-pane p { margin-top: 12px; max-width: 46ch; font-size: 16px; line-height: 1.55; color: #4b4e4b; }
+.svx-inc-shot { margin: 0; aspect-ratio: 16 / 10; padding: 40px; border-radius: 14px; background: #f4f5f4; display: flex; align-items: center; justify-content: center; }
+.svx-inc-shot img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+@media (max-width: 1023px) {
+  .svx-inc-tabs { display: flex; overflow-x: auto; scrollbar-width: none; gap: 24px; }
+  .svx-inc-tabs::-webkit-scrollbar { display: none; }
+  .svx-inc-tab { flex: none; padding: 0 0 12px; }
+  .svx-ruler { display: none; }
+  .svx-inc-tab.on { box-shadow: inset 0 -2px 0 #222522; }
+  .svx-inc-pane { grid-template-columns: 1fr; gap: 24px; }
+  .svx-inc > h2 { text-align: left; margin-bottom: 32px; }
+  .svx-inc-tabs { margin-bottom: 32px; }
+  .svx-inc-shot { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .svx-ruler i { transition: none; } .svx-inc-pane.on { animation: none; } }

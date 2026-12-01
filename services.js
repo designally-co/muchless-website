@@ -70,9 +70,34 @@
     new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: 0.2 }).observe(v);
   });
 
+  // "What it covers" on service pages, after Bricx: clicking a part shows its pane; a ruler of thin ticks rises
+  // under the current part. With no click it steps through the parts while on screen.
+  [].forEach.call(document.querySelectorAll(".svx-inc"), function (sec) {
+    var tabs = [].slice.call(sec.querySelectorAll(".svx-inc-tab")), panes = [].slice.call(sec.querySelectorAll(".svx-inc-pane"));
+    var ruler = sec.querySelector(".svx-ruler"), ticks = [], cur = 0, t = 0, seen = false, touched = false;
+    for (var i = 0; i < 140; i++) { var tk = document.createElement("i"); ruler.appendChild(tk); ticks.push(tk); }
+    var draw = function () {
+      var rb = ruler.getBoundingClientRect(), tb = tabs[cur].getBoundingClientRect(), cx = tb.left + tb.width / 2 - rb.left;
+      ticks.forEach(function (tk, i) {
+        var x = (i + .5) / ticks.length * rb.width, d = (x - cx) / 26, k = Math.exp(-d * d);
+        tk.style.height = (10 + 22 * k).toFixed(1) + "px"; tk.style.opacity = (.35 + .65 * k).toFixed(2);
+      });
+    };
+    var show = function (k) {
+      cur = k;
+      tabs.forEach(function (b, i) { b.classList.toggle("on", i === k); b.setAttribute("aria-selected", i === k ? "true" : "false"); });
+      panes.forEach(function (p, i) { p.classList.toggle("on", i === k); });
+      draw();
+    };
+    var step = function () { clearTimeout(t); if (still || touched || !seen) return; t = setTimeout(function () { show((cur + 1) % tabs.length); step(); }, 4500); };
+    tabs.forEach(function (b, i) { b.addEventListener("click", function () { touched = true; clearTimeout(t); show(i); }); });
+    addEventListener("resize", draw); document.fonts && document.fonts.ready.then(draw); draw();
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) step(); else clearTimeout(t); }, { threshold: .4 }).observe(sec);
+  });
+
   // Lime sweep on the section headings
   if (still) return;
-  var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2"));
+  var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2, .svx-inc > h2"));
   var L = [168, 216, 42];
   var sets = heads.map(function (h) {
     h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
