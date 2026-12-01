@@ -1843,3 +1843,34 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .fp-lines { display: none; }
   .fp-paths { grid-template-columns: 1fr; gap: 32px; margin-top: 24px; }
 }
+
+/* first project, refined: the branches run cleanly from the invite into two labelled tabs centred over each document;
+   the documents carry a real letterhead (the muchless wordmark and a document type); the two paths share one width
+   so the split reads as a fair choice. It plays as a sequence on view and loops like Two ways: the invite arrives,
+   the line draws out to both sides, the labels appear, the proposal and the assessment pack rise, and the outputs
+   tick one by one, ending on the lime one. */
+.fp { padding: 48px 48px 56px; background: linear-gradient(180deg, #f6f7f6 0%, #eef0ee 100%); overflow: hidden; }
+.fp-lines { height: 40px; }
+.fp-lines path { stroke: rgba(34, 37, 34, .3); stroke-width: 1.5; stroke-dasharray: none; }
+.fp-paths { grid-template-columns: 1fr 1fr; gap: 24px; }
+.fp-if { align-self: center; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 500; color: #222522;
+  box-shadow: 0 0 0 1px rgba(34, 37, 34, .1); }
+.fp-path { gap: 16px; }
+.fp-doc-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; margin-bottom: 4px; border-bottom: 1px solid rgba(34, 37, 34, .08); }
+.fp-doc-top img { width: 72px; height: auto; display: block; }
+.fp-doc-top small { font-size: 12px; color: #848784; }
+.fp-doc { padding: 20px 24px 24px; }
+.fp-invite { gap: 16px; }
+/* sequence */
+.fp.play .fp-invite { animation: exIn .5s cubic-bezier(.2, .7, .2, 1) both; }
+.fp.play .fp-lines path { stroke-dasharray: 1; animation: fpDraw .6s ease-in-out .5s both; }
+.fp.play .fp-if { animation: exIn .35s ease 1s both; }
+.fp.play .fp-path.a .fp-doc { animation: exRise .6s cubic-bezier(.2, 1.1, .35, 1) 1.2s both; }
+.fp.play .fp-path.b .fp-pack { animation: exRise .6s cubic-bezier(.2, 1.1, .35, 1) 1.6s both; }
+.fp.play .fp-outs li { animation: exIn .3s ease calc(2.2s + var(--i, 0) * .25s) both; }
+.fp.play .fp-outs li:nth-child(2) { --i: 1; } .fp.play .fp-outs li:nth-child(3) { --i: 2; } .fp.play .fp-outs li:nth-child(4) { --i: 3; }
+.fp.play .fp-outs li.last svg { animation: fpLime .3s ease 3.2s both; }
+@keyframes fpDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fpLime { from { background: #eef0ee; } to { background: #c2f03c; } }
+.fp.leave > * { animation: exSink .45s cubic-bezier(.5, 0, .75, 0) forwards !important; }
+.fp.done .fp-lines path { stroke-dasharray: none; }

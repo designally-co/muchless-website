@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=157")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=158")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -352,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=157")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=158")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -459,20 +459,20 @@ CAL_IC = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="1
 outs = ["A clearer process", "A recommended approach", "Feasibility findings", "A proposed next step"]
 hw += ('  <section class="svx-sec">\n      <div class="hw-decide">\n'
        '        <div><h2>A focused first project.</h2><p class="lead">Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.</p></div>\n'
-       '        <div class="fp">'
+       '        <div class="fp hw-g">'
        '<div class="fp-invite"><span class="fp-date"><small>Tue</small><b>9</b></span>'
        '<span class="fp-inv-t"><span class="fp-meta">' + CAL_IC + 'Call · 10:00 – 10:30</span><strong>An initial conversation establishes whether we can help.</strong></span></div>'
-       '<svg class="fp-lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V16 M50 16 H22 V40 M50 16 H72 V40"/></svg>'
+       '<svg class="fp-lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 0 V18 H25 V40"/><path pathLength="1" d="M50 0 V18 H75 V40"/></svg>'
        '<div class="fp-paths">'
        '<div class="fp-path a"><span class="fp-if">When the need is clear</span>'
-       '<div class="fp-doc"><span class="fp-doc-h">Project proposal</span>'
+       '<div class="fp-doc"><span class="fp-doc-top"><img src="img/muchless-logo-ink.svg" alt="" width="72" height="16"><small>Proposal · 1 page</small></span><span class="fp-doc-h">Project proposal</span>'
        '<span class="fp-row"><em>Scope</em><span>Enquiries to bookings</span></span>'
        '<span class="fp-row"><em>Outcome</em><span>One booking flow</span></span>'
        '<span class="fp-row"><em>Fee</em><span>Fixed</span></span>'
        '<span class="fp-cap">We can propose the project directly.</span></div></div>'
        '<div class="fp-path b"><span class="fp-if">When important questions remain</span>'
        '<div class="fp-pack"><i class="fp-sheet s2"></i><i class="fp-sheet s1"></i>'
-       '<div class="fp-doc"><span class="fp-doc-h">Assessment</span>'
+       '<div class="fp-doc"><span class="fp-doc-top"><img src="img/muchless-logo-ink.svg" alt="" width="72" height="16"><small>Assessment · 4 outputs</small></span><span class="fp-doc-h">Assessment</span>'
        '<span class="fp-cap">A short, paid assessment or prototype with defined outputs.</span>'
        '<ul class="fp-outs">' + "".join(('<li class="last">' if k == 3 else '<li>') + CHECK + t + '</li>' for k, t in enumerate(outs)) + '</ul></div></div></div>'
        '</div></div>\n      </div>\n  </section>\n')
@@ -520,7 +520,7 @@ hw += ('  <section class="svx-sec">\n' + hd("Useful, focused and supportable.")
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=157")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=158")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -564,7 +564,7 @@ ab += ab_split("Build a small, trusted studio that businesses return to as their
     "We want lasting relationships grounded in useful work and a clear understanding of each client’s business. We intend to stay lean, develop reusable knowledge and automate our own repeated work. Our way of operating should demonstrate the same care and efficiency we bring to our clients."]))
 ab += ('  <section class="svx-sec">\n' + hd("See it in real projects.") + cases_html(["kin", "bp", "as"]) + '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=157")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=158")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -599,7 +599,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=157")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=158")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -610,7 +610,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=157")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=158")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -618,7 +618,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=157")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=158")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")
