@@ -2159,3 +2159,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-sheet.s1 { background: #f4f5f4; box-shadow: 0 6px 16px -10px rgba(34, 37, 34, .16); }
 .fp-sheet.s2 { background: #eceeec; box-shadow: 0 8px 20px -12px rgba(34, 37, 34, .16); }
 .fp-path.b .fp-if svg { width: 18px; height: 18px; stroke-width: 2; }
+/* attendees: the client as a small illustrated portrait, muchless as its ink mark on lime */
+.fp-people i { overflow: hidden; }
+.fp-people .pa { background: #e6e8e6; }
+.fp-people .pa svg { width: 100%; height: 100%; display: block; }
+.fp-people .pb { background: #c2f03c; }
