@@ -25,7 +25,7 @@
         } else { v.classList.remove("play"); if (clip) clip.pause(); }
       });
       var r = rows.filter(function (x) { return +x.dataset.k === k; })[0];
-      var a = box.querySelector(".svx-go-btn"); a.href = r.dataset.page; a.textContent = "Explore " + r.dataset.name;
+      var a = box.querySelector(".svx-go-btn"); a.href = r.dataset.page; a.textContent = "Explore " + r.dataset.name; a.setAttribute("aria-label", "Explore " + r.dataset.name);
       // on small screens the tab row scrolls sideways: keep the current tab in view
       var row = r.closest(".svx-panel-grid");
       if (row && row.scrollWidth > row.clientWidth + 2) row.scrollTo({ left: r.parentNode.offsetLeft - (row.clientWidth - r.parentNode.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });

@@ -582,3 +582,15 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
     height: 44px; padding: 0 18px; background: #c2f03c; color: #222522; box-shadow: none; }
 }
 @media (max-width: 767px) { .svx-explore .svx-preview { aspect-ratio: 4 / 5; } }
+
+/* tablets and phones, as desktop: the swipeable tab row sits inside the clip along its bottom, and Explore is a
+   square lime arrow button in the clip's top right corner */
+@media (max-width: 1023px) {
+  .svx-explore { position: relative; display: block; }
+  .svx-bartop { display: contents; }
+  .svx-explore .svx-panel { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 4; padding: 5px; border-radius: 12px;
+    background: rgba(34, 37, 34, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .svx-explore .svx-go-btn, body .svx-explore .svx-go-btn.svx-btn { position: absolute; top: 10px; right: 10px; left: auto; z-index: 4; width: 44px; height: 44px; padding: 0;
+    justify-content: center; border-radius: 8px; font-size: 0; color: transparent; overflow: hidden;
+    background: #c2f03c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222522' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / 20px no-repeat; }
+}
