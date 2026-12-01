@@ -2098,3 +2098,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-if-t small { font-size: 13px; color: #848784; line-height: 1.3; }
 .fp-path.a .fp-if b { background: #222522; } .fp-path.a .fp-if svg { stroke: #fff; }
 .fp-path.b .fp-if b { background: #f0f1f0; } .fp-path.b .fp-if svg { stroke: #222522; }
+/* chip icons: what each route leads to, drawn as line icons in one style (a document with a check for the proposal,
+   a clipboard list for the assessment), both on the same light tile */
+.fp-path.a .fp-if b, .fp-path.b .fp-if b { background: #f0f1f0; }
+.fp-path.a .fp-if svg, .fp-path.b .fp-if svg { width: 18px; height: 18px; fill: none; stroke: #222522; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
