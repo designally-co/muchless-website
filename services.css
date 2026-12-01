@@ -1556,3 +1556,12 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
   .v-bento .hw-way .id .src { top: calc(var(--k) * 52px); }
 }
 @media (max-width: 767px) { .v-bento .hw-way .wf.ex-stage { height: 440px; } }
+
+/* card grounds: a fine dot grid like a workspace canvas sits behind the windows and fades out toward the text, over a
+   tone gradient in the card's own colour (deeper at the bottom where the windows sit) */
+.v-bento .hw-way::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 20px 20px; opacity: .12;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 20%, #000 75%); mask-image: linear-gradient(to bottom, transparent 20%, #000 75%); }
+.v-bento .hw-way:nth-child(2)::before { opacity: .14; }
+.v-bento .hw-way:nth-child(1) { background: radial-gradient(120% 80% at 100% 100%, #2f332f 0%, transparent 60%), linear-gradient(180deg, #262926 0%, #1e201e 100%); }
+.v-bento .hw-way:nth-child(2) { background: radial-gradient(120% 80% at 100% 100%, #b2e02c 0%, transparent 60%), linear-gradient(180deg, #ccf450 0%, #c2f03c 100%); }
