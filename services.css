@@ -1931,3 +1931,12 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .fp-tree .bar, .fp-tree .drop.r { display: none; } .fp-tree .drop.l { left: 50%; }
   .fp-path + .fp-path { margin-top: 16px; }
 }
+
+/* longer connector so the drawing reads: a 64px stem, 40px drops to the conditions and 72px lines down to the
+   documents. The documents arrive whole; nothing animates inside them, and the last check is simply lime. */
+.fp-tree { height: 104px; }
+.fp-tree .stem { height: 64px; }
+.fp-tree .bar { top: 64px; }
+.fp-tree .drop { top: 64px; height: 40px; }
+.fp-down { height: 72px; }
+.fp.sc .fp-outs li.last svg { background: #c2f03c; transition: none; }
