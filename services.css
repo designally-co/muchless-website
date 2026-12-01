@@ -2371,3 +2371,30 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.hi .pc-when { background: rgba(255, 255, 255, .12); }
 @media (max-width: 1023px) { .pc-top p { min-height: 0; } }
 .pc-price { flex-direction: column; align-items: flex-start; gap: 4px; } .pc-price b { white-space: nowrap; }
+
+/* ===== How we work, page rhythm: sections alternate light, grey and dark so the page reads in chapters.
+   white   Two ways · How delivery works · After handover · FAQ
+   grey    A focused first project (its white cards lift off the grey) · Useful, focused and supportable
+   dark    Make the total cost clear (the money section gets the weight; the project fee card turns lime)
+   Bands run the full width of the window behind the contained content. ===== */
+.svx-sec.band-grey, .svx-sec.band-dark { position: relative; }
+.svx-sec.band-grey { background: #f4f5f4; box-shadow: 0 0 0 100vmax #f4f5f4; clip-path: inset(0 -100vmax); }
+.svx-sec.band-dark { background: #1c1e1c; box-shadow: 0 0 0 100vmax #1c1e1c; clip-path: inset(0 -100vmax); color: #fff; }
+.svx-sec.band-dark + .svx-sec, .svx-sec.band-grey + .svx-sec, .svx-sec + .svx-sec.band-grey, .svx-sec + .svx-sec.band-dark { border-top: 0; }
+/* dark cost section */
+.band-dark .svx-hd h2 { color: #fff; }
+.band-dark .svx-hd p { color: rgba(255, 255, 255, .6); }
+.band-dark .pc { background: #2a2d2a; box-shadow: none; }
+.band-dark .pc h3, .band-dark .pc-price small { color: rgba(255, 255, 255, .55); }
+.band-dark .pc-price b { color: #fff; }
+.band-dark .pc-top p { color: rgba(255, 255, 255, .7); }
+.band-dark .pc-list li { color: #fff; border-top-color: rgba(255, 255, 255, .1); }
+.band-dark .pc-when { background: rgba(255, 255, 255, .1); color: #fff !important; }
+.band-dark .pc.hi { background: linear-gradient(180deg, #c2f03c 0%, #c2f03c 40%, #b0dd2c 100%); box-shadow: none; }
+.band-dark .pc.hi h3, .band-dark .pc.hi .pc-price small { color: rgba(34, 37, 34, .65); }
+.band-dark .pc.hi .pc-price b, .band-dark .pc.hi .pc-list li { color: #222522; }
+.band-dark .pc.hi .pc-top p { color: rgba(34, 37, 34, .75); }
+.band-dark .pc.hi .pc-list li { border-top-color: rgba(34, 37, 34, .14); }
+.band-dark .pc.hi .pc-when { background: rgba(34, 37, 34, .1); color: #222522 !important; }
+/* grey bands: their inner panels turn white */
+.band-grey .hw-fit .good, .band-grey .hw-fit .caution { background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .05), 0 8px 24px -14px rgba(34, 37, 34, .16); }
