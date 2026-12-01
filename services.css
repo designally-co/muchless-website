@@ -943,3 +943,6 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
   .svx-inc-mark { transform: translateX(calc(var(--cur, 0) * 16px)); }
 }
 @media (prefers-reduced-motion: reduce) { .svx-inc-mark { transition: none; } }
+/* text centred vertically against the image */
+.svx-inc-pane { align-items: center; }
+@media (min-width: 1024px) { .svx-inc-pane .txt { display: block; align-self: center; } }
