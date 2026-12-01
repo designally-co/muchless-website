@@ -38,8 +38,7 @@
     rows.forEach(function (r) {
       r.addEventListener("click", function (e) { e.preventDefault(); show(+r.dataset.k); auto(); });   // only a click picks the area
     });
-    box.addEventListener("pointerenter", function () { hover = true; clearTimeout(timer); box.classList.remove("run"); });   // resting on the frame holds the current area
-    box.addEventListener("pointerleave", function () { hover = false; auto(); });
+    // hovering the frame or the tabs doesn't hold the timer; only leaving the screen does
     new IntersectionObserver(function (e) {
       seen = e[0].isIntersecting;
       var v = vids[cur];
