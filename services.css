@@ -831,3 +831,8 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-steps li:nth-child(n)::before { left: -31px; right: auto; }
   .svx-run-hd { align-items: flex-start; text-align: left; margin-bottom: 40px; }
 }
+/* one dot travels down the line at the head of the fill; no marker per step */
+.svx-steps li::before { content: none; }
+.svx-dot { position: absolute; left: 50%; top: calc(var(--p) * 100%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #c2f03c;
+  box-shadow: 0 0 0 2px #222522, 0 0 0 7px rgba(194, 240, 60, .25); z-index: 2; pointer-events: none; }
+@media (max-width: 899px) { .svx-dot { left: 8px; } }

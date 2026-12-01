@@ -105,11 +105,11 @@
 
   // the six steps: the centre line fills as the list scrolls past the middle of the screen
   [].forEach.call(document.querySelectorAll(".svx-steps"), function (ol) {
+    var dot = document.createElement("i"); dot.className = "svx-dot"; dot.setAttribute("aria-hidden", "true"); ol.appendChild(dot);   // one dot rides the line
     var tick = false, paint = function () {
       tick = false;
       var r = ol.getBoundingClientRect(), mid = innerHeight * .6;
       ol.style.setProperty("--p", Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
-      [].forEach.call(ol.children, function (li) { li.classList.toggle("on", li.getBoundingClientRect().top < mid); });
     };
     addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
     addEventListener("resize", paint); paint();
