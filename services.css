@@ -2138,3 +2138,12 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-sheet.s1 { background: #3a3d3a; box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .35); }
 .fp-sheet.s2 { background: #535653; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .35); }
 .fp-path.b .fp-if b { background: #222522; } .fp-path.a .fp-if b { background: #c2f03c; }
+
+/* meeting card in light theme: white with a soft shadow, ink text; the date tile and pieces flip to light-theme greys */
+.fp-invite { background: #fff; color: #222522; box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 12px 32px -16px rgba(34, 37, 34, .25); }
+.fp-date { background: #f4f5f4; }
+.fp-meta { color: #6b6e6b; }
+.fp-inv-foot { border-top-color: rgba(34, 37, 34, .08); color: #6b6e6b; }
+.fp-people i { box-shadow: 0 0 0 2px #fff; }
+.fp-people .pb { background: #222522; }
+.fp-rsvp { background: #f4f5f4; color: #222522; }
