@@ -115,6 +115,15 @@
     addEventListener("resize", paint); paint();
   });
 
+  // other service areas: each card's clip plays while the pointer is on it (on touch screens, while it is in view)
+  var hoverable = matchMedia("(hover: hover)").matches;
+  [].forEach.call(document.querySelectorAll(".svx-card-v"), function (card) {
+    var v = card.querySelector("video"); if (!v || still) return;
+    var play = function () { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (hoverable) { card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", function () { v.pause(); }); }
+    else new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }, { threshold: .6 }).observe(card);
+  });
+
   // Lime sweep on the section headings
   if (still) return;
   var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2, .svx-inc > h2, .svx-run-hd h2"));
