@@ -2168,3 +2168,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-path.a .fp-if b, .fp-path.b .fp-if b { background: #eceeec; }
 .fp-path.a .fp-if svg, .fp-path.b .fp-if svg { stroke: #222522; }
 .fp-path.b .fp-if svg circle { fill: #222522; }
+/* possibility cards stacked: icon on top, the condition and its next step centred below */
+.fp-if { flex-direction: column; gap: 10px; padding: 16px 20px; text-align: center; }
+.fp-if-t { align-items: center; text-align: center; }
