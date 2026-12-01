@@ -81,6 +81,7 @@
     };
     tabs.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
     [].forEach.call(sec.querySelectorAll(".svx-inc-nav .svx-car-btn"), function (b) { b.addEventListener("click", function () { show(cur + +b.dataset.dir); }); });
+    [].forEach.call(sec.querySelectorAll(".svx-inc-dot"), function (d) { d.addEventListener("click", function () { show(+d.dataset.k); }); });
   });
 
   // the six steps: the centre line fills as the list scrolls past the middle of the screen

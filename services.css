@@ -910,3 +910,11 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
   .svx-inc-pane .txt h3, .svx-inc-pane .txt p { grid-column: 1; }
   .svx-inc-nav { grid-column: 2; grid-row: 1 / -1; flex-direction: column; align-self: center; margin: 0; padding: 0; }
 }
+/* the parts as small squares between the up and down buttons; the current one in ink */
+.svx-inc-nav { align-items: center; gap: 12px; }
+.svx-inc-dots { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.svx-inc-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 0; background: #d6d9d6; cursor: pointer; transition: background .2s, transform .2s; }
+.svx-inc-dot:hover { background: #a3a6a3; }
+.svx-inc-dot.on { background: #222522; }
+.svx-inc-dot:focus-visible { outline: 2px solid #222522; outline-offset: 2px; }
+@media (max-width: 1023px) { .svx-inc-dots { flex-direction: row; } }
