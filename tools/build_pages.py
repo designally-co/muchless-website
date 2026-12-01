@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=87")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=90")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -352,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=87")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=90")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -371,26 +371,66 @@ faq = [
     ("Can we start small?", "Yes. Most clients start with a focused first project or a short paid assessment before anything bigger."),
 ]
 faq_html = "\n".join(f'        <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
-body = head("How we work", "Clear steps, clear commitments and clear costs, from the first conversation to after handover.")
-body += sec("First step", "Start small and focused.", '''      <div class="grid">
-        <article class="card"><h3>A focused first project</h3><p>When the need is clear, we start with one piece of work that proves its value quickly.</p></article>
-        <article class="card"><h3>A short paid assessment or prototype</h3><p>When important questions remain, we answer them first, before you commit to a full build.</p></article>
-      </div>''')
-body += sec("Delivery", "Six steps, every project.", f'      <ol class="steps">\n{st}\n      </ol>')
-body += sec("What a project includes", "Every proposal spells it out.", ticks(["The outcome we are working towards", "What is included, and what is not", "Who does what, on both sides", "Timeline and milestones", "What you receive at handover"]))
-body += sec("What it costs", "Three separate costs, never mixed together.", '''      <div class="grid three">
-        <article class="card"><h3>Project fee</h3><p>The work to design, build and introduce it.</p></article>
-        <article class="card"><h3>Running costs</h3><p>Hosting, software and AI usage, paid at cost.</p></article>
-        <article class="card"><h3>Ongoing care</h3><p>Optional support and improvement after launch.</p></article>
-      </div>
-''' + sk("Pricing ranges and payment milestones (still to agree)"))
-body += sec("After handover", "Yours to keep, and to run.", ticks(["Fixes for anything that doesn't work as agreed", "Full access to accounts, code and data", "Documentation your team can follow", "Care options if you want us to stay involved"]))
-body += sec("Is it a fit?", "Good to know before we talk.", '''      <div class="grid">
-        <article class="card"><h3>A good fit</h3>''' + sk("Good-fit list from the brand guide") + '''</article>
-        <article class="card"><h3>Worth a careful conversation</h3>''' + sk("Approach-cautiously list from the brand guide") + '''</article>
-      </div>''')
-body += sec("Questions", "Answers before the call.", f'      <div class="faq">\n{faq_html}\n      </div>\n      <p>Still have a question? <a class="inline" href="contact.html">Send us a message</a>.</p>')
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", body)
+# How we work, in the services pages' system, with the brand strategy's own wording (Figma "Brand strategy &
+# identity", chapter 02 Target customer and chapter 03 Services & commercial offer, Canva guide pages 12 and 14–19).
+G_STEPS = [("Understand", "Examine the current situation and agree what should improve."),
+           ("Define", "Confirm the scope, responsibilities, fee and expected running costs."),
+           ("Design", "Make the proposed experience tangible enough to review."),
+           ("Build and test", "Develop the solution and check it against the real workflow."),
+           ("Introduce and hand over", "Help the team begin using it and establish ongoing ownership."),
+           ("Review", "Assess the improvement and identify any worthwhile next step.")]
+G_INCLUDES = ["The problem or opportunity and the intended improvement.", "The people, process and systems involved.",
+              "The functionality and design being delivered.", "Testing and the conditions for accepting the work.",
+              "Introduction to the team, documentation and handover.", "Ongoing costs and responsibilities.",
+              "What is outside the agreed scope."]
+G_COSTS = [("Project fee", "Designing, building and introducing the agreed solution."),
+           ("Running costs", "Hosting, software subscriptions, AI usage and other services the solution needs."),
+           ("Ongoing care", "Any agreed maintenance, troubleshooting or continuing support.")]
+G_FIT = ["A clear problem or opportunity.", "One person who can make decisions.", "Access to the people doing the work.",
+         "A focused first project with a useful result.", "Funding for delivery and ongoing costs.",
+         "Support needs within the studio’s capacity.", "Willingness to test and adopt the solution."]
+G_CAUTION = ["Large, undefined builds with many dependencies.", "No clear owner or access to users.",
+             "Adding AI before identifying a useful outcome.", "Commitments beyond the studio’s capacity.",
+             "No plan for adoption, maintenance or running costs."]
+def nlist(items):
+    return '<ol class="svx-list">' + "".join(f'<li><span>{k+1:02d}</span>{t}</li>' for k, t in enumerate(items)) + '</ol>'
+def split_sec(title, lead, right, extra=""):
+    return (f'  <section class="svx-sec svx-area svx-area-page">\n      <div class="svx-area-top">\n'
+            f'        <div><h2>{title}</h2><p class="lead">{lead}</p>{extra}</div>\n        <div>{right}</div>\n      </div>\n  </section>\n')
+hw = '<div class="svx">\n'
+hw += ('  <section class="svx-top">\n    <h1>Start with one useful improvement.</h1>\n'
+       '    <p class="svx-desc">Scope the first project around an outcome the client can put into use and assess.</p>\n  </section>\n')
+hw += ('  <section class="svx-sec svx-first">\n' + hd("Two ways to start a project.", "Projects may address both needs. The scope follows the business need.")
+       + '      <div class="svx-cards two">'
+       + '<a class="svx-card" href="contact.html?path=workflow"><h3>Improve how work gets done</h3><p>Help an established business simplify a process, connect its tools or improve an existing system. Depending on the problem, the work could include workflow design, automation, integrations, interface improvements or new functionality.</p><p>An example would be improving how a studio handles enquiries and bookings, from the first request through to confirmation.</p><span class="arr">Discuss your workflow</span></a>'
+       + '<a class="svx-card" href="contact.html?path=idea"><h3>Build a useful new capability</h3><p>Help a business turn an idea into a practical tool or experience. The work could include a custom business app, an AI-assisted tool, a client portal or a new customer-facing service.</p><p>An example would be creating a tool that helps a team turn its knowledge and approved source material into content ready for review.</p><span class="arr">Discuss your idea</span></a>'
+       + '</div>\n  </section>\n')
+hw += split_sec("A focused first project.",
+                "Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.",
+                '<p class="svx-label">When important questions remain, a short, paid assessment or prototype should leave the client with</p>'
+                + nlist(["A clearer process", "A recommended approach", "Feasibility findings", "A proposed next step"]),
+                '<p class="lead">An initial conversation establishes whether we can help. When the need is clear, we can propose the project directly.</p>')
+hw_steps = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in G_STEPS)
+hw += ('  <section class="svx-sec svx-run">\n      <div class="svx-run-hd"><h2>How delivery works.</h2>'
+       '<p>Timelines should follow the scope, technical uncertainty, client availability and our capacity. Each proposal should identify the milestones and dependencies affecting delivery.</p></div>\n'
+       f'      <ol class="svx-steps">{hw_steps}</ol>\n  </section>\n')
+hw += split_sec("What a project includes.", "The client should understand what they are buying and what they will be able to do with it.",
+                '<p class="svx-label">Each proposal should define</p>' + nlist(G_INCLUDES))
+costs = "".join(f'<li class="svx-card"><h3>{t}</h3><p>{d}</p></li>' for t, d in G_COSTS)
+hw += ('  <section class="svx-sec">\n' + hd("Make the total cost clear.", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment.")
+       + f'      <ul class="svx-cards">{costs}</ul>\n'
+       + '      <p class="svx-note">Show the upfront cost and an expected monthly running cost, with assumptions where usage can vary.</p>\n  </section>\n')
+hw += split_sec("What happens after handover.",
+                "Every project should establish what happens after handover. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.",
+                nlist(["The period and process for correcting issues against the delivered scope", "Account access and documentation",
+                       "Responsibility for running the solution", "Ongoing care where useful, with clear coverage, support hours and response expectations"]))
+hw += ('  <section class="svx-sec">\n' + hd("Useful, focused and supportable.")
+       + '      <div class="svx-fit"><div><p class="svx-label">Good project fit</p>' + nlist(G_FIT) + '</div>'
+       + '<div><p class="svx-label">Approach cautiously</p>' + nlist(G_CAUTION) + '</div></div>\n  </section>\n')
+hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
+hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
+hw += '</div>\n'
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=90")
 
 # ---------- About ----------
 body = head('About <span class="brand">muchless</span>', "A small, trusted studio that combines business understanding, AI and thoughtful design.")

@@ -952,3 +952,18 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-inc-nav { gap: 24px; }
 /* What it covers heading on the left, on the image's edge */
 .svx-inc > h2 { text-align: left; margin-bottom: 48px; }
+
+/* two-up cards (How we work: the first step) */
+.svx-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 767px) { .svx-cards.two { grid-template-columns: 1fr; } }
+/* How we work: the long title on two lines, and room before the first section */
+.svx-top h1 { max-width: 22ch; }
+.svx-top + .svx-sec.svx-first:not(:has(.svx-explore)) { padding-top: 48px; margin-top: 0; }
+
+/* How we work extras */
+.svx-cards.two .svx-card p + p { margin-top: 0; }
+.svx-cards.two .svx-card .arr { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.svx-note { margin-top: 24px; max-width: 64ch; font-size: 15px; line-height: 1.5; color: #6b6e6b; }
+.svx-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 72px; }
+.svx-area-page .lead + .lead { margin-top: 0; }
+@media (max-width: 767px) { .svx-fit { grid-template-columns: 1fr; gap: 40px; } }
