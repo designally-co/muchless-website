@@ -894,3 +894,8 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-inc-tab.on { box-shadow: inset 0 -2px 0 #222522; }
 .svx-inc-pane .txt { display: flex; flex-direction: column; }
 .svx-inc-nav { margin-top: auto; padding-top: 32px; }
+/* image on the left, text and arrows on the right */
+@media (min-width: 1024px) {
+  .svx-inc-pane { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .svx-inc-pane .svx-inc-shot { order: -1; }
+}
