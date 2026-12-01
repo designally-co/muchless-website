@@ -1594,3 +1594,34 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 @media (max-width: 767px) { .phone { width: 260px; } }
 /* status bar: the guide's own iPhone status bar (exported with the frame), at its place 2px below the screen top */
 img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-top: .45%; padding: 0; }
+
+/* desktop proportions: fixed offsets so the pictures stay compact however wide the card gets.
+   improve: the three windows cascade tightly from the text's left edge, each overlapping the last by about a third.
+   new capability: a larger phone with the files overlapping its left edge, the pair starting at the text's left edge. */
+@media (min-width: 768px) {
+  .v-bento .hw-way .wf .t1 { left: 0; top: 0; width: 340px; }
+  .v-bento .hw-way .wf .t2 { left: 150px; top: 112px; width: 300px; }
+  .v-bento .hw-way .wf .t3 { left: 280px; top: 236px; width: 460px; }
+  .v-bento .hw-way .id .srcs { left: 0; top: 96px; width: 240px; }
+  .phone { left: 200px; top: 0; width: 360px; }
+}
+@media (min-width: 768px) {
+  /* the phone is anchored to the card's right side so it never runs off a narrower card; the files overlap only its bezel */
+  .phone { left: auto; right: 40px; }
+  .v-bento .hw-way .id .srcs { left: auto; right: 360px; }
+}
+
+/* depth: each layer gets a two-part shadow (a tight contact shadow plus a soft long one), growing from the back
+   layer to the front, so the stack reads as pieces at different heights. Ink card shadows are black; lime card
+   shadows are a deep olive taken from the lime, so they don't look grey. */
+.v-bento .hw-way:nth-child(1) { --sh: 0, 0, 0; --sha: 1; }
+.v-bento .hw-way:nth-child(2) { --sh: 52, 74, 0; --sha: .8; }
+.v-bento .hw-way .wf .t1, .v-bento .hw-way .wf .t1.win { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 1px 2px rgba(var(--sh), calc(.18 * var(--sha))), 0 8px 20px -8px rgba(var(--sh), calc(.35 * var(--sha))); }
+.v-bento .hw-way .wf .t2.win { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 2px 4px rgba(var(--sh), calc(.2 * var(--sha))), 0 18px 36px -12px rgba(var(--sh), calc(.45 * var(--sha))); }
+.v-bento .hw-way .wf .t3.win { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 4px 8px rgba(var(--sh), calc(.22 * var(--sha))), 0 32px 64px -16px rgba(var(--sh), calc(.6 * var(--sha))); }
+.v-bento .hw-way .id .src { box-shadow: 0 0 0 1px rgba(34, 37, 34, .06), 0 2px 4px rgba(var(--sh), calc(.18 * var(--sha))), 0 20px 40px -12px rgba(var(--sh), calc(.5 * var(--sha))); }
+.phone { filter: drop-shadow(0 2px 3px rgba(52, 74, 0, .25)) drop-shadow(0 28px 36px rgba(52, 74, 0, .4)); }
+/* the back window sits a touch lower in light, the front one fully lit */
+.v-bento .hw-way .wf .t1 { filter: brightness(.97); }
+@media (min-width: 768px) { .v-bento .hw-way .id .srcs { right: auto; left: max(0px, calc(100% - 600px)); } }
+@media (min-width: 768px) { .phone { width: min(360px, calc(100% - 240px)); } }
