@@ -103,9 +103,21 @@
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; step(); }, { threshold: .4 }).observe(sec);
   });
 
+  // the six steps: the centre line fills as the list scrolls past the middle of the screen
+  [].forEach.call(document.querySelectorAll(".svx-steps"), function (ol) {
+    var tick = false, paint = function () {
+      tick = false;
+      var r = ol.getBoundingClientRect(), mid = innerHeight * .6;
+      ol.style.setProperty("--p", Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
+      [].forEach.call(ol.children, function (li) { li.classList.toggle("on", li.getBoundingClientRect().top < mid); });
+    };
+    addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
+    addEventListener("resize", paint); paint();
+  });
+
   // Lime sweep on the section headings
   if (still) return;
-  var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2, .svx-inc > h2"));
+  var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2, .svx-inc > h2, .svx-run-hd h2"));
   var L = [168, 216, 42];
   var sets = heads.map(function (h) {
     h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());

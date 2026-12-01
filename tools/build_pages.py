@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=17" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=18" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=62")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=63")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -334,15 +334,19 @@ for i, a in enumerate(AREAS):
              f'      <div class="svx-inc-body">{panes}</div>\n  </section>\n')
     body += ('  <section class="svx-sec">\n' + hd("See it in real projects.")
              + cases_html(["kin", "bp", "as"]) + '  </section>\n')
-    steps = "".join(f'<li class="svx-card"><span class="n">({k+1:02d})</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(STEPS))
-    body += ('  <section class="svx-sec">\n' + hd("Six steps, every project.", "Clear steps, clear commitments and clear costs, from the first conversation to after handover.", btn("how-we-work.html", "How we work"))
-             + f'      <ol class="svx-cards six">{steps}</ol>\n  </section>\n')
+    # after Bricx's "How product design runs with us": a centred heading, then the six steps as cards that alternate
+    # either side of a centre line; the line fills as the reader scrolls (services.js)
+    steps = "".join(f'<li><span class="n">({k+1:02d})</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(STEPS))
+    body += ('  <section class="svx-sec svx-run">\n      <div class="svx-run-hd"><h2>Six steps, every project.</h2>'
+             '<p>Clear steps, clear commitments and clear costs, from the first conversation to after handover.</p>'
+             + btn("how-we-work.html", "How we work") + '</div>\n'
+             f'      <ol class="svx-steps">{steps}</ol>\n  </section>\n')
     body += costs_sec()
     others = "".join(f'<a class="svx-card" href="services/{b["slug"]}.html"><h3>{b["name"]}</h3><p>{b["covers"]}</p><span class="arr">Explore {b["name"]} &rarr;</span></a>' for b in AREAS if b is not a)
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=62")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=63")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),

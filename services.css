@@ -802,3 +802,32 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
     .tile-go, .tile.dark .tile-go, .tile.light .tile-go { width: 44px; height: 44px; border-radius: 8px; background: rgba(34, 37, 34, .05); color: #222522;
       -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
+
+/* the six steps, after Bricx's "How product design runs with us": centred heading, cards alternating either side of
+   a centre line that fills with ink as you scroll, a dot on the line for each step (lime once reached) */
+.svx-run-hd { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 640px; margin: 0 auto 72px; text-align: center; }
+.svx-run-hd h2 { font-size: var(--t-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.035em; }
+.svx-run-hd p { max-width: 46ch; font-size: 16px; line-height: 1.5; color: #6b6e6b; }
+.svx-steps { position: relative; list-style: none; margin: 0 auto; padding: 0; max-width: 1140px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; row-gap: 24px; --p: 0; }
+.svx-steps::before, .svx-steps::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; }
+.svx-steps::before { bottom: 0; background: #e6e8e6; }
+.svx-steps::after { height: calc(var(--p) * 100%); background: #222522; }
+.svx-steps li { position: relative; padding: 24px 28px 28px; border-radius: 12px; background: #f6f7f6; }
+.svx-steps li:nth-child(odd) { grid-column: 2; }
+.svx-steps li:nth-child(even) { grid-column: 1; }
+.svx-steps li:nth-child(1) { grid-row: 1; } .svx-steps li:nth-child(2) { grid-row: 2; } .svx-steps li:nth-child(3) { grid-row: 3; }
+.svx-steps li:nth-child(4) { grid-row: 4; } .svx-steps li:nth-child(5) { grid-row: 5; } .svx-steps li:nth-child(6) { grid-row: 6; }
+.svx-steps li::before { content: ""; position: absolute; top: 30px; width: 12px; height: 12px; background: #e6e8e6; z-index: 1; transition: background .3s; }
+.svx-steps li:nth-child(odd)::before { left: -54px; }
+.svx-steps li:nth-child(even)::before { right: -54px; }
+.svx-steps li.on::before { background: #c2f03c; box-shadow: 0 0 0 1px rgba(34, 37, 34, .4); }
+.svx-steps .n { display: block; margin-bottom: 18px; font-size: 14px; color: #6b6e6b; }
+.svx-steps h3 { font-size: clamp(20px, .4vw + 17px, 24px); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+.svx-steps p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: #6b6e6b; }
+@media (max-width: 899px) {
+  .svx-steps { grid-template-columns: 1fr; padding-left: 32px; row-gap: 16px; }
+  .svx-steps::before, .svx-steps::after { left: 7px; }
+  .svx-steps li:nth-child(n) { grid-column: 1; grid-row: auto; }
+  .svx-steps li:nth-child(n)::before { left: -31px; right: auto; }
+  .svx-run-hd { align-items: flex-start; text-align: left; margin-bottom: 40px; }
+}
