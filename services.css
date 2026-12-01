@@ -2475,3 +2475,22 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 1023px) { .fc { grid-template-columns: 1fr; gap: 32px; } .fc-side { position: static; } }
 @media (max-width: 767px) { .fc-list { padding: 4px 20px; } .fc-row { font-size: 16px; padding: 16px 0; } }
 @media (max-width: 1023px) { .fc-side { display: contents; } .fc-list { order: 2; } .fc-caution { order: 3; } .fc { gap: 24px; } }
+
+/* fit self-check, polish: label above the bar and a larger count; an 8px bar with wider gaps so the seven steps read
+   apart; empty tiles until ticked; at seven of seven the count takes the brand's lime highlight; the cautions at the
+   page's list size with hairlines */
+.fc-meter { gap: 10px; }
+.fc-label { font-size: 15px; font-weight: 500; color: #4b4e4b; }
+.fc-bar { gap: 6px; }
+.fc-bar i { height: 8px; }
+.fc-count { font-size: 16px; color: #6b6e6b; }
+.fc-count b { display: inline-block; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: #222522; font-variant-numeric: tabular-nums; margin-right: 4px; padding: 0 4px; margin-left: -4px; border-radius: 4px; transition: background-color .25s ease; }
+.fc.full .fc-count b { background: #c2f03c; }
+.fc-row svg { opacity: 0; transition: opacity .2s; }
+.fc-row[aria-pressed="true"] svg { opacity: 1; }
+.fc-row b { background: #f0f1f0; }
+.fc-caution h3 { margin-bottom: 4px; font-size: 16px; }
+.fc-caution li { padding: 12px 0; font-size: 15px; color: #6b6e6b; border-top: 1px solid rgba(34, 37, 34, .08); }
+.fc-caution li:first-child { border-top: 0; }
+.fc-caution svg { margin-top: 4px; }
+.fc-meter .fc-count b { font-size: 40px; }
