@@ -2398,3 +2398,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc.hi .pc-when { background: rgba(34, 37, 34, .1); color: #222522 !important; }
 /* grey bands: their inner panels turn white */
 .band-grey .hw-fit .good, .band-grey .hw-fit .caution { background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .05), 0 8px 24px -14px rgba(34, 37, 34, .16); }
+/* on the grey band the first-project cards are flat white: no shadows (the sheets under the assessment step in grey) */
+.band-grey .fp-invite, .band-grey .fp-if, .band-grey .fp-doc, .band-grey .fp-path .fp-doc, .band-grey .fp-pack > .fp-doc, .band-grey .fp-sheet { box-shadow: none; }
+.band-grey .fp-sheet.s1 { background: #e9ebe9; } .band-grey .fp-sheet.s2 { background: #dfe2df; }
