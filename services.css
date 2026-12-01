@@ -1461,3 +1461,11 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .v-bento .hw-way:nth-child(1) { background: radial-gradient(90% 70% at 85% 0%, rgba(255, 255, 255, .10), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(0, 0, 0, .35), transparent 70%),
   linear-gradient(155deg, #2e322e 0%, #222522 55%, #171917 100%); }
 .v-bento .hw-way:nth-child(1) .win { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 24px 48px -20px rgba(0, 0, 0, .6); }
+
+/* gradients, simplified: no diagonal light bands, just a calm top-to-bottom tone shift in the card's own colour with
+   one soft lift behind the windows */
+.v-bento .hw-way::before { content: none; }
+.v-bento .hw-way:nth-child(1) { background: radial-gradient(80% 60% at 75% 100%, rgba(255, 255, 255, .07), transparent 70%),
+  linear-gradient(180deg, #2b2e2b 0%, #222522 50%, #1b1d1b 100%); }
+.v-bento .hw-way:nth-child(2) { background: radial-gradient(80% 60% at 75% 100%, rgba(255, 255, 255, .28), transparent 70%),
+  linear-gradient(180deg, #cdf555 0%, #c2f03c 50%, #b6e532 100%); }
