@@ -2172,3 +2172,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-if { flex-direction: column; gap: 10px; padding: 16px 20px; text-align: center; }
 .fp-if-t { align-items: center; text-align: center; }
 .fp-people .pa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* every output tick in lime */
+.fp-outs li svg, .fp-path.b .fp-outs li:not(.last) svg, .fp-path.b .fp-outs li.last svg { background: #c2f03c; stroke: #222522; }
