@@ -739,3 +739,5 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 .svx-inc-tab:last-child::before, .svx-inc-tab:last-child .svx-inc-fill { border-radius: 0 6px 6px 0; }
 .svx-inc-tab:hover::before { background: #dcdfdc; }
 .svx-inc.drag .svx-inc-fill { transition: none; }
+/* square ends: the system has no rounded bars */
+.svx-inc-tab::before, .svx-inc-fill, .svx-inc-tab:first-child::before, .svx-inc-tab:first-child .svx-inc-fill, .svx-inc-tab:last-child::before, .svx-inc-tab:last-child .svx-inc-fill { border-radius: 0; }
