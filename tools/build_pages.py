@@ -66,8 +66,9 @@ FOOTER = '''<footer class="site-foot">
       </nav>
     </div>
   </div>
-  <div class="foot-base"><span>&copy; 2026 muchless</span></div>
-</footer>'''
+  <div class="foot-base"><span>&copy; 2026 muchless</span><button class="to-top" type="button">Back to top <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button></div>
+</footer>
+<script src="footer.js?v=1" defer></script>'''
 
 def page(file, title, desc, cur, body, closing=True, base=""):
     close = f'''
@@ -104,7 +105,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
-<link rel="stylesheet" href="footer.css?v=7">
+<link rel="stylesheet" href="footer.css?v=8">
 </head>
 <body>
 

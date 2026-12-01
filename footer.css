@@ -29,3 +29,20 @@ footer.site-foot { margin: 0; padding: 96px var(--pad, 44px) 32px; border: 0; ba
 /* no big wordmark: the copyright line sits under the columns */
 .site-foot .foot-base { margin-top: 72px; padding-top: 20px; border-top: 1px solid rgba(34, 37, 34, .1); }
 @media (max-width: 767px) { .site-foot .foot-base { margin-top: 48px; } }
+/* interaction: hovering a link brings it forward and dims the rest, an underline draws in, and the arrow button returns to the top */
+.site-foot .foot-cols a { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px; transition: color .25s, transform .25s, background-size .3s; }
+@media (hover: hover) {
+  .site-foot .foot-cols:hover a { color: #a3a6a3; }
+  .site-foot .foot-cols a:hover, .site-foot .foot-cols a:focus-visible { color: #222522; transform: translateX(6px); background-size: 100% 1px; }
+}
+.site-foot .foot-cols a:focus-visible { outline: 2px solid #222522; outline-offset: 3px; border-radius: 2px; }
+.site-foot .foot-base { display: flex; align-items: center; justify-content: space-between; }
+.site-foot .to-top { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid rgba(34, 37, 34, .25);
+  border-radius: 8px; background: transparent; color: #222522; font: inherit; font-size: 14px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s; }
+.site-foot .to-top svg { width: 14px; height: 14px; transition: transform .25s; }
+.site-foot .to-top:hover { background: #222522; border-color: #222522; color: #fff; }
+.site-foot .to-top:hover svg { transform: translateY(-3px); }
+.site-foot .to-top:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .site-foot .foot-cols a, .site-foot .to-top svg { transition: none; transform: none !important; } }
