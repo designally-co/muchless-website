@@ -967,6 +967,37 @@
     .qa summary { padding: 18px 18px; font-size: 16px; }
     .qa p { padding: 0 18px 20px; font-size: 15px; }
   }
+
+  /* ---- audit pass, 2026-12-01: one left edge, one section rhythm, two title levels, two greys ---- */
+  /* left edge: Why lines up with every other section */
+  body main > .why { padding-left: 24px; padding-right: 24px; }
+  /* rhythm: every section 120px top and bottom (80px on phones) */
+  body main > .stories, body main > .why, body main > .faqs { padding-top: 120px; padding-bottom: 120px; }
+  body main > .services { padding-top: 120px; padding-bottom: 120px; }
+  /* heading block: heading, 16px, supporting line; then 48px to the content */
+  body main .stories-head { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 48px; }
+  body main .stories-side { text-align: left; align-items: flex-start; width: 100%; }
+  body main .stories-side p { max-width: 52ch; }
+  body main .svc-head { margin-bottom: 48px; }
+  body main .svc-title p { margin-top: 16px; }
+  body main .why ol { margin-top: 48px; }
+  /* the belief is the intro statement: a clear step below the section headings, the same on every screen */
+  body main .belief-text p, body main .belief-pin .belief-text p { font-size: clamp(22px, .9vw + 17px, 32px); line-height: 1.35; }
+  /* the banner heading keeps its size but takes the headings' weight */
+  body main #cta-h { font-weight: 400; }
+  /* one title level under the section headings: card titles and service rows */
+  body main .why h3, body main .acc-name { font-size: clamp(22px, .5vw + 18px, 26px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+  /* body 16px, lead 18px; muted text in one grey (#6b6e6b), white at 60% on the dark band */
+  body main .stories-side p, body main .why li p, body main .acc-copy p, body main .acc-copy li, body main .acc-copy a, body main .qa p { font-size: 16px; line-height: 1.5; }
+  body main .stories-side p, body main .why li p { color: #6b6e6b; }
+  body main .qa p { color: #4b4e4b; }
+  body main .services .acc-copy p { color: rgba(255, 255, 255, .85); }
+  @media (max-width: 767px) {
+    body main > .why { padding-left: 4px; padding-right: 4px; }
+    body main > .stories, body main > .why, body main > .faqs, body main > .services { padding-top: 80px; padding-bottom: 80px; }
+    body main .stories-head, body main .svc-head { margin-bottom: 32px; }
+    body main .why ol { margin-top: 32px; }
+  }
 </style>
 <link rel="stylesheet" href="transitions.css?v=2">
 <link rel="expect" href="#hero" blocking="render">
