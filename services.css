@@ -2002,3 +2002,23 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-doc { padding-top: 28px; }
 .fp-rows, .fp-outs { margin-bottom: 20px; }
 .fp-foot { border-top: 0; }
+
+/* first project, type hierarchy: four clear levels.
+   1. document titles 24/500 ink and the invite's line 18/500 (the things you read first)
+   2. content 16/400 ink: the subtitle, the proposal's values and the assessment's outputs
+   3. the possibilities 15/500 ink in their tabs
+   4. small meta 13 muted: the proposal's row labels, the call time, the footer type */
+.fp-inv-t strong { font-size: 18px; line-height: 1.35; }
+.fp-meta { font-size: 13px; }
+.fp-doc-h { font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+.fp-doc .fp-cap, .fp-path.b .fp-doc .fp-cap { margin: 8px 0 24px; font-size: 16px; line-height: 1.5; color: #4b4e4b; }
+.fp-row { grid-template-columns: 96px 1fr; align-items: baseline; padding: 14px 0; }
+.fp-row em { font-size: 13px; font-weight: 500; color: #848784; }
+.fp-row span { font-size: 16px; color: #222522; }
+.fp-outs li { padding: 12px 0; font-size: 16px; color: #222522; }
+.fp-foot small { font-size: 13px; color: #848784; }
+.fp-if { font-size: 15px; font-weight: 500; }
+/* even padding inside the documents: 32px on every side, 24px between content and footer */
+.fp-doc, .fp-path .fp-doc { padding: 32px; }
+.fp-rows, .fp-outs { margin-bottom: 24px; }
+.fp-foot { padding-top: 0; }
