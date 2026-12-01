@@ -1662,3 +1662,19 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* entrance: the phone arrives first, then the three files one after another */
 .v-bento .hw-g.play .id .phone { animation: exIn .6s cubic-bezier(.2, .7, .2, 1) both; }
 .v-bento .hw-g.play .id .src { animation: exIn .45s cubic-bezier(.2, .7, .2, 1) calc(.7s + var(--k) * .18s) both; }
+
+/* depth in the ground: thin concentric rings radiating from behind each picture (the phone, the tool chain), fading
+   out toward the card edges, so the flat gradient has a centre of gravity without a pattern or a glow */
+.v-bento .hw-way::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 1;
+  -webkit-mask-image: radial-gradient(closest-side circle at var(--rx) var(--ry), #000 30%, transparent 100%);
+  mask-image: radial-gradient(farthest-side circle at var(--rx) var(--ry), #000 20%, transparent 85%);
+  background: repeating-radial-gradient(circle at var(--rx) var(--ry), transparent 0 63px, var(--ring) 63px 64px, transparent 64px 96px); }
+.v-bento .hw-way:nth-child(1) { --rx: 52%; --ry: 68%; --ring: rgba(255, 255, 255, .09); }
+.v-bento .hw-way:nth-child(2) { --rx: 50%; --ry: 70%; --ring: rgba(34, 37, 34, .12); }
+.v-bento .hw-way:nth-child(n)::before { opacity: 1; background-size: auto; background-position: 0 0; background-repeat: no-repeat;
+  background-image: repeating-radial-gradient(circle at var(--rx) var(--ry), transparent 0 63px, var(--ring) 63px 64px, transparent 64px 96px);
+  -webkit-mask-image: radial-gradient(farthest-side circle at var(--rx) var(--ry), #000 20%, transparent 85%); mask-image: radial-gradient(farthest-side circle at var(--rx) var(--ry), #000 20%, transparent 85%); }
+.v-bento .hw-way:nth-child(1) { --ring: rgba(255, 255, 255, .16); }
+.v-bento .hw-way:nth-child(2) { --ring: rgba(34, 37, 34, .2); }
+.v-bento .hw-way:nth-child(n)::before { background-image: repeating-radial-gradient(circle at var(--rx) var(--ry), transparent 0 62px, var(--ring) 62px 64px, transparent 64px 96px);
+  -webkit-mask-image: radial-gradient(farthest-side circle at var(--rx) var(--ry), #000 35%, transparent 100%); mask-image: radial-gradient(farthest-side circle at var(--rx) var(--ry), #000 35%, transparent 100%); }
