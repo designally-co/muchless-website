@@ -1788,3 +1788,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way:nth-child(1):hover .wf .t1 { translate: 0 0 0; transform: none; }
 .v-bento .hw-way:nth-child(1):hover .wf .t2 { translate: 0 0 70px; transform: none; }
 .v-bento .hw-way:nth-child(1):hover .wf .t3 { translate: 0 0 140px; transform: none; }
+/* stack shifted a little to the right */
+.v-bento .hw-way .wf.ex-stage, .v-bento .hw-way:nth-child(1):hover .wf.ex-stage { transform: rotateX(28deg) rotateY(-18deg) rotateZ(8deg) translate3d(48px, 8px, 0) scale(1.06); }
