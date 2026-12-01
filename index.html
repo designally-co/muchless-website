@@ -902,6 +902,8 @@
   .services .acc-copy a:hover { color: rgba(255, 255, 255, .7); }
   .services ::selection { background: #c2f03c; color: #222522; }
   @media (max-width: 767px) { .services.hp { border-radius: 16px; padding-left: 16px; padding-right: 16px; } }
+  /* the intro line sits under the heading, the button alone on the right */
+  .svc-title p { margin-top: 14px; max-width: 40ch; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .6); }
   /* on the dark band the ink button turns into an outline, and the header pill gets a faint edge so it doesn't melt in */
   .services .svc-all { background: transparent; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
   .services .svc-all:hover { background: #ffffff; color: #222522; box-shadow: none; }
@@ -1092,9 +1094,11 @@
   <section class="services hp" aria-labelledby="services-h">
     <div class="hp-in">
       <div class="svc-head">
-        <h2 id="services-h">Services</h2>
-        <div class="svc-side">
+        <div class="svc-title">
+          <h2 id="services-h">Services</h2>
           <p>A project may combine several service areas according to the business need.</p>
+        </div>
+        <div class="svc-side">
           <a class="svc-all" href="services.html">Explore all services</a>
         </div>
       </div>
