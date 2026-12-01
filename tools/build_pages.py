@@ -101,8 +101,8 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <script src="site.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=8">
 <link rel="stylesheet" href="buttons.css?v=20">
-<link rel="stylesheet" href="cta2.css?v=12">
-<script src="cta2.js?v=1" defer></script>
+<link rel="stylesheet" href="cta2.css?v=14">
+<script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=6" defer></script>
 <link rel="stylesheet" href="footer.css?v=7">
@@ -120,7 +120,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 {FOOTER}
 <script src="hide-header.js?v=2" defer></script>
 <script src="mobile-menu.js?v=6" defer></script>
-<script src="footer-pixels.js?v=5" defer></script>
+<script src="footer-pixels.js?v=6" defer></script>
 </body>
 </html>
 '''

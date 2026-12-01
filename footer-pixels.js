@@ -1,5 +1,5 @@
-// Footer wordmark: "muchless" set very large in square pixels along the bottom of the footer. Over it, the
-// cursor becomes the logo's eraser: move it across the pixels to rub them out (a few crumbs flick off), and
+// Footer pixels: a band of square pixels in shades of the brand green along the bottom of the footer. Over it,
+// the cursor becomes the logo's eraser: move it across the pixels to rub them out (a few crumbs flick off), and
 // each erased pixel quietly grows back a couple of seconds later. On touch, drag a finger sideways to erase.
 (() => {
   const host = document.querySelector(".foot-pix");
@@ -16,21 +16,19 @@
   let cells = [], cols = 0, rows = 0, cell = 0, W = 0, H = 0, dpr = 1;
   let ptr = null, crumbs = [], raf = 0;
 
-  const sample = (img) => {
-    W = host.clientWidth; cols = Math.max(84, Math.round(W / 11)); cell = W / cols;
-    rows = Math.round(cols * 185.02 / 748.94); H = Math.round(rows * cell);
+  // a field of square pixels scattered at random in shades of the brand green (no logo shape)
+  const SHADES = ["194, 240, 60", "212, 249, 131", "168, 216, 42", "227, 249, 166", "143, 191, 31"];
+  const sample = () => {
+    W = host.clientWidth; cols = Math.max(40, Math.round(W / 14)); cell = W / cols;
+    rows = Math.max(10, Math.round(Math.min(320, Math.max(160, W * 0.18)) / cell)); H = Math.round(rows * cell);
     dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
-    // supersample 4x so thin strokes still count at small sizes
-    const S = 4, off = document.createElement("canvas"); off.width = cols * S; off.height = rows * S;
-    const o = off.getContext("2d"); o.drawImage(img, 0, 0, off.width, off.height);
-    const d = o.getImageData(0, 0, off.width, off.height).data;
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     cells = [];
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      let a = 0;
-      for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) a += d[((y * S + j) * off.width + (x * S + i)) * 4 + 3];
-      if (a / (S * S) > 90) cells.push({ x, y, at: 0 });
+      // a little denser toward the bottom edge
+      if (rnd() < 0.28 + 0.32 * (y / rows)) cells.push({ x, y, at: 0, c: SHADES[Math.floor(rnd() * SHADES.length)] });
     }
   };
 
@@ -43,7 +41,7 @@
     for (const c of cells) {
       let a = 1;
       if (c.at) { const t = now - c.at; if (t < REGROW) { busy = true; continue; } a = Math.min(1, (t - REGROW) / 1200); if (a >= 1) c.at = 0; else busy = true; }
-      ctx.fillStyle = `rgba(${LIME}, ${a})`;
+      ctx.fillStyle = `rgba(${c.c}, ${a})`;
       ctx.fillRect(c.x * cell + g / 2, c.y * cell + g / 2, cell - g, cell - g);
     }
     if (crumbs.length) {
@@ -91,10 +89,6 @@
   canvas.addEventListener("pointerleave", () => { ptr = null; last = null; wake(); });
   canvas.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") { ptr = null; last = null; wake(); } });
 
-  const img = new Image();
-  img.onload = () => {
-    sample(img); draw(performance.now());
-    let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { sample(img); wake(); }, 150); });
-  };
-  img.src = "img/muchless-logo-ink.svg";
+  sample(); draw(performance.now());
+  let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { sample(); wake(); }, 150); });
 })();

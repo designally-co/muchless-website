@@ -110,3 +110,12 @@
    says the light comes from), kept clear of the text, with slightly softened edges */
 .cta-card::after { background: linear-gradient(118deg, rgba(255, 255, 255, 0) 0 54%, rgba(255, 255, 255, .26) 56% 70%, rgba(255, 255, 255, 0) 72%); }
 @media (max-width: 767px) { .cta-card::after { background: linear-gradient(150deg, rgba(255, 255, 255, 0) 0 50%, rgba(255, 255, 255, .22) 53% 68%, rgba(255, 255, 255, 0) 71%); } }
+
+/* the laptop's screens slide: the next one comes in from the right and pushes the current one out to the left */
+.scene-screen img { opacity: 1; transform: translateX(100%); transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
+.scene-screen img.on { transform: translateX(0); }
+.scene-screen img.out { transform: translateX(-100%); }
+.scene-screen img.reset { transition: none; }
+@media (prefers-reduced-motion: reduce) { .scene-screen img { transition: none; } }
+/* no light ray across the banner */
+.cta-card::after { content: none; }
