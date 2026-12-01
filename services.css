@@ -555,3 +555,5 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-explore:has(.svx-preview:hover) .svx-go-btn { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
   body .svx-explore.cursor .svx-go-btn.svx-btn { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
+/* the cursor button in lime */
+@media (min-width: 1024px) { body .svx-explore .svx-go-btn.svx-btn { background: #c2f03c; color: #222522; } }
