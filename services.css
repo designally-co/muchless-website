@@ -2423,3 +2423,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc h3, .band-dark .pc .pc-price small { color: rgba(255, 255, 255, .72); }
 .band-dark .pc .pc-top p { color: rgba(255, 255, 255, .82); }
 .band-dark .pc-price small { font-size: 15px; }
+/* wider section descriptions so longer lines read in two or three rows, not five */
+.svx-hd p { max-width: 48ch; }
