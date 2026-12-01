@@ -669,7 +669,7 @@
   .why.in li:nth-child(2) { transition-delay: .12s; } .why.in li:nth-child(3) { transition-delay: .24s; }
   .why li::before { content: none; }
   .why li, .why li:first-child { gap: 0; }
-  .why .v2 > .line, .why .v3 > .task, .why .v3 > .top { width: 100%; }
+  .why .v2 > .line, .why .v3 > .task, .why .v3 > .apphead { width: 100%; }
   .why h3 { margin-top: 32px; font-size: clamp(24px, .9vw + 18px, 32px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; }
   .why li p { margin-top: 14px; max-width: none; }
   .why .viz { position: relative; height: 232px; border-radius: 12px; background: #f6f7f6; overflow: hidden; }
@@ -719,10 +719,10 @@
   .why .v2 .lines { display: contents; }
   /* 3: a small app screen where the work gets ticked off by someone using it */
   .why .v3 { padding: 18px 18px 0; display: flex; flex-direction: column; gap: 10px; }
-  .why .v3 .top { display: flex; align-items: center; gap: 8px; }
-  .why .v3 .top i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #c9ccc9; }
-  .why .v3 .top u { display: block; height: 7px; width: 34%; border-radius: 4px; background: #d6d9d6; text-decoration: none; }
-  .why .v3 .top u + u { width: 14%; margin-left: auto; }
+  .why .v3 .apphead { display: flex; align-items: center; gap: 8px; }
+  .why .v3 .apphead i { display: block; width: 18px; height: 18px; border-radius: 50%; background: #c9ccc9; }
+  .why .v3 .apphead u { display: block; height: 7px; width: 34%; border-radius: 4px; background: #d6d9d6; text-decoration: none; }
+  .why .v3 .apphead u + u { width: 14%; margin-left: auto; }
   .why .v3 .task { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .1); }
   .why .v3 .task em { position: relative; flex: none; width: 16px; height: 16px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .3); }
   .why .v3 .task em::after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid #222522; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
@@ -1164,7 +1164,7 @@
       <ol>
         <li><div class="viz v1" aria-hidden="true"><div class="w w1"><div class="grid"><i></i><i></i><i></i><i></i></div></div><div class="w w2"><div class="chat"><i></i><i></i><i></i></div></div><div class="w w3"><div class="rows"><i></i><i></i><i></i></div></div><span class="wire wire1"></span><span class="wire wire2"></span><b></b></div><h3>We connect the solution to the <em>business</em>.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></li>
         <li><div class="viz v2" aria-hidden="true"><div class="total"><i></i><i></i><i></i></div><div class="line"><s></s><span>Project fee</span><u></u><em></em></div><div class="line"><s></s><span>Running costs</span><u></u><em></em></div><div class="line"><s></s><span>Ongoing care</span><u></u><em></em></div></div><h3>We make the commitment <em>manageable</em>.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></li>
-        <li><div class="viz v3" aria-hidden="true"><div class="top"><i></i><u></u><u></u></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="prog"></div><div class="cur"><svg viewBox="0 0 16 16"><path d="M3 2l9 5-4 1-2 4z" fill="#222522" stroke="#fff" stroke-width="1"/></svg></div></div><h3>We design for <em>everyday use</em>.</h3><p>We consider how people understand, navigate and use the solution.</p></li>
+        <li><div class="viz v3" aria-hidden="true"><div class="apphead"><i></i><u></u><u></u></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="prog"></div><div class="cur"><svg viewBox="0 0 16 16"><path d="M3 2l9 5-4 1-2 4z" fill="#222522" stroke="#fff" stroke-width="1"/></svg></div></div><h3>We design for <em>everyday use</em>.</h3><p>We consider how people understand, navigate and use the solution.</p></li>
       </ol>
     </div>
   </section>
