@@ -493,3 +493,28 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 .svx-vids .mo-v video { width: 100%; height: 100%; object-fit: cover; }
 .mo.play .mo-v { animation: moFade .6s ease forwards; }
 @keyframes moFade { to { opacity: 1; } }
+
+/* tabs in the site's header language: the docked header's ink bar (12px corners, 92% ink, blur), plain text links
+   with no boxes or icons, a 2px underline that draws in on hover, and on the current tab the lime timer line
+   fills that underline */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel { left: 50%; right: auto; bottom: 20px; transform: translateX(-50%); padding: 14px 24px; border-radius: 12px;
+    background: rgba(34, 37, 34, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+  .svx-explore .svx-panel-grid { flex-wrap: nowrap; align-items: center; gap: 32px; }
+  .svx-explore .svx-panel-grid li { transform: none; margin: 0; transition: none; }
+  .svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on {
+    height: auto; padding: 4px 0; gap: 0; border-radius: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .svx-explore .svx-panel-grid svg { display: none; }
+  .svx-explore .svx-panel-grid strong, .svx-explore .svx-panel-grid a.on strong { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: rgba(255, 255, 255, .62); transition: color .2s; }
+  .svx-explore .svx-panel-grid a:hover strong, .svx-explore .svx-panel-grid a.on strong { color: #ffffff; }
+  .svx-explore .svx-panel-grid a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 2px; margin: 0; border-radius: 0;
+    background: rgba(255, 255, 255, .9); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+  .svx-explore .svx-panel-grid a:hover::after { transform: scaleX(1); }
+  .svx-explore .svx-panel-grid a.on::after { background: rgba(255, 255, 255, .25); transform: scaleX(1); }
+  .svx-explore .svx-panel-grid .svx-bar { left: 0; right: 0; bottom: 0; height: 2px; border-radius: 0; z-index: 1; }
+}
+/* the current tab in lime */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel-grid a.on strong { color: #c2f03c; }
+  .svx-explore .svx-panel-grid a.on::after { background: rgba(194, 240, 60, .3); }
+}
