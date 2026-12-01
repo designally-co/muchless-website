@@ -2,7 +2,7 @@
    Cross-document view transitions: Chrome/Edge 126+, Safari 18.2+.
    Other browsers simply navigate as normal. */
 
-@view-transition { navigation: none; }   /* the square-pixel cover (pixels.js) is the page transition now */
+@view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }

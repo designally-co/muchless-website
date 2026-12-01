@@ -119,7 +119,3 @@
 @media (prefers-reduced-motion: reduce) { .scene-screen img { transition: none; } }
 /* no light ray across the banner */
 .cta-card::after { content: none; }
-
-/* screens change with the square-pixel swap now (cta2.js + pixels.js): no slide */
-.scene-screen img, .scene-screen img.on, .scene-screen img.out { transition: none; transform: none; opacity: 0; }
-.scene-screen img.on { opacity: 1; }
