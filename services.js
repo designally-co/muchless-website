@@ -129,9 +129,11 @@
   // again, on a loop while it is on screen (reduced motion: the finished state only)
   [].forEach.call(document.querySelectorAll(".hw-g"), function (g) {
     if (still) { g.classList.add("done"); return; }
-    var CYCLE = 7500, LEAVE = 500, timer = 0, on = false;
+    var CYCLE = 7500, LEAVE = 500, timer = 0, on = false, played = false;
+    var once = g.classList.contains("fp");   // the first-project scene plays once and rests
     var run = function () {
       g.classList.remove("leave", "play"); void g.offsetWidth; g.classList.add("play");
+      if (once) { played = true; return; }
       timer = setTimeout(function () {
         g.classList.add("leave");
         timer = setTimeout(function () { if (on) run(); }, LEAVE);
@@ -139,7 +141,7 @@
     };
     new IntersectionObserver(function (e) {
       var vis = e[0].isIntersecting;
-      if (vis && !on) { on = true; run(); }
+      if (vis && !on) { on = true; if (!(once && played)) run(); }
       else if (!vis && on) { on = false; clearTimeout(timer); }
     }, { threshold: .4 }).observe(g);
   });
