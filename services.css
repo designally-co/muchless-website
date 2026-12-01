@@ -1,0 +1,459 @@
+/* Services overview and service pages, after Bricx's services structure, in the homepage's settled system:
+   heading left with a short grey description on the right, 120px section rhythm (80 on phones), 16px from a
+   heading to its line and 48px to the content, one title level under the headings, 16px body, two greys,
+   8px buttons, one colour per heading. Class names start with svx- so they can't collide with site rules. */
+
+.svx { --svx-mute: #6b6e6b; --svx-panel: #f4f5f4; }
+.svx-sec { padding: 120px 0; }
+.svx-sec + .svx-sec { border-top: 1px solid rgba(34, 37, 34, .08); }
+.svx-sec.svx-first { padding-top: 0; }
+.svx-top + .svx-first { margin-top: -24px; }
+
+/* heading block: claim left, description right (stacked on phones) */
+.svx-hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
+.svx-hd h2 { max-width: 22ch; font-size: var(--t-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.svx-hd p { max-width: 34ch; font-size: 15px; line-height: 1.45; color: var(--svx-mute); text-align: right; }
+.svx-hd .svx-side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+
+/* page top */
+.svx-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: 0 0 72px; }
+.svx-top h1 { max-width: 18ch; font-size: var(--t-display); font-weight: 400; line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; }
+.svx-top p.svx-desc { max-width: 34ch; font-size: 15px; line-height: 1.45; color: var(--svx-mute); text-align: right; }
+.svx-crumb { margin-bottom: 20px; font-size: 14px; font-weight: 500; color: var(--svx-mute); }
+.svx-crumb a { color: var(--svx-mute); text-decoration: none; }
+.svx-crumb a:hover { color: #222522; }
+
+/* buttons: the ink button with 8px corners; lime stays for the banner */
+.svx-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: #222522; color: #fff;
+  font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+.svx-btn:hover { background: #3a3d3a; }
+.svx-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.svx-btn.line { background: transparent; color: #222522; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .25); }
+.svx-btn.line:hover { background: #222522; color: #fff; box-shadow: none; }
+.svx-btn:focus-visible, .svx a:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
+
+/* index: the service areas grouped by the guide's two ways to start, with the first step and after handover either side */
+.svx-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid rgba(34, 37, 34, .1); border-radius: 14px; overflow: hidden; }
+.svx-col { display: flex; flex-direction: column; border-left: 1px solid rgba(34, 37, 34, .1); }
+.svx-col:first-child { border-left: 0; }
+.svx-col h3 { padding: 16px 20px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--svx-mute); border-bottom: 1px solid rgba(34, 37, 34, .1); }
+.svx-col a.svx-row { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid rgba(34, 37, 34, .06); color: #222522; text-decoration: none;
+  font-size: 16px; font-weight: 500; transition: background .2s; }
+.svx-col a.svx-row:hover { background: var(--svx-panel); }
+.svx-row .n { font-size: 13px; color: var(--svx-mute); font-weight: 400; min-width: 20px; }
+.svx-row svg { margin-left: auto; width: 14px; height: 14px; fill: none; stroke: #222522; stroke-width: 1.6; opacity: .5; transition: transform .25s, opacity .2s; }
+.svx-row:hover svg { opacity: 1; transform: translateX(3px); }
+.svx-col .svx-go { margin-top: auto; padding: 16px 20px; font-size: 14px; font-weight: 600; color: #222522; text-decoration: underline; text-underline-offset: 3px; }
+
+/* one service on the overview: number, name, line and button on the left; what it covers on the right; screens below */
+.svx-area { padding: 120px 0; border-top: 1px solid rgba(34, 37, 34, .08); scroll-margin-top: 96px; }
+.svx-area-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; margin-bottom: 48px; }
+.svx-area .num { display: block; margin-bottom: 16px; font-size: 14px; color: var(--svx-mute); }
+.svx-area h2 { font-size: var(--t-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.035em; }
+.svx-area .lead { margin: 16px 0 28px; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--svx-mute); }
+.svx-label { margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--svx-mute); }
+.svx-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(34, 37, 34, .1); }
+.svx-list li { display: flex; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgba(34, 37, 34, .1); font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
+.svx-list li span { flex: none; min-width: 24px; font-size: 14px; font-weight: 400; color: var(--svx-mute); padding-top: 3px; }
+
+/* screens: each in a soft panel, inset with a rounded corner */
+.svx-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.svx-shot { aspect-ratio: 4 / 3; padding: 28px 28px 0; border-radius: 14px; background: var(--svx-panel); overflow: hidden; }
+.svx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 8px 8px 0 0; box-shadow: 0 0 0 1px rgba(34, 37, 34, .06); }
+.svx-hero { margin-bottom: 0; }
+.svx-hero .svx-shot { aspect-ratio: 16 / 8; padding: 56px 56px 0; }
+
+/* project cards */
+.svx-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.svx-case { display: flex; flex-direction: column; gap: 16px; color: #222522; text-decoration: none; }
+.svx-case .img { aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; background: var(--svx-panel); }
+.svx-case img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.svx-case:hover img { transform: scale(1.03); }
+.svx-case strong { display: block; font-size: 16px; font-weight: 600; }
+.svx-case span { display: block; margin-top: 4px; font-size: 16px; color: var(--svx-mute); }
+
+/* steps, costs, other services: cards on the soft panel */
+.svx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.svx-cards.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.svx-card { display: flex; flex-direction: column; gap: 10px; padding: 24px 28px 28px; border-radius: 14px; background: var(--svx-panel); color: #222522; text-decoration: none; }
+.svx-card .n { font-size: 14px; color: var(--svx-mute); margin-bottom: 14px; }
+.svx-card h3 { font-size: clamp(20px, .4vw + 17px, 24px); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+.svx-card p { font-size: 16px; line-height: 1.5; color: var(--svx-mute); }
+a.svx-card { transition: background .2s; }
+a.svx-card:hover { background: #ecefec; }
+a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 600; }
+
+/* FAQ, as the homepage */
+.svx-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
+.svx-faq h2 { position: sticky; top: 120px; max-width: 14ch; font-size: var(--t-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.035em; }
+.svx-qas { display: flex; flex-direction: column; gap: 8px; }
+.svx .qa { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .1); transition: background-color .25s ease, box-shadow .25s ease; }
+.svx .qa[open] { background: #f6f7f6; box-shadow: none; }
+.svx .qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; font-size: 17px; font-weight: 500; }
+.svx .qa summary::-webkit-details-marker { display: none; }
+.svx .qa summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .3s ease; }
+.svx .qa[open] summary svg { transform: rotate(180deg); }
+.svx .qa summary:focus-visible { outline: 2px solid #222522; outline-offset: 2px; border-radius: 8px; }
+.svx .qa p { padding: 0 24px 24px; max-width: 64ch; font-size: 16px; line-height: 1.6; color: #4b4e4b; }
+
+@media (max-width: 1023px) {
+  .svx-index { grid-template-columns: 1fr 1fr; }
+  .svx-col:nth-child(3) { border-left: 0; }
+  .svx-col:nth-child(n+3) { border-top: 1px solid rgba(34, 37, 34, .1); }
+  .svx-area-top, .svx-faq { grid-template-columns: 1fr; gap: 40px; }
+  .svx-faq h2 { position: static; }
+  .svx-cases, .svx-cards, .svx-cards.six { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .svx-sec, .svx-area { padding: 80px 0; }
+  .svx-top, .svx-hd { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .svx-top { padding-bottom: 40px; }
+  .svx-top p.svx-desc, .svx-hd p { text-align: left; }
+  .svx-hd .svx-side { align-items: flex-start; }
+  .svx-hd { margin-bottom: 32px; }
+  .svx-index { grid-template-columns: 1fr; }
+  .svx-col { border-left: 0; border-top: 1px solid rgba(34, 37, 34, .1); }
+  .svx-col:first-child { border-top: 0; }
+  .svx-shots { grid-template-columns: 1fr; }
+  .svx-shots .svx-shot:nth-child(n+2) { display: none; }
+  .svx-shot { padding: 16px 16px 0; }
+  .svx-hero .svx-shot { aspect-ratio: 4 / 3; padding: 20px 20px 0; }
+  .svx-cases, .svx-cards, .svx-cards.six { grid-template-columns: 1fr; }
+  .svx-list li { font-size: 16px; }
+  .svx .qa summary { padding: 18px; font-size: 16px; }
+  .svx .qa p { padding: 0 18px 20px; }
+}
+
+/* index with a live preview: the grouped list on the left, the hovered (or current) area's screen on the right,
+   wiping in left to right as on the homepage; with no pointer on it, a lime line under the current row fills
+   and the next area follows */
+.svx-explore { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: stretch; }
+.svx-explore .svx-index { grid-template-columns: 1fr; }
+.svx-explore .svx-col { border-left: 0; border-top: 1px solid rgba(34, 37, 34, .1); }
+.svx-explore .svx-col:first-child { border-top: 0; }
+.svx-explore .svx-col h3 { border-bottom: 0; padding-bottom: 4px; }
+.svx-row { position: relative; }
+.svx-row.on { background: var(--svx-panel); }
+.svx-row.on svg { opacity: 1; transform: translateX(3px); }
+.svx-bar { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: #c2f03c; transform-origin: left; transform: scaleX(0); }
+.svx-explore.run .svx-row.on .svx-bar { animation: svxFill 3.2s linear forwards; }
+@keyframes svxFill { to { transform: scaleX(1); } }
+.svx-preview { position: relative; min-height: 420px; border-radius: 14px; background: var(--svx-panel); overflow: hidden; }
+.svx-preview img { position: absolute; left: 40px; right: 40px; top: 40px; bottom: 0; width: calc(100% - 80px); height: calc(100% - 40px); object-fit: cover; object-position: top left;
+  border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(34, 37, 34, .06); clip-path: inset(0 100% 0 0); transition: clip-path .85s cubic-bezier(.65, 0, .35, 1); }
+.svx-preview img.on { clip-path: inset(0 0 0 0); }
+.svx-preview img.under { clip-path: inset(0 0 0 0); transition: none; }
+.svx-preview img.reset { transition: none; }
+.lit-w { white-space: nowrap; display: inline !important; }
+.lit-c { display: inline !important; transition: opacity .12s linear, color .12s linear; }
+@media (max-width: 1023px) { .svx-explore { grid-template-columns: 1fr; } .svx-preview { display: none; } }
+@media (prefers-reduced-motion: reduce) { .svx-preview img { transition: none; } .svx-explore.run .svx-row.on .svx-bar { animation: none; } }
+
+/* the six areas in the header's services panel, docked (ink) look, at page size */
+.svx-panel { padding: 12px; border-radius: 18px; background: #222522; }
+.svx-panel-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.svx-panel-grid a { height: 100%; display: grid; grid-template-columns: 24px 1fr; align-content: start; column-gap: 16px; row-gap: 6px; padding: 28px 28px 32px;
+  border-radius: 10px; background: rgba(255, 255, 255, .06); color: #ffffff; text-decoration: none; transition: background .2s; }
+.svx-panel-grid a:hover, .svx-panel-grid a:focus-visible { background: rgba(255, 255, 255, .12); outline: none; }
+.svx-panel-grid svg { width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.svx-panel-grid strong { font-size: clamp(18px, .4vw + 15px, 22px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+.svx-panel-grid small { grid-column: 2; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, .55); }
+@media (max-width: 1023px) { .svx-panel-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .svx-panel { padding: 8px; border-radius: 14px; } .svx-panel-grid { grid-template-columns: 1fr; gap: 6px; } .svx-panel-grid a { padding: 20px; } }
+
+/* left: the ink panel as a list, one box per area; right: the hovered (or current) area's screen */
+.svx-explore .svx-panel-grid { grid-template-columns: 1fr; gap: 6px; }
+.svx-explore .svx-panel-grid a { position: relative; overflow: hidden; padding: 16px 20px; row-gap: 2px; grid-template-columns: 20px 1fr; column-gap: 14px; }
+.svx-explore .svx-panel-grid svg { width: 20px; height: 20px; }
+.svx-explore .svx-panel-grid strong { font-size: 17px; }
+.svx-explore .svx-panel-grid small { font-size: 14px; }
+.svx-explore .svx-panel-grid a.on { background: rgba(255, 255, 255, .14); }
+.svx-explore .svx-panel-grid .svx-bar { bottom: 0; }
+.svx-explore .svx-row.on svg { transform: none; }
+
+/* one ink container around the tabs and the screen, like the header's services panel */
+.svx-explore { gap: 6px; padding: 12px; border-radius: 18px; background: #222522; }
+.svx-explore .svx-panel { padding: 0; border-radius: 0; background: transparent; }
+.svx-explore .svx-preview { min-height: 0; border-radius: 10px; background: rgba(255, 255, 255, .06); }
+.svx-explore .svx-preview img { box-shadow: none; }
+@media (max-width: 1023px) { .svx-explore { padding: 8px; border-radius: 14px; } }
+
+/* tabs in a row on top, the screen under them */
+.svx-explore { grid-template-columns: 1fr; }
+.svx-explore .svx-panel-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.svx-explore .svx-panel-grid a { padding: 16px 18px 18px; grid-template-columns: 1fr; row-gap: 4px; }
+.svx-explore .svx-panel-grid svg { margin: 0 0 10px; justify-self: start; opacity: 1; }
+.svx-explore .svx-panel-grid small { grid-column: 1; }
+.svx-explore .svx-preview { aspect-ratio: 16 / 7.5; }
+@media (max-width: 1279px) { .svx-explore .svx-panel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .svx-explore .svx-preview { display: none; } .svx-explore .svx-panel-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .svx-explore .svx-panel-grid { grid-template-columns: 1fr; } }
+
+/* light theme, as the header's services panel under the light header */
+.svx-explore { background: #ffffff; box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 24px 48px -28px rgba(34, 37, 34, .22); }
+.svx-explore .svx-panel-grid a { background: #f6f7f6; color: #222522; }
+.svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a:focus-visible { background: #eef0ee; }
+.svx-explore .svx-panel-grid a.on { background: #e9ece9; }
+.svx-explore .svx-panel-grid svg { stroke: #222522; }
+.svx-explore .svx-panel-grid small { color: rgba(34, 37, 34, .55); }
+.svx-explore .svx-preview { background: #f6f7f6; }
+.svx-explore .svx-preview img { box-shadow: 0 0 0 1px rgba(34, 37, 34, .06); }
+
+/* ---- looser and moving (2026-12-01): plain tabs with a sliding highlight, a fanned stack of screens that tilts
+   with the cursor, and a floating card for the current area ---- */
+.svx-explore { position: relative; padding: 10px; background: #f4f5f4; box-shadow: none; }
+.svx-explore .svx-panel-grid { position: relative; gap: 4px; }
+.svx-explore .svx-panel-grid li { position: relative; z-index: 1; }
+.svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a.on, .svx-explore .svx-panel-grid a:hover { background: transparent; }
+.svx-explore .svx-panel-grid a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 10px; transition: color .2s; }
+.svx-explore .svx-panel-grid a:hover strong { color: #222522; }
+.svx-explore .svx-panel-grid small { display: none; }
+.svx-explore .svx-panel-grid svg { margin: 0; width: 20px; height: 20px; stroke: rgba(34, 37, 34, .5); transition: stroke .2s, transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.svx-explore .svx-panel-grid strong { font-size: 15px; color: rgba(34, 37, 34, .6); transition: color .2s; }
+.svx-explore .svx-panel-grid a.on strong { color: #222522; }
+.svx-explore .svx-panel-grid a.on svg { stroke: #222522; transform: rotate(-8deg) scale(1.12); }
+.svx-pill { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 10px; background: #ffffff; box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 8px 20px -12px rgba(34, 37, 34, .25);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1), height .45s; pointer-events: none; }
+.svx-explore .svx-panel-grid .svx-bar { left: 14px; right: 14px; width: auto; bottom: 6px; height: 2px; border-radius: 2px; }
+
+/* the stage: screens fanned like a loose deck, tilting a little with the cursor */
+.svx-explore .svx-preview { position: relative; overflow: hidden; background: transparent; perspective: 1400px; aspect-ratio: 16 / 8; }
+.svx-stage { position: absolute; inset: 40px 8% 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.svx-explore .svx-stage img { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: none; border-radius: 12px 12px 0 0; object-fit: cover; object-position: top left;
+  box-shadow: 0 0 0 1px rgba(34, 37, 34, .06), 0 30px 60px -30px rgba(34, 37, 34, .35);
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1), opacity .5s ease, filter .5s ease; transform-origin: 50% 100%; }
+.svx-stage img[data-d="0"] { z-index: 3; transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+.svx-stage img[data-d="1"] { z-index: 2; transform: translate3d(5%, -18px, -60px) rotate(3deg); opacity: .9; filter: saturate(.6); }
+.svx-stage img[data-d="2"] { z-index: 1; transform: translate3d(-5%, -32px, -120px) rotate(-3deg); opacity: .7; filter: saturate(.4); }
+.svx-stage img[data-d="x"] { z-index: 0; transform: translate3d(0, 40px, -160px); opacity: 0; }
+
+/* the floating card: name, the guide line and a button for the area's page */
+.svx-cap { position: absolute; left: 24px; bottom: 24px; z-index: 5; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 340px;
+  padding: 18px 18px 18px 20px; border-radius: 14px; background: #ffffff; box-shadow: 0 0 0 1px rgba(34, 37, 34, .06), 0 18px 40px -18px rgba(34, 37, 34, .35);
+  opacity: 0; transform: translateY(10px) rotate(-1.5deg); }
+.svx-cap.show { animation: svxCap .6s cubic-bezier(.34, 1.4, .64, 1) forwards; }
+@keyframes svxCap { to { opacity: 1; transform: translateY(0) rotate(-1.5deg); } }
+.svx-cap strong { display: block; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+.svx-cap p { margin-top: 4px; font-size: 14px; line-height: 1.45; color: #6b6e6b; }
+.svx-cap .svx-btn { height: 38px; padding: 0 14px; font-size: 14px; }
+
+/* entrance: tabs rise one after another, the stage settles in */
+.svx-explore .svx-panel-grid li, .svx-explore .svx-preview { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+.svx-explore.in .svx-panel-grid li, .svx-explore.in .svx-preview { opacity: 1; transform: none; }
+.svx-explore.in .svx-panel-grid li:nth-child(2) { transition-delay: .05s; } .svx-explore.in .svx-panel-grid li:nth-child(3) { transition-delay: .1s; }
+.svx-explore.in .svx-panel-grid li:nth-child(4) { transition-delay: .15s; } .svx-explore.in .svx-panel-grid li:nth-child(5) { transition-delay: .2s; }
+.svx-explore.in .svx-panel-grid li:nth-child(6) { transition-delay: .25s; } .svx-explore.in .svx-preview { transition-delay: .2s; }
+@media (max-width: 1023px) { .svx-cap { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .svx-explore .svx-panel-grid li, .svx-explore .svx-preview { opacity: 1; transform: none; transition: none; }
+  .svx-stage, .svx-stage img, .svx-pill { transition: none; }
+  .svx-cap { opacity: 1; transform: none; } .svx-cap.show { animation: none; }
+}
+
+/* tabs stacked down the left, the stage on the right */
+.svx-explore { grid-template-columns: minmax(220px, 3fr) minmax(0, 9fr); align-items: stretch; }
+.svx-explore .svx-panel-grid { grid-template-columns: 1fr; align-content: start; }
+.svx-explore .svx-panel-grid a { padding: 16px 18px; }
+.svx-explore .svx-panel-grid strong { font-size: 16px; }
+.svx-explore .svx-panel-grid .svx-bar { bottom: 4px; }
+.svx-explore .svx-preview { aspect-ratio: auto; min-height: 520px; }
+@media (max-width: 1279px) { .svx-explore .svx-panel-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1023px) { .svx-explore { grid-template-columns: 1fr; } .svx-explore .svx-panel-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .svx-explore .svx-panel-grid { grid-template-columns: 1fr; } }
+
+/* the six tabs share the full height of the stage */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel { display: flex; }
+  .svx-explore .svx-panel-grid { flex: 1; grid-auto-rows: 1fr; align-content: stretch; }
+  .svx-explore .svx-panel-grid li, .svx-explore .svx-panel-grid a { height: 100%; }
+}
+
+/* each tab in its own box; the current one is the raised white box that slides */
+.svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover { background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .06); }
+.svx-explore .svx-panel-grid a:hover { background: rgba(255, 255, 255, .8); }
+.svx-explore .svx-panel-grid a.on { background: transparent; box-shadow: none; }
+
+/* the floating card sits straight */
+.svx-cap { transform: translateY(10px); }
+@keyframes svxCap2 { to { opacity: 1; transform: translateY(0); } }
+.svx-cap.show { animation-name: svxCap2; }
+
+/* in the header services panel's own system (menu.css, light): white panel with a hairline ring and soft shadow,
+   12px padding, each item a #f6f7f6 box with 6px corners, icon + name + grey line, #eef0ee on hover and when current */
+.svx-explore { padding: 12px; gap: 8px; border-radius: 14px; background: #ffffff; box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 24px 48px -20px rgba(34, 37, 34, .28); }
+.svx-explore .svx-panel-grid { gap: 8px; }
+.svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on {
+  display: grid; grid-template-columns: 18px 1fr; align-content: center; column-gap: 12px; row-gap: 2px; padding: 14px 16px; border-radius: 6px; background: #f6f7f6; box-shadow: none; }
+.svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on { background: #eef0ee; }
+.svx-explore .svx-panel-grid svg, .svx-explore .svx-panel-grid a.on svg { width: 18px; height: 18px; margin: 2px 0 0; stroke: #222522; stroke-width: 1.6; transform: none; }
+.svx-explore .svx-panel-grid strong, .svx-explore .svx-panel-grid a.on strong { font-size: 14.5px; line-height: 21px; font-weight: 500; letter-spacing: -0.01em; color: #222522; }
+.svx-explore .svx-panel-grid small { display: block; grid-column: 2; font-size: 13px; line-height: 18px; color: rgba(34, 37, 34, .5); }
+.svx-pill { display: none; }
+.svx-explore .svx-panel-grid .svx-bar { left: 0; right: 0; bottom: 0; border-radius: 0 0 6px 6px; }
+.svx-explore .svx-preview { border-radius: 6px; background: #f6f7f6; }
+.svx-cap { border-radius: 6px; box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 24px 48px -20px rgba(34, 37, 34, .28); }
+
+/* the frame is for the screens: six tabs side by side across the top with the Explore button at the top right,
+   and the screens fill the rest of the frame */
+.svx-explore { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+.svx-bartop { display: flex; align-items: stretch; gap: 8px; }
+.svx-bartop .svx-panel { flex: 1; display: block; }
+.svx-explore .svx-panel-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: auto; height: auto; }
+.svx-explore .svx-panel-grid li, .svx-explore .svx-panel-grid a { height: auto; }
+.svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.svx-explore .svx-panel-grid svg { flex: none; margin: 0; }
+.svx-explore .svx-panel-grid small { display: none; }
+.svx-explore .svx-panel-grid strong { white-space: nowrap; }
+.svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on { padding: 12px; gap: 8px; }
+.svx-go-btn { flex: none; height: auto; min-height: 45px; white-space: nowrap; }
+.svx-explore .svx-preview { min-height: 0; aspect-ratio: 16 / 8.5; }
+@media (max-width: 1279px) { .svx-bartop { flex-direction: column; } .svx-explore .svx-panel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .svx-go-btn { align-self: flex-end; } }
+@media (max-width: 1023px) { .svx-explore .svx-panel-grid { grid-template-columns: 1fr 1fr; } .svx-explore .svx-preview { display: none; } .svx-go-btn { display: none; } }
+@media (max-width: 767px) { .svx-explore .svx-panel-grid { grid-template-columns: 1fr; } }
+@media (min-width: 1280px) {
+  .svx-explore .svx-panel-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); }
+  .svx-go-btn { min-width: 250px; justify-content: center; }
+}
+
+/* the screens fill the whole frame; the six tabs float as a layer over the bottom of it and the Explore button
+   over its top right corner */
+@media (min-width: 1024px) {
+  .svx-explore { position: relative; grid-template-rows: 1fr; }
+  .svx-bartop { display: contents; }
+  .svx-explore .svx-preview { aspect-ratio: 16 / 9; }
+  .svx-explore .svx-panel { position: absolute; left: 28px; right: 28px; bottom: 28px; z-index: 4; padding: 8px; border-radius: 12px;
+    background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 24px 48px -20px rgba(34, 37, 34, .28); }
+  .svx-go-btn { position: absolute; top: 28px; right: 28px; z-index: 4; }
+  .svx-explore .svx-panel-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .svx-explore .svx-panel-grid { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } .svx-explore .svx-preview { display: block; } .svx-go-btn { display: inline-flex; } }
+
+/* the heading and the whole frame fit in one screen */
+@media (min-width: 1024px) {
+  .svx-explore .svx-preview { aspect-ratio: auto; height: calc(100svh - 392px); min-height: 380px; max-height: 900px; }
+}
+
+/* no outer white frame: the grey stage is the container */
+.svx-explore { padding: 0; background: transparent; box-shadow: none; border-radius: 14px; }
+.svx-explore .svx-preview { border-radius: 14px; }
+@media (min-width: 1024px) { .svx-explore .svx-preview { height: calc(100svh - 368px); } }
+
+/* the tab bar has no padding or frame of its own: the six tabs float straight on the screens */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel { padding: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+  .svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on {
+    background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 12px 28px -16px rgba(34, 37, 34, .3); }
+  .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on { background: #ffffff; }
+}
+
+/* a soft dark gradient under the floating tabs (bottom) and the Explore button (top) so they read over any screen */
+@media (min-width: 1024px) {
+  .svx-explore .svx-preview::before, .svx-explore .svx-preview::after { content: ""; position: absolute; left: 0; right: 0; z-index: 3; pointer-events: none; }
+  .svx-explore .svx-preview::after { bottom: 0; height: 38%; background: linear-gradient(180deg, rgba(34, 37, 34, 0) 0%, rgba(34, 37, 34, .18) 45%, rgba(34, 37, 34, .5) 100%); }
+  .svx-explore .svx-preview::before { top: 0; height: 22%; background: linear-gradient(0deg, rgba(34, 37, 34, 0) 0%, rgba(34, 37, 34, .28) 100%); }
+}
+
+/* tabs without the hairline outline: shadow only */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on { box-shadow: 0 12px 28px -16px rgba(34, 37, 34, .35); }
+}
+
+/* tabs at their own width, evenly spaced and centred along the bottom */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel { left: 24px; right: 24px; bottom: 24px; }
+  .svx-explore .svx-panel-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .svx-explore .svx-panel-grid li { flex: none; }
+  .svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on { width: auto; height: 40px; padding: 0 14px; gap: 8px; }
+  .svx-explore .svx-panel-grid strong, .svx-explore .svx-panel-grid a.on strong { font-size: 14px; line-height: 20px; }
+  .svx-explore .svx-panel-grid svg, .svx-explore .svx-panel-grid a.on svg { width: 16px; height: 16px; margin: 0; }
+  .svx-explore .svx-panel-grid .svx-bar { left: 10px; right: 10px; width: auto; bottom: 4px; }
+}
+
+/* the clips fill the frame and cross-fade; the lime line under the current tab runs for the clip's turn (6s) */
+.svx-vids { position: absolute; inset: 0; }
+.svx-vids video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.svx-vids video.on { opacity: 1; }
+.svx-explore.run .svx-row.on .svx-bar { animation-duration: 6s; }
+@media (max-width: 1023px) { .svx-vids { display: none; } }
+@media (prefers-reduced-motion: reduce) { .svx-vids video { transition: none; } }
+.svx-vids canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s ease; background: #222522; }
+.svx-vids canvas.on { opacity: 1; }
+/* on the ink stage: the Explore button turns white, and the shade gradients aren't needed */
+@media (min-width: 1024px) {
+  .svx-explore .svx-go-btn { background: #ffffff; color: #222522; }
+  .svx-explore .svx-go-btn:hover { background: #c2f03c; }
+  .svx-explore .svx-preview::before, .svx-explore .svx-preview::after { content: none; }
+  .svx-explore .svx-preview { background: #222522; }
+}
+
+/* ---- motion scenes, after the Paper launch film: light stage, soft dot cluster, real screens zooming and sliding,
+   the area's parts popping in as chips, a cursor clicking the last one. Each scene plays its sequence once when it
+   becomes current (.play) and keeps a gentle ambient loop while the frame is on screen (.live). ---- */
+@media (min-width: 1024px) { .svx-explore .svx-preview { background: #ececec; } .svx-explore .svx-go-btn { background: #222522; color: #fff; } .svx-explore .svx-go-btn:hover { background: #3a3d3a; } }
+.mo { position: absolute; inset: 0; overflow: hidden; background: #ececec; opacity: 0; transition: opacity .6s ease; }
+.mo.on { opacity: 1; }
+.mo * { animation-play-state: paused; }
+.svx-explore.live .mo.on * { animation-play-state: running; }
+
+/* dot cluster, top left: soft grey and lime circles that breathe */
+.mo-dots { position: absolute; left: 4%; top: 7%; display: grid; grid-template-columns: repeat(3, 44px); gap: 10px; }
+.mo-dots i { width: 44px; height: 44px; border-radius: 50%; background: #dcdfdc; transform: scale(0); }
+.mo-dots i:nth-child(1), .mo-dots i:nth-child(5) { background: #c2f03c; }
+.mo-dots i:nth-child(3), .mo-dots i:nth-child(7), .mo-dots i:nth-child(9) { background: #e4e6e4; }
+.mo.play .mo-dots i { animation: moDot .7s cubic-bezier(.34, 1.56, .64, 1) forwards, moBreathe 3.2s ease-in-out infinite; animation-delay: calc(var(--d) * 50ms), calc(.8s + var(--d) * 180ms); }
+@keyframes moDot { to { transform: scale(1); } }
+@keyframes moBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.82); } }
+
+/* the main screen: comes up from below, then the camera slowly pushes in */
+.mo-a { position: absolute; left: 14%; top: 13%; width: 56%; aspect-ratio: 16 / 10; margin: 0; border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(34, 37, 34, .35), 0 0 0 1px rgba(34, 37, 34, .06); opacity: 0; transform: translateY(40px); }
+.mo-a img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transform-origin: 30% 30%; }
+.mo.play .mo-a { animation: moUp .9s cubic-bezier(.22, 1, .36, 1) .15s forwards; }
+.mo.play .mo-a img { animation: moPush 9s ease-in-out .4s infinite alternate; }
+@keyframes moUp { to { opacity: 1; transform: none; } }
+@keyframes moPush { to { transform: scale(1.18) translate(-3%, -2%); } }
+
+/* the second screen slides in from the right, overlapping, and floats */
+.mo-b { position: absolute; right: 7%; top: 30%; width: 30%; aspect-ratio: 4 / 3; margin: 0; border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: 0 30px 60px -24px rgba(34, 37, 34, .4), 0 0 0 1px rgba(34, 37, 34, .06); opacity: 0; transform: translateX(60px); }
+.mo-b img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.mo.play .mo-b { animation: moIn .9s cubic-bezier(.22, 1, .36, 1) 1s forwards, moFloat 4.5s ease-in-out 2s infinite; }
+@keyframes moIn { to { opacity: 1; transform: none; } }
+@keyframes moFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* the area's parts, one chip at a time, then the cursor clicks the last one and it turns lime */
+.mo-chips { position: absolute; left: 6%; bottom: 20%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.mo-chips span { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 10px; background: #fff; color: #222522;
+  font-size: 15px; font-weight: 500; box-shadow: 0 12px 28px -14px rgba(34, 37, 34, .35); opacity: 0; transform: translateY(12px) scale(.96); }
+.mo-chips b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ececec; }
+.mo-chips svg { width: 16px; height: 16px; fill: none; stroke: #222522; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mo.play .mo-chips span { animation: moChip .55s cubic-bezier(.34, 1.56, .64, 1) forwards; animation-delay: calc(1.8s + var(--c) * .45s); }
+@keyframes moChip { to { opacity: 1; transform: none; } }
+.mo.play .mo-chips span:last-child { animation: moChip .55s cubic-bezier(.34, 1.56, .64, 1) forwards, moLime .3s ease 4.9s forwards; animation-delay: calc(1.8s + var(--c) * .45s), 4.9s; }
+.mo.play .mo-chips span:last-child b { animation: moLimeB .3s ease 4.9s forwards; }
+@keyframes moLime { to { background: #c2f03c; } }
+@keyframes moLimeB { to { background: #fff; } }
+
+.mo-cursor { position: absolute; left: 50%; top: 90%; width: 26px; height: 26px; opacity: 0; }
+.mo-cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+.mo.play .mo-cursor { animation: moCursor 2.4s cubic-bezier(.65, 0, .35, 1) 3s forwards; }
+@keyframes moCursor { 0% { opacity: 0; left: 46%; top: 92%; } 15% { opacity: 1; } 80% { left: 15%; top: var(--cy, 74%); transform: scale(1); } 88% { transform: scale(.8); } 100% { opacity: 1; left: 15%; top: var(--cy, 74%); transform: scale(1); } }
+.mo[data-scene="discovery"], .mo[data-scene="ai-integration"] { --cy: 72%; }
+.mo[data-scene="ongoing-care"] { --cy: 75%; }
+
+/* variety: each area frames its screens a little differently */
+.mo[data-scene="ai-integration"] .mo-a { left: 22%; width: 52%; }
+.mo[data-scene="ai-integration"] .mo-b { right: 4%; top: 16%; }
+.mo[data-scene="workflow-automation"] .mo-a img { transform-origin: 70% 20%; }
+.mo[data-scene="custom-apps"] .mo-b { top: 40%; width: 26%; aspect-ratio: 3 / 4; }
+.mo[data-scene="ux-ui"] .mo-a { left: 20%; top: 10%; width: 58%; }
+.mo[data-scene="ongoing-care"] .mo-b { right: 10%; top: 20%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mo *, .mo.play * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .mo-cursor { display: none; }
+}
+/* undo the older preview image rules inside the scenes */
+.svx-explore .mo img { position: static; inset: auto; left: auto; right: auto; top: auto; bottom: auto; width: 100%; height: 100%; clip-path: none; border-radius: 0; box-shadow: none; transition: none; }

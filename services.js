@@ -1,0 +1,90 @@
+// Services pages: the index previews each area's screen beside the list, and section headings light up with the
+// site's lime sweep as they scroll into view (as on the homepage).
+(function () {
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Index preview: one motion scene per area fills the frame. Clicking a tab plays that area's scene (cross-fading from
+  // the last) and points the Explore button at its page. With no pointer on the frame it steps through the areas,
+  // a lime line filling under the current tab as it waits.
+  var box = document.querySelector(".svx-explore");
+  if (box) {
+    var rows = [].slice.call(box.querySelectorAll(".svx-row"));
+    var vids = [].slice.call(box.querySelectorAll(".svx-vids .mo"));
+    var cur = -1, timer = 0, hover = false, seen = false, STEP = 7000;
+    var show = function (k) {
+      if (k === cur) return;
+      cur = k;
+      rows.forEach(function (r) { r.classList.toggle("on", +r.dataset.k === k); });
+      vids.forEach(function (v) {
+        var on = +v.dataset.k === k;
+        v.classList.toggle("on", on);
+        if (on) { v.classList.remove("play"); void v.offsetWidth; v.classList.add("play"); }   // restart the scene's sequence
+        else v.classList.remove("play");
+      });
+      var r = rows.filter(function (x) { return +x.dataset.k === k; })[0];
+      var a = box.querySelector(".svx-go-btn"); a.href = r.dataset.page; a.textContent = "Explore " + r.dataset.name;
+    };
+    var order = rows.map(function (r) { return +r.dataset.k; });
+    var auto = function () {
+      clearTimeout(timer);
+      if (still || hover || !seen) return;
+      box.classList.remove("run"); void box.offsetWidth; box.classList.add("run");
+      timer = setTimeout(function () { show(order[(order.indexOf(cur) + 1) % order.length]); auto(); }, STEP);
+    };
+    show(order[0]);
+    rows.forEach(function (r) {
+      r.addEventListener("click", function (e) { e.preventDefault(); show(+r.dataset.k); auto(); });   // only a click picks the area
+    });
+    box.addEventListener("pointerenter", function () { hover = true; clearTimeout(timer); box.classList.remove("run"); });   // resting on the frame holds the current area
+    box.addEventListener("pointerleave", function () { hover = false; auto(); });
+    new IntersectionObserver(function (e) {
+      seen = e[0].isIntersecting;
+      var v = vids[cur];
+      box.classList.toggle("live", seen);   // ambient loops only run while the frame is on screen
+      if (seen) { box.classList.add("in"); auto(); }
+      else { clearTimeout(timer); box.classList.remove("run"); }
+    }, { threshold: 0.3 }).observe(box);
+  }
+
+  // Lime sweep on the section headings
+  if (still) return;
+  var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2"));
+  var L = [168, 216, 42];
+  var sets = heads.map(function (h) {
+    h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+    var chars = [];
+    [].slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        var word = document.createElement("span"); word.className = "lit-w"; word.setAttribute("aria-hidden", "true");
+        for (var k = 0; k < w.length; k++) { var c = document.createElement("span"); c.className = "lit-c"; c.textContent = w[k]; word.appendChild(c); chars.push(c); }
+        frag.appendChild(word);
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+    return { h: h, chars: chars, K: getComputedStyle(h).color.match(/\d+/g).slice(0, 3).map(Number) };
+  });
+  var ticking = false;
+  var paint = function () {
+    ticking = false;
+    var vh = innerHeight;
+    sets.forEach(function (o) {
+      var r = o.h.getBoundingClientRect(), N = o.chars.length;
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.6)));
+      var front = p * (N + 16);
+      for (var i = 0; i < N; i++) {
+        var t = Math.max(0, Math.min(1, (front - i) / 16)), c = o.chars[i];
+        c.style.opacity = (0.16 + 0.84 * Math.min(1, t * 2)).toFixed(3);
+        var m = t < 0.3 ? 0 : (t - 0.3) / 0.7;
+        if (t === 0 || t === 1) c.style.removeProperty("color");
+        else c.style.setProperty("color", "rgb(" + L.map(function (v, j) { return Math.round(v + (o.K[j] - v) * m); }).join(",") + ")", "important");
+      }
+    });
+  };
+  var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); paint();
+})();

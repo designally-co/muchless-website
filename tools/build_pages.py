@@ -70,7 +70,7 @@ FOOTER = '''<footer class="site-foot">
 </footer>
 <script src="footer.js?v=1" defer></script>'''
 
-def page(file, title, desc, cur, body, closing=True, base=""):
+def page(file, title, desc, cur, body, closing=True, base="", css=""):
     close = f'''
   <section class="cta" aria-labelledby="cta-h">
     <div class="cta-card">
@@ -83,6 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=7" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -105,7 +106,7 @@ def page(file, title, desc, cur, body, closing=True, base=""):
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=7" defer></script>
-<link rel="stylesheet" href="footer.css?v=8">
+<link rel="stylesheet" href="footer.css?v=8">{extra}
 </head>
 <body>
 
@@ -185,63 +186,152 @@ AFTER_HANDOVER = ("Every project should establish what happens after handover. A
 def pun_html(a, cls="pun"):
     return f'<p class="{cls}">{a["pun"]}</p>' if a["pun"] else ""
 
-# ---------- Services overview ----------
-nav = "\n".join(f'          <li><a href="services/{a["slug"]}.html" data-area="{i+1}"><span>{i+1:02d}</span>{a["name"]}</a></li>' for i, a in enumerate(AREAS))
-panels = "\n".join(f'''        <article class="area" id="area-{i+1}" data-area="{i+1}">
-          <figure><img src="{a["img"]}" alt="{a["alt"]}" loading="lazy"></figure>
-          {pun_html(a)}
-          <h3>{a["name"]}</h3>
-          <p>{a["short_desc"]}</p>
-          <a class="more-link" href="services/{a["slug"]}.html">More about this service &rarr;</a>
-        </article>''' for i, a in enumerate(AREAS))
-body = head("Services", "Clear, descriptive service areas, and two ways to start a project.")
-body += sec("Two ways to start", "Most projects start with one of two needs.", '''      <div class="grid">
-        <article class="card"><h3>Improve how work gets done</h3><p>Help an established business simplify a process, connect its tools or improve an existing system. Depending on the problem, the work could include workflow design, automation, integrations, interface improvements or new functionality.</p><a class="more-link" href="contact.html?path=workflow">Discuss your workflow &rarr;</a></article>
-        <article class="card"><h3>Build a useful new capability</h3><p>Help a business turn an idea into a practical tool or experience. The work could include a custom business app, an AI-assisted tool, a client portal or a new customer-facing service.</p><a class="more-link" href="contact.html?path=idea">Discuss your idea &rarr;</a></article>
-      </div>
-      <p>Both begin with a focused first project. Projects may address both needs. The scope follows the business need.</p>''')
-body += f'''
-  <!-- Service areas: the list stays put on the left while the areas scroll past
-       on the right; the area in view is highlighted (site.js). Each links to its own page. -->
-  <section class="sec areas-sec">
-    <div class="sec-head areas-aside">
-      <p class="label">Service areas</p>
-      <h2>The capabilities we can bring to the project.</h2>
-      <nav aria-label="Service areas">
-        <ol class="area-nav">
-{nav}
-        </ol>
-      </nav>
-    </div>
-    <div class="areas">
-{panels}
-      <p>{COMBINE}</p>
-    </div>
-  </section>
-'''
-body += sec("The first step", "How a project begins.", '''      <div class="grid">
-        <article class="card"><h3>A focused first project</h3><p>Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.</p></article>
-        <article class="card"><h3>A short, paid assessment or prototype</h3><p>When important questions remain, we can first offer a short, paid assessment or prototype with defined outputs. That assessment should leave the client with a clearer process, recommended approach, feasibility findings and a proposed next step.</p></article>
-      </div>
-''' + sk("Pricing amounts, payment milestones and support terms (still to agree)") + '''
-      <a class="more-link" href="how-we-work.html">How a project runs &rarr;</a>''')
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body)
+# ---------- Services overview and service pages ----------
+# Structure after Bricx's services page and service pages; copy only from the brand guide and the site's existing
+# guide-based text: each area's "what it covers" line (split into its own listed parts), the two ways to start,
+# the six delivery steps, the three costs, after handover and the homepage FAQ answers.
+SHOTS = {
+    "discovery": ["img/hero/05-team-projects.jpg", "img/bp/section.jpg", "img/as/sources.jpg"],
+    "ai-integration": ["img/hero/03-assistant.jpg", "img/as/draft.jpg", "img/kd/assistant.jpg"],
+    "workflow-automation": ["img/hero/01-orders.jpg", "img/kd/xero.jpg", "img/kd/order-capture.jpg"],
+    "custom-apps": ["img/hero/08-frame-6.jpg", "img/as/editor.jpg", "img/kd/dashboard.jpg"],
+    "ux-ui": ["img/hero/10-brand-portal.jpg", "img/bp/editor.jpg", "img/kd/order-after.jpg"],
+    "ongoing-care": ["img/kd/cover.jpg", "img/bp/published.jpg", "img/as/publish.jpg"],
+}
+PARTS = {
+    "discovery": ["Understand a problem or opportunity", "Identify useful applications of technology", "Define a practical project"],
+    "ai-integration": ["Handling documents", "Using internal knowledge", "Producing content"],
+    "workflow-automation": ["Connecting existing tools", "Repeated steps", "Follow-ups", "Information handoffs"],
+    "custom-apps": ["Internal tools", "Operational apps", "Portals", "Useful customer-facing capabilities"],
+    "ux-ui": ["Usability", "Interface", "User journeys", "Supporting functionality"],
+    "ongoing-care": ["Correcting issues against the delivered scope", "Account access and documentation", "Responsibility for running the solution", "Clear coverage, support hours and response expectations"],
+}
+CASES = {
+    "kin": ("kindeum.html", "Kinventory", "Stock that keeps itself", "img/kd/cover.jpg"),
+    "bp": ("brand-guideline-portal.html", "Brand Guideline Portal", "One live guideline instead of a PDF", "img/bp/cover.jpg"),
+    "as": ("article-studio.html", "Article Studio", "The draft you edit, not the blank page", "img/as/cover.jpg"),
+}
+USED_IN = {"discovery": ["kin", "bp", "as"], "ai-integration": ["kin", "as"], "workflow-automation": ["kin"],
+           "custom-apps": ["kin", "bp", "as"], "ux-ui": ["bp"], "ongoing-care": ["kin", "bp", "as"]}
+GROUPS = [("First step", ["discovery"], None),
+          ("Improve how work gets done", ["workflow-automation", "ux-ui"], ("contact.html?path=workflow", "Discuss your workflow")),
+          ("Build a useful new capability", ["ai-integration", "custom-apps"], ("contact.html?path=idea", "Discuss your idea")),
+          ("After handover", ["ongoing-care"], None)]
+STEPS = [("Understand", "Learn how the work runs today and what gets in the way."),
+         ("Define", "Agree the outcome, the scope and how we'll know it worked."),
+         ("Design", "Shape the flow and the screens with the people who will use them."),
+         ("Build and test", "Build in small steps and test with real work."),
+         ("Introduce and hand over", "Launch with your team, with documentation and access in your hands."),
+         ("Review", "Check the result against what we agreed and decide what's next.")]
+COSTS = [("Project fee", "The work to design, build and introduce it."),
+         ("Running costs", "Hosting, software and AI usage, paid at cost."),
+         ("Ongoing care", "Optional support and improvement after launch.")]
+SVC_FAQ = [
+    ("What does a project cost?", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment. Clients should see three separate costs: the project fee, running costs and ongoing care."),
+    ("What are running costs?", "Hosting, software subscriptions, AI usage and other services the solution needs. We show an expected monthly running cost, with assumptions where usage can vary."),
+    ("Can we start small?", "Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess."),
+    ("What if important questions remain?", "We can first offer a short, paid assessment or prototype with defined outputs. That assessment should leave the client with a clearer process, recommended approach, feasibility findings and a proposed next step."),
+    ("What happens after handover?", "Every project establishes what happens after handover: the period and process for correcting issues against the delivered scope, along with account access, documentation and responsibility for running the solution."),
+]
+BY = {a["slug"]: a for a in AREAS}
+ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
+CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>'
 
-# ---------- Service detail pages ----------
-for i, a in enumerate(AREAS):
-    others = [b for b in AREAS if b is not a][:3]
-    crumb = f'<a href="services.html">Services</a> / {a["name"]}' + (f'</p><p class="pun-l">{a["pun"]}' if a["pun"] else "")
-    body = head(a["name"], a["covers"], crumb=crumb)
-    body += f'''  <figure class="detail-shot"><img src="{a["img"]}" alt="{a["alt"]}"></figure>
-'''
-    if a["slug"] == "ongoing-care":
-        body += sec("After handover", "What happens after handover.", f'      <p>{AFTER_HANDOVER}</p>')
+def hd(h2, desc="", side=""):
+    if side:
+        right = f'<div class="svx-side"><p>{desc}</p>{side}</div>'
     else:
-        body += sec("Scope", "Combined to fit the need.", f'      <p>{COMBINE}</p>')
-    body += sec("In practice", "See it in a real project.", f'      <a class="card" href="{a["case"][0]}"><p class="label">Case study</p><h3>{a["case"][1]}</h3>' + sk("Case cover") + '</a>')
-    body += sec("Other services", "Other service areas", '      <div class="grid three">\n' + "\n".join(
-        f'        <a class="card" href="services/{b["slug"]}.html">{pun_html(b)}<h3>{b["name"]}</h3></a>' for b in others) + "\n      </div>")
-    page(f'services/{a["slug"]}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../")
+        right = f'<p>{desc}</p>' if desc else ""
+    return f'      <div class="svx-hd"><h2>{h2}</h2>{right}</div>\n'
+
+def shots(slug, alt):
+    imgs = "".join(f'<div class="svx-shot"><img src="{p}" alt="{alt if k == 0 else ""}" loading="lazy"></div>' for k, p in enumerate(SHOTS[slug]))
+    return f'      <div class="svx-shots">{imgs}</div>\n'
+
+def parts(slug):
+    return '<ol class="svx-list">' + "".join(f'<li><span>{k+1:02d}</span>{t}</li>' for k, t in enumerate(PARTS[slug])) + '</ol>'
+
+def cases_html(keys):
+    cards = "".join(f'<a class="svx-case" href="{CASES[k][0]}"><div class="img"><img src="{CASES[k][3]}" alt="" loading="lazy"></div>'
+                    f'<div><strong>{CASES[k][1]}</strong><span>{CASES[k][2]}</span></div></a>' for k in keys)
+    return f'      <div class="svx-cases">{cards}</div>\n'
+
+def btn(href, text, line=True):
+    return f'<a class="svx-btn{" line" if line else ""}" href="{href}">{text}</a>'
+
+def costs_sec():
+    cards = "".join(f'<li class="svx-card"><h3>{t}</h3><p>{d}</p></li>' for t, d in COSTS)
+    return ('  <section class="svx-sec">\n'
+            + hd("Three separate costs, never mixed together.", "Every proposal states each one, so you can see what you are paying for.", btn("how-we-work.html", "How we work"))
+            + f'      <ul class="svx-cards">{cards}</ul>\n  </section>\n')
+
+def faq_sec():
+    qs = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(SVC_FAQ))
+    return f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{qs}</div>\n  </section>\n'
+
+# overview
+NUM = {a["slug"]: i + 1 for i, a in enumerate(AREAS)}
+# the six areas as the header's services panel in its docked (ink) look, at page size: icon, name and short line in
+# their own boxes inside one ink container (icons as menu.js)
+ICONS = {
+    "discovery": '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+    "ai-integration": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    "workflow-automation": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/>',
+    "custom-apps": '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/>',
+    "ux-ui": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+    "ongoing-care": '<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
+}
+idx = "".join(f'<li><a class="svx-row" data-k="{i}" data-name="{a["name"]}" data-covers="{a["covers"]}" data-page="services/{a["slug"]}.html" href="services.html#{a["slug"]}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[a["slug"]]}</svg><strong>{a["name"]}</strong><small>{a["short_desc"]}</small><i class="svx-bar" aria-hidden="true"></i></a></li>' for i, a in enumerate(AREAS))
+# one motion scene per area, after the Paper launch film the user gave as reference: a light stage with a cluster of
+# soft dots, the area's real project screens zooming and sliding in, the guide's parts of the area popping in as chips
+# and a cursor that clicks the last one. Built in HTML/CSS (services.css), restarted by services.js on each switch.
+CURSOR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.5L10 19z" fill="#222522" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+def scene(i, a):
+    sl = a["slug"]
+    dots = "".join(f'<i style="--d:{k}"></i>' for k in range(9))
+    chips = "".join(f'<span style="--c:{k}"><b>{ICONS_SM(sl)}</b>{t}</span>' for k, t in enumerate(PARTS[sl]))
+    return (f'<div class="mo" data-k="{i}" data-scene="{sl}"><div class="mo-dots">{dots}</div>'
+            f'<figure class="mo-a"><img src="{SHOTS[sl][0]}" alt="" decoding="async"></figure>'
+            f'<figure class="mo-b"><img src="{SHOTS[sl][1]}" alt="" decoding="async"></figure>'
+            f'<div class="mo-chips">{chips}</div><div class="mo-cursor">{CURSOR}</div></div>')
+def ICONS_SM(sl):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[sl]}</svg>'
+prev = "".join(scene(i, a) for i, a in enumerate(AREAS))
+body = '<div class="svx">\n'
+body += ('  <section class="svx-top">\n    <h1>AI, design and automation for business.</h1>\n'
+         '    <p class="svx-desc">Clear, descriptive service areas, and two ways to start a project.</p>\n  </section>\n')
+body += f'  <section class="svx-sec svx-first">\n      <div class="svx-explore"><div class="svx-bartop"><div class="svx-panel"><ul class="svx-panel-grid">{idx}</ul></div><a class="svx-btn svx-go-btn" href="services.html">Explore</a></div><div class="svx-preview"><div class="svx-vids" aria-hidden="true">{prev}</div></div></div>\n  </section>\n'
+for i, a in enumerate(AREAS):
+    body += (f'  <section class="svx-area" id="{a["slug"]}">\n      <div class="svx-area-top">\n'
+             f'        <div><h2>{a["name"]}</h2><p class="lead">{a["covers"]}</p>{btn("services/" + a["slug"] + ".html", "Explore " + a["name"], line=False)}</div>\n'
+             f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
+             + shots(a["slug"], a["alt"]) + '  </section>\n')
+body += costs_sec() + faq_sec() + '</div>\n'
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=29")
+
+# service pages
+for i, a in enumerate(AREAS):
+    sl = a["slug"]
+    body = '<div class="svx">\n'
+    body += (f'  <section class="svx-top">\n    <div><p class="svx-crumb"><a href="services.html">Services</a> / {a["name"]}</p><h1>{a["name"]}</h1></div>\n'
+             f'    <p class="svx-desc">{a["covers"]}</p>\n  </section>\n'
+             f'  <figure class="svx-hero"><div class="svx-shot"><img src="{SHOTS[sl][0]}" alt="{a["alt"]}"></div></figure>\n')
+    if sl == "ongoing-care":
+        body += ('  <section class="svx-sec">\n' + hd("What happens after handover.", "Offered where useful. New functionality and further improvements can be scoped as subsequent projects.")
+                 + f'      {parts(sl)}\n  </section>\n')
+    else:
+        body += '  <section class="svx-sec">\n' + hd(f'What {a["name"]} covers.', COMBINE) + f'      {parts(sl)}\n  </section>\n'
+    body += ('  <section class="svx-sec">\n' + hd("See it in real projects.", "Custom tools, connected systems and AI for kin+deum and Designally.", btn("work.html", "All work"))
+             + cases_html(USED_IN[sl]) + '  </section>\n')
+    steps = "".join(f'<li class="svx-card"><span class="n">({k+1:02d})</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(STEPS))
+    body += ('  <section class="svx-sec">\n' + hd("Six steps, every project.", "Clear steps, clear commitments and clear costs, from the first conversation to after handover.", btn("how-we-work.html", "How we work"))
+             + f'      <ol class="svx-cards six">{steps}</ol>\n  </section>\n')
+    body += costs_sec()
+    others = "".join(f'<a class="svx-card" href="services/{b["slug"]}.html"><h3>{b["name"]}</h3><p>{b["covers"]}</p><span class="arr">Explore {b["name"]} &rarr;</span></a>' for b in AREAS if b is not a)
+    body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
+             + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
+    body += faq_sec() + '</div>\n'
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=29")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
