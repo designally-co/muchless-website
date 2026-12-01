@@ -2346,3 +2346,28 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.hi .pc-list li { color: rgba(255, 255, 255, .75); }
 .pc.hi .pc-when { background: rgba(255, 255, 255, .14); color: #fff !important; }
 .pc .pc-price small { color: #6b6e6b; }
+
+/* ===== total cost, refined into the system: the standard section heading (title left, the guide's model on the
+   right); three white cards with the page's soft shadow, 32px padding, the tag as the system chip, the large line,
+   the description, and what it covers as a hairline list. The project fee card uses the Two ways ink card's gradient
+   (deep at the top, a neutral light rising from the bottom), not a coloured glow. ===== */
+.pr .svx-hd { margin-bottom: 48px; }
+.pr-cards { gap: 16px; }
+.pc { outline: 0; background: #fff; border-radius: 16px; box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 8px 24px -12px rgba(34, 37, 34, .18); }
+.pc-top { padding: 32px 32px 0; }
+.pc-when { top: 28px; right: 28px; height: 28px; padding: 0 10px; background: #f0f1f0; font-weight: 500; }
+.pc h3 { font-size: 15px; color: #6b6e6b; }
+.pc-price { margin-top: 16px; gap: 10px; }
+.pc-price b { font-size: 40px; letter-spacing: -0.03em; }
+.pc-price small { font-size: 14px; }
+.pc-top p { margin-top: 12px; min-height: 3em; font-size: 16px; line-height: 1.5; color: #4b4e4b; }
+.pc-list { gap: 0; margin-top: 24px; padding: 0 32px 32px; }
+.pc-list li { padding: 12px 0; border-top: 1px solid rgba(34, 37, 34, .07); font-size: 15px; color: #222522; }
+.pc.hi { outline: 0; box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 24px 48px -24px rgba(0, 0, 0, .45);
+  background: radial-gradient(95% 75% at 50% 112%, rgba(255, 255, 255, .24), rgba(255, 255, 255, .1) 32%, rgba(255, 255, 255, .03) 60%, transparent 82%),
+  linear-gradient(180deg, #0f100f 0%, #1a1c1a 50%, #232623 100%); }
+.pc.hi .pc-top p { color: rgba(255, 255, 255, .72); }
+.pc.hi .pc-list li { color: #fff; border-top-color: rgba(255, 255, 255, .1); }
+.pc.hi .pc-when { background: rgba(255, 255, 255, .12); }
+@media (max-width: 1023px) { .pc-top p { min-height: 0; } }
+.pc-price { flex-direction: column; align-items: flex-start; gap: 4px; } .pc-price b { white-space: nowrap; }
