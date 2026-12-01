@@ -2056,3 +2056,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* more air around the lists inside the documents: 32px from the subtitle, 40px before the footer */
 .fp-doc .fp-cap, .fp-path.b .fp-doc .fp-cap { margin-bottom: 32px; }
 .fp-rows, .fp-outs { margin-bottom: 40px; }
+/* documents and tabs back to white with a small soft shadow (no outline); the sheets under the assessment stay a
+   step darker so the pile still reads */
+.fp-doc, .fp-path .fp-doc, .fp-pack > .fp-doc, .fp-if { background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 8px 24px -12px rgba(34, 37, 34, .18); }
+.fp-sheet.s1 { background: #f6f7f6; box-shadow: 0 6px 16px -10px rgba(34, 37, 34, .16); }
+.fp-sheet.s2 { background: #eff0ef; box-shadow: 0 8px 20px -12px rgba(34, 37, 34, .16); }
