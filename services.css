@@ -2506,3 +2506,17 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .svx-hd { flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .band-dark .svx-hd h2 { max-width: 20ch; }
 .band-dark .svx-hd p { max-width: 52ch; text-align: center; }
+
+/* cost card spacing: the outer card frames the three cost cards evenly (40px at the sides and bottom, the same as
+   the gap rhythm below the heading), the heading block sits 40px above them, no extra margin outside (the
+   neighbouring sections' own padding gives the white space), and each cost card uses 28px inside */
+.svx-sec.band-dark { margin: 0; padding: 64px 40px 40px; border-radius: 28px; }
+.band-dark .svx-hd { margin-bottom: 40px; gap: 12px; }
+.band-dark .pr-cards { gap: 12px; }
+.band-dark .pc { border-radius: 16px; }
+.band-dark .pc-top { padding: 28px 28px 0; }
+.band-dark .pc-when { top: 24px; right: 24px; }
+.band-dark .pc-price { margin-top: 12px; }
+.band-dark .pc-top p { margin-top: 12px; }
+.band-dark .pc-list { margin-top: 20px; padding: 0 28px 24px; }
+@media (max-width: 767px) { .svx-sec.band-dark { padding: 40px 16px 16px; border-radius: 20px; } .band-dark .pc-top { padding: 24px 20px 0; } .band-dark .pc-list { padding: 0 20px 20px; } }
