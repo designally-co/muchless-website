@@ -1475,3 +1475,84 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .v-bento .hw-way::after { content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .16); }
 .v-bento .hw-way .win, .v-bento .hw-way .src { background: #fbfbfa; }
 .v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { background: #f6f7f5; }
+
+/* ===== Two ways, two different pictures =====
+   improve: a wide chain of three small tools the business already has (Mail, Bookings, Clients), stepping down from
+   left to right and joined by a line, the enquiry ending as a confirmed row in the client list.
+   new capability: one tall object, a phone running the new tool, rising from the bottom edge, with the approved files
+   standing beside it. */
+.v-bento .hw-way .wf .tool { position: absolute; width: 46%; z-index: 2; }
+.v-bento .hw-way .wf .t1 { left: 0; top: 0; }
+.v-bento .hw-way .wf .t2 { left: 27%; top: 120px; width: 40%; z-index: 3; }
+.v-bento .hw-way .wf .t3 { left: 52%; top: 250px; width: 60%; z-index: 4; }
+.v-bento .hw-way .wf .tool .win-bar { height: 30px; }
+.v-bento .hw-way .wf .tool .win-bar em { margin-right: 30px; }
+.v-bento .hw-way .wf .mail-head { grid-template-columns: 32px 1fr 8px; padding: 12px 14px 4px; }
+.v-bento .hw-way .wf .av { width: 32px; height: 32px; font-size: 12px; }
+.v-bento .hw-way .wf .mail-txt { padding: 0 14px 14px 58px; font-size: 13px; }
+.links { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; }
+.links path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; opacity: .45; }
+.bk-day { display: flex; align-items: baseline; gap: 6px; padding: 10px 14px 6px; } .bk-day strong { font-size: 15px; font-weight: 600; } .bk-day small { font-size: 12px; color: #6b6e6b; }
+.bk { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px; padding: 2px 14px; }
+.bk:last-child { padding-bottom: 14px; }
+.bk-t { font-size: 11px; color: #848784; font-variant-numeric: tabular-nums; }
+.v-bento .hw-way .bk .cal-ev { margin: 0; padding: 8px 10px; }
+.bk-free { padding: 7px 10px; border-radius: 6px; font-size: 12px; color: #848784; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .14); }
+.sh { display: flex; flex-direction: column; padding: 4px 0 8px; }
+.sh-r { display: grid; grid-template-columns: 1.2fr 1fr .8fr 1.2fr; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-bottom: 1px solid rgba(34, 37, 34, .07); font-size: 13px; color: #4b4e4b; }
+.sh-r.hd { min-height: 32px; font-size: 11px; color: #848784; }
+.sh-r > span:last-child { justify-self: start; } .sh-r:not(.hd):not(.new) > span:last-child { font-size: 12px; color: #6b6e6b; }
+.sh-r.new { background: #f4fadf; color: #222522; font-weight: 500; }
+.sh-r .state { justify-items: start; } .v-bento .hw-way .sh-r .state > span { height: 26px; padding: 0 10px; font-size: 12px; }
+/* phone */
+.v-bento .hw-way .id .srcs { left: 0; top: 40px; width: min(220px, 40%); }
+.v-bento .hw-way .id .src { top: calc(var(--k) * 72px); transform: translateX(calc(var(--k) * 12px)); }
+.phone { position: absolute; left: 50%; top: 0; width: 290px; height: 600px; padding: 10px; border-radius: 48px; background: #222522; z-index: 2;
+  box-shadow: inset 0 0 0 2px #3a3d3a, 0 32px 64px -24px rgba(60, 90, 0, .6); }
+.ph-scr { display: flex; flex-direction: column; height: 100%; border-radius: 38px; background: #fff; overflow: hidden; }
+.ph-status { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 24px 0 28px; font-size: 13px; }
+.ph-status b { font-weight: 600; } .ph-isl { width: 88px; height: 24px; border-radius: 12px; background: #222522; }
+.ph-ic { display: flex; gap: 3px; } .ph-ic i { width: 4px; height: 10px; border-radius: 1px; background: #222522; } .ph-ic i:nth-child(1) { height: 6px; align-self: flex-end; } .ph-ic i:nth-child(2) { height: 8px; align-self: flex-end; }
+.ph-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; font-size: 13px; color: #2f6fde; }
+.ph-src { color: #6b6e6b; font-size: 12px; }
+.v-bento .hw-way .id .dr-body { padding: 12px 18px 16px; gap: 10px; }
+.ph-kicker { font-size: 12px; color: #6b6e6b; }
+.v-bento .hw-way .id .dr-h { margin: -4px 0 4px; font-size: 22px; }
+.v-bento .hw-way .id .dr-l { font-size: 14px; line-height: 1.5; }
+.ph-foot { margin-top: auto; padding: 12px 18px 140px; border-top: 1px solid rgba(34, 37, 34, .08); }
+.ph-foot .state { display: grid; justify-items: start; }
+.v-bento .hw-g.play .id .phone { animation: exIn .6s cubic-bezier(.2, .7, .2, 1) both; }
+.v-bento .hw-way .phone { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.v-bento .hw-way:hover .phone { transform: translateY(-8px); }
+.v-bento .hw-g.play .wf .tool { animation: exIn .5s cubic-bezier(.2, .7, .2, 1) both; }
+.v-bento .hw-g.play .wf .t2 { animation-delay: .25s; } .v-bento .hw-g.play .wf .t3 { animation-delay: .5s; }
+.v-bento .hw-way .wf .tool { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.v-bento .hw-way:hover .wf .t1 { transform: translate(-4px, -4px); } .v-bento .hw-way:hover .wf .t3 { transform: translate(4px, 4px); }
+@media (max-width: 767px) {
+  .v-bento .hw-way .wf .t1 { width: 78%; } .v-bento .hw-way .wf .t2 { left: 14%; top: 130px; width: 72%; } .v-bento .hw-way .wf .t3 { left: 8%; top: 270px; width: 110%; }
+  .links { display: none; }
+  .phone { left: 30%; width: 250px; }
+  .v-bento .hw-way .id .srcs { top: 160px; width: 56%; z-index: 3; }
+}
+/* status column second so the confirmed chip stays in view where the window runs off the card */
+.sh-r { grid-template-columns: 1.1fr 1.3fr 1fr .8fr; }
+.sh-r > span:last-child { justify-self: auto; }
+.sh-r:not(.hd):not(.new) > span:nth-child(2) { font-size: 12px; color: #6b6e6b; }
+.sh-r:not(.hd):not(.new) > span:last-child { font-size: 13px; color: #4b4e4b; }
+/* phone: the status sits right under the text, well above the card edge */
+.ph-foot { margin-top: 4px; padding: 12px 18px; }
+/* the card's action as a button from the system (no underline): white on ink, ink on lime */
+.v-bento .hw-way-txt em { display: inline-flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 16px; border-radius: 8px; font-size: 15px; font-weight: 600;
+  text-decoration: none; transition: background-color .2s; }
+.v-bento .hw-way:nth-child(1) .hw-way-txt em { background: #fff; color: #222522; }
+.v-bento .hw-way:nth-child(1):hover .hw-way-txt em { background: #e7e9e7; }
+.v-bento .hw-way:nth-child(2) .hw-way-txt em { background: #222522; color: #fff; }
+.v-bento .hw-way:nth-child(2):hover .hw-way-txt em { background: #3a3d3a; }
+@media (max-width: 767px) {
+  .v-bento .hw-way .wf .t2 { top: 112px; } .v-bento .hw-way .wf .t3 { top: 236px; }
+  .phone { left: 36%; }
+  .v-bento .hw-way .id .srcs { top: 250px; width: 44%; }
+  .v-bento .hw-way .id .src { transform: none; } .v-bento .hw-way .id .src .src-t small { display: none; }
+  .v-bento .hw-way .id .src { top: calc(var(--k) * 52px); }
+}
+@media (max-width: 767px) { .v-bento .hw-way .wf.ex-stage { height: 440px; } }

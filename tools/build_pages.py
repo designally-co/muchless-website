@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=117")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=121")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -352,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=117")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=121")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -405,36 +405,37 @@ DOC_IC = '<svg viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d="M9 1.5
 LIGHTS = '<i class="r"></i><i class="y"></i><i class="g"></i>'
 MAIL_IC = '<svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M2 4.5l6 4.5 6-4.5"/></svg>'
 _ev = lambda col, row, t, tm, cls="": f'<span class="cal-ev{cls}" style="--c:{col};--r:{row}"><b>{t}</b><small>{tm}</small></span>'
+# improve: three tools the business already has, joined up, the enquiry moving through them (a wide chain)
+_row = lambda n, sess, d, st, cls="": f'<span class="sh-r{cls}"><span>{n}</span><span>{st}</span><span>{sess}</span><span>{d}</span></span>'
 WF = ('<span class="ex-stage wf">'
-      '<span class="win mail note"><span class="note-top"><span class="app-ic">' + MAIL_IC + '</span><span>Mail</span><time>now</time></span>'
+      '<svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 22 V40 H44 V58"/><path d="M50 50 V68 H74 V80"/></svg>'
+      '<span class="win tool t1"><span class="win-bar">' + LIGHTS + '<em>Mail</em></span>'
       '<span class="mail-head"><span class="av">SL</span><span class="who"><strong>Sarah Lin</strong><small>Portrait session on Saturday?</small></span><i class="unread"></i></span>'
-      '<span class="mail-txt">Hi, could we book Saturday morning? Two people, about an hour.</span></span>'
-      '<span class="ex-wire"><b></b></span>'
-      '<span class="win cal"><span class="win-bar">' + LIGHTS + '<em>Bookings</em></span>'
-      '<span class="cal-top"><strong>June 2026</strong><span class="cal-nav"><i>‹</i><i>›</i></span><span class="seg"><span>Day</span><b>Week</b><span>Month</span></span></span>'
-      '<span class="cal-grid">'
-      + "".join(f'<span class="cal-day{" today" if k == 0 else ""}" style="--c:{k+2}"><small>{d}</small><b>{n}</b></span>' for k, (d, n) in enumerate([("Thu", 11), ("Fri", 12), ("Sat", 13), ("Sun", 14)]))
-      + "".join(f'<span class="cal-time" style="--r:{k+2}">{t}</span>' for k, t in enumerate(["09:00", "10:00", "11:00"]))
-      + _ev(2, 2, "Headshots", "09:00", " sky") + _ev(5, 3, "Product shoot", "10:00", " lilac") + _ev(3, 4, "Family", "11:00", " sand")
-      + _ev(4, 3, "Portrait · Sarah Lin", "10:00 – 11:00", " new")
-      + '<i class="cal-now" aria-hidden="true"></i></span>'
-      '</span>'
-      '<span class="win toast"><span class="cf-t"><strong>Portrait · Sarah Lin</strong><small>Sat 13 June, 10:00 – 11:00</small></span><span class="state"><span class="pend">Pending</span><span class="ok"><i></i>Confirmed</span></span></span>'
+      '<span class="mail-txt">Could we book Saturday morning? Two people, about an hour.</span></span>'
+      '<span class="win tool t2"><span class="win-bar">' + LIGHTS + '<em>Bookings</em></span>'
+      '<span class="bk-day"><strong>Sat 13</strong><small>June</small></span>'
+      '<span class="bk"><span class="bk-t">09:00</span><span class="cal-ev sky"><b>Headshots</b></span></span>'
+      '<span class="bk"><span class="bk-t">10:00</span><span class="cal-ev new"><b>Portrait · Sarah Lin</b></span></span>'
+      '<span class="bk"><span class="bk-t">11:00</span><span class="bk-free">Free</span></span></span>'
+      '<span class="win tool t3"><span class="win-bar">' + LIGHTS + '<em>Clients</em></span>'
+      '<span class="sh">' + _row("Name", "Session", "Date", "Status", " hd") + _row("Mia Chen", "Headshots", "Sat 13", "Confirmed") + _row("Tom Reid", "Product", "Sun 14", "Confirmed")
+      + '<span class="sh-r new"><span>Sarah Lin</span><span class="state"><span class="pend">Pending</span><span class="ok"><i></i>Confirmed</span></span><span>Portrait</span><span>Sat 13</span></span>'
+      '</span></span>'
       '</span>')
 FILE = lambda ext, c: f'<span class="fi {c}"><svg viewBox="0 0 24 28"><path d="M3 1.5h12l6 6v19H3z"/><path d="M15 1.5v6h6"/></svg><b>{ext}</b></span>'
 TB = ''.join(f'<span class="tb">{x}</span>' for x in ['<b>B</b>', '<i>I</i>', '<u>U</u>']) + '<span class="tb-sep"></span>' + ''.join(f'<span class="tb">{x}</span>' for x in ['H1', 'H2']) + '<span class="tb-sep"></span><span class="tb"><svg viewBox="0 0 16 16"><path d="M6 4h8M6 8h8M6 12h8"/><circle cx="2.5" cy="4" r="1"/><circle cx="2.5" cy="8" r="1"/><circle cx="2.5" cy="12" r="1"/></svg></span>'
+# new capability: one new thing, a phone running the new tool, with the approved files feeding in from the side
 ID = ('<span class="ex-stage id">'
       '<span class="srcs">' + "".join(f'<span class="src {c}" style="--k:{k}">{FILE(e, c)}<span class="src-t"><strong>{n}</strong><small>{m}</small></span></span>'
-          for k, (n, e, c, m) in enumerate([("Brand guide.pdf", "PDF", "pdf", "2.4 MB · Approved"), ("Service notes.docx", "DOC", "doc", "86 KB · Approved"), ("Client interview.txt", "TXT", "txt", "14 KB · Approved")])) + '</span>'
-      '<span class="ex-wire"><b></b></span>'
-      '<span class="win draft"><span class="win-bar">' + LIGHTS + '<em>Your first session · Draft</em></span>'
-      f'<span class="toolbar">{TB}<span class="tb-right">Saved</span></span>'
-      '<span class="dr-body"><strong class="dr-h">Your first session</strong>'
+          for k, (n, e, c, m) in enumerate([("Brand guide.pdf", "PDF", "pdf", "Approved"), ("Service notes.docx", "DOC", "doc", "Approved"), ("Client interview.txt", "TXT", "txt", "Approved")])) + '</span>'
+      '<span class="phone"><span class="ph-scr"><span class="ph-status"><b>9:41</b><i class="ph-isl"></i><span class="ph-ic"><i></i><i></i><i></i></span></span>'
+      '<span class="ph-nav"><span>‹ Drafts</span><span class="ph-src">3 sources</span></span>'
+      '<span class="dr-body"><small class="ph-kicker">Service page</small><strong class="dr-h">Your first session</strong>'
       '<span class="dr-l" style="--k:0">We start with a short chat about how you’ll use the photos <sup class="pdf">1</sup></span>'
       '<span class="dr-l" style="--k:1">Most sessions take about an hour in the studio <sup class="doc">2</sup></span>'
       '<span class="dr-l" style="--k:2">You choose your favourites within a week <sup class="txt">3</sup></span></span>'
-      '</span>'
-      '<span class="win toast"><span class="cf-t"><strong>Your first session</strong><small>3 sources cited · 42 words</small></span><span class="state"><span class="pend">Writing…</span><span class="ok"><i></i>Ready for review</span></span></span>'
+      '<span class="ph-foot"><span class="state"><span class="pend">Writing…</span><span class="ok"><i></i>Ready for review</span></span></span>'
+      '</span></span>'
       '</span>')
 HW_GFX = {"img/hero/01-orders.jpg": WF, "img/hero/03-assistant.jpg": ID}
 # 2. two ways to start: a choice of two cards, each with a screen
@@ -505,7 +506,7 @@ hw += ('  <section class="svx-sec">\n' + hd("Useful, focused and supportable.")
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=117")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=121")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -549,7 +550,7 @@ ab += ab_split("Build a small, trusted studio that businesses return to as their
     "We want lasting relationships grounded in useful work and a clear understanding of each client’s business. We intend to stay lean, develop reusable knowledge and automate our own repeated work. Our way of operating should demonstrate the same care and efficiency we bring to our clients."]))
 ab += ('  <section class="svx-sec">\n' + hd("See it in real projects.") + cases_html(["kin", "bp", "as"]) + '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=117")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=121")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -584,7 +585,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=117")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=121")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -595,7 +596,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=117")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=121")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -603,7 +604,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=117")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=121")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")
