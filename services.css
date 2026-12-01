@@ -856,3 +856,9 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-card-v h3, .svx-card-v p, .svx-card-v .arr { padding: 0; }
 .svx-card-v .svx-card-media { border-radius: 14px; }
 .svx-card-v h3 { margin-top: 14px; }
+/* other service areas without boxes: room between rows, 16px from clip to name, 6px from name to line */
+.svx-cards:has(.svx-card-v) { gap: 56px 24px; align-items: start; }
+.svx-card-v { gap: 0; }
+.svx-card-v h3 { margin-top: 16px; }
+.svx-card-v p { margin-top: 6px; }
+@media (max-width: 767px) { .svx-cards:has(.svx-card-v) { gap: 40px; } }
