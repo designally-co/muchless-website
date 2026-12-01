@@ -91,3 +91,7 @@ h1, h2, h3, h1 span, h2 span, .story-line { text-wrap: balance; }
 
 /* one colour per heading: no greyed or lime words inside a heading, anywhere on the site */
 h1 span, h1 em, h2 span, h2 em, h3 span, h3 em, h4 span, h4 em { color: inherit !important; }
+
+/* no widows: headings balance their lines, running text avoids a lone last word */
+h1, h2, h3, h4, .hw-del-steps .n, .hw-way-txt strong { text-wrap: balance; }
+p, li, summary { text-wrap: pretty; }

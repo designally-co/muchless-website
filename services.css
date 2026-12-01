@@ -1090,3 +1090,4 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 /* the clip sits 24px from the card's top, right and bottom edges; the card takes its height from the clip */
 .hw-del-steps li { min-height: 0; padding: 24px; align-items: stretch; }
 .hw-del-steps .txt { justify-content: center; padding-left: 16px; }
+.hw-del-steps .n { line-height: 1.15; }
