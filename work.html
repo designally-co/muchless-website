@@ -292,28 +292,12 @@
   .wk-head h1 { font-size: var(--t-display); font-weight: 400; }
   .wk-head .wk-lede { margin-top: 16px; max-width: 60ch; font-size: 18px; line-height: 1.5; color: #6b6e6b; }
   .cases { gap: 24px; padding-bottom: 120px; }
-  /* card: logo and name, the line, the tags grouped at the top; the arrow button at the bottom */
-  .case-text { justify-content: flex-start; gap: 0; }
-  .case-top { display: flex; align-items: center; gap: 12px; }
-  .case-top .app-logo { width: 40px; height: 40px; border-radius: 10px; }
-  .case-name { font-size: 18px; line-height: 1.3; font-weight: 500; color: #222522; }
-  .case-row h2 { margin-top: 24px; max-width: 16ch; font-size: clamp(28px, 1.2vw + 18px, 40px); font-weight: 400; line-height: 1.12; letter-spacing: -0.03em; }
-  .case-tags { margin: 20px 0 0; }
-  .case-tags li { font-size: 14px; color: #4b4e4b; }
-  .case-go { margin-top: auto; width: 44px; height: 44px; border-radius: 8px; background: #222522; color: #ffffff; }
-  .case-row:hover .case-go { background: #c2f03c; color: #222522; }
   @media (max-width: 767px) {
     .hp { padding: 0 4px; }
     .wk-head { padding: 32px 4px 32px; }
     .wk-head h1 { font-size: 36px; }
     .wk-head .wk-lede { font-size: 16px; }
     .cases { gap: 16px; padding-bottom: 80px; }
-    /* phones: the image first, as on the homepage tiles */
-    .case-row { display: flex; flex-direction: column; gap: 20px; padding: 12px 12px 20px; border-radius: 14px; }
-    .case-shot { order: -1; aspect-ratio: 7 / 5; border-radius: 10px; }
-    .case-text { padding: 0 4px; }
-    .case-row h2 { margin-top: 16px; }
-    .case-go { margin-top: 20px; }
   }
 </style>
 </head>
@@ -356,28 +340,31 @@
     <ul class="cases">
       <li><a class="case-row" href="kindeum.html">
         <div class="case-text">
-          <div class="case-top"><img class="app-logo" src="img/logos/kinventory.svg" alt="" width="32" height="32"><p class="case-name">Kinventory</p></div>
-          <h2>Stock that keeps&nbsp;itself</h2>
-          <ul class="case-tags"><li>Workflow automation</li><li>AI integration</li><li>Custom apps</li></ul>
-          <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="case-client"><img class="app-logo" src="img/logos/kinventory.svg" alt="" width="32" height="32"></p>
+          <div class="case-foot">
+            <div><ul class="case-tags"><li>Workflow automation</li><li>AI integration</li><li>Custom apps</li></ul><h2>Kinventory<span>Stock that keeps&nbsp;itself</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
         </div>
         <div class="case-shot"><img src="img/kd/cover.jpg" alt="" width="2130" height="1198" loading="lazy"></div>
       </a></li>
       <li><a class="case-row" href="brand-guideline-portal.html">
         <div class="case-text">
-          <div class="case-top"><img class="app-logo" src="img/logos/article-studio.svg" alt="" width="40" height="40"><p class="case-name">Brand Guideline Portal</p></div>
-          <h2>One live guideline instead of a&nbsp;PDF</h2>
-          <ul class="case-tags"><li>Custom apps</li><li>UX/UI improvement</li></ul>
-          <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="case-client"><img class="app-logo" src="img/logos/article-studio.svg" alt="" width="40" height="40"></p>
+          <div class="case-foot">
+            <div><ul class="case-tags"><li>Custom apps</li><li>UX/UI improvement</li></ul><h2>Brand Guideline Portal<span>One live guideline instead of a&nbsp;PDF</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
         </div>
         <div class="case-shot"><img src="img/bp/cover.jpg" alt="" width="2130" height="1420" loading="lazy"></div>
       </a></li>
       <li><a class="case-row" href="article-studio.html">
         <div class="case-text">
-          <div class="case-top"><img class="app-logo" src="img/logos/article-studio.svg" alt="" width="32" height="32"><p class="case-name">Article Studio</p></div>
-          <h2>The draft you edit, not the blank&nbsp;page</h2>
-          <ul class="case-tags"><li>AI integration</li><li>Custom apps</li></ul>
-          <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p class="case-client"><img class="app-logo" src="img/logos/article-studio.svg" alt="" width="32" height="32"></p>
+          <div class="case-foot">
+            <div><ul class="case-tags"><li>AI integration</li><li>Custom apps</li></ul><h2>Article Studio<span>The draft you edit, not the blank&nbsp;page</span></h2></div>
+            <span class="case-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
         </div>
         <div class="case-shot"><img src="img/as/cover.jpg" alt="" width="2130" height="1430" loading="lazy"></div>
       </a></li>
