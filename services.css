@@ -2324,3 +2324,25 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .pr-cards { grid-template-columns: 1fr; }
   .pc-top p { min-height: 0; }
 }
+
+/* cost cards after the subscription reference: quiet cards drawn with a dashed outline and no fill; the name small,
+   the price large, the description, then what it covers as plain muted lines; when it's paid as a small tag top right.
+   The project fee card leads: solid ink with a lime glow rising from the bottom and a soft shadow. */
+.pr-cards { gap: 12px; }
+.pc { position: relative; border-radius: 14px; background: transparent; box-shadow: none; outline: 1px dashed rgba(34, 37, 34, .2); outline-offset: -1px; }
+.pc-top { position: relative; padding: 28px 28px 8px; background: none !important; gap: 0; }
+.pc-when { position: absolute; top: 24px; right: 24px; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; background: #f0f1f0; font-size: 12px; color: #4b4e4b !important; }
+.pc h3 { order: 1; font-size: 15px; font-weight: 400; letter-spacing: 0; color: #6b6e6b; }
+.pc-price { order: 2; margin: 12px 0 0; }
+.pc-price b { font-size: 44px; }
+.pc-top p { order: 3; min-height: 0; margin-top: 16px; font-size: 16px; line-height: 1.45; color: #222522; }
+.pc-list { gap: 14px; padding: 20px 28px 32px; }
+.pc-list li { font-size: 15px; color: #6b6e6b; }
+.pc-list svg { display: none; }
+.pc.hi { outline: 0; color: #fff; box-shadow: 0 32px 64px -28px rgba(34, 37, 34, .55);
+  background: radial-gradient(120% 70% at 75% 115%, rgba(194, 240, 60, .95) 0%, rgba(194, 240, 60, .45) 30%, rgba(194, 240, 60, .08) 58%, transparent 75%), #222522; }
+.pc.hi h3, .pc.hi .pc-price small { color: rgba(255, 255, 255, .65); }
+.pc.hi .pc-top p, .pc.hi .pc-price b { color: #fff; }
+.pc.hi .pc-list li { color: rgba(255, 255, 255, .75); }
+.pc.hi .pc-when { background: rgba(255, 255, 255, .14); color: #fff !important; }
+.pc .pc-price small { color: #6b6e6b; }
