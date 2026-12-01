@@ -2001,3 +2001,4 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-foot img { display: block; width: 72px; height: auto; }
 .fp-doc { padding-top: 28px; }
 .fp-rows, .fp-outs { margin-bottom: 20px; }
+.fp-foot { border-top: 0; }
