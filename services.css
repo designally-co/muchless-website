@@ -547,3 +547,11 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
     box-shadow: 0 16px 36px -16px rgba(0, 0, 0, .5); }
   .svx-explore:has(.svx-preview:hover) .svx-go-btn, .svx-explore .svx-go-btn:hover, .svx-explore .svx-go-btn:focus-visible { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
 }
+
+/* the Explore button as the cursor over the clip */
+@media (hover: hover) and (min-width: 1024px) {
+  .svx-explore .svx-preview { cursor: none; }
+  .svx-explore .svx-go-btn { pointer-events: none !important; transform: translate(-50%, -50%) scale(.6); transition: opacity .2s ease, transform .25s cubic-bezier(.22, 1, .36, 1); will-change: left, top; }
+  .svx-explore:has(.svx-preview:hover) .svx-go-btn { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  body .svx-explore.cursor .svx-go-btn.svx-btn { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}

@@ -39,6 +39,19 @@
       r.addEventListener("click", function (e) { e.preventDefault(); show(+r.dataset.k); auto(); });   // only a click picks the area
     });
     // hovering the frame or the tabs doesn't hold the timer; only leaving the screen does
+    // over the clip the cursor becomes the Explore button: it follows the pointer, and a click anywhere on the clip
+    // opens the current area's page
+    var stageEl = box.querySelector(".svx-preview"), goBtn = box.querySelector(".svx-go-btn");
+    if (stageEl && goBtn && matchMedia("(hover: hover) and (min-width: 1024px)").matches) {
+      var follow = function (e) {
+        var b = box.getBoundingClientRect();
+        goBtn.style.left = (e.clientX - b.left) + "px"; goBtn.style.top = (e.clientY - b.top) + "px";
+      };
+      stageEl.addEventListener("pointerenter", function (e) { follow(e); box.classList.add("cursor"); });
+      stageEl.addEventListener("pointermove", follow);
+      stageEl.addEventListener("pointerleave", function () { box.classList.remove("cursor"); });
+      stageEl.addEventListener("click", function () { location.href = goBtn.href; });
+    }
     new IntersectionObserver(function (e) {
       seen = e[0].isIntersecting;
       var v = vids[cur];
