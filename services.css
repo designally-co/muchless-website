@@ -2022,3 +2022,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-doc, .fp-path .fp-doc { padding: 32px; }
 .fp-rows, .fp-outs { margin-bottom: 24px; }
 .fp-foot { padding-top: 0; }
+/* no divider above the first row of each list */
+.fp-rows .fp-row:first-child, .fp-outs li:first-child { border-top: 0; padding-top: 0; }
