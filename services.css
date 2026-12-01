@@ -2147,3 +2147,14 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-people i { box-shadow: 0 0 0 2px #fff; }
 .fp-people .pb { background: #222522; }
 .fp-rsvp { background: #f4f5f4; color: #222522; }
+
+/* documents back to plain white cards (the lime and ink stay only in the two route tiles and the last check) */
+.fp-path.a .fp-doc, .fp-path.b .fp-pack > .fp-doc { background: #fff; color: #222522; box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 8px 24px -12px rgba(34, 37, 34, .18); }
+.fp-path.a .fp-doc .fp-cap, .fp-path.b .fp-doc .fp-cap { color: #4b4e4b; }
+.fp-path.a .fp-row, .fp-path.b .fp-outs li { border-top-color: rgba(34, 37, 34, .07); }
+.fp-path.a .fp-row em, .fp-path.a .fp-foot small, .fp-path.b .fp-foot small { color: #848784; }
+.fp-path.b .fp-doc-h, .fp-path.b .fp-outs li { color: #222522; }
+.fp-path.b .fp-outs li:not(.last) svg { background: #eceeec; stroke: #222522; }
+.fp-path.b .fp-foot img { filter: none; }
+.fp-sheet.s1 { background: #f4f5f4; box-shadow: 0 6px 16px -10px rgba(34, 37, 34, .16); }
+.fp-sheet.s2 { background: #eceeec; box-shadow: 0 8px 20px -12px rgba(34, 37, 34, .16); }
