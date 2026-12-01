@@ -125,10 +125,23 @@
   });
 
   // How we work, the two ways: each drawing plays once when it comes into view, then rests
+  // Two ways: each example plays its sequence when it comes into view, holds the finished state, sinks away and plays
+  // again, on a loop while it is on screen (reduced motion: the finished state only)
   [].forEach.call(document.querySelectorAll(".hw-g"), function (g) {
     if (still) { g.classList.add("done"); return; }
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { g.classList.add("play"); io.disconnect(); } }, { threshold: .5 });
-    io.observe(g);
+    var CYCLE = 7500, LEAVE = 500, timer = 0, on = false;
+    var run = function () {
+      g.classList.remove("leave", "play"); void g.offsetWidth; g.classList.add("play");
+      timer = setTimeout(function () {
+        g.classList.add("leave");
+        timer = setTimeout(function () { if (on) run(); }, LEAVE);
+      }, CYCLE - LEAVE);
+    };
+    new IntersectionObserver(function (e) {
+      var vis = e[0].isIntersecting;
+      if (vis && !on) { on = true; run(); }
+      else if (!vis && on) { on = false; clearTimeout(timer); }
+    }, { threshold: .4 }).observe(g);
   });
 
   // the six steps: the centre line fills as the list scrolls past the middle of the screen

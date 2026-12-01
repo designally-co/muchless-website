@@ -1799,3 +1799,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-g.play .wf .t1 .unread { animation-delay: .7s; }
 .v-bento .hw-g.play .wf .t2 .cal-ev.new { animation-delay: 1.75s; }
 .v-bento .hw-g.play .wf .t3 .state .pend, .v-bento .hw-g.play .wf .t3 .state .ok { animation-delay: 3.1s; }
+
+/* loop: at the end of each cycle the pieces sink back down before the sequence plays again */
+@keyframes exSink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(80px); } }
+.v-bento .hw-g.leave .ex-stage > *, .v-bento .hw-g.leave .ex-stage .tool { animation: exSink .45s cubic-bezier(.5, 0, .75, 0) forwards !important; }
