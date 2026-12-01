@@ -660,6 +660,53 @@
     .why li, .why li:first-child { padding: 0; border-left: 0; }
     .why li::before { font-size: 44px; margin-bottom: 14px; }
   }
+  /* Why as a stat strip, after twelvelabs.io: one soft panel, three columns, each with a small live visual above a
+     large statement. The visuals loop quietly once the panel scrolls into view. */
+  .why ol { margin-top: 64px; padding: 14px; border-radius: 20px; background: #f6f7f6; gap: 14px; }
+  .why li, .why li:first-child { padding: 28px 28px 36px; border: 0; border-radius: 14px; background: #ffffff; display: flex; flex-direction: column;
+    opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .why.in li { opacity: 1; transform: none; }
+  .why.in li:nth-child(2) { transition-delay: .12s; } .why.in li:nth-child(3) { transition-delay: .24s; }
+  .why li::before { content: none; }
+  .why li, .why li:first-child { gap: 0; }
+  .why .v2 div, .why .v3 div { width: 100%; }
+  .why h3 { margin-top: 32px; font-size: clamp(24px, .9vw + 18px, 32px); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; }
+  .why li p { margin-top: 14px; max-width: none; }
+  .why .viz { position: relative; height: 150px; border-radius: 12px; background: #f6f7f6; overflow: hidden; }
+  .why .viz * { animation-play-state: paused; }
+  .why.in .viz * { animation-play-state: running; }
+  /* 1: three tools joined up, a lime dot carrying work between them */
+  .why .v1::before { content: ""; position: absolute; left: 16%; right: 16%; top: 50%; height: 1px; background: rgba(34, 37, 34, .18); }
+  .why .v1 i { position: absolute; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 10px; background: #fff;
+    border: 1px solid rgba(34, 37, 34, .14); animation: whyPulse 4.5s ease-in-out infinite; }
+  .why .v1 i:nth-of-type(1) { left: 16%; } .why .v1 i:nth-of-type(2) { left: 50%; animation-delay: 1.125s; } .why .v1 i:nth-of-type(3) { left: 84%; animation-delay: 2.25s; }
+  .why .v1 b { position: absolute; top: 50%; left: 16%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 3px; background: #c2f03c;
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .5); animation: whyTravel 4.5s ease-in-out infinite; }
+  @keyframes whyTravel { 0% { left: 16%; } 25% { left: 16%; } 50% { left: 50%; } 75% { left: 84%; } 100% { left: 84%; } }
+  @keyframes whyPulse { 0%, 100% { transform: scale(1); border-color: rgba(34, 37, 34, .14); } 12% { transform: scale(1.14); border-color: #222522; } 30% { transform: scale(1); border-color: rgba(34, 37, 34, .14); } }
+  /* 2: the three costs filling in one after another */
+  .why .v2 { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 22px; }
+  .why .v2 div { display: grid; grid-template-columns: 96px 1fr 14px; align-items: center; gap: 12px; font-size: 13px; color: #6b6e6b; }
+  .why .v2 u { display: block; height: 6px; border-radius: 3px; background: #d6d9d6; text-decoration: none; overflow: hidden; }
+  .why .v2 u::after { content: ""; display: block; height: 100%; background: #222522; transform-origin: left; transform: scaleX(0); animation: whyFill 6s ease-in-out infinite; }
+  .why .v2 em { width: 14px; height: 14px; border-radius: 4px; background: #c2f03c; box-shadow: 0 0 0 1px rgba(34, 37, 34, .5); opacity: 0; animation: whyTick 6s ease-in-out infinite; }
+  .why .v2 div:nth-child(2) u::after, .why .v2 div:nth-child(2) em { animation-delay: .9s; }
+  .why .v2 div:nth-child(3) u::after, .why .v2 div:nth-child(3) em { animation-delay: 1.8s; }
+  @keyframes whyFill { 0% { transform: scaleX(0); } 22%, 80% { transform: scaleX(1); } 92%, 100% { transform: scaleX(0); } }
+  @keyframes whyTick { 0%, 20% { opacity: 0; } 28%, 80% { opacity: 1; } 92%, 100% { opacity: 0; } }
+  /* 3: a short list getting ticked off as a normal working day goes on */
+  .why .v3 { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 0 26px; }
+  .why .v3 div { display: flex; align-items: center; gap: 12px; }
+  .why .v3 em { position: relative; flex: none; width: 18px; height: 18px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .3);
+    animation: whyCheck 6s ease-in-out infinite; }
+  .why .v3 em::after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid #222522; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; animation: whyTick 6s ease-in-out infinite; }
+  .why .v3 u { display: block; height: 7px; border-radius: 4px; background: #d6d9d6; text-decoration: none; }
+  .why .v3 div:nth-child(1) u { width: 62%; } .why .v3 div:nth-child(2) u { width: 78%; } .why .v3 div:nth-child(3) u { width: 48%; }
+  .why .v3 div:nth-child(2) em, .why .v3 div:nth-child(2) em::after { animation-delay: .9s; }
+  .why .v3 div:nth-child(3) em, .why .v3 div:nth-child(3) em::after { animation-delay: 1.8s; }
+  @keyframes whyCheck { 0%, 20% { background: #fff; } 28%, 80% { background: #c2f03c; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .5); } 92%, 100% { background: #fff; } }
+  @media (max-width: 899px) { .why ol { margin-top: 40px; padding: 10px; gap: 10px; } .why li, .why li:first-child { padding: 22px 22px 28px; } .why h3 { margin-top: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .why li { opacity: 1; transform: none; transition: none; } .why .viz * { animation: none !important; } .why .v2 u::after { transform: scaleX(1); } .why .v2 em, .why .v3 em::after { opacity: 1; } }
   /* How a project starts, after Bricx's "How product design runs with us": a centred heading, then the six steps
      as cards that alternate either side of a centre line; the line fills in as the reader scrolls */
   .start-head { display: block; max-width: 760px; margin: 0 auto 72px; text-align: center; }
@@ -1067,9 +1114,9 @@
         <p class="intro">The improvement could make operations easier, give the team a capability it previously lacked or create room to pursue another priority.</p>
       </div>
       <ol>
-        <li><h3>We connect the solution to the <em>business</em>.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits. That can involve connecting existing tools, improving a system or building something new.</p></li>
-        <li><h3>We make the commitment <em>manageable</em>.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach. Clear project fees, running costs and responsibilities help the client decide with confidence.</p></li>
-        <li><h3>We design for <em>everyday use</em>.</h3><p>We consider how people understand, navigate and use the solution. Clear actions, consistent interfaces and reliable behaviour help the improvement become part of the working day.</p></li>
+        <li><div class="viz v1" aria-hidden="true"><i></i><i></i><i></i><b></b></div><h3>We connect the solution to the <em>business</em>.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits. That can involve connecting existing tools, improving a system or building something new.</p></li>
+        <li><div class="viz v2" aria-hidden="true"><div><span>Project fee</span><u></u><em></em></div><div><span>Running costs</span><u></u><em></em></div><div><span>Ongoing care</span><u></u><em></em></div></div><h3>We make the commitment <em>manageable</em>.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach. Clear project fees, running costs and responsibilities help the client decide with confidence.</p></li>
+        <li><div class="viz v3" aria-hidden="true"><div><em></em><u></u></div><div><em></em><u></u></div><div><em></em><u></u></div></div><h3>We design for <em>everyday use</em>.</h3><p>We consider how people understand, navigate and use the solution. Clear actions, consistent interfaces and reliable behaviour help the improvement become part of the working day.</p></li>
       </ol>
     </div>
   </section>
@@ -1144,6 +1191,8 @@
 <script src="footer.js?v=1" defer></script>
 
 <script>
+(function(){var w=document.querySelector(".why");if(!w)return;if(!("IntersectionObserver" in window)){w.classList.add("in");return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add("in");o.disconnect();}},{threshold:.25});o.observe(w.querySelector("ol"));})();
+
   // Full header over the hero; a centred dock once you scroll past the hero's
   // headline (the page can be too short to scroll the whole hero away).
   {
