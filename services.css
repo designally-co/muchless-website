@@ -1098,3 +1098,32 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 @media (min-width: 1024px) { .hw-del { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 /* 30/70: the side column and the content, for the delivery steps and the FAQ */
 @media (min-width: 1024px) { .hw-del, .svx-faq { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); } }
+
+/* drawn graphics for the two ways to start */
+.hw-g { display: flex; align-items: center; justify-content: center; padding: 32px; aspect-ratio: 16 / 9; background: #ececec; }
+/* tools joined up: three tool cards, lime pieces of work moving along the wires, each tool lighting as work arrives */
+.g-flow { display: flex; align-items: center; width: 100%; max-width: 560px; }
+.g-tool { position: relative; flex: none; display: flex; flex-direction: column; gap: 8px; width: 26%; aspect-ratio: 1; padding: 16px; border-radius: 12px; background: #fff;
+  box-shadow: 0 16px 32px -20px rgba(34, 37, 34, .35); animation: gTool 4.5s ease-in-out infinite; }
+.g-tool:nth-child(3) { animation-delay: 1.5s; } .g-tool:nth-child(5) { animation-delay: 3s; }
+.g-tool svg { width: 28px; height: 28px; fill: none; stroke: #222522; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.g-tool i { display: block; height: 6px; border-radius: 3px; background: #e0e2e0; width: 80%; }
+.g-tool i + i { width: 55%; }
+@keyframes gTool { 0%, 100% { box-shadow: 0 16px 32px -20px rgba(34, 37, 34, .35); } 10% { box-shadow: 0 0 0 2px #c2f03c, 0 16px 32px -20px rgba(34, 37, 34, .35); } 25% { box-shadow: 0 16px 32px -20px rgba(34, 37, 34, .35); } }
+.g-wire { position: relative; flex: 1; height: 2px; background: #c9ccc9; }
+.g-wire b { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 2px; background: #c2f03c; box-shadow: 0 0 0 1px rgba(34, 37, 34, .45);
+  animation: gWire 4.5s ease-in-out infinite; }
+.g-flow > .g-wire:nth-of-type(2) b { animation-delay: 1.5s; }
+@keyframes gWire { 0% { left: 0; opacity: 0; } 5% { opacity: 1; } 28% { left: 100%; opacity: 1; } 33%, 100% { left: 100%; opacity: 0; } }
+/* a new app assembling itself, part by part, then starting again */
+.g-app { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.g-phone { position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; aspect-ratio: 9 / 16; max-height: 100%; padding: 14px 12px; border-radius: 20px;
+  background: #fff; box-shadow: 0 0 0 6px #222522, 0 24px 48px -24px rgba(34, 37, 34, .5); }
+.g-phone i { display: block; border-radius: 6px; opacity: 0; transform: translateY(8px); animation: gPart 6s ease-in-out infinite; }
+.g-phone .a { height: 10px; width: 55%; background: #222522; animation-delay: .2s; }
+.g-phone .b { height: 22%; background: #c2f03c; animation-delay: .6s; }
+.g-phone .c, .g-phone .c2 { height: 14%; background: #f0f1f0; } .g-phone .c { animation-delay: 1s; } .g-phone .c2 { animation-delay: 1.3s; }
+.g-phone .d, .g-phone .d2, .g-phone .d3 { height: 7%; background: #f0f1f0; } .g-phone .d { animation-delay: 1.7s; } .g-phone .d2 { animation-delay: 2s; } .g-phone .d3 { animation-delay: 2.3s; }
+.g-phone .e { margin-top: auto; height: 9%; background: #222522; animation-delay: 2.8s; }
+@keyframes gPart { 0% { opacity: 0; transform: translateY(8px); } 8%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .g-tool, .g-wire b { animation: none; } .g-phone i { animation: none; opacity: 1; transform: none; } }
