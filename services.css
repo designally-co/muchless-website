@@ -1641,3 +1641,21 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .phone { right: auto; top: 8px; width: min(380px, calc(100% - 240px)); left: calc(max(0px, 50% - 310px) + 200px); }
   .v-bento .hw-way .id .srcs { left: max(0px, calc(50% - 310px)); top: 104px; }
 }
+
+/* lime card: the phone centred in the card, the three approved files placed around it (two on the left, one on the
+   right), each overlapping the phone's edge. 50% - 20px is the card's centre inside the stage (the stage starts 40px in). */
+@media (min-width: 768px) {
+  .v-bento .hw-way .id { --pw: min(340px, calc(100% - 200px)); --cx: calc(50% - 20px); }
+  .phone { width: var(--pw); left: calc(var(--cx) - var(--pw) / 2); top: 8px; }
+  .v-bento .hw-way .id .srcs { left: 0; right: 0; top: 0; bottom: 0; width: auto; pointer-events: none; }
+  .v-bento .hw-way .id .src { width: 220px; transform: none; }
+  .v-bento .hw-way .id .src[style*="--k:0"] { left: max(0px, calc(var(--cx) - var(--pw) / 2 - 150px)); top: 96px; }
+  .v-bento .hw-way .id .src[style*="--k:1"] { left: min(calc(100% - 220px), calc(var(--cx) + var(--pw) / 2 - 70px)); top: 216px; }
+  .v-bento .hw-way .id .src[style*="--k:2"] { left: max(0px, calc(var(--cx) - var(--pw) / 2 - 120px)); top: 336px; }
+  .v-bento .hw-way:hover .id .src { transform: translateY(-4px); }
+}
+@media (min-width: 768px) {
+  .v-bento .hw-way .id .src { width: 208px; }
+  .v-bento .hw-way .id .src[style*="--k:1"] { left: min(calc(100% - 232px), calc(var(--cx) + var(--pw) / 2 - 64px)); }
+  .v-bento .hw-way .id .src[style*="--k:2"] { top: 400px; }
+}
