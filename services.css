@@ -711,3 +711,16 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 .svx-inc-shot img { object-fit: cover; border-radius: 0; }
 .svx-inc-shot.own { padding: 40px; }
 .svx-inc-shot.own img { object-fit: contain; border-radius: 8px; }
+
+/* the timer bar under the parts, in the site's tab-timer language: a grey track per part, the current part's
+   segment filling with lime (bright lime once it's picked by hand) */
+.svx-ruler { display: none; }
+.svx-inc-tabs { gap: 8px; margin-bottom: 56px; }
+.svx-inc-tab { position: relative; padding-bottom: 20px; }
+.svx-inc-tab::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: #e6e8e6; }
+.svx-inc-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: #c2f03c; transform: scaleX(0); transform-origin: left; }
+.svx-inc-tab.on .svx-inc-fill { transform: scaleX(1); }
+.svx-inc.run .svx-inc-tab.on .svx-inc-fill { animation: svxIncFill 4.5s linear forwards; }
+@keyframes svxIncFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 1023px) { .svx-inc-tab { padding-bottom: 14px; min-width: 140px; } .svx-inc-tab.on { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .svx-inc.run .svx-inc-tab.on .svx-inc-fill { animation: none; } }
