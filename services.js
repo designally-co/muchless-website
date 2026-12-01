@@ -64,6 +64,12 @@
     }, { threshold: 0.3 }).observe(box);
   }
 
+  // service pages: the frame's clip plays only while it is on screen (and never with reduced motion)
+  [].forEach.call(document.querySelectorAll(".svx-frame video"), function (v) {
+    if (still) return;
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: 0.2 }).observe(v);
+  });
+
   // Lime sweep on the section headings
   if (still) return;
   var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2"));

@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=13" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=14" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -307,7 +307,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=53")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=54")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -315,12 +315,17 @@ for i, a in enumerate(AREAS):
     body = '<div class="svx">\n'
     body += (f'  <section class="svx-top">\n    <div><p class="svx-crumb"><a href="services.html">Services</a> / {a["name"]}</p><h1>{a["name"]}</h1></div>\n'
              f'    <p class="svx-desc">{a["covers"]}</p>\n  </section>\n'
-             f'  <figure class="svx-hero"><div class="svx-shot"><img src="{SHOTS[sl][0]}" alt="{a["alt"]}"></div></figure>\n')
+             f'  <figure class="svx-frame" aria-hidden="true"><video src="img/placeholder/{sl}.mp4" poster="{SHOTS[sl][0]}" muted loop playsinline preload="auto"></video></figure>\n')
     if sl == "ongoing-care":
-        body += ('  <section class="svx-sec">\n' + hd("What happens after handover.", "Offered where useful. New functionality and further improvements can be scoped as subsequent projects.")
-                 + f'      {parts(sl)}\n  </section>\n')
+        body += (f'  <section class="svx-sec svx-area svx-area-page">\n      <div class="svx-area-top">\n'
+                 f'        <div><h2>What happens after handover.</h2><p class="lead">Offered where useful. New functionality and further improvements can be scoped as subsequent projects.</p></div>\n'
+                 f'        <div><p class="svx-label">What it covers</p>{parts(sl)}</div>\n      </div>\n'
+                 + shots(sl, a["alt"]) + '  </section>\n')
     else:
-        body += '  <section class="svx-sec">\n' + hd(f'What {a["name"]} covers.', COMBINE) + f'      {parts(sl)}\n  </section>\n'
+        body += (f'  <section class="svx-sec svx-area svx-area-page">\n      <div class="svx-area-top">\n'
+                 f'        <div><h2>What {a["name"]} covers.</h2><p class="lead">{COMBINE}</p></div>\n'
+                 f'        <div><p class="svx-label">What it covers</p>{parts(sl)}</div>\n      </div>\n'
+                 + shots(sl, a["alt"]) + '  </section>\n')
     body += ('  <section class="svx-sec">\n' + hd("See it in real projects.", "Custom tools, connected systems and AI for kin+deum and Designally.", btn("work.html", "All work"))
              + cases_html(USED_IN[sl]) + '  </section>\n')
     steps = "".join(f'<li class="svx-card"><span class="n">({k+1:02d})</span><h3>{t}</h3><p>{d}</p></li>' for k, (t, d) in enumerate(STEPS))
@@ -331,7 +336,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=53")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=54")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),

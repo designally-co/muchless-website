@@ -665,3 +665,14 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
     linear-gradient(180deg, rgba(34, 37, 34, .16) 0%, rgba(34, 37, 34, 0) 16%),
     linear-gradient(90deg, rgba(34, 37, 34, .14) 0%, rgba(34, 37, 34, 0) 10%),
     linear-gradient(270deg, rgba(34, 37, 34, .14) 0%, rgba(34, 37, 34, 0) 10%) !important; }
+
+/* service pages: the clip frame under the heading, one screen tall, with the same soft ink fade as the overview */
+.svx-frame { position: relative; margin: 0; height: calc(100svh - 368px); min-height: 380px; max-height: 900px; border-radius: 14px; overflow: hidden; background: #ececec; }
+.svx-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.svx-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(34, 37, 34, .24) 0%, rgba(34, 37, 34, 0) 22%), linear-gradient(180deg, rgba(34, 37, 34, .16) 0%, rgba(34, 37, 34, 0) 16%),
+    linear-gradient(90deg, rgba(34, 37, 34, .14) 0%, rgba(34, 37, 34, 0) 10%), linear-gradient(270deg, rgba(34, 37, 34, .14) 0%, rgba(34, 37, 34, 0) 10%); }
+.svx-area-page { border-top: 0; }
+.svx-area-page h2 { max-width: 18ch; }
+@media (max-width: 1023px) { .svx-frame { height: auto; min-height: 0; aspect-ratio: 4 / 3; } }
+@media (max-width: 767px) { .svx-frame { aspect-ratio: 4 / 5; } }
