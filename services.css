@@ -1996,3 +1996,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-sheet { border-radius: 14px; }
 @media (max-width: 767px) { .fp-tree { height: 96px; } .fp-tree .stem { height: 96px; } .fp-down { height: 48px; } }
 .fp-path.b .fp-doc .fp-cap { margin: 6px 0 20px; }
+/* documents: no buttons; the muchless wordmark signs each one at the bottom left, the document type on the right */
+.fp-foot { padding-top: 20px; margin-top: auto; border-top: 1px solid rgba(34, 37, 34, .08); }
+.fp-foot img { display: block; width: 72px; height: auto; }
+.fp-doc { padding-top: 28px; }
+.fp-rows, .fp-outs { margin-bottom: 20px; }
