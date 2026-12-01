@@ -82,6 +82,7 @@
       var old = panes[cur], neu = panes[next];
       cur = next;
       tabs.forEach(function (b, i) { b.classList.toggle("on", i === cur); b.setAttribute("aria-selected", i === cur ? "true" : "false"); });
+      sec.style.setProperty("--cur", cur);
       if (still) { panes.forEach(function (p, i) { p.classList.toggle("on", i === cur); }); return; }
       sec.style.setProperty("--dir", dir);
       old.classList.add("out"); neu.classList.add("on", "in");

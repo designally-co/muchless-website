@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=28" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=29" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=82")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=83")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -327,13 +327,14 @@ for i, a in enumerate(AREAS):
     lead = ("Offered where useful. New functionality and further improvements can be scoped as subsequent projects."
             if sl == "ongoing-care" else a["covers"])
     tabs = "".join(f'<button type="button" role="tab" class="svx-inc-tab{" on" if k == 0 else ""}" aria-selected="{"true" if k == 0 else "false"}" data-k="{k}">{t}<i class="svx-inc-fill" aria-hidden="true"></i></button>' for k, t in enumerate(PARTS[sl]))
-    panes = "".join(f'<div class="svx-inc-pane{" on" if k == 0 else ""}" data-k="{k}"><div class="txt"><h3>{t}</h3><p>{lead}</p>'
-                    '<div class="svx-car-nav svx-inc-nav"><button type="button" class="svx-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button>'
-                    + '<span class="svx-inc-dots">' + "".join(f'<button type="button" class="svx-inc-dot{" on" if j == k else ""}" data-k="{j}" aria-label="Part {j+1}"></button>' for j in range(len(PARTS[sl]))) + '</span>'
-                    '<button type="button" class="svx-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div></div>'
+    panes = "".join(f'<div class="svx-inc-pane{" on" if k == 0 else ""}" data-k="{k}"><div class="txt"><h3>{t}</h3><p>{lead}</p></div>'
                     f'<figure class="svx-inc-shot"><img src="img/placeholder/bricx/{sl}-{k+1:02d}.webp" data-fallback="{SHOTS[sl][k % len(SHOTS[sl])]}" onerror="if(this.dataset.fallback){{this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\');this.parentNode.classList.add(\'own\')}}" alt="" loading="lazy"></figure></div>' for k, t in enumerate(PARTS[sl]))
+    # one fixed control at the right: up, a column of squares (the ink one slides to the current part), down
+    incnav = ('<div class="svx-car-nav svx-inc-nav"><button type="button" class="svx-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button>'
+              + '<span class="svx-inc-dots">' + "".join(f'<button type="button" class="svx-inc-dot" data-k="{j}" aria-label="Part {j+1}"></button>' for j in range(len(PARTS[sl]))) + '<i class="svx-inc-mark" aria-hidden="true"></i></span>'
+              + '<button type="button" class="svx-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div>')
     body += (f'  <section class="svx-sec svx-inc">\n      <h2>{title}</h2>\n'
-             f'      <div class="svx-inc-body">{panes}</div>\n  </section>\n')
+             f'      <div class="svx-inc-body">{panes}{incnav}</div>\n  </section>\n')
     body += ('  <section class="svx-sec">\n' + hd("See it in real projects.")
              + cases_html(["kin", "bp", "as"]) + '  </section>\n')
     # after Bricx's "How product design runs with us": a centred heading, then the six steps as cards that alternate
@@ -351,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=82")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=83")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
