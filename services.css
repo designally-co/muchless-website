@@ -557,3 +557,28 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 }
 /* the cursor button in lime */
 @media (min-width: 1024px) { body .svx-explore .svx-go-btn.svx-btn { background: #c2f03c; color: #222522; } }
+
+/* tablets and phones: the clip shows too, with the tabs as a swipeable row under it and the Explore button below */
+@media (max-width: 1023px) {
+  .svx-explore { display: flex; flex-direction: column; gap: 10px; padding: 0; background: transparent; box-shadow: none; }
+  .svx-explore .svx-preview { display: block; order: -1; position: relative; height: auto; min-height: 0; aspect-ratio: 4 / 3; border-radius: 14px; background: #ececec; }
+  .svx-vids { display: block; }
+  .svx-bartop { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .svx-explore .svx-panel { position: static; transform: none; padding: 6px; border-radius: 12px; background: #222522; box-shadow: none; }
+  .svx-explore .svx-panel-grid { display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; overscroll-behavior-x: contain; }
+  .svx-explore .svx-panel-grid::-webkit-scrollbar { display: none; }
+  .svx-explore .svx-panel-grid li { flex: none; scroll-snap-align: start; transform: none; margin: 0; }
+  .svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on {
+    position: relative; display: flex; align-items: center; height: auto; padding: 10px 14px; border-radius: 8px; overflow: hidden; background: transparent; box-shadow: none; }
+  .svx-explore .svx-panel-grid svg, .svx-explore .svx-panel-grid small { display: none; }
+  .svx-explore .svx-panel-grid strong { position: relative; z-index: 1; white-space: nowrap; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .65); }
+  .svx-explore .svx-panel-grid a.on { background: #c2f03c; }
+  .svx-explore .svx-panel-grid a.on strong { color: #222522; }
+  .svx-explore .svx-panel-grid a::after { content: none; }
+  .svx-explore .svx-panel-grid .svx-bar { position: absolute; inset: 0; width: auto; height: auto; border-radius: 0; background: #9fcb22; z-index: 0; transform: scaleX(0); transform-origin: left; }
+  .svx-explore.run .svx-panel-grid a.on .svx-bar { animation: svxFillLR 7s linear forwards; }
+  .svx-explore .svx-go-btn, body .svx-explore .svx-go-btn.svx-btn { display: inline-flex; position: static; align-self: flex-start; opacity: 1; transform: none; pointer-events: auto !important;
+    height: 44px; padding: 0 18px; background: #c2f03c; color: #222522; box-shadow: none; }
+}
+@media (max-width: 767px) { .svx-explore .svx-preview { aspect-ratio: 4 / 5; } }
