@@ -2408,3 +2408,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-grey .fp-path.b .fp-pack > .fp-doc, .band-grey .fp-path.a .fp-doc, .band-grey .fp-path .fp-sheet { box-shadow: none; }
 .band-grey .fp-sheet.s1 { background: #ffffff; } .band-grey .fp-sheet.s2 { background: #eff0ef; }
 .band-grey .fp-pack > .fp-doc { box-shadow: 0 1px 0 rgba(34, 37, 34, .04); }
+/* the stack in three distinct shades: white card, light grey, mid grey */
+.band-grey .fp-sheet.s1 { background: #eceeec; } .band-grey .fp-sheet.s2 { background: #dfe2df; }
