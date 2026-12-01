@@ -902,6 +902,11 @@
   .services .acc-copy a:hover { color: rgba(255, 255, 255, .7); }
   .services ::selection { background: #c2f03c; color: #222522; }
   @media (max-width: 767px) { .services.hp { border-radius: 16px; padding-left: 16px; padding-right: 16px; } }
+  /* the timer: a line along the open area's bottom edge fills as its screens play; the icon is a plain cross when open */
+  .acc-item { position: relative; }
+  .acc-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #c2f03c; transform-origin: left; transform: scaleX(0); pointer-events: none; }
+  .acc-ico .ring { display: none; }
+  .acc-item.open .acc-ico .plus, .acc-list.auto .acc-item.open .acc-ico .plus { opacity: 1; transform: rotate(45deg); }
   /* the intro line sits under the heading, the button alone on the right */
   .svc-title p { margin-top: 14px; max-width: 40ch; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .6); }
   /* on the dark band the ink button turns into an outline, and the header pill gets a faint edge so it doesn't melt in */
@@ -1391,49 +1396,53 @@
   {
     const list = document.querySelector(".acc-list");
     if (list) {
+      // One clock drives the open area: a line under it fills over the three screens, the screens change on the
+      // same clock, and the next area opens when the line is full. It pauses on hover or off screen and resumes
+      // where it stopped.
       const items = [...list.querySelectorAll(".acc-item")];
-      const STEP = 2600, DUR = STEP * 3;   // three screens per area, then the next area (as Bricx's reel)
+      const STEP = 2600, DUR = STEP * 3;
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let i = 0, timer = 0, left = DUR, started = 0, visible = false, hover = false;
-      let auto = !still && matchMedia("(min-width: 768px)").matches;   // on phones the page would jump as panels change height, so no auto-advance
-      list.style.setProperty("--dur", DUR / 1000 + "s");
-      // the reel inside the open area: each screen wipes in over the previous one
-      let reelTimer = 0;
-      const reel = (it, restart) => {
-        clearInterval(reelTimer);
+      let auto = !still && matchMedia("(min-width: 768px)").matches;   // on phones the page would jump as panels change height
+      let i = 0, elapsed = 0, shot = 0, last = 0, visible = false, hover = false, raf = 0;
+      items.forEach((it) => { const bar = document.createElement("i"); bar.className = "acc-bar"; bar.setAttribute("aria-hidden", "true"); it.appendChild(bar); });
+      const showShot = (it, k, instant) => {
         const shots = [...it.querySelectorAll(".acc-shot img")];
-        if (shots.length < 2 || still) return;
-        if (restart) shots.forEach((im, k) => { im.classList.add("reset"); im.classList.remove("under"); im.classList.toggle("on", k === 0); void im.offsetWidth; im.classList.remove("reset"); });
-        let k = 0;
-        reelTimer = setInterval(() => {
-          if (!visible || hover) return;
-          const prev = shots[k]; k = (k + 1) % shots.length; const next = shots[k];
-          shots.forEach((im) => im.classList.remove("under"));
-          prev.classList.add("under");
-          next.classList.add("reset"); next.classList.remove("on"); void next.offsetWidth; next.classList.remove("reset");
-          next.classList.add("on");
-          setTimeout(() => { prev.classList.remove("on", "under"); }, 950);
-        }, STEP);
+        if (!shots.length) return;
+        const prev = shots.find((im) => im.classList.contains("on")), next = shots[k % shots.length];
+        if (prev === next) return;
+        shots.forEach((im) => im.classList.remove("under"));
+        if (instant || !prev) { shots.forEach((im) => { im.classList.add("reset"); im.classList.toggle("on", im === next); void im.offsetWidth; im.classList.remove("reset"); }); return; }
+        prev.classList.add("under");
+        next.classList.add("reset"); next.classList.remove("on"); void next.offsetWidth; next.classList.remove("reset");
+        next.classList.add("on");
+        setTimeout(() => prev.classList.remove("on", "under"), 950);
       };
+      const setBar = () => items.forEach((it, k) => it.querySelector(".acc-bar").style.transform = "scaleX(" + (k === i && auto ? Math.min(1, elapsed / DUR) : 0) + ")");
       const open = (n) => {
         items.forEach((it, k) => { it.classList.toggle("open", k === n); it.querySelector(".acc-row").setAttribute("aria-expanded", String(k === n)); });
-        i = n;
-        reel(items[n], true);
-        // restart the ring
-        const c = items[n].querySelector(".ring circle"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
+        i = n; elapsed = 0; shot = 0; showShot(items[n], 0, true); setBar();
       };
-      const schedule = () => { clearTimeout(timer); if (!auto || !visible || hover) return; started = Date.now(); timer = setTimeout(() => { left = DUR; open((i + 1) % items.length); schedule(); }, left); };
-      const pause = () => { if (!auto) return; clearTimeout(timer); left = Math.max(300, left - (Date.now() - started)); list.classList.add("paused"); };
-      const resume = () => { if (!auto) return; list.classList.remove("paused"); schedule(); };
+      const tick = (t) => {
+        raf = 0;
+        if (!auto || !visible || hover) { last = 0; return; }
+        if (last) elapsed += t - last;
+        last = t;
+        const k = Math.min(2, Math.floor(elapsed / STEP));
+        if (k !== shot) { shot = k; showShot(items[i], k); }
+        if (elapsed >= DUR) open((i + 1) % items.length);
+        setBar();
+        raf = requestAnimationFrame(tick);
+      };
+      const run = () => { if (!raf && auto && visible && !hover) { last = 0; raf = requestAnimationFrame(tick); } };
       if (auto) list.classList.add("auto");
       items.forEach((it, k) => it.querySelector(".acc-row").addEventListener("click", () => {
-        auto = false; clearTimeout(timer); list.classList.remove("auto", "paused");
+        auto = false; list.classList.remove("auto"); setBar();
         if (it.classList.contains("open")) { it.classList.remove("open"); it.querySelector(".acc-row").setAttribute("aria-expanded", "false"); }
         else open(k);
       }));
-      list.addEventListener("pointerenter", () => { hover = true; pause(); });
-      list.addEventListener("pointerleave", () => { hover = false; resume(); });
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { list.classList.remove("paused"); left = DUR; open(i); schedule(); } else pause(); }, { threshold: 0.35 }).observe(list);
+      list.addEventListener("pointerenter", () => { hover = true; });
+      list.addEventListener("pointerleave", () => { hover = false; run(); });
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { threshold: 0.35 }).observe(list);
     }
   }
 
