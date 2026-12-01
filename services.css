@@ -1940,3 +1940,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-tree .drop { top: 64px; height: 40px; }
 .fp-down { height: 72px; }
 .fp.sc .fp-outs li.last svg { background: #c2f03c; transition: none; }
+/* first project without the grey desk: the scene sits on the page; documents keep their shadow plus a hairline so
+   white still reads against white */
+.hw-decide.full .fp { background: none; border-radius: 0; padding: 24px 0 0; overflow: visible; }
+.fp-doc, .fp-sheet { box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 16px 32px -20px rgba(34, 37, 34, .3); }
+.fp-if { box-shadow: 0 0 0 1px rgba(34, 37, 34, .14); }
