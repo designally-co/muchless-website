@@ -106,7 +106,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=7" defer></script>
-<link rel="stylesheet" href="footer.css?v=9">{extra}
+<link rel="stylesheet" href="footer.css?v=10">{extra}
 </head>
 <body>
 
