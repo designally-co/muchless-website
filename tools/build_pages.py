@@ -328,8 +328,8 @@ for i, a in enumerate(AREAS):
             if sl == "ongoing-care" else a["covers"])
     tabs = "".join(f'<button type="button" role="tab" class="svx-inc-tab{" on" if k == 0 else ""}" aria-selected="{"true" if k == 0 else "false"}" data-k="{k}">{t}<i class="svx-inc-fill" aria-hidden="true"></i></button>' for k, t in enumerate(PARTS[sl]))
     panes = "".join(f'<div class="svx-inc-pane{" on" if k == 0 else ""}" data-k="{k}"><div class="txt"><h3>{t}</h3><p>{lead}</p>'
-                    '<div class="svx-car-nav svx-inc-nav"><button type="button" class="svx-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>'
-                    '<button type="button" class="svx-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>'
+                    '<div class="svx-car-nav svx-inc-nav"><button type="button" class="svx-car-btn" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button>'
+                    '<button type="button" class="svx-car-btn" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div></div>'
                     f'<figure class="svx-inc-shot"><img src="img/placeholder/bricx/{sl}-{k+1:02d}.webp" data-fallback="{SHOTS[sl][k % len(SHOTS[sl])]}" onerror="if(this.dataset.fallback){{this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\');this.parentNode.classList.add(\'own\')}}" alt="" loading="lazy"></figure></div>' for k, t in enumerate(PARTS[sl]))
     body += (f'  <section class="svx-sec svx-inc">\n      <h2>{title}</h2>\n'
              f'      <div class="svx-inc-body">{panes}</div>\n  </section>\n')
