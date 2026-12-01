@@ -1330,15 +1330,15 @@
         const p = Math.min(1, Math.max(0, -pin.top / (travel * 0.85)));
         // a lime front sweeps through the words, as on the section headings: grey ahead of it, lime at the
         // front, then each word settles to ink
-        const N = words.length, front = p * (N + 4);
+        const N = words.length, W = 9, front = p * (N + W);
         words.forEach((w, i) => {
-          const t = Math.max(0, Math.min(1, (front - i) / 4));
+          const t = Math.max(0, Math.min(1, (front - i) / W));
           w.classList.toggle("on", t >= 1);
           if (t <= 0 || t >= 1 || reduce) { w.style.removeProperty("color"); return; }
-          const m = t < 0.4 ? 0 : (t - 0.4) / 0.6, L = [168, 216, 42], K = [34, 37, 34];
+          const m = t < 0.6 ? 0 : (t - 0.6) / 0.4, L = [168, 216, 42], K = [34, 37, 34];
           w.style.color = "rgb(" + L.map((v, j) => Math.round(v + (K[j] - v) * m)).join(",") + ")";
         });
-        if (sig) sig.classList.toggle("on", front >= N + 3.9);
+        if (sig) sig.classList.toggle("on", front >= N + W - 0.1);
       };
       addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
       addEventListener("resize", paint);
@@ -1510,12 +1510,12 @@
     sets.forEach(function (o) {
       var r = o.h.getBoundingClientRect(), N = o.chars.length;
       if (r.bottom < -200 || r.top > vh + 200) return;
-      var p = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.45)));
-      var front = p * (N + 8);
+      var p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.6)));
+      var front = p * (N + 16);
       for (var i = 0; i < N; i++) {
-        var t = Math.max(0, Math.min(1, (front - i) / 8)), c = o.chars[i];
+        var t = Math.max(0, Math.min(1, (front - i) / 16)), c = o.chars[i];
         c.style.opacity = (0.16 + 0.84 * Math.min(1, t * 2)).toFixed(3);
-        var m = t < 0.45 ? 0 : (t - 0.45) / 0.55;
+        var m = t < 0.6 ? 0 : (t - 0.6) / 0.4;
         if (t === 0 || t === 1) c.style.removeProperty("color");
         else c.style.setProperty("color", "rgb(" + L.map(function (v, j) { return Math.round(v + (o.K[j] - v) * m); }).join(",") + ")", "important");
       }
