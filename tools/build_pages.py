@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=70")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=71")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -345,7 +345,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=70")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=71")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
