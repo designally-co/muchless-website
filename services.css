@@ -900,3 +900,4 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
   .svx-inc-pane .svx-inc-shot { order: -1; }
 }
 @media (min-width: 1024px) { .svx-inc-pane { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.svx-inc > h2 { margin-bottom: 64px; }

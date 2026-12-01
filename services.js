@@ -73,7 +73,7 @@
   // "What it covers" on service pages: the parts' names across the top (click one), and previous/next arrows beside
   // the content to move through them
   [].forEach.call(document.querySelectorAll(".svx-inc"), function (sec) {
-    var tabs = [].slice.call(sec.querySelectorAll(".svx-inc-tab")), panes = [].slice.call(sec.querySelectorAll(".svx-inc-pane")), cur = 0, n = tabs.length;
+    var tabs = [].slice.call(sec.querySelectorAll(".svx-inc-tab")), panes = [].slice.call(sec.querySelectorAll(".svx-inc-pane")), cur = 0, n = panes.length;
     var show = function (k) {
       cur = (k + n) % n;
       tabs.forEach(function (b, i) { b.classList.toggle("on", i === cur); b.setAttribute("aria-selected", i === cur ? "true" : "false"); });
