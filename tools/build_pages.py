@@ -231,7 +231,7 @@ SVC_FAQ = [
     ("What are running costs?", "Hosting, software subscriptions, AI usage and other services the solution needs. We show an expected monthly running cost, with assumptions where usage can vary."),
     ("Can we start small?", "Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess."),
     ("What if important questions remain?", "We can first offer a short, paid assessment or prototype with defined outputs. That assessment should leave the client with a clearer process, recommended approach, feasibility findings and a proposed next step."),
-    ("What happens after handover?", "Every project establishes what happens after handover: the period and process for correcting issues against the delivered scope, along with account access, documentation and responsibility for running the solution."),
+    ("What happens after handover?", "Every project establishes what happens after handover: the period and process for correcting issues against the delivered scope, along with account access, documentation and responsibility for running the solution. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement."),
 ]
 BY = {a["slug"]: a for a in AREAS}
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
@@ -514,12 +514,6 @@ hw += ('  <section class="svx-sec pr band-dark">\n'
        + hd("Make the total cost clear.", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment.")
        + f'      <div class="pr-cards">{cards}</div>\n'
        + '  </section>\n')
-
-# 7. after handover: a numbered list beside the heading (quiet; the page's moments are elsewhere)
-hw += split_sec("What happens after handover.",
-                "Every project should establish what happens after handover. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.",
-                nlist(["The period and process for correcting issues against the delivered scope", "Account access and documentation",
-                       "Responsibility for running the solution", "Ongoing care where useful, with clear coverage, support hours and response expectations"]))
 
 # 8. fit check
 tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 5"/></svg>'
