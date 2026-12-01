@@ -2202,3 +2202,17 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .hw-anat .svx-label { font-size: 15px; color: #4b4e4b; margin-bottom: 12px; }
 @media (max-width: 1023px) { .hw-anat-body { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 767px) { .hw-doc { padding: 24px 20px; } .hw-doc-title strong { font-size: 22px; } }
+
+/* What a project includes, one document: the list and the picture merged. The proposal page is centred and wider,
+   its seven parts in two columns; each part's heading is the guide's item, its line the studio project's answer. */
+.hw-anat-body.one { display: block; }
+.hw-anat-body.one .hw-doc { max-width: 1040px; margin: 0 auto; padding: 48px 56px 40px; }
+.hw-doc-title small { font-size: 15px; }
+.hw-doc-parts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+.hw-doc-parts .hw-doc-part { padding: 20px 0; border-bottom: 1px solid rgba(34, 37, 34, .07); }
+.hw-doc-parts .hw-doc-part:last-child { border-bottom: 0; }
+.hw-doc-parts .hw-doc-part strong { font-size: 16px; font-weight: 500; line-height: 1.35; }
+.hw-doc-parts .hw-doc-part small { margin-top: 4px; font-size: 15px; }
+@media (max-width: 767px) { .hw-anat-body.one .hw-doc { padding: 24px 20px; } .hw-doc-parts { grid-template-columns: 1fr; } }
+/* seven parts in two columns: the last one spans the full width so no empty cell is left */
+.hw-doc-parts .hw-doc-part:last-child:nth-child(odd) { grid-column: 1 / -1; }

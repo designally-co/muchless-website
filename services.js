@@ -121,7 +121,7 @@
     var items = [].slice.call(sec.querySelectorAll(".hw-anat-list li")), parts = [].slice.call(sec.querySelectorAll(".hw-doc-part"));
     var light = function (i) { items.forEach(function (x, j) { x.classList.toggle("on", j === i); }); parts.forEach(function (x, j) { x.classList.toggle("on", j === i); }); };
     items.forEach(function (it, i) { it.addEventListener("pointerenter", function () { light(i); }); });
-    sec.querySelector(".hw-anat-list").addEventListener("pointerleave", function () { light(-1); });
+    var list = sec.querySelector(".hw-anat-list"); if (list) list.addEventListener("pointerleave", function () { light(-1); });
   });
 
   // How we work, the two ways: each drawing plays once when it comes into view, then rests
