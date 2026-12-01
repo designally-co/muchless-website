@@ -110,7 +110,7 @@
         if (i === k && !still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
       });
       names.forEach(function (n, i) { n.classList.toggle("on", i <= k); });
-      if (list && names[k]) list.style.setProperty("--p", ((names[k].offsetTop + names[k].offsetHeight / 2) / list.offsetHeight).toFixed(3));
+      if (list && names.length && names[k]) list.style.setProperty("--p", ((names[k].offsetTop + names[k].offsetHeight / 2) / list.offsetHeight).toFixed(3));
     };
     addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(paint); } }, { passive: true }); addEventListener("resize", paint); paint();
   });

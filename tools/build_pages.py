@@ -432,7 +432,7 @@ details = "".join(f'<li data-k="{k}"><div class="txt"><span class="n">{t}</span>
                   for k, (t, d) in enumerate(G_STEPS))
 hw += ('  <section class="svx-sec hw-del">\n'
        '      <div class="hw-del-side"><h2>How delivery works.</h2><p class="lead">Timelines should follow the scope, technical uncertainty, client availability and our capacity. Each proposal should identify the milestones and dependencies affecting delivery.</p>'
-       f'<ol class="hw-del-names">{names}<i class="hw-del-mark" aria-hidden="true"></i></ol></div>\n'
+       '</div>\n'
        f'      <ol class="hw-del-steps">{details}</ol>\n  </section>\n')
 
 # 5. what a project includes: a mock proposal with numbered parts, linked to the list
