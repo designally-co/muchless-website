@@ -1470,10 +1470,8 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .v-bento .hw-way:nth-child(2) { background: radial-gradient(80% 60% at 75% 100%, rgba(255, 255, 255, .28), transparent 70%),
   linear-gradient(180deg, #cdf555 0%, #c2f03c 50%, #b6e532 100%); }
 
-/* the windows stay inside the card (a white window running off a card on a white page read as a cut-off box): they
-   still overlap each other, but end 32px from the card's right and bottom edges, so the card colour frames them */
-.v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { width: auto; right: 32px; bottom: 32px; min-height: 0; }
-.v-bento .hw-way .ex-stage { height: 460px; }
-@media (max-width: 767px) {
-  .v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { right: 16px; bottom: 16px; width: auto; }
-}
+/* the windows run off the card again; to keep the card's edge readable against the white page, the card gets its own
+   hairline drawn over everything (so it crosses the cut window), and the windows sit a step off white */
+.v-bento .hw-way::after { content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .16); }
+.v-bento .hw-way .win, .v-bento .hw-way .src { background: #fbfbfa; }
+.v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { background: #f6f7f5; }
