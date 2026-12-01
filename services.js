@@ -137,45 +137,4 @@
     track.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
   });
 
-  // Lime sweep on the section headings
-  if (still) return;
-  var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2, .svx-inc > h2, .svx-run-hd h2"));
-  var L = [168, 216, 42];
-  var sets = heads.map(function (h) {
-    h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
-    var chars = [];
-    [].slice.call(h.childNodes).forEach(function (n) {
-      if (n.nodeType !== 3) return;
-      var frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(function (w) {
-        if (!w) return;
-        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-        var word = document.createElement("span"); word.className = "lit-w"; word.setAttribute("aria-hidden", "true");
-        for (var k = 0; k < w.length; k++) { var c = document.createElement("span"); c.className = "lit-c"; c.textContent = w[k]; word.appendChild(c); chars.push(c); }
-        frag.appendChild(word);
-      });
-      n.parentNode.replaceChild(frag, n);
-    });
-    return { h: h, chars: chars, K: getComputedStyle(h).color.match(/\d+/g).slice(0, 3).map(Number) };
-  });
-  var ticking = false;
-  var paint = function () {
-    ticking = false;
-    var vh = innerHeight;
-    sets.forEach(function (o) {
-      var r = o.h.getBoundingClientRect(), N = o.chars.length;
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      var p = Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.6)));
-      var front = p * (N + 16);
-      for (var i = 0; i < N; i++) {
-        var t = Math.max(0, Math.min(1, (front - i) / 16)), c = o.chars[i];
-        c.style.opacity = (0.16 + 0.84 * Math.min(1, t * 2)).toFixed(3);
-        var m = t < 0.3 ? 0 : (t - 0.3) / 0.7;
-        if (t === 0 || t === 1) c.style.removeProperty("color");
-        else c.style.setProperty("color", "rgb(" + L.map(function (v, j) { return Math.round(v + (o.K[j] - v) * m); }).join(",") + ")", "important");
-      }
-    });
-  };
-  var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); paint();
 })();
