@@ -2404,3 +2404,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* lighter grey bands */
 .svx-sec.band-grey { background: #f8f9f8; box-shadow: 0 0 0 100vmax #f8f9f8; }
 .band-grey .fp-sheet.s1 { background: #eef0ee; } .band-grey .fp-sheet.s2 { background: #e6e8e6; }
+/* no shadow on the assessment card either; its sheets: white, then a whisper of grey */
+.band-grey .fp-path.b .fp-pack > .fp-doc, .band-grey .fp-path.a .fp-doc, .band-grey .fp-path .fp-sheet { box-shadow: none; }
+.band-grey .fp-sheet.s1 { background: #ffffff; } .band-grey .fp-sheet.s2 { background: #eff0ef; }
+.band-grey .fp-pack > .fp-doc { box-shadow: 0 1px 0 rgba(34, 37, 34, .04); }
