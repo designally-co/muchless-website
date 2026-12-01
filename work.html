@@ -62,7 +62,7 @@
   .top {
     position: fixed; inset: 0 0 auto 0; z-index: 10;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 18px var(--pad);
+    padding: 20px var(--pad);
     background: var(--bg);
   }
   .mark { width: 120px; height: auto; }
@@ -87,7 +87,7 @@
     transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
   .top-links a:hover::after, .top-links a:focus-visible::after { transform: scaleX(1); }
   .top-right { display: flex; align-items: center; justify-content: flex-end; }
-  .top-cta { display: inline-block; padding: 10px 16px; border-radius: 8px; background: var(--lime); color: #222522;   /* brand Lime with ink text (the guide's ink-on-lime pairing) */
+  .top-cta { display: inline-block; padding: 12px 16px; border-radius: 8px; background: var(--lime); color: #222522;   /* brand Lime with ink text (the guide's ink-on-lime pairing) */
     font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; transition: background .2s, border-radius .55s var(--ease); }
   .top-cta:hover { background: #d4f983; }
   .top-right .more { display: none; }
@@ -118,7 +118,7 @@
   .more-btn:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; }
   .more-menu {
     position: absolute; right: 0; top: calc(100% + 8px);
-    min-width: 180px; padding: 6px;
+    min-width: 180px; padding: 8px;
     background: var(--raise); border: 1px solid var(--line); border-radius: 8px;
     box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .6);
     display: flex; flex-direction: column;
@@ -126,13 +126,13 @@
     transition: opacity .2s ease, transform .2s ease;
   }
   .more.open .more-menu { opacity: 1; transform: none; pointer-events: auto; }
-  .more-menu a { padding: 8px 10px; border-radius: 6px; font-size: 15px; transition: background .2s; }
+  .more-menu a { padding: 8px 12px; border-radius: 6px; font-size: 15px; transition: background .2s; }
   .more-menu a:hover, .more-menu a:focus-visible { background: var(--raise-2); outline: none; }
 
   main { padding: 124px var(--pad) 40px; }
 
   /* type styles from the brand guide (Mulish) */
-  .label { font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .label { font-size: 14px; line-height: 20px; font-weight: 500; }
 
   /* hero: centred on Ink (Figma style gradient/depth/dark: a soft diagonal from
      #4c4e4e through Ink to near-black). */
@@ -174,7 +174,7 @@
   .hero h1 .brand { color: var(--lime); }   /* the name, in lime on ink */
   .hero .lede { font-size: 18px; line-height: 28px; max-width: 44ch; color: rgba(255, 255, 255, .86); }
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
-  .btn { display: inline-block; padding: 14px 22px; border-radius: 8px; font-size: 16px; line-height: 20px; font-weight: 700; transition: background .2s, border-color .2s; }
+  .btn { display: inline-block; padding: 16px 24px; border-radius: 8px; font-size: 16px; line-height: 20px; font-weight: 700; transition: background .2s, border-color .2s; }
   .btn-solid { background: #ffffff; color: #222522; }
   .btn-solid:hover { background: var(--lime); }
   .btn-ghost { color: #ffffff; border: 1px solid rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .06); }
@@ -255,7 +255,7 @@
   .wk-head h1 span { display: block; color: #848784; }
   .wk-head .side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
   .wk-head .side p { color: var(--mute); max-width: 34ch; font-size: 16px; line-height: 25px; }
-  .wk-cta { display: inline-block; padding: 12px 18px; border-radius: 8px; background: var(--lime); color: #222522; font-weight: 700; font-size: 15px; transition: background .2s; }
+  .wk-cta { display: inline-block; padding: 12px 20px; border-radius: 8px; background: var(--lime); color: #222522; font-weight: 700; font-size: 15px; transition: background .2s; }
   .wk-cta:hover { background: #d4f983; }
   .cases { list-style: none; display: flex; flex-direction: column; gap: 20px; max-width: calc(1800px + 48px); margin: 0 auto; padding: 0 24px 120px; }
   @media (max-width: 1023px) {
@@ -282,7 +282,7 @@
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=7" defer></script>
-<link rel="stylesheet" href="footer.css?v=10">
+<link rel="stylesheet" href="footer.css?v=11">
 <link rel="stylesheet" href="cta2.css?v=15">
 <script src="cta2.js?v=3" defer></script>
 <style>

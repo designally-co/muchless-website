@@ -94,8 +94,8 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Skeleton page: structure and draft copy from the brand guide. Dashed boxes (.sk) are content still to design. -->
-<link rel="stylesheet" href="site.css?v=6">
+<!-- Built by tools/build_pages.py. Copy from the brand guide. -->
+<link rel="stylesheet" href="site.css?v=8">
 <link rel="stylesheet" href="transitions.css?v=2">
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
@@ -106,7 +106,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=7" defer></script>
-<link rel="stylesheet" href="footer.css?v=10">{extra}
+<link rel="stylesheet" href="footer.css?v=11">{extra}
 </head>
 <body>
 
@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=99")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=100")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -352,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=99")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=100")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -476,104 +476,105 @@ hw += ('  <section class="svx-sec">\n' + hd("Useful, focused and supportable.")
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=99")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=100")
 
 # ---------- About ----------
-body = head('About <span class="brand">muchless</span>', "A small, trusted studio that combines business understanding, AI and thoughtful design.")
-body += sec("Our story", "Why we started muchless.", sk("Founding story", "tall"))
-body += sec("Purpose", "Why we exist.", sk("Purpose, belief and promise"))
-body += sec("Values", "What we hold to.", '      <div class="grid">\n' + "\n".join(sk(f"Value {i}") for i in range(1, 6)) + '\n      </div>')
-body += sec("In practice", "How the values show up in the work.", sk("Seven ways we put the values into practice", "tall"))
-body += sec("The name", "Why muchless.", '      <p>Much more from much less: less repetition, less searching, less waiting, and more of what matters.</p>')
-body += sec("Founders", "Who you'll work with.", '      <div class="grid">\n' + "\n".join(sk("Founder photo, name and role") for _ in range(2)) + '\n      </div>')
-body += sec("Selected work", "What we've built.", '''      <div class="grid three">
-        <a class="card" href="kindeum.html"><p class="pun">muchless repetition.</p><h3>Kinventory</h3></a>
-        <a class="card" href="brand-guideline-portal.html"><p class="pun">muchless ‘Which version?’</p><h3>Brand Guideline Portal</h3></a>
-        <a class="card" href="article-studio.html"><p class="pun">muchless blank page.</p><h3>Article Studio</h3></a>
-      </div>
-      <a class="more-link" href="work.html">All work &rarr;</a>''')
-body += sec("Ambition", "Where we're going.", sk("A small, trusted studio"))
-page("about.html", "About | muchless", "muchless is a small, trusted studio combining business understanding, AI and thoughtful design.", "about.html", body)
+# In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
+# foundation and Name). The guide has no founding story or founders, so those sections are left out until it does.
+def ab_split(title, inner, lead=""):
+    ld = f'<p class="lead">{lead}</p>' if lead else ""
+    return (f'  <section class="svx-sec ab-split">\n      <div class="ab-hd"><h2>{title}</h2>{ld}</div>\n'
+            f'      <div class="ab-body">{inner}</div>\n  </section>\n')
+def paras(ps):
+    return "".join(f'<p>{p}</p>' for p in ps)
+def rows(items):
+    return '<ol class="ab-rows">' + "".join(f'<li><span>{k+1:02d}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for k, (t, d) in enumerate(items)) + '</ol>'
+VALUES = [("Respect people’s time.", "We keep our communication, collaboration and delivery focused, with clear expectations and purposeful steps."),
+          ("Understand the work.", "We listen carefully, question assumptions and stay curious about the circumstances behind a request."),
+          ("Make the next step clear.", "We explain our thinking plainly and help people make informed choices."),
+          ("Make care visible.", "We pay attention to the details that build confidence, from consistent design to reliable behaviour."),
+          ("Keep the solution proportionate.", "We match scope, cost and complexity to the problem, considering what the business can adopt and sustain.")]
+PRACTICE = ["Examine the existing workflow with the people who use it.", "Agree on a meaningful improvement and how we will assess it.",
+            "Reuse useful tools and build where the business needs something different.", "Apply AI where it contributes to the result or makes delivery more efficient.",
+            "Begin with a focused, useful version and improve it through real use.", "Test the complete experience, including waiting, errors, exceptions and recovery.",
+            "Explain costs, dependencies, ownership and ongoing responsibilities before handover."]
+ab = '<div class="svx ab">\n'
+ab += ('  <section class="svx-top">\n    <h1>Give businesses the capability to go further.</h1>\n'
+       '    <p class="svx-desc">AI, design and automation for business.</p>\n  </section>\n')
+ab += ab_split("Useful technology should be within reach of businesses of all sizes.", paras([
+    "muchless exists to expand what businesses can do. We create room to improve how they operate, act on ideas and pursue opportunities. The aim is a more capable business, with less time, cost and complexity standing in the way of its ambitions.",
+    "Budget, technical knowledge and complexity can prevent a business from accessing tools that would make a meaningful difference. We believe access means being able to afford a solution, understand it and use it confidently."]))
+ab += ab_split("Give people more choice over how they spend their time.", paras([
+    "We make everyday business work easier to get done. People should experience the improvement through simpler processes, clearer decisions and less time spent on routine administration. The solution should fit how the business operates and remain manageable in daily use.",
+    "Reducing the effort absorbed by running a business creates room for other priorities. That might mean looking after customers, developing an idea, learning something new or finishing the day earlier. The value of that time belongs to the person who gets it back."]))
+ab += ab_split("muchless brings business understanding and thoughtful design together.", paras([
+    "We begin by understanding how work happens, where effort accumulates and what people need to accomplish. That understanding guides the solution.",
+    "We use AI to reduce the effort and cost of creating useful technology. Thoughtful design makes that technology approachable and effective in practice.",
+    "We consider the whole experience: how a system works, how someone uses it and what happens when something goes wrong. Routine work should need less attention, while important decisions remain clear and controllable."]))
+ab += ab_split("The values behind our work.", rows(VALUES))
+ab += ab_split("How we put this into practice.", nlist(PRACTICE), "These principles guide our decisions. Their application can change to suit the project.")
+ab += ab_split("More becomes possible when running the business takes much less.", paras([
+    "muchless expresses the belief that a business can achieve more while demanding less of the people behind it.",
+    "“Less” refers to the time and effort needed to get work done. It represents a lighter burden of running the business and greater freedom to choose where attention goes. The name gives us a way to recognise progress: less effort keeping things moving, less complexity as the business grows and more room for what comes next."]))
+ab += ab_split("Build a small, trusted studio that businesses return to as their needs develop.", paras([
+    "We want lasting relationships grounded in useful work and a clear understanding of each client’s business. We intend to stay lean, develop reusable knowledge and automate our own repeated work. Our way of operating should demonstrate the same care and efficiency we bring to our clients."]))
+ab += ('  <section class="svx-sec">\n' + hd("See it in real projects.") + cases_html(["kin", "bp", "as"]) + '  </section>\n')
+ab += '</div>\n'
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=100")
 
 # ---------- Contact ----------
-body = head("Book a call", "Book a call, or send us a message. Either way, we'll tell you honestly whether we can help.")
-body += '''
-  <section class="sec">
-    <div class="sec-head">
-      <p class="label">Two ways to reach us</p>
-      <div class="tabs" role="tablist" aria-label="Contact options">
-        <button role="tab" id="t-call" aria-controls="p-call" aria-selected="true">Book a call</button>
-        <button role="tab" id="t-msg" aria-controls="p-msg" aria-selected="false" tabindex="-1">Send a message</button>
-      </div>
-      <p class="reassure">''' + REASSURE + '''</p>
-      <p class="reassure">Prefer email? <a class="inline" href="mailto:hello@muchless.example">hello@muchless.example</a></p>
-    </div>
-    <div class="sec-body">
-      <div role="tabpanel" id="p-call" aria-labelledby="t-call">
-''' + sk("Calendar booking embed (e.g. Cal.com or Calendly)", "tall") + '''
-      </div>
-      <div role="tabpanel" id="p-msg" aria-labelledby="t-msg" hidden>
-      <form class="form" action="thanks.html" method="get">
-        <fieldset class="field full paths">
-          <legend class="label" style="grid-column:1/-1;margin-bottom:4px">What would you like to discuss?</legend>
-          <label class="path"><input type="radio" name="path" value="workflow" checked><strong>Your workflow</strong><span>Improve how work gets done</span></label>
-          <label class="path"><input type="radio" name="path" value="idea"><strong>Your idea</strong><span>Build a useful new capability</span></label>
-        </fieldset>
-        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field full"><label for="f-what">What's in the way, or what would you like to build?</label><textarea id="f-what" name="what" required></textarea></div>
-        <details class="field full more-detail">
-          <summary>Add more detail (optional)</summary>
-          <div class="form">
-            <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
-            <div class="field"><label for="f-who">Who decides?</label><input id="f-who" name="who"></div>
-            <div class="field full"><label for="f-when">When would you like to start?</label><select id="f-when" name="when"><option>Not sure yet</option><option>As soon as possible</option><option>In the next three months</option><option>Later this year</option></select></div>
-          </div>
-        </details>
-        <div class="field full"><button class="btn btn-lime" type="submit" style="border:0;cursor:pointer;justify-self:start">Send</button></div>
-      </form>
-      </div>
-    </div>
-  </section>
-  <script>
-    // Tabs: Book a call | Send a message. ?path=workflow|idea opens the message tab with that path chosen.
-    {
-      const tabs = [...document.querySelectorAll('[role=tab]')];
-      const show = (t) => tabs.forEach((x) => {
-        const on = x === t;
-        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-      });
-      tabs.forEach((t, i) => {
-        t.addEventListener('click', () => show(t));
-        t.addEventListener('keydown', (e) => {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; show(n); n.focus();
-        });
-      });
-      const p = new URLSearchParams(location.search).get('path');
-      const r = p && document.querySelector(`input[name=path][value="${p}"]`);
-      if (r) { r.checked = true; show(tabs[1]); }
-    }
+# The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
+# page shows no booking option rather than a placeholder.
+BOOKING_URL = ""
+EMAIL = "hello@muchless.example"
+book = (f'<a class="svx-btn" href="{BOOKING_URL}" target="_blank" rel="noopener">Book a call</a>' if BOOKING_URL else "")
+ct = '<div class="svx ct">\n'
+ct += ('  <section class="svx-top">\n    <h1>Book a call</h1>\n'
+       '    <p class="svx-desc">Book a call, or send us a message. Either way, we’ll tell you honestly whether we can help.</p>\n  </section>\n')
+ct += ('  <section class="svx-sec svx-first ab-split">\n'
+       '      <div class="ab-hd"><h2>What would you like to discuss?</h2>'
+       f'<p class="lead">{REASSURE}</p>{book}'
+       f'<p class="ct-mail">Prefer email? <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>\n'
+       '      <div class="ab-body"><form class="ct-form" action="thanks.html" method="get">\n'
+       '        <fieldset class="ct-paths"><legend class="sr-only">What would you like to discuss?</legend>'
+       '<label class="ct-path"><input type="radio" name="path" value="workflow" checked><strong>Your workflow</strong><span>Improve how work gets done</span></label>'
+       '<label class="ct-path"><input type="radio" name="path" value="idea"><strong>Your idea</strong><span>Build a useful new capability</span></label></fieldset>\n'
+       '        <div class="ct-field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>\n'
+       '        <div class="ct-field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>\n'
+       '        <div class="ct-field full"><label for="f-what">What’s in the way, or what would you like to build?</label><textarea id="f-what" name="what" required></textarea></div>\n'
+       '        <details class="ct-more full"><summary>Add more detail (optional)' + CHEV + '</summary><div class="ct-more-in">'
+       '<div class="ct-field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>'
+       '<div class="ct-field"><label for="f-who">Who decides?</label><input id="f-who" name="who"></div>'
+       '<div class="ct-field full"><label for="f-when">When would you like to start?</label><select id="f-when" name="when"><option>Not sure yet</option><option>As soon as possible</option><option>In the next three months</option><option>Later this year</option></select></div>'
+       '</div></details>\n'
+       '        <div class="full"><button class="svx-btn" type="submit">Send</button></div>\n'
+       '      </form></div>\n  </section>\n')
+ct += '''  <script>
+    // ?path=workflow|idea picks that option
+    { const p = new URLSearchParams(location.search).get('path'); const r = p && document.querySelector(`input[name=path][value="${p}"]`); if (r) r.checked = true; }
   </script>
 '''
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", body, closing=False)
+ct += '</div>\n'
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=100")
 
 # ---------- Thanks ----------
-body = head("Thank you.", "We've received your message.")
-body += sec("What happens next", "Three short steps.", '''      <ol class="steps">
-        <li><h3>We read it</h3><p>Within two working days.</p></li>
-        <li><h3>We reply</h3><p>With whether we can help, and any questions.</p></li>
-        <li><h3>We talk</h3><p>A short conversation to agree a sensible first step.</p></li>
-      </ol>''')
-body += sec("Meanwhile", "See what we've built.", '      <div class="actions"><a class="btn btn-line" href="work.html">View the work</a></div>')
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", body, closing=False)
+th = '<div class="svx ab">\n'
+th += ('  <section class="svx-top">\n    <h1>Thank you.</h1>\n'
+       '    <p class="svx-desc">We’ve received your message.</p>\n  </section>\n')
+th += ab_split("What happens next.", rows([("We read it", "Within two working days."), ("We reply", "With whether we can help, and any questions."),
+                                          ("We talk", "A short conversation to agree a sensible first step.")])
+               + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
+th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
+th += '</div>\n'
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=100")
 
 # ---------- Privacy / Terms ----------
+# the legal text has to come from the business; until then the page carries only its title, no placeholder box
 for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
-    body = head(t, "Last updated: to be confirmed.")
-    body += '  <div class="prose">\n' + sk(f"{t} text to be written") + '\n  </div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", body, closing=False)
+    lg = '<div class="svx ab">\n'
+    lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
+    lg += '</div>\n'
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=100")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")

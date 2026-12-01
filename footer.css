@@ -7,8 +7,8 @@ footer.site-foot { margin: 0; padding: 96px var(--pad, 44px) 32px; border: 0; ba
 .site-foot .foot-line { margin-top: 20px; max-width: 18ch; font-size: clamp(22px, .8vw + 16px, 28px); line-height: 1.2; font-weight: 500;
   letter-spacing: -0.02em; color: #222522; }
 .site-foot .foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-.site-foot .foot-cols nav { display: flex; flex-direction: column; gap: 10px; }
-.site-foot .foot-cols h3 { margin: 0 0 6px; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgba(34, 37, 34, .45); }
+.site-foot .foot-cols nav { display: flex; flex-direction: column; gap: 12px; }
+.site-foot .foot-cols h3 { margin: 0 0 8px; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgba(34, 37, 34, .45); }
 .site-foot .foot-cols a { font-size: 15px; line-height: 1.4; color: #222522; text-decoration: none; transition: color .2s; }
 .site-foot .foot-cols a:hover { color: rgba(34, 37, 34, .55); }
 .site-foot .foot-mark { max-width: 1800px; margin: 96px auto 0; line-height: 0; }

@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Skeleton page: structure and draft copy from the brand guide. Dashed boxes (.sk) are content still to design. -->
-<link rel="stylesheet" href="site.css?v=6">
+<!-- Built by tools/build_pages.py. Copy from the brand guide. -->
+<link rel="stylesheet" href="site.css?v=8">
 <link rel="stylesheet" href="transitions.css?v=2">
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
@@ -20,7 +20,9 @@
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=7" defer></script>
-<link rel="stylesheet" href="footer.css?v=10">
+<link rel="stylesheet" href="footer.css?v=11">
+<link rel="stylesheet" href="services.css?v=100">
+<script src="services.js?v=32" defer></script>
 </head>
 <body>
 
@@ -53,69 +55,27 @@
 
 <main>
 <div class="wrap">
-  <section class="page-head">
-    <div><h1>Book a call</h1></div>
-    <p class="lede">Book a call, or send us a message. Either way, we'll tell you honestly whether we can help.</p>
+<div class="svx ct">
+  <section class="svx-top">
+    <h1>Book a call</h1>
+    <p class="svx-desc">Book a call, or send us a message. Either way, we’ll tell you honestly whether we can help.</p>
   </section>
-
-  <section class="sec">
-    <div class="sec-head">
-      <p class="label">Two ways to reach us</p>
-      <div class="tabs" role="tablist" aria-label="Contact options">
-        <button role="tab" id="t-call" aria-controls="p-call" aria-selected="true">Book a call</button>
-        <button role="tab" id="t-msg" aria-controls="p-msg" aria-selected="false" tabindex="-1">Send a message</button>
-      </div>
-      <p class="reassure">A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
-      <p class="reassure">Prefer email? <a class="inline" href="mailto:hello@muchless.example">hello@muchless.example</a></p>
-    </div>
-    <div class="sec-body">
-      <div role="tabpanel" id="p-call" aria-labelledby="t-call">
-      <div class="sk tall">Calendar booking embed (e.g. Cal.com or Calendly)</div>
-      </div>
-      <div role="tabpanel" id="p-msg" aria-labelledby="t-msg" hidden>
-      <form class="form" action="thanks.html" method="get">
-        <fieldset class="field full paths">
-          <legend class="label" style="grid-column:1/-1;margin-bottom:4px">What would you like to discuss?</legend>
-          <label class="path"><input type="radio" name="path" value="workflow" checked><strong>Your workflow</strong><span>Improve how work gets done</span></label>
-          <label class="path"><input type="radio" name="path" value="idea"><strong>Your idea</strong><span>Build a useful new capability</span></label>
-        </fieldset>
-        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field full"><label for="f-what">What's in the way, or what would you like to build?</label><textarea id="f-what" name="what" required></textarea></div>
-        <details class="field full more-detail">
-          <summary>Add more detail (optional)</summary>
-          <div class="form">
-            <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
-            <div class="field"><label for="f-who">Who decides?</label><input id="f-who" name="who"></div>
-            <div class="field full"><label for="f-when">When would you like to start?</label><select id="f-when" name="when"><option>Not sure yet</option><option>As soon as possible</option><option>In the next three months</option><option>Later this year</option></select></div>
-          </div>
-        </details>
-        <div class="field full"><button class="btn btn-lime" type="submit" style="border:0;cursor:pointer;justify-self:start">Send</button></div>
-      </form>
-      </div>
-    </div>
+  <section class="svx-sec svx-first ab-split">
+      <div class="ab-hd"><h2>What would you like to discuss?</h2><p class="lead">A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p><p class="ct-mail">Prefer email? <a href="mailto:hello@muchless.example">hello@muchless.example</a></p></div>
+      <div class="ab-body"><form class="ct-form" action="thanks.html" method="get">
+        <fieldset class="ct-paths"><legend class="sr-only">What would you like to discuss?</legend><label class="ct-path"><input type="radio" name="path" value="workflow" checked><strong>Your workflow</strong><span>Improve how work gets done</span></label><label class="ct-path"><input type="radio" name="path" value="idea"><strong>Your idea</strong><span>Build a useful new capability</span></label></fieldset>
+        <div class="ct-field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="ct-field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="ct-field full"><label for="f-what">What’s in the way, or what would you like to build?</label><textarea id="f-what" name="what" required></textarea></div>
+        <details class="ct-more full"><summary>Add more detail (optional)<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="ct-more-in"><div class="ct-field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div><div class="ct-field"><label for="f-who">Who decides?</label><input id="f-who" name="who"></div><div class="ct-field full"><label for="f-when">When would you like to start?</label><select id="f-when" name="when"><option>Not sure yet</option><option>As soon as possible</option><option>In the next three months</option><option>Later this year</option></select></div></div></details>
+        <div class="full"><button class="svx-btn" type="submit">Send</button></div>
+      </form></div>
   </section>
   <script>
-    // Tabs: Book a call | Send a message. ?path=workflow|idea opens the message tab with that path chosen.
-    {
-      const tabs = [...document.querySelectorAll('[role=tab]')];
-      const show = (t) => tabs.forEach((x) => {
-        const on = x === t;
-        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-      });
-      tabs.forEach((t, i) => {
-        t.addEventListener('click', () => show(t));
-        t.addEventListener('keydown', (e) => {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; show(n); n.focus();
-        });
-      });
-      const p = new URLSearchParams(location.search).get('path');
-      const r = p && document.querySelector(`input[name=path][value="${p}"]`);
-      if (r) { r.checked = true; show(tabs[1]); }
-    }
+    // ?path=workflow|idea picks that option
+    { const p = new URLSearchParams(location.search).get('path'); const r = p && document.querySelector(`input[name=path][value="${p}"]`); if (r) r.checked = true; }
   </script>
+</div>
 
 </div>
 </main>
