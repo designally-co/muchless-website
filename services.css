@@ -1659,3 +1659,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .v-bento .hw-way .id .src[style*="--k:1"] { left: min(calc(100% - 232px), calc(var(--cx) + var(--pw) / 2 - 64px)); }
   .v-bento .hw-way .id .src[style*="--k:2"] { top: 400px; }
 }
+/* entrance: the phone arrives first, then the three files one after another */
+.v-bento .hw-g.play .id .phone { animation: exIn .6s cubic-bezier(.2, .7, .2, 1) both; }
+.v-bento .hw-g.play .id .src { animation: exIn .45s cubic-bezier(.2, .7, .2, 1) calc(.7s + var(--k) * .18s) both; }
