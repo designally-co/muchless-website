@@ -1582,3 +1582,13 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
   linear-gradient(160deg, #2e322e 0%, #232623 45%, #181a18 100%); }
 .v-bento .hw-way:nth-child(2) { background: radial-gradient(90% 70% at 0% 0%, rgba(255, 255, 255, .32), transparent 70%),
   linear-gradient(160deg, #d4f76a 0%, #c2f03c 45%, #acd929 100%); }
+
+/* the phone uses the iPhone 18 Pro Max frame from the brand guide's Applications page (img/mockup, 490 x 1000 with a
+   transparent screen at 25,22 / 440 x 956): the app screen sits in that opening and the frame is laid over it */
+.phone { width: 300px; height: auto; aspect-ratio: 490 / 1000; padding: 0; border-radius: 0; background: none; box-shadow: none;
+  filter: drop-shadow(0 32px 32px rgba(60, 90, 0, .35)); }
+.phone::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url("img/mockup/iphone-18-pro-max-black.png") center / 100% 100% no-repeat; }
+.ph-scr { position: absolute; left: 5.1%; top: 2.2%; width: 89.8%; height: 95.6%; border-radius: 13% / 6%; }
+.ph-isl { visibility: hidden; }
+.ph-status { height: 48px; padding: 4px 24px 0 30px; }
+@media (max-width: 767px) { .phone { width: 260px; } }
