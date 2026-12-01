@@ -750,6 +750,10 @@
   @keyframes whyBox3 { 0%, 62% { background: #fff } 70%, 90% { background: #c2f03c; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .5) } 97%, 100% { background: #fff } }
   @keyframes whyChip3 { 0%, 62% { background: #e6e8e6 } 70%, 90% { background: #c2f03c } 97%, 100% { background: #e6e8e6 } }
   @keyframes whySeg3 { 0%, 54% { transform: scaleX(0) } 62%, 90% { transform: scaleX(1) } 97%, 100% { transform: scaleX(0) } }
+  /* hierarchy: a large heading, then big statements, then one quiet line each */
+  .why h2 { max-width: 20ch; font-size: clamp(36px, 2.4vw + 18px, 64px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+  .why h3 { font-size: clamp(22px, .7vw + 17px, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+  .why li p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: rgba(34, 37, 34, .5); }
   @media (max-width: 899px) { .why ol { margin-top: 40px; padding: 10px; gap: 10px; } .why li, .why li:first-child { padding: 22px 22px 28px; } .why h3 { margin-top: 24px; } .why .viz { height: 220px; } }
   @media (prefers-reduced-motion: reduce) { .why li { opacity: 1; transform: none; transition: none; } .why .viz * { animation: none !important; } .why .v2 u::after { transform: scaleX(1); } .why .v2 em, .why .v3 em::after { opacity: 1; } }
   /* How a project starts, after Bricx's "How product design runs with us": a centred heading, then the six steps
@@ -1156,12 +1160,11 @@
     <div class="hp-in">
       <div>
         <h2 id="why-h">More capacity for the business and more time for the people running it.</h2>
-        <p class="intro">The improvement could make operations easier, give the team a capability it previously lacked or create room to pursue another priority.</p>
-      </div>
+        </div>
       <ol>
-        <li><div class="viz v1" aria-hidden="true"><div class="w w1"><div class="grid"><i></i><i></i><i></i><i></i></div></div><div class="w w2"><div class="chat"><i></i><i></i><i></i></div></div><div class="w w3"><div class="rows"><i></i><i></i><i></i></div></div><span class="wire wire1"></span><span class="wire wire2"></span><b></b></div><h3>We connect the solution to the <em>business</em>.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits. That can involve connecting existing tools, improving a system or building something new.</p></li>
-        <li><div class="viz v2" aria-hidden="true"><div class="total"><i></i><i></i><i></i></div><div class="line"><s></s><span>Project fee</span><u></u><em></em></div><div class="line"><s></s><span>Running costs</span><u></u><em></em></div><div class="line"><s></s><span>Ongoing care</span><u></u><em></em></div></div><h3>We make the commitment <em>manageable</em>.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach. Clear project fees, running costs and responsibilities help the client decide with confidence.</p></li>
-        <li><div class="viz v3" aria-hidden="true"><div class="top"><i></i><u></u><u></u></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="prog"></div><div class="cur"><svg viewBox="0 0 16 16"><path d="M3 2l9 5-4 1-2 4z" fill="#222522" stroke="#fff" stroke-width="1"/></svg></div></div><h3>We design for <em>everyday use</em>.</h3><p>We consider how people understand, navigate and use the solution. Clear actions, consistent interfaces and reliable behaviour help the improvement become part of the working day.</p></li>
+        <li><div class="viz v1" aria-hidden="true"><div class="w w1"><div class="grid"><i></i><i></i><i></i><i></i></div></div><div class="w w2"><div class="chat"><i></i><i></i><i></i></div></div><div class="w w3"><div class="rows"><i></i><i></i><i></i></div></div><span class="wire wire1"></span><span class="wire wire2"></span><b></b></div><h3>We connect the solution to the <em>business</em>.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></li>
+        <li><div class="viz v2" aria-hidden="true"><div class="total"><i></i><i></i><i></i></div><div class="line"><s></s><span>Project fee</span><u></u><em></em></div><div class="line"><s></s><span>Running costs</span><u></u><em></em></div><div class="line"><s></s><span>Ongoing care</span><u></u><em></em></div></div><h3>We make the commitment <em>manageable</em>.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></li>
+        <li><div class="viz v3" aria-hidden="true"><div class="top"><i></i><u></u><u></u></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="task"><em></em><u></u><s></s></div><div class="prog"></div><div class="cur"><svg viewBox="0 0 16 16"><path d="M3 2l9 5-4 1-2 4z" fill="#222522" stroke="#fff" stroke-width="1"/></svg></div></div><h3>We design for <em>everyday use</em>.</h3><p>We consider how people understand, navigate and use the solution.</p></li>
       </ol>
     </div>
   </section>
