@@ -751,7 +751,8 @@
   @keyframes whyChip3 { 0%, 62% { background: #e6e8e6 } 70%, 90% { background: #c2f03c } 97%, 100% { background: #e6e8e6 } }
   @keyframes whySeg3 { 0%, 54% { transform: scaleX(0) } 62%, 90% { transform: scaleX(1) } 97%, 100% { transform: scaleX(0) } }
   /* hierarchy: a large heading, then big statements, then one quiet line each */
-  .why h2 { max-width: 20ch; font-size: clamp(36px, 2.4vw + 18px, 64px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+  .why h2 { text-wrap: balance; }
+  #why-h { max-width: 34ch !important; }
   .why h3 { font-size: clamp(22px, .7vw + 17px, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
   .why li p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: rgba(34, 37, 34, .5); }
   @media (max-width: 899px) { .why ol { margin-top: 40px; padding: 10px; gap: 10px; } .why li, .why li:first-child { padding: 22px 22px 28px; } .why h3 { margin-top: 24px; } .why .viz { height: 220px; } }
