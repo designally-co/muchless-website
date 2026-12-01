@@ -95,13 +95,20 @@
 
   // How we work, delivery: the step in the middle of the screen lights up, its name is marked on the pinned list
   // and the line beside the names fills to it
+  [].forEach.call(document.querySelectorAll(".hw-del-media video, .svx-frame video"), function (v) {
+    v.addEventListener("error", function () { if (v.dataset.fallback) { v.poster = v.dataset.fallback; v.removeAttribute("src"); v.load(); } }, true);
+  });
   [].forEach.call(document.querySelectorAll(".hw-del"), function (sec) {
     var steps = [].slice.call(sec.querySelectorAll(".hw-del-steps li")), names = [].slice.call(sec.querySelectorAll(".hw-del-names li"));
     var list = sec.querySelector(".hw-del-names"), tk = false;
     var paint = function () {
       tk = false; var mid = innerHeight * .5, k = 0;
       steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < mid) k = i; });
-      steps.forEach(function (s, i) { s.classList.toggle("on", i === k); });
+      steps.forEach(function (s, i) {
+        s.classList.toggle("on", i === k);
+        var v = s.querySelector("video"); if (!v) return;
+        if (i === k && !still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
       names.forEach(function (n, i) { n.classList.toggle("on", i <= k); });
       if (list && names[k]) list.style.setProperty("--p", ((names[k].offsetTop + names[k].offsetHeight / 2) / list.offsetHeight).toFixed(3));
     };
