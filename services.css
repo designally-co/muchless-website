@@ -1724,3 +1724,29 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way:nth-child(1) { background:
   radial-gradient(95% 75% at 50% 112%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .14) 32%, rgba(255, 255, 255, .04) 60%, transparent 82%),
   linear-gradient(180deg, #0f100f 0%, #1a1c1a 50%, #232623 100%); }
+
+/* ink card in perspective: the three windows lie on a tilted plane seen from above and to the side, each lifted to its
+   own height (Mail lowest, Clients highest), so the chain reads as stacked layers. Pointing at the card spreads the
+   layers further apart and turns the plane a little toward the viewer. Heights use the separate translate property so
+   the entrance animation (on transform) doesn't flatten them. */
+.v-bento .hw-way:nth-child(1) .hw-way-img.hw-g { perspective: 1800px; perspective-origin: 30% 20%; }
+.v-bento .hw-way .wf.ex-stage { transform-style: preserve-3d; transform-origin: 35% 45%;
+  transform: rotateX(28deg) rotateY(-18deg) rotateZ(8deg) translate3d(10px, -20px, 0);
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.v-bento .hw-way .wf .links { display: none; }
+.v-bento .hw-way .wf .tool { transform-style: preserve-3d; transition: translate .8s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1); }
+.v-bento .hw-way .wf .t1 { translate: 0 0 0; }
+.v-bento .hw-way .wf .t2 { translate: 0 0 70px; }
+.v-bento .hw-way .wf .t3 { translate: 0 0 140px; }
+.v-bento .hw-way:nth-child(1):hover .wf.ex-stage { transform: rotateX(22deg) rotateY(-12deg) rotateZ(6deg) translate3d(10px, -20px, 0); }
+.v-bento .hw-way:nth-child(1):hover .wf .t1 { translate: 0 0 0; transform: none; }
+.v-bento .hw-way:nth-child(1):hover .wf .t2 { translate: 0 0 110px; }
+.v-bento .hw-way:nth-child(1):hover .wf .t3 { translate: 0 0 220px; transform: none; }
+/* the floor: a soft contact shadow under the stack, on the plane itself */
+.v-bento .hw-way .wf.ex-stage::before { content: ""; position: absolute; left: -4%; top: 6%; width: 96%; height: 92%; border-radius: 24px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); filter: blur(12px); transform: translateZ(-1px); pointer-events: none; }
+@media (max-width: 767px) {
+  .v-bento .hw-way .wf.ex-stage { transform: rotateX(22deg) rotateY(-12deg) rotateZ(5deg); }
+  .v-bento .hw-way .wf .t2 { translate: 0 0 40px; } .v-bento .hw-way .wf .t3 { translate: 0 0 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .v-bento .hw-way .wf.ex-stage, .v-bento .hw-way .wf .tool { transition: none; } }
