@@ -730,3 +730,12 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 .svx-inc-tab:first-child::before, .svx-inc-tab:first-child .svx-inc-fill { border-radius: 2px 0 0 2px; }
 .svx-inc-tab:last-child::before { border-radius: 0 2px 2px 0; }
 @media (max-width: 1023px) { .svx-inc-tabs { gap: 0; } .svx-inc-tab { padding-left: 12px; padding-right: 12px; } }
+/* a thicker bar you can grab and drag along */
+.svx-inc-tabs { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.svx-inc.drag .svx-inc-tabs { cursor: grabbing; }
+.svx-inc-tab { padding-bottom: 26px; }
+.svx-inc-tab::before, .svx-inc-fill { height: 12px; }
+.svx-inc-tab:first-child::before, .svx-inc-tab:first-child .svx-inc-fill { border-radius: 6px 0 0 6px; }
+.svx-inc-tab:last-child::before, .svx-inc-tab:last-child .svx-inc-fill { border-radius: 0 6px 6px 0; }
+.svx-inc-tab:hover::before { background: #dcdfdc; }
+.svx-inc.drag .svx-inc-fill { transition: none; }

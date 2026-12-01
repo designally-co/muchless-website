@@ -87,6 +87,19 @@
       t = setTimeout(function () { show((cur + 1) % tabs.length); step(); }, STEP);
     };
     tabs.forEach(function (b, i) { b.addEventListener("click", function () { touched = true; clearTimeout(t); sec.classList.remove("run"); show(i); }); });
+    // the bar can be dragged: press anywhere along it and slide to scrub through the parts
+    var bar = sec.querySelector(".svx-inc-tabs"), dragging = false;
+    var pick = function (x) {
+      for (var i = 0; i < tabs.length; i++) { var r = tabs[i].getBoundingClientRect(); if (x >= r.left && x <= r.right) { if (i !== cur) show(i); return; } }
+    };
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      dragging = true; touched = true; clearTimeout(t); sec.classList.remove("run"); sec.classList.add("drag");
+      bar.setPointerCapture(e.pointerId); pick(e.clientX);
+    });
+    bar.addEventListener("pointermove", function (e) { if (dragging) pick(e.clientX); });
+    var end = function () { dragging = false; sec.classList.remove("drag"); };
+    bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; step(); }, { threshold: .4 }).observe(sec);
   });
 
