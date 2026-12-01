@@ -1344,3 +1344,115 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
   .v-bento .hw-way .wf .mail { width: 100%; }
 }
 .v-bento .hw-way .hw-way-txt, .v-bento .hw-way:nth-child(2) .hw-way-txt { order: -1; }
+
+/* bento, refinement: the result window rises from the card's bottom edge (as in the reference), so both cards end
+   flush and the larger one no longer leaves a hole; panels are solid white so the content reads crisp on the
+   colour, with shadows tinted by the card's own hue; the type inside the examples steps up a size. */
+.v-bento .hw-way-img.hw-g { padding: 40px 40px 0; }
+.v-bento .hw-way .win, .v-bento .hw-way .src { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.v-bento .hw-way:nth-child(1) .win, .v-bento .hw-way:nth-child(1) .src { box-shadow: 0 0 0 1px rgba(255, 255, 255, .6), 0 24px 48px -20px rgba(6, 20, 10, .6); }
+.v-bento .hw-way:nth-child(2) .win, .v-bento .hw-way:nth-child(2) .src { box-shadow: 0 0 0 1px rgba(34, 37, 34, .06), 0 24px 48px -24px rgba(60, 90, 0, .55); }
+.v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { border-radius: 14px 14px 0 0; }
+.v-bento .hw-way .cal-foot, .v-bento .hw-way .dr-foot { padding: 16px 20px 24px; }
+.v-bento .hw-way .wf .mail { border-radius: 14px; }
+.v-bento .hw-way .who strong { font-size: 15px; } .v-bento .hw-way .who small, .v-bento .hw-way .mail-txt { font-size: 14px; }
+.v-bento .hw-way .cal-day { font-size: 13px; } .v-bento .hw-way .cal-ev { font-size: 12px; padding: 8px; }
+.v-bento .hw-way .cal-grid { grid-template-rows: 32px repeat(3, 48px); padding: 12px 20px 0; }
+.v-bento .hw-way .cal-ev.new { box-shadow: inset 0 0 0 1.5px #222522; }
+.v-bento .hw-way .src strong { font-size: 14px; }
+.v-bento .hw-way .dr-body { padding: 24px 24px 20px; gap: 12px; }
+.v-bento .hw-way .dr-h { font-size: 20px; } .v-bento .hw-way .dr-l { font-size: 15px; }
+.v-bento .hw-way .state > span { height: 28px; padding: 0 12px; font-size: 13px; }
+.v-bento .hw-way-txt em { display: inline-flex; align-self: flex-start; }
+@media (max-width: 767px) { .v-bento .hw-way-img.hw-g { padding: 24px 16px 0; } }
+
+/* bento, realistic pass: the examples look like real apps. A system notification from Mail; a calendar window
+   with traffic lights, a month title, view switcher, day headers with dates, events with a coloured edge and time,
+   and the now line; approved files with real file icons and sizes; a document editor with a toolbar. */
+.v-bento .hw-way .wf .mail { background: #fff; }
+.win-bar { gap: 8px; height: 36px; padding: 0 14px; }
+.win-bar i { width: 10px; height: 10px; } .win-bar i.r { background: #ff5f57; } .win-bar i.y { background: #febc2e; } .win-bar i.g { background: #28c840; }
+.win-bar em { flex: 1; margin: 0 40px 0 0; text-align: center; font-size: 12px; font-weight: 500; color: #4b4e4b; }
+/* notification */
+.note { padding: 12px 0 4px; }
+.note-top { display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 12px; color: #6b6e6b; }
+.note-top time { margin-left: auto; }
+.app-ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: #2f6fde; }
+.app-ic svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.v-bento .hw-way .wf .mail-head { grid-template-columns: 36px 1fr 8px; padding: 12px 16px 4px; }
+.av { width: 36px; height: 36px; background: #f6cfae; color: #6a3a14; font-size: 13px; }
+.unread { width: 8px; height: 8px; border-radius: 50%; background: #2f6fde; }
+.v-bento .hw-way .wf .mail-txt { padding: 0 16px 12px 64px; color: #4b4e4b; }
+/* calendar */
+.cal-top { display: flex; align-items: center; gap: 12px; padding: 12px 20px 4px; }
+.cal-top strong { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.cal-nav { display: flex; gap: 4px; } .cal-nav i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font-style: normal; color: #6b6e6b; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .12); }
+.seg { display: flex; margin-left: auto; padding: 2px; border-radius: 8px; background: #f0f1f0; font-size: 12px; color: #6b6e6b; }
+.seg > * { padding: 4px 10px; border-radius: 6px; font-weight: 500; } .seg b { background: #fff; color: #222522; box-shadow: 0 1px 2px rgba(34, 37, 34, .12); }
+.v-bento .hw-way .cal-grid { position: relative; grid-template-rows: 48px repeat(3, 52px); }
+.v-bento .hw-way .cal-day { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 4px 4px 0; }
+.cal-day small { font-size: 11px; color: #6b6e6b; } .cal-day b { display: grid; place-items: center; min-width: 26px; height: 26px; margin-left: -4px; border-radius: 50%; font-size: 15px; font-weight: 600; color: #222522; }
+.cal-day.today b { background: #222522; color: #fff; }
+.v-bento .hw-way .cal-time { font-size: 11px; }
+.v-bento .hw-way .cal-ev { display: flex; flex-direction: column; gap: 0; margin: 2px 3px; padding: 6px 8px; border-radius: 6px; box-shadow: inset 3px 0 0 currentColor; }
+.cal-ev b { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cal-ev small { font-size: 11px; opacity: .8; }
+.v-bento .hw-way .cal-ev.new { color: #222522; background: #c2f03c; box-shadow: inset 3px 0 0 #222522, 0 6px 16px -8px rgba(60, 90, 0, .6); }
+.cal-now { position: absolute; left: 64px; right: 20px; top: calc(48px + 12px + 52px * .7); height: 2px; background: #e5484d; border-radius: 1px; }
+.cal-now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
+.cf-t { display: flex; flex-direction: column; } .cf-t strong { font-size: 13px; font-weight: 600; color: #222522; } .cf-t small { font-size: 12px; color: #6b6e6b; }
+/* files */
+.v-bento .hw-way .src { grid-template-columns: 24px 1fr; gap: 10px; padding: 10px 12px; }
+.fi { position: relative; display: block; width: 24px; height: 28px; }
+.fi svg { width: 24px; height: 28px; fill: #fff; stroke: rgba(34, 37, 34, .3); stroke-width: 1.2; stroke-linejoin: round; }
+.fi b { position: absolute; left: -3px; bottom: 3px; padding: 1px 3px; border-radius: 3px; font-size: 7px; font-weight: 700; line-height: 1.2; color: #fff; }
+.fi.pdf b { background: #e5484d; } .fi.doc b { background: #2f6fde; } .fi.txt b { background: #6b6e6b; }
+.src-t { display: flex; flex-direction: column; min-width: 0; }
+.src-t strong { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .src-t small { font-size: 11px; color: #6b6e6b; white-space: nowrap; }
+/* editor */
+.toolbar { display: flex; align-items: center; gap: 2px; padding: 6px 12px; border-bottom: 1px solid rgba(34, 37, 34, .08); }
+.tb { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #4b4e4b; }
+.tb:first-child { background: #f0f1f0; } .tb i { font-style: italic; font-weight: 500; } .tb u { font-weight: 500; }
+.tb svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; } .tb svg circle { fill: currentColor; stroke: none; }
+.tb-sep { width: 1px; height: 16px; margin: 0 6px; background: rgba(34, 37, 34, .12); }
+.tb-right { margin-left: auto; font-size: 12px; color: #6b6e6b; }
+.v-bento .hw-way .dr-body { padding: 24px 28px 20px; }
+.v-bento .hw-way .dr-h { font-size: 22px; letter-spacing: -0.02em; }
+.v-bento .hw-way .dr-l { color: #222522; line-height: 1.6; }
+@media (max-width: 767px) { .seg, .toolbar .tb-right { display: none; } .v-bento .hw-way .wf .mail-txt { padding-left: 16px; } }
+
+/* bento, layered: the pieces stack and overlap like windows on a desk, the main window runs past the card's right
+   and bottom edges, and a status toast floats over it. Pointing at the card spreads the layers a little. */
+.v-bento .hw-way-img.hw-g { padding: 0; }
+.v-bento .hw-way .ex-stage { position: relative; display: block; height: 440px; margin: 32px 0 0 40px; }
+.v-bento .hw-way .ex-wire { display: none; }
+.v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { position: absolute; left: 14%; top: 72px; width: 104%; margin: 0; border-radius: 14px; z-index: 1; }
+.v-bento .hw-way .id .draft { left: 22%; top: 24px; }
+.v-bento .hw-way .wf .mail { position: absolute; left: 0; top: 0; width: min(330px, 62%); z-index: 3; }
+.v-bento .hw-way .id .srcs { position: absolute; left: 0; top: 64px; width: min(250px, 46%); display: block; z-index: 3; }
+.v-bento .hw-way .id .src { position: absolute; left: 0; width: 100%; top: calc(var(--k) * 60px); transform: translateX(calc(var(--k) * 16px)); }
+.v-bento .hw-way .toast { position: absolute; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 16px; border-radius: 14px; }
+.v-bento .hw-way .wf .toast { left: 4%; top: 330px; }
+.v-bento .hw-way .id .toast { left: 10%; top: 290px; }
+.v-bento .hw-way .wf .mail, .v-bento .hw-way .toast, .v-bento .hw-way .id .src { transition: transform .5s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+.v-bento .hw-way:hover .wf .mail { transform: translate(-6px, -6px); }
+.v-bento .hw-way:hover .toast { transform: translate(-6px, 6px); }
+.v-bento .hw-way:hover .id .src { transform: translate(calc(var(--k) * 16px - 8px + var(--k) * 4px), calc(var(--k) * 4px - 4px)); }
+/* entrance order: main window, then the input on top, then the slot or text, then the toast */
+.v-bento .hw-g.play .wf .cal, .v-bento .hw-g.play .id .draft { animation: exIn .6s cubic-bezier(.2, .7, .2, 1) both; }
+.v-bento .hw-g.play .wf .mail { animation: exIn .5s cubic-bezier(.2, .7, .2, 1) .35s both; }
+.v-bento .hw-g.play .id .src { animation: exIn .45s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--k) * .12s) both; }
+.v-bento .hw-g.play .toast { animation: exIn .45s cubic-bezier(.2, .7, .2, 1) 1.8s both; }
+@media (max-width: 767px) {
+  .v-bento .hw-way .ex-stage { height: 400px; margin: 24px 0 0 16px; }
+  .v-bento .hw-way .wf .mail { width: 78%; }
+  .v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { left: 10%; width: 120%; }
+  .v-bento .hw-way .id .srcs { width: 70%; }
+  .v-bento .hw-way .wf .toast { left: 0; top: 320px; } .v-bento .hw-way .id .toast { left: 0; top: 300px; }
+}
+.v-bento .hw-way .toast { flex-direction: row; }
+.v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { min-height: 480px; }
+.v-bento .hw-way .id .draft { left: 36%; width: 100%; }
+.v-bento .hw-way .id .srcs { top: 56px; width: min(250px, 44%); }
+.v-bento .hw-way .id .toast { left: 6%; top: 300px; }
+@media (max-width: 767px) { .v-bento .hw-way .id .draft { left: 24%; width: 110%; } .v-bento .hw-way .id .srcs { top: 150px; } .v-bento .hw-way .id .toast { top: 340px; } }
+@media (max-width: 767px) { .v-bento .hw-way .toast .cf-t small { display: none; } .v-bento .hw-way .id .srcs { top: 190px; width: 62%; } }
