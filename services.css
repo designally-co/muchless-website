@@ -2120,3 +2120,21 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-sheet.s1 { background: #eceeec; }
 .fp-sheet.s2 { background: #e1e3e1; }
 .fp-outs li:not(.last) svg { background: #eceeec; stroke: #222522; }
+
+/* the two documents filled in the brand's two colours: the proposal solid lime with ink text, the assessment solid ink
+   with white text (its sheets underneath are lighter inks). The possibility tiles match: lime check, ink "?". */
+.fp-path.a .fp-doc { background: #c2f03c; box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 16px 32px -18px rgba(60, 90, 0, .45); }
+.fp-path.a .fp-doc .fp-cap { color: rgba(34, 37, 34, .72); }
+.fp-path.a .fp-row { border-top-color: rgba(34, 37, 34, .14); }
+.fp-path.a .fp-row em, .fp-path.a .fp-foot small { color: rgba(34, 37, 34, .6); }
+.fp-path.b .fp-pack > .fp-doc { background: #222522; color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 18px 36px -18px rgba(0, 0, 0, .5); }
+.fp-path.b .fp-doc-h { color: #fff; }
+.fp-path.b .fp-doc .fp-cap { color: rgba(255, 255, 255, .7); }
+.fp-path.b .fp-outs li { color: #fff; border-top-color: rgba(255, 255, 255, .12); }
+.fp-path.b .fp-outs li:not(.last) svg { background: rgba(255, 255, 255, .12); stroke: #fff; }
+.fp-path.b .fp-outs li.last svg { background: #c2f03c; stroke: #222522; }
+.fp-path.b .fp-foot small { color: rgba(255, 255, 255, .55); }
+.fp-path.b .fp-foot img { filter: invert(1); }
+.fp-sheet.s1 { background: #3a3d3a; box-shadow: 0 8px 20px -12px rgba(0, 0, 0, .35); }
+.fp-sheet.s2 { background: #535653; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .35); }
+.fp-path.b .fp-if b { background: #222522; } .fp-path.a .fp-if b { background: #c2f03c; }
