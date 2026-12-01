@@ -206,10 +206,10 @@ PARTS = {
     "ux-ui": ["Usability", "Interface", "User journeys", "Supporting functionality"],
     "ongoing-care": ["Correcting issues against the delivered scope", "Account access and documentation", "Responsibility for running the solution", "Clear coverage, support hours and response expectations"],
 }
-CASES = {
-    "kin": ("kindeum.html", "Kinventory", "Stock that keeps itself", "img/kd/cover.jpg"),
-    "bp": ("brand-guideline-portal.html", "Brand Guideline Portal", "One live guideline instead of a PDF", "img/bp/cover.jpg"),
-    "as": ("article-studio.html", "Article Studio", "The draft you edit, not the blank page", "img/as/cover.jpg"),
+CASES = {   # as the homepage tiles: link, name, line, cover, logo, tone, cover position
+    "kin": ("kindeum.html", "Kinventory", "Inventory and orders", "img/kd/cover.jpg", "img/logos/kinventory.svg", "dark", "center 85%"),
+    "bp": ("brand-guideline-portal.html", "Brand Guideline Portal", "Live brand guidelines", "img/bp/cover.jpg", "img/logos/article-studio.svg", "light", ""),
+    "as": ("article-studio.html", "Article Studio", "AI writing studio", "img/as/cover.jpg", "img/logos/article-studio.svg", "dark", ""),
 }
 USED_IN = {"discovery": ["kin", "bp", "as"], "ai-integration": ["kin", "as"], "workflow-automation": ["kin"],
            "custom-apps": ["kin", "bp", "as"], "ux-ui": ["bp"], "ongoing-care": ["kin", "bp", "as"]}
@@ -252,9 +252,14 @@ def parts(slug):
     return '<ol class="svx-list">' + "".join(f'<li><span>{k+1:02d}</span>{t}</li>' for k, t in enumerate(PARTS[slug])) + '</ol>'
 
 def cases_html(keys):
-    cards = "".join(f'<a class="svx-case" href="{CASES[k][0]}"><div class="img"><img src="{CASES[k][3]}" alt="" loading="lazy"></div>'
-                    f'<div><strong>{CASES[k][1]}</strong><span>{CASES[k][2]}</span></div></a>' for k in keys)
-    return f'      <div class="svx-cases">{cards}</div>\n'
+    go = '<span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+    tiles = ""
+    for k in keys:
+        href, name, line, cover, logo, tone, pos = CASES[k]
+        st = f' style="object-position: {pos}"' if pos else ""
+        tiles += (f'<a class="tile {tone}" href="{href}"><img class="tile-img"{st} src="{cover}" alt="" loading="lazy">'
+                  f'<span class="tile-top"><span class="tile-id"><img class="tile-logo" src="{logo}" alt="" width="40" height="40"><span><strong>{name}</strong><small>{line}</small></span></span>{go}</span></a>')
+    return f'      <div class="tiles">{tiles}</div>\n'
 
 def btn(href, text, line=True):
     return f'<a class="svx-btn{" line" if line else ""}" href="{href}">{text}</a>'
@@ -307,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=61")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=62")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -337,7 +342,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=61")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=62")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
