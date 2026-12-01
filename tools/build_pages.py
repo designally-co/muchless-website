@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=27" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=28" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=81")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=82")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -351,7 +351,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=81")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=82")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),

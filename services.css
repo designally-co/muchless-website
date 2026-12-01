@@ -918,3 +918,13 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-inc-dot.on { background: #222522; }
 .svx-inc-dot:focus-visible { outline: 2px solid #222522; outline-offset: 2px; }
 @media (max-width: 1023px) { .svx-inc-dots { flex-direction: row; } }
+/* the parts move vertically with the up/down buttons: the old part slides out, the new one slides in, image and text
+   together (the outgoing part overlaps the incoming one in the same grid cell) */
+.svx-inc-body { display: grid; overflow: hidden; }
+.svx-inc-pane { grid-area: 1 / 1; }
+.svx-inc-pane.on { animation: none; }
+.svx-inc-pane.in { animation: svxIn .6s cubic-bezier(.65, 0, .35, 1) both; }
+.svx-inc-pane.out { display: grid; animation: svxOut .6s cubic-bezier(.65, 0, .35, 1) both; pointer-events: none; }
+@keyframes svxIn { from { transform: translateY(calc(var(--dir, 1) * 40%)); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes svxOut { from { transform: none; opacity: 1; } to { transform: translateY(calc(var(--dir, 1) * -40%)); opacity: 0; } }
+@media (max-width: 1023px) { .svx-inc-pane.out { display: grid; } }

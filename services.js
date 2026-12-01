@@ -74,13 +74,21 @@
   // the content to move through them
   [].forEach.call(document.querySelectorAll(".svx-inc"), function (sec) {
     var tabs = [].slice.call(sec.querySelectorAll(".svx-inc-tab")), panes = [].slice.call(sec.querySelectorAll(".svx-inc-pane")), cur = 0, n = panes.length;
-    var show = function (k) {
-      cur = (k + n) % n;
+    // the content moves with the buttons: going down, the next part rises in from below as the current one leaves
+    // upward; going up, the reverse
+    var show = function (k, dir) {
+      var next = (k + n) % n; if (next === cur) return;
+      dir = dir || (next > cur ? 1 : -1);
+      var old = panes[cur], neu = panes[next];
+      cur = next;
       tabs.forEach(function (b, i) { b.classList.toggle("on", i === cur); b.setAttribute("aria-selected", i === cur ? "true" : "false"); });
-      panes.forEach(function (p, i) { p.classList.toggle("on", i === cur); });
+      if (still) { panes.forEach(function (p, i) { p.classList.toggle("on", i === cur); }); return; }
+      sec.style.setProperty("--dir", dir);
+      old.classList.add("out"); neu.classList.add("on", "in");
+      setTimeout(function () { old.classList.remove("on", "out"); neu.classList.remove("in"); }, 600);
     };
     tabs.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
-    [].forEach.call(sec.querySelectorAll(".svx-inc-nav .svx-car-btn"), function (b) { b.addEventListener("click", function () { show(cur + +b.dataset.dir); }); });
+    [].forEach.call(sec.querySelectorAll(".svx-inc-nav .svx-car-btn"), function (b) { b.addEventListener("click", function () { show(cur + +b.dataset.dir, +b.dataset.dir); }); });
     [].forEach.call(sec.querySelectorAll(".svx-inc-dot"), function (d) { d.addEventListener("click", function () { show(+d.dataset.k); }); });
   });
 
