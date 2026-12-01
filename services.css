@@ -1945,3 +1945,26 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .hw-decide.full .fp { background: none; border-radius: 0; padding: 24px 0 0; overflow: visible; }
 .fp-doc, .fp-sheet { box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 16px 32px -20px rgba(34, 37, 34, .3); }
 .fp-if { box-shadow: 0 0 0 1px rgba(34, 37, 34, .14); }
+
+/* connector, refined: one stem from the invite to a small ink knot, then two arms that run out and turn down with a
+   rounded corner. Each arm is a single bordered shape revealed by clip-path as you scroll (--l2 runs it outward,
+   --l3 turns it down), so the corner stays round while it draws. */
+.fp-tree { height: 112px; --c: calc((100% - 32px) / 4); --ln: rgba(34, 37, 34, .32); }
+.fp-tree i { background: none; }
+.fp-tree .stem { left: 50%; top: 0; width: 1.5px; height: 56px; margin-left: -.75px; background: var(--ln); transform-origin: top; transform: scaleY(var(--l1, 0)); }
+.fp-tree .knot { left: 50%; top: 52px; width: 8px; height: 8px; margin-left: -4px; border-radius: 2px; background: #222522; opacity: var(--l1, 0); transform: scale(var(--l1, 0)); }
+.fp-tree .arm { top: 56px; bottom: 0; border: 0 solid var(--ln); border-top-width: 1.5px; }
+.fp-tree .arm.l { left: var(--c); right: 50%; border-left-width: 1.5px; border-top-left-radius: 20px; margin-left: -.75px;
+  clip-path: inset(0 0 calc((1 - var(--l3, 0)) * (100% - 2px)) calc((1 - var(--l2, 0)) * 100%)); }
+.fp-tree .arm.r { left: 50%; right: var(--c); border-right-width: 1.5px; border-top-right-radius: 20px; margin-right: -.75px;
+  clip-path: inset(0 calc((1 - var(--l2, 0)) * 100%) calc((1 - var(--l3, 0)) * (100% - 2px)) 0); }
+.fp-down { width: 1.5px; height: 64px; background: var(--ln, rgba(34, 37, 34, .32)); }
+/* the two possibilities: a small card with an icon that says which way it goes (a check for a clear need, a question
+   mark when questions remain) */
+.fp-if { gap: 10px; height: 44px; padding: 0 16px 0 8px; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 500; color: #222522;
+  box-shadow: 0 0 0 1px rgba(34, 37, 34, .1), 0 8px 20px -12px rgba(34, 37, 34, .3); }
+.fp-if b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: #f0f1f0; }
+.fp-if svg { width: 16px; height: 16px; fill: none; stroke: #222522; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fp-if svg circle { fill: #222522; stroke: none; }
+.fp-path.a .fp-if b { background: #222522; } .fp-path.a .fp-if svg { stroke: #fff; }
+@media (max-width: 767px) { .fp-tree .arm.r { display: none; } .fp-tree .arm.l { left: 50%; border-top-width: 0; border-radius: 0; } }
