@@ -1782,3 +1782,9 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .sh-r .state .pend { background: #eef0ee; color: #848784; }
 .sh-r .state .ok { background: #c2f03c; color: #222522; }
 .sh-r .state .ok i { width: 12px; height: 12px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 5' fill='none' stroke='%23222522' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+/* no 3D movement on hover: the tilted stack stays as it is */
+.v-bento .hw-way:nth-child(1):hover .wf.ex-stage { transform: rotateX(28deg) rotateY(-18deg) rotateZ(8deg) translate3d(0, 8px, 0) scale(1.06); }
+.v-bento .hw-way:nth-child(1):hover .wf .t1 { translate: 0 0 0; transform: none; }
+.v-bento .hw-way:nth-child(1):hover .wf .t2 { translate: 0 0 70px; transform: none; }
+.v-bento .hw-way:nth-child(1):hover .wf .t3 { translate: 0 0 140px; transform: none; }
