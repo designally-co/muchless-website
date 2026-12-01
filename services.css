@@ -838,3 +838,5 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 @media (max-width: 899px) { .svx-dot { left: 8px; } }
 .svx-dot { border-radius: 0; }
 .svx-dot { box-shadow: 0 0 0 2px #222522; }
+/* cards closer to the centre line: 24px on each side */
+@media (min-width: 900px) { .svx-steps { column-gap: 48px; } }
