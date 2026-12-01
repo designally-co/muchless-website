@@ -1706,3 +1706,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way:nth-child(2) { background:
   radial-gradient(95% 75% at 50% 112%, #ffffff, rgba(250, 255, 225, .9) 28%, rgba(236, 252, 170, .4) 58%, transparent 82%),
   linear-gradient(180deg, #93bf14 0%, #addc26 45%, #c8f348 100%); }
+/* lime card reversed: brand lime across the top, darkening into a deep lime pool at the bottom behind the phone */
+.v-bento .hw-way:nth-child(2) { background:
+  radial-gradient(90% 70% at 50% 112%, #5f8a00, rgba(95, 138, 0, .75) 30%, rgba(122, 170, 10, .3) 60%, transparent 85%),
+  linear-gradient(180deg, #c2f03c 0%, #c2f03c 35%, #a9d924 100%); }
