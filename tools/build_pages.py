@@ -340,7 +340,6 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-run">\n      <div class="svx-run-hd"><h2>Six steps, every project.</h2>'
              '<p>Clear steps, clear commitments and clear costs, from the first conversation to after handover.</p></div>\n'
              f'      <ol class="svx-steps">{steps}</ol>\n  </section>\n')
-    body += costs_sec()
     # after Bricx's "Everything else we do": a sideways carousel of the other areas, each a tall clip with its name and
     # line under it, the next one peeking in at the edge, and previous/next buttons at the top right
     others = "".join(f'<a class="svx-card svx-card-v" href="services/{b["slug"]}.html"><span class="svx-card-media" aria-hidden="true"><video src="img/placeholder/{b["slug"]}.mp4" poster="{SHOTS[b["slug"]][0]}" muted loop playsinline preload="none"></video></span><h3>{b["name"]}</h3><p>{b["covers"]}</p></a>' for b in AREAS if b is not a)
