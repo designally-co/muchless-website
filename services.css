@@ -2164,3 +2164,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-people .pa { background: #e6e8e6; }
 .fp-people .pa svg { width: 100%; height: 100%; display: block; }
 .fp-people .pb { background: #c2f03c; }
+/* possibility tiles in neutral: both light grey with ink icons */
+.fp-path.a .fp-if b, .fp-path.b .fp-if b { background: #eceeec; }
+.fp-path.a .fp-if svg, .fp-path.b .fp-if svg { stroke: #222522; }
+.fp-path.b .fp-if svg circle { fill: #222522; }
