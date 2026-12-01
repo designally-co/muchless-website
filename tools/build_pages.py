@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=94")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=95")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -352,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=94")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=95")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -399,12 +399,6 @@ def split_sec(title, lead, right, extra=""):
             f'        <div><h2>{title}</h2><p class="lead">{lead}</p>{extra}</div>\n        <div>{right}</div>\n      </div>\n  </section>\n')
 hw = '<div class="svx hw">\n'
 
-# 1. hero with the two ways to start straight under it
-hw += ('  <section class="svx-top">\n    <div><h1>Start with one useful improvement.</h1>'
-       '<div class="hw-start"><a class="svx-btn" href="contact.html?path=workflow">Discuss your workflow</a>'
-       '<a class="svx-btn line" href="contact.html?path=idea">Discuss your idea</a></div></div>\n'
-       '    <p class="svx-desc">Scope the first project around an outcome the client can put into use and assess.</p>\n  </section>\n')
-
 # 2. two ways to start: a choice of two cards, each with a screen
 ways = [("contact.html?path=workflow", "img/hero/01-orders.jpg", "Improve how work gets done",
          "Help an established business simplify a process, connect its tools or improve an existing system. Depending on the problem, the work could include workflow design, automation, integrations, interface improvements or new functionality.",
@@ -412,7 +406,7 @@ ways = [("contact.html?path=workflow", "img/hero/01-orders.jpg", "Improve how wo
         ("contact.html?path=idea", "img/hero/03-assistant.jpg", "Build a useful new capability",
          "Help a business turn an idea into a practical tool or experience. The work could include a custom business app, an AI-assisted tool, a client portal or a new customer-facing service.",
          "An example would be creating a tool that helps a team turn its knowledge and approved source material into content ready for review.", "Discuss your idea")]
-hw += ('  <section class="svx-sec">\n' + hd("Two ways to start a project.", "Projects may address both needs. The scope follows the business need.")
+hw += ('  <section class="svx-sec hw-first">\n' + hd("Two ways to start a project.", "Projects may address both needs. The scope follows the business need.").replace("<h2>", "<h1>").replace("</h2>", "</h1>")
        + '      <div class="hw-ways">' + "".join(
            f'<a class="hw-way" href="{h}"><span class="hw-way-img"><img src="{im}" alt="" loading="lazy"></span>'
            f'<span class="hw-way-txt"><strong>{t}</strong><span>{p}</span><span class="ex">{ex}</span><em>{cta}</em></span></a>' for h, im, t, p, ex, cta in ways)
@@ -477,7 +471,7 @@ hw += ('  <section class="svx-sec">\n' + hd("Useful, focused and supportable.")
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=94")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=95")
 
 # ---------- About ----------
 body = head('About <span class="brand">muchless</span>', "A small, trusted studio that combines business understanding, AI and thoughtful design.")
