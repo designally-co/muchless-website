@@ -2425,3 +2425,22 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc-price small { font-size: 15px; }
 /* wider section descriptions so longer lines read in two or three rows, not five */
 .svx-hd p { max-width: 48ch; }
+
+/* ===== Useful, focused and supportable (unslop polish): an uneven split. Good fit leads as a white card (7/12) with
+   the page's lime tick tiles; Approach cautiously sits beside it without a card, quieter, with short grey dashes.
+   Both lists use the page's list rhythm: 16px rows with hairlines between them, no full stops. ===== */
+.hw-fit { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+.hw-fit > div { padding: 0; border-radius: 0; }
+.band-grey .hw-fit .good { padding: 32px 36px 20px; border-radius: 16px; background: #fff; box-shadow: none; }
+.band-grey .hw-fit .caution { padding: 32px 0 0; background: none; box-shadow: none; }
+.hw-fit h3 { margin-bottom: 12px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.hw-fit .caution h3 { color: #4b4e4b; }
+.hw-fit ul { gap: 0; }
+.hw-fit li { align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(34, 37, 34, .07); font-size: 16px; line-height: 1.4; }
+.hw-fit li:first-child { border-top: 0; }
+.hw-fit .good li { color: #222522; }
+.hw-fit .caution li { color: #6b6e6b; border-top-color: rgba(34, 37, 34, .09); }
+.hw-fit .good li svg { width: 20px; height: 20px; padding: 3px; margin: 0; border-radius: 6px; background: #c2f03c; stroke: #222522; }
+.hw-fit .caution li svg { width: 16px; height: 16px; padding: 0; margin: 0 2px; border-radius: 0; background: none; stroke: #9a9d9a; }
+@media (max-width: 1023px) { .hw-fit { grid-template-columns: 1fr; gap: 24px; } .band-grey .hw-fit .caution { padding: 8px 4px 0; } }
+@media (max-width: 767px) { .band-grey .hw-fit .good { padding: 24px 20px 12px; } }
