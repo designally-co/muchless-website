@@ -2061,3 +2061,23 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-doc, .fp-path .fp-doc, .fp-pack > .fp-doc, .fp-if { background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 8px 24px -12px rgba(34, 37, 34, .18); }
 .fp-sheet.s1 { background: #f6f7f6; box-shadow: 0 6px 16px -10px rgba(34, 37, 34, .16); }
 .fp-sheet.s2 { background: #eff0ef; box-shadow: 0 8px 20px -12px rgba(34, 37, 34, .16); }
+
+/* meeting card, improved: a real calendar invite. Top: the date tile, the date and time, and the guide's line as
+   the event title. Bottom, under a hairline: who's invited (the client's initials and the muchless mark), where
+   (a 30-minute video call) and the RSVP, already accepted. */
+.fp-invite { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: min(520px, 100%); padding: 0; border-radius: 16px; }
+.hw-decide.full .fp-invite { width: min(520px, 100%); }
+.fp-inv-main { display: flex; align-items: center; gap: 16px; padding: 20px; }
+.fp-inv-foot { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 13px; color: rgba(255, 255, 255, .65); }
+.fp-people { display: flex; }
+.fp-people i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-style: normal; font-size: 11px; font-weight: 600; box-shadow: 0 0 0 2px #222522; }
+.fp-people .pa { background: #f6cfae; color: #6a3a14; }
+.fp-people .pb { margin-left: -6px; background: #3a3d3a; }
+.fp-people .pb img { width: 14px; height: auto; }
+.fp-where { display: inline-flex; align-items: center; gap: 6px; }
+.fp-where svg, .fp-rsvp svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.fp-rsvp { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; height: 24px; padding: 0 8px; border-radius: 6px; background: rgba(255, 255, 255, .1); color: #fff; font-weight: 500; }
+.fp-date { width: 56px; height: 60px; border-radius: 12px; }
+.fp-date small { font-size: 12px; } .fp-date b { font-size: 24px; }
+@media (max-width: 767px) { .fp-where { display: none; } }
+.fp-people .pb svg { width: 14px; height: 14px; }
