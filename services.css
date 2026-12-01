@@ -1771,3 +1771,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-way .wf .t3 { top: 220px; }
 .v-bento .hw-way .wf.ex-stage { transform: rotateX(28deg) rotateY(-18deg) rotateZ(8deg) translate3d(0, 8px, 0) scale(1.06); }
 .v-bento .hw-way:nth-child(1):hover .wf.ex-stage { transform: rotateX(22deg) rotateY(-12deg) rotateZ(6deg) translate3d(0, 8px, 0) scale(1.06); }
+/* the new client row leads the list, so the window can sink past the card's bottom edge */
+.v-bento .hw-way .wf .t3 { top: 250px; }
