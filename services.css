@@ -539,3 +539,11 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   .svx-explore .svx-panel-grid .svx-bar { background: #9fcb22; border-radius: 0; }
   .svx-explore .svx-panel-grid a.on .svx-bar { transform: scaleX(0); }
 }
+
+/* the Explore button sits in the middle of the clip and only shows while the pointer is on it */
+@media (min-width: 1024px) {
+  .svx-explore .svx-go-btn { top: 50%; left: 50%; right: auto; transform: translate(-50%, calc(-50% + 8px)); opacity: 0; pointer-events: none;
+    height: 48px; padding: 0 22px; font-size: 15px; transition: opacity .25s ease, transform .35s cubic-bezier(.22, 1, .36, 1), background .2s;
+    box-shadow: 0 16px 36px -16px rgba(0, 0, 0, .5); }
+  .svx-explore:has(.svx-preview:hover) .svx-go-btn, .svx-explore .svx-go-btn:hover, .svx-explore .svx-go-btn:focus-visible { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+}
