@@ -115,14 +115,20 @@
     addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(paint); } }, { passive: true }); addEventListener("resize", paint); paint();
   });
 
-  // How we work, what a project includes: pointing at an item (or each in turn, while on screen) lights its part of the proposal
+  // How we work, what a project includes: pointing at (or focusing) an item lights its part of the proposal; nothing
+  // moves on its own
   [].forEach.call(document.querySelectorAll(".hw-anat"), function (sec) {
-    var items = [].slice.call(sec.querySelectorAll(".hw-anat-list li")), parts = [].slice.call(sec.querySelectorAll(".hw-doc-part")), k = 0, t = 0, hover = false;
-    var light = function (i) { k = i; items.forEach(function (x, j) { x.classList.toggle("on", j === i); }); parts.forEach(function (x, j) { x.classList.toggle("on", j === i); }); };
-    items.forEach(function (it, i) { it.addEventListener("pointerenter", function () { hover = true; clearInterval(t); light(i); }); });
-    sec.addEventListener("pointerleave", function () { hover = false; run(); });
-    var run = function () { clearInterval(t); if (still || hover) return; t = setInterval(function () { light((k + 1) % items.length); }, 1800); };
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { light(k); run(); } else clearInterval(t); }, { threshold: .4 }).observe(sec);
+    var items = [].slice.call(sec.querySelectorAll(".hw-anat-list li")), parts = [].slice.call(sec.querySelectorAll(".hw-doc-part"));
+    var light = function (i) { items.forEach(function (x, j) { x.classList.toggle("on", j === i); }); parts.forEach(function (x, j) { x.classList.toggle("on", j === i); }); };
+    items.forEach(function (it, i) { it.addEventListener("pointerenter", function () { light(i); }); });
+    sec.querySelector(".hw-anat-list").addEventListener("pointerleave", function () { light(-1); });
+  });
+
+  // How we work, the two ways: each drawing plays once when it comes into view, then rests
+  [].forEach.call(document.querySelectorAll(".hw-g"), function (g) {
+    if (still) { g.classList.add("done"); return; }
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { g.classList.add("play"); io.disconnect(); } }, { threshold: .5 });
+    io.observe(g);
   });
 
   // the six steps: the centre line fills as the list scrolls past the middle of the screen

@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=31" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=32" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=98")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=99")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -352,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=98")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=99")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -430,7 +430,7 @@ hw += ('  <section class="svx-sec">\n      <div class="hw-decide">\n'
        '<div class="hw-branches">'
        '<div class="hw-branch"><span class="hw-if">When the need is clear</span><div class="hw-node">We can propose the project directly.</div></div>'
        '<div class="hw-branch"><span class="hw-if">When important questions remain</span><div class="hw-node">A short, paid assessment or prototype with defined outputs.</div>'
-       '<ul class="hw-out"><li>A clearer process</li><li>A recommended approach</li><li>Feasibility findings</li><li>A proposed next step</li></ul></div>'
+       '<p class="hw-out">A clearer process, a recommended approach, feasibility findings and a proposed next step.</p></div>'
        '</div></div>\n      </div>\n  </section>\n')
 
 # 4. delivery: the steps scroll past while their names stay pinned on the left with the progress line
@@ -460,16 +460,11 @@ hw += ('  <section class="svx-sec">\n' + hd("Make the total cost clear.", "The p
        + '      <div class="hw-stack">' + "".join(f'<div class="hw-cost {c}"><span class="hw-when">{w}</span><h3>{t}</h3><p>{d}</p></div>' for w, t, d, c in stack) + '</div>\n'
        + '      <p class="svx-note">Show the upfront cost and an expected monthly running cost, with assumptions where usage can vary.</p>\n  </section>\n')
 
-# 7. after handover: a kit of what the client keeps, ending in ongoing care
-kit_ic = {
-  "fix": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
-  "key": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
-  "run": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-  "care": '<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>'}
-kit = [("fix", "The period and process for correcting issues against the delivered scope"), ("key", "Account access and documentation"),
-       ("run", "Responsibility for running the solution"), ("care", "Ongoing care where useful, with clear coverage, support hours and response expectations")]
-hw += ('  <section class="svx-sec">\n' + hd("What happens after handover.", "Every project should establish what happens after handover. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.")
-       + '      <div class="hw-kit">' + "".join(f'<div class="hw-tile {i}"><svg viewBox="0 0 24 24" aria-hidden="true">{kit_ic[i]}</svg><p>{t}</p></div>' for i, t in kit) + '</div>\n  </section>\n')
+# 7. after handover: a numbered list beside the heading (quiet; the page's moments are elsewhere)
+hw += split_sec("What happens after handover.",
+                "Every project should establish what happens after handover. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.",
+                nlist(["The period and process for correcting issues against the delivered scope", "Account access and documentation",
+                       "Responsibility for running the solution", "Ongoing care where useful, with clear coverage, support hours and response expectations"]))
 
 # 8. fit check
 tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 5"/></svg>'
@@ -481,7 +476,7 @@ hw += ('  <section class="svx-sec">\n' + hd("Useful, focused and supportable.")
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=98")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=99")
 
 # ---------- About ----------
 body = head('About <span class="brand">muchless</span>', "A small, trusted studio that combines business understanding, AI and thoughtful design.")

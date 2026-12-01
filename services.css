@@ -1127,3 +1127,32 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .g-phone .e { margin-top: auto; height: 9%; background: #222522; animation-delay: 2.8s; }
 @keyframes gPart { 0% { opacity: 0; transform: translateY(8px); } 8%, 85% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .g-tool, .g-wire b { animation: none; } .g-phone i { animation: none; opacity: 1; transform: none; } }
+
+/* ===== unslop polish (How we work) ===== */
+/* 1. motion: the drawings play once on view and rest; no loops */
+.g-tool, .g-wire b, .g-phone i { animation: none; }
+.hw-g.play .g-tool { animation: gTool1 .9s ease-out both; }
+.hw-g.play .g-tool:nth-child(3) { animation-delay: .9s; } .hw-g.play .g-tool:nth-child(5) { animation-delay: 1.8s; }
+@keyframes gTool1 { 0% { box-shadow: 0 16px 32px -20px rgba(34, 37, 34, .35); } 40% { box-shadow: 0 0 0 2px #222522, 0 16px 32px -20px rgba(34, 37, 34, .35); } 100% { box-shadow: 0 16px 32px -20px rgba(34, 37, 34, .35); } }
+.g-wire b { opacity: 0; }
+.hw-g.play .g-wire b { animation: gWire1 .9s ease-in-out forwards; }
+.hw-g.play .g-flow > .g-wire:nth-of-type(2) b { animation-delay: .9s; }
+@keyframes gWire1 { 0% { left: 0; opacity: 1; } 100% { left: 100%; opacity: 1; } }
+.hw-g.play .g-phone i { animation: gPart1 .5s ease-out both; }
+.hw-g.play .g-phone .a { animation-delay: .1s; } .hw-g.play .g-phone .b { animation-delay: .3s; } .hw-g.play .g-phone .c { animation-delay: .5s; } .hw-g.play .g-phone .c2 { animation-delay: .6s; }
+.hw-g.play .g-phone .d { animation-delay: .8s; } .hw-g.play .g-phone .d2 { animation-delay: .9s; } .hw-g.play .g-phone .d3 { animation-delay: 1s; } .hw-g.play .g-phone .e { animation-delay: 1.2s; }
+@keyframes gPart1 { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hw-g.done .g-phone i { opacity: 1; transform: none; } .hw-g.done .g-wire b { opacity: 1; left: 100%; }
+/* 2. accent: lime once per section */
+.g-phone .b { background: #d6d9d6; }
+.hw-doc-part.on b { background: #222522; color: #fff; }
+.hw-fit .good svg { background: #222522; stroke: #fff; }
+/* 3. quieter decision flow: the outputs as a plain line */
+.hw-out { max-width: 34ch; align-self: center; font-size: 14px; line-height: 1.45; color: #6b6e6b; text-align: center; }
+/* 4. cost rhythm: the project fee wide, running costs and care narrower */
+.hw-stack { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.hw-cost.fee h3 { font-size: clamp(24px, .8vw + 18px, 32px); }
+@media (max-width: 767px) { .hw-stack { grid-template-columns: 1fr; } }
+/* 5. hover: a surface step, no lift */
+.hw-way, .hw-way:hover { transform: none; box-shadow: none; transition: background .2s; }
+.hw-way:hover { background: #eceeec; }
