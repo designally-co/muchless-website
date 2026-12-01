@@ -341,7 +341,7 @@ for i, a in enumerate(AREAS):
              '<p>Clear steps, clear commitments and clear costs, from the first conversation to after handover.</p></div>\n'
              f'      <ol class="svx-steps">{steps}</ol>\n  </section>\n')
     body += costs_sec()
-    others = "".join(f'<a class="svx-card svx-card-v" href="services/{b["slug"]}.html"><span class="svx-card-media" aria-hidden="true"><video src="img/placeholder/{b["slug"]}.mp4" poster="{SHOTS[b["slug"]][0]}" muted loop playsinline preload="none"></video></span><h3>{b["name"]}</h3><p>{b["covers"]}</p><span class="arr">Explore {b["name"]} &rarr;</span></a>' for b in AREAS if b is not a)
+    others = "".join(f'<a class="svx-card svx-card-v" href="services/{b["slug"]}.html"><span class="svx-card-media" aria-hidden="true"><video src="img/placeholder/{b["slug"]}.mp4" poster="{SHOTS[b["slug"]][0]}" muted loop playsinline preload="none"></video></span><h3>{b["name"]}</h3><p>{b["covers"]}</p></a>' for b in AREAS if b is not a)
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE)
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
