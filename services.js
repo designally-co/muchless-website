@@ -18,13 +18,28 @@
       vids.forEach(function (v) {
         var on = +v.dataset.k === k;
         v.classList.toggle("on", on);
-        if (on) { v.classList.remove("play"); void v.offsetWidth; v.classList.add("play"); }   // restart the scene's sequence
-        else v.classList.remove("play");
+        var clip = v.querySelector("video");
+        if (on) {
+          v.classList.remove("play"); void v.offsetWidth; v.classList.add("play");   // restart the scene's sequence
+          if (clip) { if (clip.preload === "none") clip.preload = "auto"; clip.currentTime = 0; if (!still) { var pr = clip.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+        } else { v.classList.remove("play"); if (clip) clip.pause(); }
       });
       var r = rows.filter(function (x) { return +x.dataset.k === k; })[0];
       var a = box.querySelector(".svx-go-btn"); a.href = r.dataset.page; a.textContent = "Explore " + r.dataset.name;
     };
     var order = rows.map(function (r) { return +r.dataset.k; });
+    // the tab row behaves like the macOS dock: tabs grow as the pointer nears them, the closest most
+    var dock = box.querySelector(".svx-panel-grid");
+    if (dock && !still && matchMedia("(hover: hover) and (min-width: 1024px)").matches) {
+      var items = [].slice.call(dock.querySelectorAll("li"));
+      dock.addEventListener("pointermove", function (e) {
+        items.forEach(function (li) {
+          var b = li.getBoundingClientRect(), d = Math.abs(e.clientX - (b.left + b.width / 2)), k = Math.max(0, 1 - d / 220);
+          li.style.setProperty("--m", (1 + .32 * k * k).toFixed(3));
+        });
+      });
+      dock.addEventListener("pointerleave", function () { items.forEach(function (li) { li.style.setProperty("--m", 1); }); });
+    }
     var auto = function () {
       clearTimeout(timer);
       if (still || hover || !seen) return;

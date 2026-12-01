@@ -457,3 +457,32 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
 }
 /* undo the older preview image rules inside the scenes */
 .svx-explore .mo img { position: static; inset: auto; left: auto; right: auto; top: auto; bottom: auto; width: 100%; height: 100%; clip-path: none; border-radius: 0; box-shadow: none; transition: none; }
+
+/* placeholder clip in the scene: a card on the light stage, centred, at its own shape */
+.mo-v { position: absolute; left: 50%; top: 7%; bottom: 20%; margin: 0; transform: translateX(-50%) translateY(30px); opacity: 0; border-radius: 16px; overflow: hidden;
+  background: #fff; box-shadow: 0 30px 60px -28px rgba(34, 37, 34, .4), 0 0 0 1px rgba(34, 37, 34, .06); }
+.mo-v video { display: block; height: 100%; width: auto; }
+.mo.play .mo-v { animation: moV .9s cubic-bezier(.22, 1, .36, 1) .1s forwards; }
+@keyframes moV { to { opacity: 1; transform: translateX(-50%); } }
+
+/* the tabs as a macOS dock: one frosted glass tray, tabs that magnify towards the pointer and lift from the
+   bottom edge, and a small dot under the current one */
+@media (min-width: 1024px) {
+  .svx-explore .svx-panel { left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); padding: 8px 10px; border-radius: 20px;
+    background: rgba(255, 255, 255, .45); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 0 0 1px rgba(34, 37, 34, .08), 0 20px 40px -18px rgba(34, 37, 34, .35); }
+  .svx-explore .svx-panel-grid { flex-wrap: nowrap; align-items: flex-end; gap: 8px; }
+  .svx-explore .svx-panel-grid li { --m: 1; transform: scale(var(--m)); transform-origin: 50% 100%; transition: transform .18s ease-out, margin .18s ease-out;
+    margin: 0 calc((var(--m) - 1) * 46px); }
+  .svx-explore .svx-panel-grid a, .svx-explore .svx-panel-grid a:hover, .svx-explore .svx-panel-grid a.on {
+    height: 40px; padding: 0 14px; border-radius: 12px; background: rgba(255, 255, 255, .85); box-shadow: 0 6px 14px -8px rgba(34, 37, 34, .35); }
+  .svx-explore .svx-panel-grid a.on { background: #ffffff; }
+  .svx-explore .svx-panel-grid a::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: transparent; }
+  .svx-explore .svx-panel-grid a.on::after { background: #222522; }
+  .svx-explore .svx-panel-grid .svx-bar { bottom: 3px; }
+  .svx-explore .svx-panel-grid a { overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .svx-explore .svx-panel-grid li { transition: none; } }
+.mo-v { bottom: auto; height: 72%; width: max-content; }
+.mo-v video { height: 100%; width: auto; max-width: none; }
+.svx-vids .mo-v video { position: static; inset: auto; opacity: 1; object-fit: contain; transition: none; }

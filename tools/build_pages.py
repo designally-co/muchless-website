@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=7" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=8" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -282,6 +282,7 @@ ICONS = {
     "ongoing-care": '<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
 }
 idx = "".join(f'<li><a class="svx-row" data-k="{i}" data-name="{a["name"]}" data-covers="{a["covers"]}" data-page="services/{a["slug"]}.html" href="services.html#{a["slug"]}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[a["slug"]]}</svg><strong>{a["name"]}</strong><small>{a["short_desc"]}</small><i class="svx-bar" aria-hidden="true"></i></a></li>' for i, a in enumerate(AREAS))
+# placeholder clips from cosmos.so (local only, see .gitignore) until our own motion is made.
 # one motion scene per area, after the Paper launch film the user gave as reference: a light stage with a cluster of
 # soft dots, the area's real project screens zooming and sliding in, the guide's parts of the area popping in as chips
 # and a cursor that clicks the last one. Built in HTML/CSS (services.css), restarted by services.js on each switch.
@@ -291,8 +292,7 @@ def scene(i, a):
     dots = "".join(f'<i style="--d:{k}"></i>' for k in range(9))
     chips = "".join(f'<span style="--c:{k}"><b>{ICONS_SM(sl)}</b>{t}</span>' for k, t in enumerate(PARTS[sl]))
     return (f'<div class="mo" data-k="{i}" data-scene="{sl}"><div class="mo-dots">{dots}</div>'
-            f'<figure class="mo-a"><img src="{SHOTS[sl][0]}" alt="" decoding="async"></figure>'
-            f'<figure class="mo-b"><img src="{SHOTS[sl][1]}" alt="" decoding="async"></figure>'
+            f'<figure class="mo-v"><video src="img/placeholder/{sl}.mp4" muted loop playsinline preload="{"auto" if i == 0 else "none"}"></video></figure>'
             f'<div class="mo-chips">{chips}</div><div class="mo-cursor">{CURSOR}</div></div>')
 def ICONS_SM(sl):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[sl]}</svg>'
@@ -307,7 +307,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=29")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=32")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -331,7 +331,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec">\n' + hd("Other service areas.", COMBINE, btn("services.html", "Explore all services"))
              + f'      <div class="svx-cards">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=29")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=32")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
