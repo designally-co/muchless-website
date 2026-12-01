@@ -124,6 +124,17 @@
     else new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }, { threshold: .6 }).observe(card);
   });
 
+  // other service areas carousel: the buttons scroll by one card; each disables at its end
+  [].forEach.call(document.querySelectorAll(".svx-car"), function (sec) {
+    var track = sec.querySelector(".svx-car-track"), btns = [].slice.call(sec.querySelectorAll(".svx-car-btn"));
+    var upd = function () { btns[0].disabled = track.scrollLeft < 4; btns[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      var card = track.children[0], step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth * .8;
+      track.scrollBy({ left: step * +b.dataset.dir, behavior: still ? "auto" : "smooth" });
+    }); });
+    track.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  });
+
   // Lime sweep on the section headings
   if (still) return;
   var heads = [].slice.call(document.querySelectorAll(".svx-hd h2, .svx-area h2, .svx-faq h2, .svx-inc > h2, .svx-run-hd h2"));

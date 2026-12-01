@@ -862,3 +862,20 @@ a.svx-card-v:hover .svx-card-media video { transform: scale(1.03); }
 .svx-card-v h3 { margin-top: 16px; }
 .svx-card-v p { margin-top: 6px; }
 @media (max-width: 767px) { .svx-cards:has(.svx-card-v) { gap: 40px; } }
+
+/* other service areas as Bricx's "Everything else we do": a sideways carousel of tall clips, four to the view with
+   the next peeking in, square-cornered previous/next buttons at the top right */
+.svx-car .svx-hd { align-items: center; }
+.svx-car-nav { display: flex; gap: 8px; }
+.svx-car-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #f4f5f4; color: #222522; cursor: pointer; transition: background .2s, opacity .2s; }
+.svx-car-btn:hover { background: #e9ece9; }
+.svx-car-btn:disabled { opacity: .35; cursor: default; }
+.svx-car-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.svx-car-btn:focus-visible { outline: 2px solid #222522; outline-offset: 2px; }
+.svx-car-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  margin-right: calc(-1 * var(--pad, 44px)); padding-right: var(--pad, 44px); }
+.svx-car-track::-webkit-scrollbar { display: none; }
+.svx-car-track .svx-card-v { flex: 0 0 calc((100% - 3 * 24px) / 3.6); scroll-snap-align: start; }
+.svx-car-track .svx-card-media { aspect-ratio: 9 / 10; }
+@media (max-width: 1023px) { .svx-car-track .svx-card-v { flex-basis: 42%; } }
+@media (max-width: 767px) { .svx-car-track { gap: 16px; margin-right: -16px; padding-right: 16px; } .svx-car-track .svx-card-v { flex-basis: 78%; } .svx-car .svx-hd { flex-direction: row; } }
