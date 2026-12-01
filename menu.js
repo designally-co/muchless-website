@@ -1,4 +1,4 @@
-// Services menu: hovering or focusing "Services" in the header opens a panel of the service
+// Services menu: clicking "Services" in the header opens a panel of the service
 // areas under the header, as wide as the header it hangs from and in its colours. It closes when the pointer leaves, on Escape, or when the page scrolls.
 (() => {
   const top = document.querySelector(".top");
@@ -48,15 +48,16 @@
   };
   const later = () => { clearTimeout(closeTimer); closeTimer = setTimeout(close, 160); };
 
-  [link, panel].forEach((el) => {
-    el.addEventListener("pointerenter", open);
-    el.addEventListener("pointerleave", later);
+  // Clicking "Services" opens and closes the panel instead of leaving the page (as Bricx); the panel's
+  // "Explore all services" link goes to the overview. A click outside the header closes it.
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    top.classList.contains("menu-open") ? close() : open();
   });
-  link.addEventListener("focus", open);
+  document.addEventListener("pointerdown", (e) => { if (top.classList.contains("menu-open") && !top.contains(e.target)) close(); });
   panel.addEventListener("focusout", (e) => { if (!panel.contains(e.relatedTarget) && e.relatedTarget !== link) later(); });
-  link.addEventListener("blur", (e) => { if (!panel.contains(e.relatedTarget)) later(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("menu-open")) { close(); link.focus(); } });
-  addEventListener("scroll", () => { if (top.classList.contains("menu-open") && !panel.matches(":hover")) close(); }, { passive: true });
+  addEventListener("scroll", () => { if (top.classList.contains("menu-open")) close(); }, { passive: true });
   // the header changing state (docking) while open would move the panel under the pointer, so close it
   let docked = top.classList.contains("docked");
   new MutationObserver(() => {
