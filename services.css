@@ -594,3 +594,11 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
     justify-content: center; border-radius: 8px; font-size: 0; color: transparent; overflow: hidden;
     background: #c2f03c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222522' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / 20px no-repeat; }
 }
+
+/* tab bar in white and lime: a white bar, ink-grey labels, the current tab lime with the darker lime timer */
+.svx-explore .svx-panel { background: rgba(255, 255, 255, .94) !important; box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 16px 36px -18px rgba(34, 37, 34, .35) !important; }
+.svx-explore .svx-panel-grid strong { color: rgba(34, 37, 34, .6) !important; }
+.svx-explore .svx-panel-grid a:hover strong { color: #222522 !important; }
+.svx-explore .svx-panel-grid a:hover { background: #f4f5f4 !important; }
+.svx-explore .svx-panel-grid a.on, .svx-explore .svx-panel-grid a.on:hover { background: #c2f03c !important; }
+.svx-explore .svx-panel-grid a.on strong { color: #222522 !important; }
