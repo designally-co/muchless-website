@@ -2292,3 +2292,35 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 }
 @media (max-width: 767px) { .qt.wide { padding: 24px 20px; } }
 .qt.wide .qt-totals { align-items: start; } .qt.wide .qt-totals .qt-note { align-self: end; }
+
+/* ===== Make the total cost clear, after BoldCreatives: a small label on the left and the guide's model as a large
+   statement on the right; three cost cards below, each with when it's paid, the guide's description, an example price
+   and what it covers; the project fee card leads in lime. ===== */
+.pr-hd { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 32px; margin-bottom: 56px; }
+.pr-hd h2 { padding-top: 10px; font-size: 15px; font-weight: 500; letter-spacing: 0; line-height: 1.4; color: #4b4e4b; }
+.pr-hd p { max-width: 30ch; font-size: clamp(28px, 1.6vw + 16px, 44px); font-weight: 400; line-height: 1.15; letter-spacing: -0.03em; color: #222522; text-wrap: balance; }
+.pr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.pc { display: flex; flex-direction: column; border-radius: 16px; background: #fff; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 8px 24px -12px rgba(34, 37, 34, .18); }
+.pc-top { display: flex; flex-direction: column; gap: 8px; padding: 28px 28px 24px; background: #f6f7f6; }
+.pc.hi .pc-top { background: #c2f03c; }
+.pc-when { font-size: 13px; font-weight: 500; color: #6b6e6b; }
+.pc.hi .pc-when { color: rgba(34, 37, 34, .7); }
+.pc h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.pc-top p { min-height: 3em; font-size: 15px; line-height: 1.5; color: #4b4e4b; }
+.pc.hi .pc-top p { color: rgba(34, 37, 34, .78); }
+.pc-price { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; }
+.pc-price b { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.pc-price small { font-size: 14px; color: #6b6e6b; }
+.pc.hi .pc-price small { color: rgba(34, 37, 34, .7); }
+.pc-list { list-style: none; margin: 0; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 12px; }
+.pc-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #222522; }
+.pc-list svg { flex: none; width: 20px; height: 20px; padding: 3px; border-radius: 6px; background: #eef0ee; fill: none; stroke: #222522; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pc.hi .pc-list svg { background: #c2f03c; }
+.pr-note { margin-top: 24px; font-size: 14px; line-height: 1.5; color: #848784; }
+.pr-note span { color: #4b4e4b; font-weight: 500; }
+@media (max-width: 1023px) {
+  .pr-hd { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; } .pr-hd h2 { padding-top: 0; }
+  .pr-cards { grid-template-columns: 1fr; }
+  .pc-top p { min-height: 0; }
+}
