@@ -837,3 +837,4 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
   box-shadow: 0 0 0 2px #222522, 0 0 0 7px rgba(194, 240, 60, .25); z-index: 2; pointer-events: none; }
 @media (max-width: 899px) { .svx-dot { left: 8px; } }
 .svx-dot { border-radius: 0; }
+.svx-dot { box-shadow: 0 0 0 2px #222522; }
