@@ -2174,3 +2174,31 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-people .pa img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* every output tick in lime */
 .fp-outs li svg, .fp-path.b .fp-outs li:not(.last) svg, .fp-path.b .fp-outs li.last svg { background: #c2f03c; stroke: #222522; }
+
+/* ===== What a project includes (unslop): a real proposal page instead of a wireframe. A white sheet with the
+   letterhead, the project title, and seven numbered sections in a single column; the hovered list item marks its
+   section heading with the guide's lime Highlight. 6:5 split, the document leading. ===== */
+.hw-anat-body { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: center; }
+.hw-doc { gap: 0; padding: 40px 44px 32px; border-radius: 16px; background: #fff;
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 24px 48px -28px rgba(34, 37, 34, .3); }
+.hw-doc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.hw-doc-top img { width: 88px; height: auto; display: block; }
+.hw-doc-top small { font-size: 13px; color: #848784; }
+.hw-doc-title { display: flex; flex-direction: column; gap: 4px; padding-bottom: 24px; margin-bottom: 8px; border-bottom: 1px solid rgba(34, 37, 34, .08); }
+.hw-doc-title strong { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.hw-doc-title small { font-size: 15px; color: #6b6e6b; }
+.hw-doc-part, .hw-doc-part.on { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 14px 0; border-radius: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid rgba(34, 37, 34, .06); }
+.hw-doc-part:last-child { border-bottom: 0; }
+.hw-doc-part b, .hw-doc-part.on b { position: static; width: auto; height: auto; display: block; padding-top: 2px; border-radius: 0; background: none; color: #848784;
+  font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hw-doc-part span { display: flex; flex-direction: column; gap: 2px; }
+.hw-doc-part strong { font-size: 15px; font-weight: 600; color: #222522; }
+.hw-doc-part small { font-size: 14px; line-height: 1.45; color: #6b6e6b; }
+.hw-doc-part mark { background: linear-gradient(#c2f03c, #c2f03c) 0 100% / 0 100% no-repeat; color: inherit; padding: 1px 4px; margin: 0 -4px; border-radius: 3px;
+  transition: background-size .35s cubic-bezier(.22, 1, .36, 1); }
+.hw-doc-part.on mark { background-size: 100% 100%; }
+.hw-doc-part.on b { color: #222522; }
+.hw-anat .svx-label { font-size: 15px; color: #4b4e4b; margin-bottom: 12px; }
+@media (max-width: 1023px) { .hw-anat-body { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 767px) { .hw-doc { padding: 24px 20px; } .hw-doc-title strong { font-size: 22px; } }
