@@ -2024,3 +2024,16 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .fp-foot { padding-top: 0; }
 /* no divider above the first row of each list */
 .fp-rows .fp-row:first-child, .fp-outs li:first-child { border-top: 0; padding-top: 0; }
+/* the sheets behind the assessment stack centred below it, each a little narrower, like a neat pile */
+.fp-sheet { transform-origin: 50% 100%; opacity: 1; }
+.fp-sheet.s1 { transform: translateY(10px) scale(.95); background: #fbfbfb; }
+.fp-sheet.s2 { transform: translateY(20px) scale(.9); background: #f6f7f6; }
+.fp-sheet { z-index: 0; box-shadow: 0 0 0 1px rgba(34, 37, 34, .1), 0 10px 24px -16px rgba(34, 37, 34, .35); }
+.fp-pack > .fp-doc { position: relative; z-index: 1; }
+.fp-sheet.s1 { transform: translateY(14px) scale(.94); background: #f7f8f7; }
+.fp-sheet.s2 { transform: translateY(28px) scale(.88); background: #eef0ee; }
+/* depth for the sheets under the assessment: fully opaque, each lower one a shade darker with its own shadow */
+.fp-sheet.s1, .fp-sheet.s2 { opacity: 1; }
+.fp-sheet.s1 { background: #f3f4f3; box-shadow: 0 0 0 1px rgba(34, 37, 34, .1), 0 12px 24px -12px rgba(34, 37, 34, .3); }
+.fp-sheet.s2 { background: #e6e8e6; box-shadow: 0 0 0 1px rgba(34, 37, 34, .12), 0 18px 32px -14px rgba(34, 37, 34, .35); }
+.fp-pack > .fp-doc { box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 10px 20px -10px rgba(34, 37, 34, .3); }
