@@ -644,3 +644,10 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
     linear-gradient(180deg, rgba(194, 240, 60, .55) 0%, rgba(194, 240, 60, 0) 22%),
     linear-gradient(90deg, rgba(194, 240, 60, .55) 0%, rgba(194, 240, 60, 0) 16%),
     linear-gradient(270deg, rgba(194, 240, 60, .55) 0%, rgba(194, 240, 60, 0) 16%) !important; }
+/* softer: a paler lime at lower strength */
+.svx-explore .svx-preview::after {
+  background:
+    linear-gradient(0deg, rgba(220, 245, 150, .38) 0%, rgba(220, 245, 150, 0) 26%),
+    linear-gradient(180deg, rgba(220, 245, 150, .28) 0%, rgba(220, 245, 150, 0) 20%),
+    linear-gradient(90deg, rgba(220, 245, 150, .28) 0%, rgba(220, 245, 150, 0) 14%),
+    linear-gradient(270deg, rgba(220, 245, 150, .28) 0%, rgba(220, 245, 150, 0) 14%) !important; }
