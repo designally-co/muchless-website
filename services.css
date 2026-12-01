@@ -1315,81 +1315,32 @@ button.svx-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 }
 .v-bento .hw-way-img.hw-g { top: 250px; }
 
-/* ===== Two ways, version 2: light fragments (after the Fray reference). No card: the example floats on the page,
-   fading out at its edges, with the one element that matters outlined in ink over a lime hatch. Text sits below.
-   A dashed line splits the two. ===== */
-.hw-ways.v-light { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-.v-light .hw-way, .v-light .hw-way:nth-child(2) { display: flex; flex-direction: column; gap: 0; padding: 0 48px; border-radius: 0; background: none; color: #222522; }
-.v-light .hw-way:first-child { padding-left: 0; }
-.v-light .hw-way:nth-child(2) { padding-right: 0; border-left: 1px dashed rgba(34, 37, 34, .2); }
-.v-light .hw-way:hover { background: none; }
-.v-light .hw-way .hw-way-txt, .v-light .hw-way:nth-child(2) .hw-way-txt { order: 1; gap: 8px; padding: 32px 0 0; }
-.v-light .hw-way-txt strong { font-size: clamp(22px, .5vw + 18px, 26px); }
-.v-light .hw-way-txt span { max-width: 40ch; font-size: 17px; color: #4b4e4b; }
-.v-light .hw-way-img.hw-g { position: relative; height: 380px; }
-.v-light .ex-stage { display: block; height: 100%; min-height: 0; padding: 0; border-radius: 0; background: none; overflow: visible;
-  -webkit-mask-image: radial-gradient(75% 80% at 45% 45%, #000 55%, transparent 100%); mask-image: radial-gradient(75% 80% at 45% 45%, #000 55%, transparent 100%); }
-.v-light .ex-wire { display: none; }
-.v-light .win, .v-light .src { box-shadow: 0 0 0 1px rgba(34, 37, 34, .06), 0 24px 48px -32px rgba(34, 37, 34, .25); }
-.v-light .wf .cal { position: absolute; left: 12%; right: -4%; top: 72px; bottom: -40px; }
-.v-light .wf .mail { position: absolute; left: 0; top: 0; width: min(320px, 70%); z-index: 2; }
-.v-light .wf .mail .win-bar { display: none; }
-.v-light .cal-grid { grid-template-rows: 32px repeat(4, 48px); }
-.v-light .id .draft { position: absolute; left: 30%; right: -4%; top: 24px; bottom: -40px; }
-.v-light .id .srcs { position: absolute; left: 0; top: 64px; width: min(240px, 46%); z-index: 2; }
-/* the highlight: ink outline with a lime hatch offset behind it */
-.v-light .cal-ev.new, .v-light .id .srcs { position: relative; }
-.v-light .cal-ev.new { z-index: 1; overflow: visible; box-shadow: 0 0 0 1.5px #222522; }
-.v-light .cal-ev.new::after, .v-light .id .srcs::after { content: ""; position: absolute; inset: 0; z-index: -1; transform: translate(-6px, 6px); border-radius: inherit;
-  background: repeating-linear-gradient(-45deg, #c2f03c 0 2px, transparent 2px 6px); box-shadow: 0 0 0 1px #c2f03c; }
-.v-light .id .srcs { padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px #222522; }
-.v-light .id .srcs .src { box-shadow: none; background: #f4f5f4; }
-.v-light .id .srcs::after { border-radius: 14px; }
+/* bento graphics, fixed: the example sits in the card's flow under the text instead of floating over it, so nothing
+   overlaps and the finished state is never cut off. The input comes first (the enquiry, the approved sources), a
+   short line with a travelling square leads down, and the result sits below, indented (the booking, the draft). */
+.v-bento .hw-way, .v-bento .hw-way:nth-child(2) { display: flex; flex-direction: column; min-height: 0; }
+.v-bento .hw-way-img.hw-g { position: relative; inset: auto; margin-top: auto; padding: 40px 40px 40px; }
+.v-bento .hw-way .ex-stage { display: flex; flex-direction: column; align-items: stretch; height: auto; }
+.v-bento .hw-way .ex-wire { display: block; flex: none; width: 1px; height: 24px; min-width: 0; max-width: none; margin: 0 0 0 32px; background: currentColor; opacity: .35; }
+.v-bento .hw-way .ex-wire b { left: 50%; top: 0; margin: -4px 0 0 -4px; background: currentColor; }
+.v-bento .hw-g.play .ex-wire b { animation: exDrop .6s cubic-bezier(.4, 0, .2, 1) .5s both; }
+.v-bento .hw-g.done .ex-wire b { top: 100%; opacity: 1; }
+@keyframes exDrop { 0% { top: 0; opacity: 1; } 100% { top: 100%; opacity: 1; } }
+.v-bento .hw-way .wf .mail, .v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft, .v-bento .hw-way .id .srcs { position: relative; inset: auto; left: auto; top: auto; bottom: auto; width: auto; }
+.v-bento .hw-way .wf .mail { align-self: flex-start; width: min(340px, 82%); border-radius: 14px; }
+.v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { margin-left: 16%; border-radius: 14px; }
+.v-bento .hw-way .cal-grid { grid-template-rows: 28px repeat(3, 44px); }
 
-/* ===== Two ways, version 3: dark isometric (after the line-drawn hardware reference). Ink cards with a faint grid;
-   the example drawn as outlined plates laid flat in isometric view, every plate a hairline with a stacked edge for
-   depth, and one solid lime piece: the finished step. Text at the bottom. ===== */
-.hw-ways.v-iso { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.v-iso .hw-way, .v-iso .hw-way:nth-child(2) { position: relative; display: flex; flex-direction: column; gap: 0; min-height: 620px; padding: 0; border-radius: 20px; overflow: hidden; color: #fff;
-  background: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 120px 100%, #151715; }
-.v-iso .hw-way:hover { background-color: #1a1c1a; }
-.v-iso .hw-way .hw-way-txt, .v-iso .hw-way:nth-child(2) .hw-way-txt { order: 1; margin-top: auto; gap: 8px; padding: 0 40px 40px; }
-.v-iso .hw-way-txt strong { font-size: clamp(24px, .8vw + 18px, 32px); }
-.v-iso .hw-way-txt span { max-width: 38ch; font-size: 17px; color: rgba(255, 255, 255, .62); }
-.v-iso .hw-way-txt em { color: #fff; }
-.v-iso .hw-way-img.hw-g { position: relative; flex: 1; min-height: 400px; overflow: hidden; }
-.v-iso .ex-stage { position: absolute; left: 50%; top: 50%; width: 560px; height: 360px; min-height: 0; margin: -200px 0 0 -280px; padding: 0; border-radius: 0; background: none; overflow: visible;
-  transform: scale(1.2) rotateX(56deg) rotateZ(-42deg); transform-style: preserve-3d; }
-.v-iso .ex-wire { display: none; }
-.v-iso .win, .v-iso .src { background: #151715; color: rgba(255, 255, 255, .7); border-radius: 12px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 10px 10px 0 -1px #151715, 10px 10px 0 0 rgba(255, 255, 255, .22); }
-.v-iso .win-bar { border-color: rgba(255, 255, 255, .14); } .v-iso .win-bar i { background: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); } .v-iso .win-bar em { color: rgba(255, 255, 255, .5); }
-.v-iso .who strong, .v-iso .dr-h, .v-iso .src strong { color: rgba(255, 255, 255, .85); }
-.v-iso .who small, .v-iso .mail-txt, .v-iso .dr-l, .v-iso .mail-head time, .v-iso .src small { color: rgba(255, 255, 255, .5); }
-.v-iso .av { background: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .7); }
-.v-iso .cal-day, .v-iso .cal-time { color: rgba(255, 255, 255, .4); border-color: rgba(255, 255, 255, .1); }
-.v-iso .cal-ev { background: none; color: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
-.v-iso .cal-foot, .v-iso .dr-foot { border-color: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .45); }
-.v-iso .state .pend { background: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); color: rgba(255, 255, 255, .5); }
-.v-iso .state .ok { background: #c2f03c; color: #222522; } .v-iso .state .ok i { background: #222522; }
-.v-iso .src .ft, .v-iso .dr-l sup { background: none !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); color: rgba(255, 255, 255, .7); }
-.v-iso .src .tick { background: rgba(255, 255, 255, .5); }
-/* the lime piece: solid, with its own stacked edge so it reads as a raised block */
-.v-iso .cal-ev.new { background: #c2f03c; color: #222522; box-shadow: 4px 4px 0 0 #8fb81f, 0 0 0 1px #c2f03c; }
-.v-iso .wf .mail { position: absolute; left: 0; top: 0; width: 230px; }
-.v-iso .wf .mail .win-bar { display: none; }
-.v-iso .wf .cal { position: absolute; left: 270px; top: 40px; width: 300px; }
-.v-iso .cal-grid { grid-template-columns: 36px repeat(4, minmax(0, 1fr)); grid-template-rows: 24px repeat(4, 36px); }
-.v-iso .id .srcs { position: absolute; left: 0; top: 30px; width: 200px; }
-.v-iso .id .draft { position: absolute; left: 240px; top: 0; width: 320px; }
-.v-iso .id .dr-h { background: #c2f03c; color: #222522; margin: -4px -8px 4px; padding: 4px 8px; border-radius: 6px; box-shadow: 4px 4px 0 0 #8fb81f; }
-@media (max-width: 1023px) {
-  .hw-ways.v-light, .hw-ways.v-iso, .hw-ways.v-bento { grid-template-columns: 1fr; }
-  .v-light .hw-way, .v-light .hw-way:nth-child(2) { padding: 0 0 48px; border-left: 0; }
-  .v-light .hw-way:nth-child(2) { padding-top: 48px; border-top: 1px dashed rgba(34, 37, 34, .2); }
-}
+.v-bento .hw-way .cal-foot { margin-top: 12px; padding: 12px 16px; }
+.v-bento .hw-way .id .srcs { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.v-bento .hw-way .src { flex: 1 1 140px; grid-template-columns: 28px 1fr; }
+.v-bento .hw-way .src .tick { display: none; }
+.v-bento .hw-way .id .dr-body { padding: 20px 20px 16px; gap: 8px; }
+.v-bento .hw-way .dr-h { font-size: 18px; }
+@media (max-width: 1023px) { .hw-ways.v-bento { grid-template-columns: 1fr; } }
 @media (max-width: 767px) {
-  .v-iso .ex-stage { transform: scale(.62) rotateX(56deg) rotateZ(-42deg); }
-  .v-light .hw-way-img.hw-g { height: 320px; }
+  .v-bento .hw-way-img.hw-g { padding: 24px 16px 16px; }
+  .v-bento .hw-way .wf .cal, .v-bento .hw-way .id .draft { margin-left: 0; }
+  .v-bento .hw-way .wf .mail { width: 100%; }
 }
-.v-light .hw-way .ex-stage, .v-iso .hw-way .ex-stage, .v-bento .hw-way .ex-stage { background: none; }
+.v-bento .hw-way .hw-way-txt, .v-bento .hw-way:nth-child(2) .hw-way-txt { order: -1; }
