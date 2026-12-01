@@ -880,6 +880,32 @@
   .acc-shot img.under { clip-path: inset(0 0 0 0); transition: none; }
   .acc-shot img.reset { transition: none; }
   @media (prefers-reduced-motion: reduce) { .acc-shot img { transition: none; } }
+  /* Services as the homepage's one dark band: an ink panel with rounded corners like the banner, white type,
+     hairlines in white, lime only on the timer ring */
+  .services.hp { background: #222522; color: #ffffff; border-radius: 24px; padding-left: 44px; padding-right: 44px; }
+  .services .svc-head h2 { color: #ffffff; }
+  .services .svc-side p { color: rgba(255, 255, 255, .6); }
+  .services .svc-all:focus-visible { outline-color: #ffffff; }
+  .services .acc-list, .services .acc-item { border-color: rgba(255, 255, 255, .12); }
+  .services .acc-row { color: #ffffff; }
+  .services .acc-n { color: rgba(255, 255, 255, .45); }
+  .services .acc-item.open .acc-n { color: #ffffff; }
+  .services .acc-row:hover .acc-name { color: rgba(255, 255, 255, .7); }
+  .services .acc-row:focus-visible { outline-color: #ffffff; }
+  .services .acc-ico svg { stroke: #ffffff; }
+  .services .acc-ico .ring { stroke: #c2f03c; }
+  .services .acc-ico .ring circle { stroke: #c2f03c; }
+  .services .acc-shot { background: #2e312e; }
+  .services .acc-copy p { color: rgba(255, 255, 255, .85); }
+  .services .acc-copy li { color: rgba(255, 255, 255, .55); }
+  .services .acc-copy a { color: #ffffff; }
+  .services .acc-copy a:hover { color: rgba(255, 255, 255, .7); }
+  .services ::selection { background: #c2f03c; color: #222522; }
+  @media (max-width: 767px) { .services.hp { border-radius: 16px; padding-left: 16px; padding-right: 16px; } }
+  /* on the dark band the ink button turns into an outline, and the header pill gets a faint edge so it doesn't melt in */
+  .services .svc-all { background: transparent; color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+  .services .svc-all:hover { background: #ffffff; color: #222522; box-shadow: none; }
+  @media (min-width: 768px) { header.top .top-bar { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); } }
   /* A focused first project, after Bricx's "Three days, with the #1 rated team" banner: one wide photo card with the
      headline, the guide's first-step line and a How we work button sitting on its darker left side */
   .start { padding-top: 120px; padding-bottom: 120px; }
