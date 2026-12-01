@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=21" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=23" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -342,7 +342,7 @@ for i, a in enumerate(AREAS):
              f'      <ol class="svx-steps">{steps}</ol>\n  </section>\n')
     # after Bricx's "Everything else we do": a sideways carousel of the other areas, each a tall clip with its name and
     # line under it, the next one peeking in at the edge, and previous/next buttons at the top right
-    others = "".join(f'<a class="svx-card svx-card-v" href="services/{b["slug"]}.html"><span class="svx-card-media" aria-hidden="true"><video src="img/placeholder/{b["slug"]}.mp4" poster="{SHOTS[b["slug"]][0]}" muted loop playsinline preload="none"></video></span><h3>{b["name"]}</h3><p>{b["covers"]}</p></a>' for b in AREAS if b is not a)
+    others = "".join(f'<a class="svx-card svx-card-v" href="services/{b["slug"]}.html"><span class="svx-card-media" aria-hidden="true"><video src="img/placeholder/{b["slug"]}.mp4#t=0.1" data-fallback="{SHOTS[b["slug"]][0]}" muted loop playsinline preload="metadata"></video></span><h3>{b["name"]}</h3><p>{b["covers"]}</p></a>' for b in AREAS if b is not a)
     chev = lambda d: f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
     nav = ('<div class="svx-car-nav"><button type="button" class="svx-car-btn" data-dir="-1" aria-label="Previous">' + chev("M10 3 5 8l5 5")
            + '</button><button type="button" class="svx-car-btn" data-dir="1" aria-label="Next">' + chev("M6 3l5 5-5 5") + '</button></div>')

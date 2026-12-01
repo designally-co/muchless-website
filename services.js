@@ -115,13 +115,15 @@
     addEventListener("resize", paint); paint();
   });
 
-  // other service areas: each card's clip plays while the pointer is on it (on touch screens, while it is in view)
+  // other service areas: each card's clip plays while it is in view
   var hoverable = matchMedia("(hover: hover)").matches;
   [].forEach.call(document.querySelectorAll(".svx-card-v"), function (card) {
-    var v = card.querySelector("video"); if (!v || still) return;
+    var v = card.querySelector("video"); if (!v) return;
+    // the clip's own first frame shows until it plays; our screen stands in only if the clip is missing
+    v.addEventListener("error", function () { if (v.dataset.fallback) { v.poster = v.dataset.fallback; v.removeAttribute("src"); v.load(); } }, true);
+    if (still) return;
     var play = function () { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-    if (hoverable) { card.addEventListener("pointerenter", play); card.addEventListener("pointerleave", function () { v.pause(); }); }
-    else new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }, { threshold: .6 }).observe(card);
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else v.pause(); }, { threshold: .4 }).observe(card);   // every clip plays while in view
   });
 
   // other service areas carousel: the buttons scroll by one card; each disables at its end
