@@ -2412,3 +2412,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-grey .fp-sheet.s1 { background: #eceeec; } .band-grey .fp-sheet.s2 { background: #dfe2df; }
 /* first-project band a touch darker than the other grey band */
 .svx-sec.band-grey:has(.hw-decide) { background: #f5f6f5; box-shadow: 0 0 0 100vmax #f5f6f5; }
+/* section descriptions: the block stays at the right, but its lines are left-aligned (ragged-left right-aligned text read oddly) */
+.svx-hd p, .svx-top p.svx-desc { text-align: left; }
