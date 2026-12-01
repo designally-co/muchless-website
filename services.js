@@ -165,6 +165,18 @@
     addEventListener("resize", paint); paint();
   });
 
+  // How we work, fit check: ticking a sign of a good fit fills one more segment of the bar and updates the count
+  [].forEach.call(document.querySelectorAll(".fc"), function (fc) {
+    var rows = [].slice.call(fc.querySelectorAll(".fc-row")), segs = [].slice.call(fc.querySelectorAll(".fc-bar i")), n = fc.querySelector(".fc-n");
+    var paint = function () {
+      var c = rows.filter(function (r) { return r.getAttribute("aria-pressed") === "true"; }).length;
+      segs.forEach(function (s, i) { s.classList.toggle("on", i < c); });
+      n.textContent = c; fc.classList.toggle("full", c === rows.length);
+    };
+    rows.forEach(function (r) { r.addEventListener("click", function () { r.setAttribute("aria-pressed", r.getAttribute("aria-pressed") === "true" ? "false" : "true"); paint(); }); });
+    paint();
+  });
+
   // the six steps: the centre line fills as the list scrolls past the middle of the screen
   [].forEach.call(document.querySelectorAll(".svx-steps"), function (ol) {
     var dot = document.createElement("i"); dot.className = "svx-dot"; dot.setAttribute("aria-hidden", "true"); ol.appendChild(dot);   // one dot rides the line
