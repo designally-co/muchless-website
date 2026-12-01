@@ -83,7 +83,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=29" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=30" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -312,7 +312,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=90")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=91")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -352,7 +352,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=90")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=91")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -397,40 +397,83 @@ def nlist(items):
 def split_sec(title, lead, right, extra=""):
     return (f'  <section class="svx-sec svx-area svx-area-page">\n      <div class="svx-area-top">\n'
             f'        <div><h2>{title}</h2><p class="lead">{lead}</p>{extra}</div>\n        <div>{right}</div>\n      </div>\n  </section>\n')
-hw = '<div class="svx">\n'
-hw += ('  <section class="svx-top">\n    <h1>Start with one useful improvement.</h1>\n'
+hw = '<div class="svx hw">\n'
+
+# 1. hero with the two ways to start straight under it
+hw += ('  <section class="svx-top">\n    <div><h1>Start with one useful improvement.</h1>'
+       '<div class="hw-start"><a class="svx-btn" href="contact.html?path=workflow">Discuss your workflow</a>'
+       '<a class="svx-btn line" href="contact.html?path=idea">Discuss your idea</a></div></div>\n'
        '    <p class="svx-desc">Scope the first project around an outcome the client can put into use and assess.</p>\n  </section>\n')
-hw += ('  <section class="svx-sec svx-first">\n' + hd("Two ways to start a project.", "Projects may address both needs. The scope follows the business need.")
-       + '      <div class="svx-cards two">'
-       + '<a class="svx-card" href="contact.html?path=workflow"><h3>Improve how work gets done</h3><p>Help an established business simplify a process, connect its tools or improve an existing system. Depending on the problem, the work could include workflow design, automation, integrations, interface improvements or new functionality.</p><p>An example would be improving how a studio handles enquiries and bookings, from the first request through to confirmation.</p><span class="arr">Discuss your workflow</span></a>'
-       + '<a class="svx-card" href="contact.html?path=idea"><h3>Build a useful new capability</h3><p>Help a business turn an idea into a practical tool or experience. The work could include a custom business app, an AI-assisted tool, a client portal or a new customer-facing service.</p><p>An example would be creating a tool that helps a team turn its knowledge and approved source material into content ready for review.</p><span class="arr">Discuss your idea</span></a>'
+
+# 2. two ways to start: a choice of two cards, each with a screen
+ways = [("contact.html?path=workflow", "img/hero/01-orders.jpg", "Improve how work gets done",
+         "Help an established business simplify a process, connect its tools or improve an existing system. Depending on the problem, the work could include workflow design, automation, integrations, interface improvements or new functionality.",
+         "An example would be improving how a studio handles enquiries and bookings, from the first request through to confirmation.", "Discuss your workflow"),
+        ("contact.html?path=idea", "img/hero/03-assistant.jpg", "Build a useful new capability",
+         "Help a business turn an idea into a practical tool or experience. The work could include a custom business app, an AI-assisted tool, a client portal or a new customer-facing service.",
+         "An example would be creating a tool that helps a team turn its knowledge and approved source material into content ready for review.", "Discuss your idea")]
+hw += ('  <section class="svx-sec">\n' + hd("Two ways to start a project.", "Projects may address both needs. The scope follows the business need.")
+       + '      <div class="hw-ways">' + "".join(
+           f'<a class="hw-way" href="{h}"><span class="hw-way-img"><img src="{im}" alt="" loading="lazy"></span>'
+           f'<span class="hw-way-txt"><strong>{t}</strong><span>{p}</span><span class="ex">{ex}</span><em>{cta}</em></span></a>' for h, im, t, p, ex, cta in ways)
        + '</div>\n  </section>\n')
-hw += split_sec("A focused first project.",
-                "Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.",
-                '<p class="svx-label">When important questions remain, a short, paid assessment or prototype should leave the client with</p>'
-                + nlist(["A clearer process", "A recommended approach", "Feasibility findings", "A proposed next step"]),
-                '<p class="lead">An initial conversation establishes whether we can help. When the need is clear, we can propose the project directly.</p>')
-hw_steps = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in G_STEPS)
-hw += ('  <section class="svx-sec svx-run">\n      <div class="svx-run-hd"><h2>How delivery works.</h2>'
-       '<p>Timelines should follow the scope, technical uncertainty, client availability and our capacity. Each proposal should identify the milestones and dependencies affecting delivery.</p></div>\n'
-       f'      <ol class="svx-steps">{hw_steps}</ol>\n  </section>\n')
-hw += split_sec("What a project includes.", "The client should understand what they are buying and what they will be able to do with it.",
-                '<p class="svx-label">Each proposal should define</p>' + nlist(G_INCLUDES))
-costs = "".join(f'<li class="svx-card"><h3>{t}</h3><p>{d}</p></li>' for t, d in G_COSTS)
+
+# 3. the first project as a decision: one conversation, two branches
+hw += ('  <section class="svx-sec">\n      <div class="hw-decide">\n'
+       '        <div><h2>A focused first project.</h2><p class="lead">Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.</p></div>\n'
+       '        <div class="hw-flow">'
+       '<div class="hw-node root">An initial conversation establishes whether we can help.</div>'
+       '<div class="hw-branches">'
+       '<div class="hw-branch"><span class="hw-if">When the need is clear</span><div class="hw-node">We can propose the project directly.</div></div>'
+       '<div class="hw-branch"><span class="hw-if">When important questions remain</span><div class="hw-node">A short, paid assessment or prototype with defined outputs.</div>'
+       '<ul class="hw-out"><li>A clearer process</li><li>A recommended approach</li><li>Feasibility findings</li><li>A proposed next step</li></ul></div>'
+       '</div></div>\n      </div>\n  </section>\n')
+
+# 4. delivery: the steps scroll past while their names stay pinned on the left with the progress line
+names = "".join(f'<li data-k="{k}">{t}</li>' for k, (t, d) in enumerate(G_STEPS))
+details = "".join(f'<li data-k="{k}"><span class="n">{t}</span><p>{d}</p></li>' for k, (t, d) in enumerate(G_STEPS))
+hw += ('  <section class="svx-sec hw-del">\n'
+       '      <div class="hw-del-side"><h2>How delivery works.</h2><p class="lead">Timelines should follow the scope, technical uncertainty, client availability and our capacity. Each proposal should identify the milestones and dependencies affecting delivery.</p>'
+       f'<ol class="hw-del-names">{names}<i class="hw-del-mark" aria-hidden="true"></i></ol></div>\n'
+       f'      <ol class="hw-del-steps">{details}</ol>\n  </section>\n')
+
+# 5. what a project includes: a mock proposal with numbered parts, linked to the list
+doc = "".join(f'<div class="hw-doc-part" data-k="{k}"><b>{k+1}</b><i></i><i></i></div>' for k in range(len(G_INCLUDES)))
+inc = "".join(f'<li data-k="{k}"><span>{k+1:02d}</span>{t}</li>' for k, t in enumerate(G_INCLUDES))
+hw += ('  <section class="svx-sec hw-anat">\n' + hd("What a project includes.", "The client should understand what they are buying and what they will be able to do with it.")
+       + f'      <div class="hw-anat-body"><div class="hw-doc" aria-hidden="true"><div class="hw-doc-head"><i></i><i></i></div>{doc}</div>'
+       f'<div><p class="svx-label">Each proposal should define</p><ol class="svx-list hw-anat-list">{inc}</ol></div></div>\n  </section>\n')
+
+# 6. the total cost as three separate blocks: upfront, monthly, where useful
+stack = [("Upfront", "Project fee", "Designing, building and introducing the agreed solution.", "fee"),
+         ("Monthly", "Running costs", "Hosting, software subscriptions, AI usage and other services the solution needs.", "run"),
+         ("Where useful", "Ongoing care", "Any agreed maintenance, troubleshooting or continuing support.", "care")]
 hw += ('  <section class="svx-sec">\n' + hd("Make the total cost clear.", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment.")
-       + f'      <ul class="svx-cards">{costs}</ul>\n'
+       + '      <div class="hw-stack">' + "".join(f'<div class="hw-cost {c}"><span class="hw-when">{w}</span><h3>{t}</h3><p>{d}</p></div>' for w, t, d, c in stack) + '</div>\n'
        + '      <p class="svx-note">Show the upfront cost and an expected monthly running cost, with assumptions where usage can vary.</p>\n  </section>\n')
-hw += split_sec("What happens after handover.",
-                "Every project should establish what happens after handover. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.",
-                nlist(["The period and process for correcting issues against the delivered scope", "Account access and documentation",
-                       "Responsibility for running the solution", "Ongoing care where useful, with clear coverage, support hours and response expectations"]))
+
+# 7. after handover: a kit of what the client keeps, ending in ongoing care
+kit_ic = {
+  "fix": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  "key": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+  "run": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  "care": '<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>'}
+kit = [("fix", "The period and process for correcting issues against the delivered scope"), ("key", "Account access and documentation"),
+       ("run", "Responsibility for running the solution"), ("care", "Ongoing care where useful, with clear coverage, support hours and response expectations")]
+hw += ('  <section class="svx-sec">\n' + hd("What happens after handover.", "Every project should establish what happens after handover. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.")
+       + '      <div class="hw-kit">' + "".join(f'<div class="hw-tile {i}"><svg viewBox="0 0 24 24" aria-hidden="true">{kit_ic[i]}</svg><p>{t}</p></div>' for i, t in kit) + '</div>\n  </section>\n')
+
+# 8. fit check
+tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 5"/></svg>'
+dash = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/></svg>'
 hw += ('  <section class="svx-sec">\n' + hd("Useful, focused and supportable.")
-       + '      <div class="svx-fit"><div><p class="svx-label">Good project fit</p>' + nlist(G_FIT) + '</div>'
-       + '<div><p class="svx-label">Approach cautiously</p>' + nlist(G_CAUTION) + '</div></div>\n  </section>\n')
+       + '      <div class="hw-fit"><div class="good"><h3>Good project fit</h3><ul>' + "".join(f'<li>{tick}{t}</li>' for t in G_FIT) + '</ul></div>'
+       + '<div class="caution"><h3>Approach cautiously</h3><ul>' + "".join(f'<li>{dash}{t}</li>' for t in G_CAUTION) + '</ul></div></div>\n  </section>\n')
+
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=90")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=91")
 
 # ---------- About ----------
 body = head('About <span class="brand">muchless</span>', "A small, trusted studio that combines business understanding, AI and thoughtful design.")
