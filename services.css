@@ -658,3 +658,10 @@ a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-wei
     linear-gradient(180deg, rgba(34, 37, 34, .32) 0%, rgba(34, 37, 34, 0) 20%),
     linear-gradient(90deg, rgba(34, 37, 34, .3) 0%, rgba(34, 37, 34, 0) 14%),
     linear-gradient(270deg, rgba(34, 37, 34, .3) 0%, rgba(34, 37, 34, 0) 14%) !important; }
+/* lighter ink fade */
+.svx-explore .svx-preview::after {
+  background:
+    linear-gradient(0deg, rgba(34, 37, 34, .24) 0%, rgba(34, 37, 34, 0) 22%),
+    linear-gradient(180deg, rgba(34, 37, 34, .16) 0%, rgba(34, 37, 34, 0) 16%),
+    linear-gradient(90deg, rgba(34, 37, 34, .14) 0%, rgba(34, 37, 34, 0) 10%),
+    linear-gradient(270deg, rgba(34, 37, 34, .14) 0%, rgba(34, 37, 34, 0) 10%) !important; }
