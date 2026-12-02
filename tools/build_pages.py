@@ -229,7 +229,6 @@ SVC_FAQ = [
     ("What does a project cost?", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment. Clients should see three separate costs: the project fee, running costs and ongoing care."),
     ("What are running costs?", "Hosting, software subscriptions, AI usage and other services the solution needs. We show an expected monthly running cost, with assumptions where usage can vary."),
     ("Can we start small?", "Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess."),
-    ("What if important questions remain?", "We can first offer a short, paid assessment or prototype with defined outputs. That assessment should leave the client with a clearer process, recommended approach, feasibility findings and a proposed next step."),
     ("What happens after handover?", "Every project establishes what happens after handover: the period and process for correcting issues against the delivered scope, along with account access, documentation and responsibility for running the solution. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement."),
 ]
 BY = {a["slug"]: a for a in AREAS}
