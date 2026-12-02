@@ -119,7 +119,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 
 {FOOTER}
 <script src="hide-header.js?v=2" defer></script>
-<script src="mobile-menu.js?v=8" defer></script>
+<script src="mobile-menu.js?v=9" defer></script>
 </body>
 </html>
 '''

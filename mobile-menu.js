@@ -45,7 +45,7 @@
   // on phones both actions live at the end of the menu: Start a project (lime) and Book a call (outline)
   const ctas = document.createElement("div");
   ctas.className = "mm-ctas";
-  ctas.innerHTML = '<a class="mm-start" href="contact.html?path=idea">Start a project</a><a class="mm-book" href="contact.html">Book a call</a>';
+  ctas.innerHTML = '<a class="mm-book" href="contact.html">Book a call</a><a class="mm-start" href="contact.html?path=idea">Start a project</a>'; // same order as the desktop header
   menu.appendChild(ctas);
   ctas.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { const m = menu.closest(".more"); if (m) { m.classList.remove("open"); m.querySelector(".more-btn")?.setAttribute("aria-expanded", "false"); } }));
   // dim the page behind the open menu (tapping the dimmed page closes it, via the existing outside-tap handler)
