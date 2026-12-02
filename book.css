@@ -458,3 +458,10 @@
 .bkm .bk-step.s2 textarea, .br .br-form textarea { flex: none; height: 120px; min-height: 120px; resize: none; }
 .bkm .bk-step.s2 .bk-go, .br .br-form .bk-go { margin-top: 8px; }
 .bkm .bk-step.s2 > .br-g:last-child { margin-top: auto; }
+/* every field: a label above it (8px), the same in both forms */
+.br-f { display: flex; flex-direction: column; gap: 8px; min-width: 0; font: inherit; }
+.br-f .bk-lab { margin: 0; }
+.bkm .bk-step.s2 label.br-f { font-size: inherit; gap: 8px; }
+@media (min-width: 768px) { .br-g.br-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
+.br-g.br-two { gap: 16px; }
+@media (min-width: 768px) { .br-g.br-two { gap: 8px; } }

@@ -67,8 +67,8 @@
       <form class="bk-step s2" action="thanks.html" method="get" inert>
         <div class="bk-s2top"><button type="button" class="bk-backbtn" aria-label="Back to the calendar">${CH("M13 8H3M7 4 3 8l4 4")}</button></div>
         <input type="hidden" name="when"><input type="hidden" name="start"><input type="hidden" name="tz">
-        <div class="br-g"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
-        <div class="br-g"><textarea name="what" rows="3" placeholder="What’s in the way, or what would you like to build?" aria-label="What’s in the way, or what would you like to build?"></textarea>
+        <div class="br-g br-two"><label class="br-f"><span class="bk-lab">Name</span><input name="name" autocomplete="name" required></label><label class="br-f"><span class="bk-lab">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
+        <div class="br-g"><label class="br-f"><span class="bk-lab">What’s in the way, or what would you like to build? <em>Optional</em></span><textarea name="what" rows="3"></textarea></label>
           <button class="bk-go" type="submit">Book a call</button></div></form>
     </div></div>`);
     document.body.append(sched);
@@ -135,11 +135,11 @@
     brief = el(`<div class="br-wrap" hidden><form class="br" role="dialog" aria-modal="true" aria-labelledby="br-t" action="thanks.html" method="get">
       <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">Start a project</h2></div><p class="br-sub">We’ll email you back within a minute during business hours.</p></div>
       <div class="br-box br-form">
-        <div class="br-g"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
+        <div class="br-g br-two"><label class="br-f"><span class="bk-lab">Name</span><input name="name" autocomplete="name" required></label><label class="br-f"><span class="bk-lab">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
         <div class="br-g"><span class="bk-lab">What do you need? <em>Optional</em></span>
           <div class="bk-chips multi">${AREAS.map((a) => `<label><input type="checkbox" name="area" value="${a}"><span>${a}</span></label>`).join("")}</div></div>
-        <div class="br-g"><span class="bk-lab">Budget <em>Optional</em></span><input name="budget" placeholder="Rough budget, if you have one" aria-label="Budget, optional"></div>
-        <div class="br-g"><textarea name="what" rows="3" placeholder="What’s in the way, or what would you like to build?" aria-label="What’s in the way, or what would you like to build?" required></textarea>
+        <div class="br-g"><label class="br-f"><span class="bk-lab">Budget <em>Optional</em></span><input name="budget" placeholder="A rough figure is fine"></label></div>
+        <div class="br-g"><label class="br-f"><span class="bk-lab">What’s in the way, or what would you like to build?</span><textarea name="what" rows="3" required></textarea></label>
           <button class="bk-go" type="submit">Send brief</button></div></div></form></div>`);
     document.body.append(brief);
     brief.addEventListener("pointerdown", (e) => { if (e.target === brief) closeBrief(); });
