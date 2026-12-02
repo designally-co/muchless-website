@@ -2920,3 +2920,25 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ui-phone .cur, .ui-run li .sp { display: none; }
 }
 .hw-del-steps .s-design .ui-phone { width: 210px !important; flex: none; }
+
+/* neutral stages: every step on the same quiet grey, so the UI inside is the thing that stands out */
+.hw-del-steps > li:has(.hw-del-media.card), .hw-del-steps > li:has(.hw-del-media.card.s-first), .hw-del-steps > li:has(.hw-del-media.card.s-define),
+.hw-del-steps > li:has(.hw-del-media.card.s-build), .hw-del-steps > li:has(.hw-del-media.card.s-review), .hw-del-steps > li:has(.hw-del-media.card.s-understand),
+.hw-del-steps > li:has(.hw-del-media.card.s-design), .hw-del-steps > li:has(.hw-del-media.card.s-introduce) {
+  background: radial-gradient(70% 60% at 62% 62%, rgba(255, 255, 255, .9), rgba(255, 255, 255, .35) 45%, transparent 75%),
+              linear-gradient(180deg, #e9ebe9 0%, #e1e4e1 100%); }
+.hw-del-steps > li:has(.hw-del-media.card) .n { color: #222522 !important; }
+.hw-del-steps > li:has(.hw-del-media.card) p { color: #4b4e4b !important; }
+/* the UI: crisp white surfaces, lifted with a real shadow */
+.hw-del-stage .hw-del-card > *:not(.ui-phone):not(.ui-board):not(.ui-map) { background-color: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 2px 6px rgba(34, 37, 34, .06), 0 32px 64px -24px rgba(34, 37, 34, .38); }
+.s-understand .ui-map { background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 32px 64px -24px rgba(34, 37, 34, .38); }
+.s-understand .ui-flow .nd { background: #f4f5f4; }
+.s-understand .ui-bar small { color: #848784; }
+.s-review .ui-board { padding: 12px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 32px 64px -24px rgba(34, 37, 34, .38); }
+.s-review .ui-board .col { background: #f4f5f4; } .s-review .ui-board .h { color: #6b6e6b; }
+.s-design .ui-phone { box-shadow: 0 40px 80px -30px rgba(34, 37, 34, .6); }
+.s-define .ly.sh.s1 { background: #f7f8f7; box-shadow: 0 12px 24px -16px rgba(34, 37, 34, .3); } .s-define .ly.sh.s2 { background: #eef0ee; }
+.ly.wk { background: rgba(255, 255, 255, .7); box-shadow: 0 20px 40px -24px rgba(34, 37, 34, .3); } .ly.wk i { opacity: 1; }
+.s-design .ly.wire { background: rgba(255, 255, 255, .8); }
+.s-build .ui-run .cnt { background: rgba(34, 37, 34, .08); }
+@media (min-width: 1024px) { .hw-del-stage .hw-del-card { scale: 1.18; } .s-define .hw-del-stage .hw-del-card, .s-design .hw-del-stage .hw-del-card { scale: 1.08; transform-origin: top center; } }
