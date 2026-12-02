@@ -519,3 +519,10 @@
   .top.docked .top-right .top-cta:not(.top-idea) { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); color: #fff; }
   .top.docked .top-right .top-cta:not(.top-idea):hover { background: #2e312e; }
 }
+
+/* header layout: logo and links as one group on the left, the two buttons on the right */
+@media (min-width: 768px) {
+  .top.docked .top-bar { grid-template-columns: auto 1fr auto; column-gap: 0; }
+  .top.docked .top-links { justify-self: start; margin-left: 32px; transform: none !important; }
+}
+@media (min-width: 768px) { .top.docked .top-left { min-width: 0; } }   /* the logo column hugs the logo */
