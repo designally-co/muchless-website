@@ -224,3 +224,4 @@
 .bk-slots button:hover small { color: rgba(34, 37, 34, .6); }
 .bk-pick span { display: flex; flex-direction: column; gap: 2px; } .bk-pick small { font-size: 12px; font-weight: 400; color: var(--mut); }
 .bk-pick { align-items: flex-start; } .bk-pick svg { margin-top: 2px; }
+.bk-back[hidden], .br-wrap[hidden] { display: none !important; }   /* closed means gone, so it never blocks the page */
