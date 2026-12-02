@@ -2947,3 +2947,73 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .hw-del-steps > li:has(.hw-del-media.card.s-build), .hw-del-steps > li:has(.hw-del-media.card.s-review), .hw-del-steps > li:has(.hw-del-media.card.s-understand),
 .hw-del-steps > li:has(.hw-del-media.card.s-design), .hw-del-steps > li:has(.hw-del-media.card.s-introduce) {
   background: radial-gradient(70% 60% at 62% 62%, #fff, rgba(255, 255, 255, .5) 45%, transparent 75%), linear-gradient(180deg, #f5f6f5 0%, #eff1ef 100%); }
+
+/* ===== audit fixes ===== */
+/* every stage stays at full strength; only the active one plays */
+.hw-del-steps > li, .hw-del-steps > li.on { opacity: 1 !important; }
+/* the step list in the left column, with its progress line */
+.hw-del-names { margin-top: 32px; }
+.hw-del-names li { padding: 6px 0; font-size: 17px; }
+/* First conversation: the intro call sits in a real week */
+.ly.wk { grid-template-rows: auto repeat(4, 1fr); padding: 10px; gap: 5px; }
+.ly.wk b { grid-row: 1; grid-column: var(--c); font-size: 10px; font-weight: 500; color: #848784; padding: 0 2px 2px; }
+.ly.wk i { grid-column: var(--c); grid-row: calc(var(--r) + 1); background: #eceeec; font-style: normal; }
+.ly.wk i.me { display: flex; align-items: flex-start; padding: 4px 6px; background: #c2f03c; font-size: 10px; font-weight: 600; color: #222522; }
+/* Define: the costs it confirms, and the moment it is agreed */
+.fp-fees { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.fp-fees i { font-style: normal; font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; background: #f4f5f4; color: #222522; }
+.hw-del-card .fp-doc { position: relative; }
+.fp-agreed { position: absolute; top: 20px; right: 20px; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px;
+  background: #c2f03c; color: #222522; font-size: 13px; font-weight: 600; rotate: 4deg; box-shadow: 0 10px 20px -10px rgba(60, 90, 0, .7); }
+.fp-agreed svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.6); filter: blur(4px); } 60% { opacity: 1; transform: scale(.94); filter: none; } to { opacity: 1; transform: none; } }
+.hw-del.motion .hw-del-steps > li:not(.play) .fp-agreed { opacity: 0; }
+.hw-del-steps > li.play .s-define .fp-agreed { animation: stamp .5s cubic-bezier(.16, 1, .3, 1) 2.8s both; }
+.hw-del-steps > li.play .s-define .fp-fees i { animation: dlPop .4s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .s-define .fp-fees i:nth-child(1) { animation-delay: .45s; } .hw-del-steps > li.play .s-define .fp-fees i:nth-child(2) { animation-delay: .55s; }
+.fp-defs li b { } /* numbers keep lighting as before */
+/* Design: a prototype under review; the pointer leaves two comments instead of booking */
+.ui-scr .k { display: flex; align-items: center; gap: 6px; }
+.ui-scr .proto { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: #222522; color: #fff; }
+.hw-del .s-design .ui-days i.on, .hw-del .s-design .ui-times i.on { animation: none !important; background: #222522 !important; color: #fff !important; }
+.hw-del .s-design .ui-days i.on small { animation: none !important; color: rgba(255, 255, 255, .7) !important; }
+.hw-del .s-design .ui-btn { animation: none !important; background: #c2f03c !important; color: #222522 !important; }
+.ui-phone .pin { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 8px 8px 8px 2px; background: #fff;
+  font-size: 12px; font-weight: 500; color: #222522; white-space: nowrap; box-shadow: 0 2px 4px rgba(34, 37, 34, .1), 0 14px 28px -12px rgba(34, 37, 34, .45); }
+.ui-phone .pin b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: #c2f03c; font-size: 11px; font-weight: 600; }
+.ui-phone .pin.p1 { left: 150px; top: 96px; } .ui-phone .pin.p2 { left: 168px; top: 182px; }
+.hw-del.motion .hw-del-steps > li:not(.play) .pin { opacity: 0; }
+.hw-del-steps > li.play .s-design .pin.p1 { animation: pinIn .45s cubic-bezier(.16, 1, .3, 1) 1.75s both; }
+.hw-del-steps > li.play .s-design .pin.p2 { animation: pinIn .45s cubic-bezier(.16, 1, .3, 1) 3s both; }
+@keyframes pinIn { from { opacity: 0; transform: translate(-8px, 8px) scale(.6); transform-origin: 0 100%; } to { opacity: 1; transform: none; } }
+.hw-del-steps > li.play .s-design .ui-phone .cur { animation: cursor2 3.4s cubic-bezier(.65, 0, .35, 1) .7s both; }
+@keyframes cursor2 {
+  0% { opacity: 0; transform: translate(240px, 250px); } 10% { opacity: 1; transform: translate(240px, 250px); }
+  30% { transform: translate(140px, 108px); } 33% { transform: translate(140px, 108px) scale(.85); } 37% { transform: translate(140px, 108px); }
+  62% { transform: translate(158px, 194px); } 65% { transform: translate(158px, 194px) scale(.85); } 69% { transform: translate(158px, 194px); }
+  90% { opacity: 1; } 100% { opacity: 0; transform: translate(230px, 250px); } }
+.s-design .hw-del-card, .s-design .hw-del-stage { overflow: visible; }
+/* phones: the stage grows with its UI instead of cropping it */
+@media (max-width: 767px) {
+  .hw-del-steps > li .hw-del-media.card { height: auto; min-height: 280px; }
+  .hw-del-steps > li .hw-del-stage { position: relative; inset: auto; }
+  .ui-phone .pin.p1 { left: 120px; } .ui-phone .pin.p2 { left: 96px; }
+}
+/* at rest every stage shows its finished state; the active one replays from the start */
+.hw-del.motion .hw-del-steps > li:not(.play) .hw-del-card, .hw-del.motion .hw-del-steps > li:not(.play) .ly,
+.hw-del.motion .hw-del-steps > li:not(.play) .fp-agreed, .hw-del.motion .hw-del-steps > li:not(.play) .pin { opacity: 1; }
+.hw-del.motion .hw-del-steps > li:not(.play) .ui-run li small .ok { opacity: 1; }
+.hw-del.motion .hw-del-steps > li:not(.play) .ui-run .cnt { background: #c2f03c; }
+.ui-flow .nd.hot i { background: #c2f03c; } @keyframes hotI { from { background: #f4f5f4; } to { background: #c2f03c; } }
+.hw-del-steps > li.play .s-understand .ui-flow .nd.hot i { animation: hotI .3s ease 2s both; }
+.hw-del.motion .hw-del-steps > li:not(.play) .s-first .fp-rsvp { background: #c2f03c; }
+.hw-del.motion .hw-del-steps > li:not(.play) .s-review .ui-board .it.next { transform: translateY(-6px) rotate(-1.5deg); background: #c2f03c; color: #222522; box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .3); }
+.hw-del.motion .hw-del-steps > li:not(.play) .s-define .fp-defs li b { background: #c2f03c; color: #222522; }
+.ui-phone .pin.p2 { left: 196px; top: 222px; }
+@keyframes cursor2 {
+  0% { opacity: 0; transform: translate(240px, 260px); } 10% { opacity: 1; transform: translate(240px, 260px); }
+  30% { transform: translate(140px, 108px); } 33% { transform: translate(140px, 108px) scale(.85); } 37% { transform: translate(140px, 108px); }
+  62% { transform: translate(186px, 234px); } 65% { transform: translate(186px, 234px) scale(.85); } 69% { transform: translate(186px, 234px); }
+  90% { opacity: 1; } 100% { opacity: 0; transform: translate(240px, 270px); } }
+@media (max-width: 767px) { .ui-phone .pin.p1 { left: 110px; } .ui-phone .pin.p2 { left: 60px; top: 236px; } }
+@media (max-width: 767px) { .fp-agreed { top: -12px; right: 12px; } .ui-phone .pin.p1 { left: 118px; top: 52px; } }
