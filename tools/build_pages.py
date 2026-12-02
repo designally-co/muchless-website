@@ -98,7 +98,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="transitions.css?v=2">
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=6" defer></script>
 <link rel="stylesheet" href="type.css?v=9">
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="cta2.css?v=18">
@@ -106,7 +106,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="menu.css?v=9">
 <script src="menu.js?v=7" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">{extra}
-<link rel="stylesheet" href="book.css?v=4"><script src="book.js?v=2" defer></script>
+<link rel="stylesheet" href="book.css?v=5"><script src="book.js?v=2" defer></script>
 </head>
 <body>
 

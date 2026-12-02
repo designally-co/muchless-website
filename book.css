@@ -107,3 +107,10 @@
   .top .top-right .top-cta:not(.top-idea):hover { background: rgba(34, 37, 34, .05); }
 }
 .bk-back [hidden], .br-wrap [hidden] { display: none !important; }
+/* the docked bar holds two buttons; the quiet one follows the bar's text colour (dark or light bar) */
+@media (min-width: 1024px) { .top.docked .top-bar { width: min(920px, calc(100% - 32px)); } }
+@media (min-width: 768px) {
+  .top .top-right .top-cta:not(.top-idea) { color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
+  .top .top-right .top-cta:not(.top-idea):hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .top .top-right .top-cta:not(.top-idea) { display: none; } }

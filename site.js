@@ -31,8 +31,12 @@
   {
     const bar = document.querySelector(".top");
     const cta = bar && bar.querySelector(".top-right");
-    const setNudge = () => { if (cta && cta.offsetWidth) bar.style.setProperty("--nudge", ((96 - cta.offsetWidth) / 2).toFixed(1) + "px"); };
+    const lft = bar && bar.querySelector(".top-left .logo");
+    // the buttons' own span (both header buttons), not the whole right grid column
+    const span = () => { const b = [...cta.querySelectorAll(".top-cta")].filter((x) => x.offsetWidth); return b.length ? b[b.length - 1].getBoundingClientRect().right - b[0].getBoundingClientRect().left : 0; };
+    const setNudge = () => { const w = cta && span(); if (w && lft) bar.style.setProperty("--nudge", ((lft.offsetWidth - w) / 2).toFixed(1) + "px"); };
     setNudge(); document.fonts && document.fonts.ready.then(setNudge); addEventListener("resize", setNudge);
+    bar && new MutationObserver(() => setTimeout(setNudge, 400)).observe(bar, { attributes: true, attributeFilter: ["class"] });
   }
 
   const more = document.querySelector(".more");
