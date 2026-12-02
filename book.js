@@ -13,6 +13,8 @@
   const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  // preview of the three bottom-of-column options for Start a project: ?brief=1, 2 or 3 (1 by default)
+  try { const v = new URLSearchParams(location.search).get("brief"); document.documentElement.dataset.brief = /^[123]$/.test(v || "") ? v : "1"; } catch {}
   let last = null; // the element that opened a panel, to return focus
   // only one panel at a time: opening a booking window closes the header's Services menu
   const closeMenu = () => { const t = document.querySelector(".top.menu-open"); if (!t) return; t.classList.remove("menu-open"); t.querySelector("[data-menu]")?.setAttribute("aria-expanded", "false"); };
@@ -152,7 +154,12 @@
   let brief;
   function buildBrief() {
     brief = el(`<div class="br-wrap" hidden><form class="br" role="dialog" aria-modal="true" aria-labelledby="br-t" action="thanks.html" method="get">
-      <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">Start a project</h2></div><p class="br-sub">We’ll email you back within a minute during business hours.</p></div>
+      <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">Start a project</h2></div><p class="br-sub">We’ll email you back within a minute during business hours.</p>
+        <div class="br-foot">
+          <div class="bv bv1"><span class="bv-h">What happens next</span><ol class="br-steps"><li><b>1</b>First conversation</li><li><b>2</b>Understand</li><li><b>3</b>Define</li></ol></div>
+          <ul class="bv bv2 bk-meta"><li>${CH("M2.5 4h11v8.5h-11zM2.5 4.5 8 9l5.5-4.5")}Reply by email</li><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}Business hours</li><li>${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}Thailand (Bangkok) · ${esc(off(HOME))}</li></ul>
+          <div class="bv bv3"><span class="bv-h">Prefer to talk?</span><a class="br-alt" href="contact.html">Book a call</a><a class="br-mail" href="mailto:hello@muchless.example">hello@muchless.example</a></div>
+        </div></div>
       <div class="br-box br-form">
         <div class="br-g br-two"><label class="br-f"><span class="bk-lab">Name</span><input name="name" autocomplete="name" required></label><label class="br-f"><span class="bk-lab">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
         <div class="br-g"><span class="bk-lab">What do you need? <em>Optional</em></span>
