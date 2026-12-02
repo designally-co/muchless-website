@@ -253,3 +253,9 @@
 /* brief: name and email stacked; the note box starts tall */
 .br .bk-row { grid-template-columns: 1fr; }
 .br textarea { min-height: 120px; }
+/* proximity: tight inside a group (8px), clear space between groups (24px) */
+.br-form { gap: 24px; }
+.br-g { display: flex; flex-direction: column; gap: 8px; }
+.br-g .bk-lab { margin: 0; }
+.br-g .bk-go { margin-top: 8px; }
+.br-id { gap: 6px; }
