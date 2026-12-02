@@ -132,16 +132,17 @@
   let brief;
   function buildBrief() {
     brief = el(`<div class="br-wrap" hidden><form class="br" role="dialog" aria-modal="true" aria-labelledby="br-t" action="thanks.html" method="get">
-      <div class="br-hd"><h2 id="br-t">What would you like to discuss?</h2><button class="bk-x" type="button" aria-label="Close">${X}</button></div>
-      <p class="br-sub">${REASSURE}</p>
-      <div class="bk-row"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
-      <span class="bk-lab">Where to start</span>${paths("idea")}
-      <span class="bk-lab">Which areas? <em>Optional</em></span>
-      <div class="bk-chips multi">${AREAS.map((a) => `<label><input type="checkbox" name="area" value="${a}"><span>${a}</span></label>`).join("")}</div>
-      <textarea name="what" rows="3" placeholder="What’s in the way, or what would you like to build?" aria-label="What’s in the way, or what would you like to build?" required></textarea>
-      <button class="bk-go" type="submit">Send</button></form></div>`);
+      <div class="br-box br-id"><div class="bk-id"><span class="bk-av">${MARK}</span><h2 id="br-t">What would you like to discuss?</h2></div><p class="br-sub">${REASSURE}</p></div>
+      <div class="br-box">
+        <div class="bk-row"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
+        <span class="bk-lab">Where to start</span>${paths("idea")}
+        <span class="bk-lab">Which areas? <em>Optional</em></span>
+        <div class="bk-chips multi">${AREAS.map((a) => `<label><input type="checkbox" name="area" value="${a}"><span>${a}</span></label>`).join("")}</div>
+        <span class="bk-lab">Budget <em>Optional</em></span>
+        <input name="budget" placeholder="Rough budget, if you have one" aria-label="Budget, optional">
+        <textarea name="what" rows="3" placeholder="What’s in the way, or what would you like to build?" aria-label="What’s in the way, or what would you like to build?" required></textarea>
+        <button class="bk-go" type="submit">Send</button></div></form></div>`);
     document.body.append(brief);
-    brief.querySelector(".bk-x").onclick = closeBrief;
     brief.addEventListener("pointerdown", (e) => { if (e.target === brief) closeBrief(); });
   }
   function openBrief(from, path) {
