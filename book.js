@@ -21,10 +21,10 @@
   const lock = (on) => document.documentElement.classList.toggle("bk-lock", on);
 
   /* ---------- scheduler ---------- */
-  let sched, view, pick, pickT;
+  let sched, view, pick, pickT, h24 = false;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const free = (d) => d > today && d.getDay() % 6 !== 0 && (d - today) / 864e5 <= 42;
-  const fmtT = (t) => t; // 24-hour times
+  const fmtT = (t) => { if (h24) return t; const [h, m] = t.split(":").map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`; };
 
   function buildSched() {
     sched = el(`<div class="bk-back" hidden><div class="bk" role="dialog" aria-modal="true" aria-labelledby="bk-t">
@@ -34,7 +34,7 @@
         <p class="bk-pick" hidden></p></aside>
       <div class="bk-step s1"><div class="bk-cal"><div class="bk-mh"><b></b><span><button type="button" class="pv" aria-label="Previous month">${CH("M10 4L6 8l4 4")}</button><button type="button" class="nx" aria-label="Next month">${CH("M6 4l4 4-4 4")}</button></span></div>
           <div class="bk-dw">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span>${d}</span>`).join("")}</div><div class="bk-days"></div></div>
-        <div class="bk-times"><div class="bk-th"><b></b></div><div class="bk-slots"></div></div></div>
+        <div class="bk-times"><div class="bk-th"><b></b><span class="bk-fmt"><button type="button" data-f="12" class="on">12h</button><button type="button" data-f="24">24h</button></span></div><div class="bk-slots"></div></div></div>
       <form class="bk-step s2" action="thanks.html" method="get" hidden>
         <button type="button" class="bk-backbtn">Back</button>
         <input type="hidden" name="when">
@@ -49,6 +49,7 @@
     sched.addEventListener("pointerdown", (e) => { if (e.target === sched) closeSched(); });
     q(".pv").onclick = () => { view.setMonth(view.getMonth() - 1); drawCal(); };
     q(".nx").onclick = () => { view.setMonth(view.getMonth() + 1); drawCal(); };
+    sched.querySelectorAll(".bk-fmt button").forEach((b) => b.onclick = () => { h24 = b.dataset.f === "24"; sched.querySelectorAll(".bk-fmt button").forEach((x) => x.classList.toggle("on", x === b)); drawSlots(); });
     q(".bk-backbtn").onclick = () => step(1);
   }
   function drawCal() {
