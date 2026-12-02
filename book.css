@@ -357,3 +357,14 @@
 /* details step: the date graphic now says length, place and zone, so the left list steps aside */
 .bkm .bk-meta { transition: opacity .25s ease, visibility 0s linear 0s; }
 .bkm.is2 .bk-meta { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+
+/* the date graphic takes the details list's place in the left panel on step 2 (they cross-fade in one spot) */
+.bk-foot { display: grid; margin-top: auto; padding-top: 24px; }
+.bk-foot > * { grid-area: 1 / 1; }
+.bkm .bk-foot .bk-meta { margin: 0; padding: 0; align-self: end; }
+.bkm .bk-foot .bk-pick { align-self: end; margin: 0; padding: 0; gap: 12px; background: none; opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity .2s ease, transform .35s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .35s; animation: none; }
+.bkm.is2 .bk-foot .bk-pick { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease .1s, transform .45s cubic-bezier(.16, 1, .3, 1) .1s, visibility 0s; }
+.bkm .bk-foot .bk-pick .pt b { font-size: 15px; }
+.bkm .bk-foot .bk-pick .pt small { line-height: 1.4; }
+@media (max-width: 767px) { .bk-foot { margin-top: 20px; padding-top: 0; } }

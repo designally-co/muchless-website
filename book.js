@@ -55,14 +55,13 @@
   function buildSched() {
     sched = el(`<div class="bk-back" hidden><div class="bkm" role="dialog" aria-modal="true" aria-labelledby="bk-t">
       <aside class="bk-who"><div class="bk-id"><h2 id="bk-t">Book a call</h2></div><p>${REASSURE}</p>
-        <ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li><svg class="gm" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.2 4.2 2.5H10a1 1 0 0 1 1 1v2.3l3.2-2.5c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2v2.3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z" fill="#00ac47" stroke="none"/><path d="M1.5 5.2h2.7V2.5z" fill="#ea4335" stroke="none"/><path d="M1.5 5.2h2.7v5.6H1.5z" fill="#2684fc" stroke="none"/><path d="M1.5 10.8h2.7v2.7H2.5a1 1 0 0 1-1-1z" fill="#0066da" stroke="none"/><path d="M4.2 2.5H10a1 1 0 0 1 1 1v2.3H4.2z" fill="#ffba00" stroke="none"/><path d="M11 5.8 14.2 3.3c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2z" fill="#00832d" stroke="none"/></svg>Google Meet</li>
-          <li class="bk-tzrow">${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}<label class="bk-tz"><span class="sr-only">Time zone</span><select>${NAMES.has(MINE) ? "" : `<optgroup label="Your time zone">${zOpt(MINE)}</optgroup>`}${GROUPS.map(([g, list]) => `<optgroup label="${g}">${list.map(([z]) => zOpt(z)).join("")}</optgroup>`).join("")}</select>${CH("M4 6l4 4 4-4")}</label></li></ul>
-</aside>
+        <div class="bk-foot"><ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li><svg class="gm" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.2 4.2 2.5H10a1 1 0 0 1 1 1v2.3l3.2-2.5c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2v2.3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z" fill="#00ac47" stroke="none"/><path d="M1.5 5.2h2.7V2.5z" fill="#ea4335" stroke="none"/><path d="M1.5 5.2h2.7v5.6H1.5z" fill="#2684fc" stroke="none"/><path d="M1.5 10.8h2.7v2.7H2.5a1 1 0 0 1-1-1z" fill="#0066da" stroke="none"/><path d="M4.2 2.5H10a1 1 0 0 1 1 1v2.3H4.2z" fill="#ffba00" stroke="none"/><path d="M11 5.8 14.2 3.3c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2z" fill="#00832d" stroke="none"/></svg>Google Meet</li>
+          <li class="bk-tzrow">${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}<label class="bk-tz"><span class="sr-only">Time zone</span><select>${NAMES.has(MINE) ? "" : `<optgroup label="Your time zone">${zOpt(MINE)}</optgroup>`}${GROUPS.map(([g, list]) => `<optgroup label="${g}">${list.map(([z]) => zOpt(z)).join("")}</optgroup>`).join("")}</select>${CH("M4 6l4 4 4-4")}</label></li></ul><p class="bk-pick" aria-live="polite"></p></div></aside>
       <div class="bk-step s1"><div class="bk-cal"><div class="bk-mh"><b></b><span><button type="button" class="pv" aria-label="Previous month">${CH("M10 4L6 8l4 4")}</button><button type="button" class="nx" aria-label="Next month">${CH("M6 4l4 4-4 4")}</button></span></div>
           <div class="bk-dw">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span>${d}</span>`).join("")}</div><div class="bk-days"></div></div>
         <div class="bk-times"><div class="bk-th"><b></b><span class="bk-fmt"><button type="button" data-f="12" class="on">12h</button><button type="button" data-f="24">24h</button></span></div><div class="bk-slots"></div></div></div>
       <form class="bk-step s2" action="thanks.html" method="get" inert>
-        <div class="bk-s2top"><button type="button" class="bk-backbtn" aria-label="Back to the calendar">${CH("M13 8H3M7 4 3 8l4 4")}</button><p class="bk-pick" hidden></p></div>
+        <div class="bk-s2top"><button type="button" class="bk-backbtn" aria-label="Back to the calendar">${CH("M13 8H3M7 4 3 8l4 4")}</button></div>
         <input type="hidden" name="when"><input type="hidden" name="start"><input type="hidden" name="tz">
         <div class="br-g"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
         <div class="br-g"><textarea name="what" rows="3" placeholder="What’s in the way, or what would you like to build?" aria-label="What’s in the way, or what would you like to build?"></textarea>
@@ -105,7 +104,6 @@
     const s2 = n === 2, q = (s) => sched.querySelector(s);
     q(".s1").inert = s2; q(".s2").inert = !s2; // both steps share one space; CSS cross-fades them
     const p = q(".bk-pick");
-    p.hidden = !s2;
     if (s2) {
       const label = new Date(pickI).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }) + ", " + fmtT(pickI);
       const part = (o) => new Date(pickI).toLocaleDateString("en-GB", { ...o, timeZone: tz });
