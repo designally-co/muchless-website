@@ -443,3 +443,10 @@
 .bk-back, .br-wrap { --box: #2e312e; }
 .top.docked .svc-menu-grid a, .top.docked .svc-menu-foot { background: #2e312e; }
 .top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible, .top.docked .svc-menu-foot:hover { background: #383b38; }
+
+/* Start a project in two columns like Book a call: a details container on the left, the form on the right */
+@media (min-width: 768px) {
+  .br-wrap .br { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .br-box.br-id { padding: 20px; border-radius: 12px; background: var(--box); justify-content: flex-start; gap: 6px; }
+  .br .br-sub { max-width: none; }
+}
