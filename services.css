@@ -2523,3 +2523,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* the Confirmed state reads like the other chips in the list: same size and weight, lime kept, no check */
 .v-bento .hw-way .sh-r .state > span { gap: 0; font-weight: 500; }
 .sh-r .state .ok i { display: none; }
+/* the new booking fills its slot from left to right (no squash from the top), the name follows a beat later */
+@keyframes exFill { from { opacity: 1; clip-path: inset(0 100% 0 0 round 6px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 6px); } }
+@keyframes exName { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+.v-bento .hw-g.play .wf .t2 .cal-ev.new { animation: exFill .6s cubic-bezier(.65, 0, .35, 1) 1.75s both; transform: none; }
+.v-bento .hw-g.play .wf .t2 .cal-ev.new b { animation: exName .35s ease 2.2s both; }
