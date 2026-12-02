@@ -61,7 +61,7 @@
       <div class="bk-step s1"><div class="bk-cal"><div class="bk-mh"><b></b><span><button type="button" class="pv" aria-label="Previous month">${CH("M10 4L6 8l4 4")}</button><button type="button" class="nx" aria-label="Next month">${CH("M6 4l4 4-4 4")}</button></span></div>
           <div class="bk-dw">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span>${d}</span>`).join("")}</div><div class="bk-days"></div></div>
         <div class="bk-times"><div class="bk-th"><b></b><span class="bk-fmt"><button type="button" data-f="12" class="on">12h</button><button type="button" data-f="24">24h</button></span></div><div class="bk-slots"></div></div></div>
-      <form class="bk-step s2" action="thanks.html" method="get" hidden>
+      <form class="bk-step s2" action="thanks.html" method="get" inert>
         <button type="button" class="bk-backbtn">Back</button>
         <input type="hidden" name="when"><input type="hidden" name="start"><input type="hidden" name="tz">
         <div class="br-g"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
@@ -74,7 +74,7 @@
     q(".pv").onclick = () => { view = [view[0], view[1] - 1]; norm(); drawCal(); };
     q(".nx").onclick = () => { view = [view[0], view[1] + 1]; norm(); drawCal(); };
     sched.querySelectorAll(".bk-fmt button").forEach((b) => b.onclick = () => { h24 = b.dataset.f === "24"; sched.querySelectorAll(".bk-fmt button").forEach((x) => x.classList.toggle("on", x === b)); drawSlots(); });
-    q(".bk-tz select").onchange = (e) => { tz = e.target.value; const keep = pick && byDay.get(pick)?.[0]; slots(); pick = keep ? dkey(keep, tz) : keys[0]; if (!byDay.has(pick)) pick = keys[0]; viewTo(pick); drawCal(); drawSlots(); if (!q(".s2").hidden) step(1); };
+    q(".bk-tz select").onchange = (e) => { tz = e.target.value; const keep = pick && byDay.get(pick)?.[0]; slots(); pick = keep ? dkey(keep, tz) : keys[0]; if (!byDay.has(pick)) pick = keys[0]; viewTo(pick); drawCal(); drawSlots(); if (sched.querySelector(".bkm").classList.contains("is2")) step(1); };
     q(".bk-backbtn").onclick = () => step(1);
   }
   const norm = () => { if (view[1] < 0) view = [view[0] - 1, 11]; if (view[1] > 11) view = [view[0] + 1, 0]; };
@@ -103,14 +103,14 @@
   }
   function step(n) {
     const s2 = n === 2, q = (s) => sched.querySelector(s);
-    q(".s1").hidden = s2; q(".s2").hidden = !s2;
+    q(".s1").inert = s2; q(".s2").inert = !s2; // both steps share one space; CSS cross-fades them
     const p = q(".bk-pick");
     p.hidden = !s2;
     if (s2) {
       const label = new Date(pickI).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }) + ", " + fmtT(pickI);
       p.innerHTML = CH("M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3") + `<span>${esc(label)}${tz === HOME ? "" : `<small>${esc(bkk(pickI, true))}</small>`}</span>`;
       q('[name="when"]').value = label + " (" + zLabel(tz) + ")" + (tz === HOME ? "" : "; " + bkk(pickI, true)); q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
-      q('[name="name"]').focus();
+      setTimeout(() => q('[name="name"]').focus({ preventScroll: true }), 260);
     }
     sched.querySelector(".bkm").classList.toggle("is2", s2);
   }
