@@ -132,7 +132,8 @@
     box.getAnimations().forEach((an) => an.cancel());
     box.style.height = "auto"; const to = box.offsetHeight; box.style.height = "";
     if (Math.abs(to - from) < 2) return;
-    box.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 400, easing: "cubic-bezier(.16, 1, .3, 1)" });
+    box.style.overflow = "hidden"; // no scrollbar flashing in while the height moves
+    box.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 400, easing: "cubic-bezier(.16, 1, .3, 1)" }).finished.then(() => { box.style.overflow = ""; }, () => { box.style.overflow = ""; });
   }
   function openSched(from) {
     if (!sched) buildSched();

@@ -499,3 +499,4 @@
 .bkm .bk-step.s2 textarea, .br .br-form textarea { flex: none; height: 120px; min-height: 120px; resize: vertical; }
 .bkm .bk-who { align-self: stretch; }
 @media (prefers-reduced-motion: reduce) { .bkm .bk-step { animation: none !important; } }
+.bkm, .br-wrap .br { scrollbar-width: none; } .bkm::-webkit-scrollbar, .br-wrap .br::-webkit-scrollbar { display: none; }   /* panels never show a scrollbar */
