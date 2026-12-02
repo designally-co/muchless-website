@@ -572,3 +572,4 @@
   .top .more-menu .mm-sub .mm-all { grid-column: 1 / -1; margin: 0 0 8px; }
   .top .more-menu .mm-ctas { grid-template-columns: 1fr; }
 }
+@media (max-width: 767px) { .top .more-menu .mm-toggle, .top .more-menu .mm-toggle:hover, .top .more-menu .mm-group.open .mm-toggle, .top .more-menu .mm-group, .top .more-menu .mm-sub { background: transparent !important; } }   /* the open Services row stays on the menu background */
