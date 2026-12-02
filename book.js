@@ -41,7 +41,7 @@
   const NAMES = new Map(GROUPS.flatMap((g) => g[1]));
   const off = (z) => { try { return new Intl.DateTimeFormat("en-GB", { timeZone: z, timeZoneName: "shortOffset" }).formatToParts(Date.now()).find((p) => p.type === "timeZoneName").value.replace("-", "−"); } catch { return ""; } };
   const zLabel = (z) => NAMES.get(z) || z.split("/").pop().replace(/_/g, " ");
-  const zOpt = (z) => `<option value="${z}"${z === MINE ? " selected" : ""}>${esc(zLabel(z))}${off(z) ? ` · ${off(z)}` : ""}</option>`;
+  const zOpt = (z) => `<button type="button" role="option" data-z="${z}" aria-selected="${z === MINE}"><span>${esc(zLabel(z))}</span><em>${esc(off(z))}</em></button>`;
   const MINE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || HOME; } catch { return HOME; } })(); // the visitor's own zone
   let sched, tz = MINE, h24 = false, byDay, keys, view, pick, pickI;
   const dkey = (t, z) => new Intl.DateTimeFormat("en-CA", { timeZone: z, year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
@@ -64,7 +64,7 @@
     sched = el(`<div class="bk-back" hidden><div class="bkm" role="dialog" aria-modal="true" aria-labelledby="bk-t">
       <aside class="bk-who"><div class="bk-id"><h2 id="bk-t">Book a call</h2></div><p>${REASSURE}</p>
         <div class="bk-foot"><ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li><svg class="gm" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.2 4.2 2.5H10a1 1 0 0 1 1 1v2.3l3.2-2.5c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2v2.3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z" fill="#00ac47" stroke="none"/><path d="M1.5 5.2h2.7V2.5z" fill="#ea4335" stroke="none"/><path d="M1.5 5.2h2.7v5.6H1.5z" fill="#2684fc" stroke="none"/><path d="M1.5 10.8h2.7v2.7H2.5a1 1 0 0 1-1-1z" fill="#0066da" stroke="none"/><path d="M4.2 2.5H10a1 1 0 0 1 1 1v2.3H4.2z" fill="#ffba00" stroke="none"/><path d="M11 5.8 14.2 3.3c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2z" fill="#00832d" stroke="none"/></svg>Google Meet</li>
-          <li class="bk-tzrow">${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}<label class="bk-tz"><span class="sr-only">Time zone</span><select>${NAMES.has(MINE) ? "" : `<optgroup label="Your time zone">${zOpt(MINE)}</optgroup>`}${GROUPS.map(([g, list]) => `<optgroup label="${g}">${list.map(([z]) => zOpt(z)).join("")}</optgroup>`).join("")}</select>${CH("M4 6l4 4 4-4")}</label></li></ul><p class="bk-pick" aria-live="polite"></p></div></aside>
+          <li class="bk-tzrow">${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}<div class="bk-tz"><button type="button" class="bk-tz-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Time zone"><span class="bk-tz-v">${esc(zLabel(MINE))}${off(MINE) ? ` · ${esc(off(MINE))}` : ""}</span>${CH("M4 6l4 4 4-4")}</button><div class="bk-tz-list" role="listbox" aria-label="Time zone" hidden>${NAMES.has(MINE) ? "" : `<div class="bk-tz-g" role="group" aria-label="Your time zone"><small>Your time zone</small>${zOpt(MINE)}</div>`}${GROUPS.map(([g, list]) => `<div class="bk-tz-g" role="group" aria-label="${g}"><small>${g}</small>${list.map(([z]) => zOpt(z)).join("")}</div>`).join("")}</div></div></li></ul><p class="bk-pick" aria-live="polite"></p></div></aside>
       <div class="bk-step s1"><div class="bk-cal"><div class="bk-mh"><b></b><span><button type="button" class="pv" aria-label="Previous month">${CH("M10 4L6 8l4 4")}</button><button type="button" class="nx" aria-label="Next month">${CH("M6 4l4 4-4 4")}</button></span></div>
           <div class="bk-dw">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span>${d}</span>`).join("")}</div><div class="bk-days"></div></div>
         <div class="bk-times"><div class="bk-th"><b></b><span class="bk-fmt"><button type="button" data-f="12" class="on">12h</button><button type="button" data-f="24">24h</button></span></div><div class="bk-slots"></div></div></div>
@@ -86,7 +86,23 @@
     q(".pv").onclick = () => month(-1);
     q(".nx").onclick = () => month(1);
     sched.querySelectorAll(".bk-fmt button").forEach((b) => b.onclick = () => { h24 = b.dataset.f === "24"; sched.querySelectorAll(".bk-fmt button").forEach((x) => x.classList.toggle("on", x === b)); drawSlots(); });
-    q(".bk-tz select").onchange = (e) => { tz = e.target.value; const keep = pick && byDay.get(pick)?.[0]; slots(); pick = keep ? dkey(keep, tz) : keys[0]; if (!byDay.has(pick)) pick = keys[0]; viewTo(pick); drawCal(); drawSlots(); if (sched.querySelector(".bkm").classList.contains("is2")) step(1); };
+    // time zone menu: a custom list that opens above its row (native selects can't be styled)
+    const tzBox = q(".bk-tz"), tzBtn = q(".bk-tz-btn"), tzList = q(".bk-tz-list");
+    const tzOpen = (on) => { tzList.hidden = !on; tzBtn.setAttribute("aria-expanded", String(on)); tzBox.classList.toggle("open", on);
+      if (on) { const sel = tzList.querySelector('[aria-selected="true"]'); sel?.scrollIntoView({ block: "center" }); (sel || tzList.querySelector("[role=option]")).focus({ preventScroll: true }); } };
+    tzBtn.onclick = () => tzOpen(tzList.hidden);
+    sched.addEventListener("pointerdown", (e) => { if (!tzList.hidden && !tzBox.contains(e.target)) tzOpen(false); });
+    tzList.addEventListener("keydown", (e) => {
+      const opts = [...tzList.querySelectorAll("[role=option]")], i = opts.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); opts[Math.max(0, Math.min(opts.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]?.focus(); }
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); tzOpen(false); tzBtn.focus(); }
+    });
+    tzList.querySelectorAll("[role=option]").forEach((o) => o.onclick = () => {
+      tzList.querySelectorAll("[role=option]").forEach((x) => x.setAttribute("aria-selected", String(x === o)));
+      q(".bk-tz-v").textContent = o.querySelector("span").textContent + (o.querySelector("em").textContent ? " · " + o.querySelector("em").textContent : "");
+      tzOpen(false); tzBtn.focus(); setTz(o.dataset.z);
+    });
+    const setTz = (z) => { tz = z; const keep = pick && byDay.get(pick)?.[0]; slots(); pick = keep ? dkey(keep, tz) : keys[0]; if (!byDay.has(pick)) pick = keys[0]; viewTo(pick); drawCal(); drawSlots(); if (sched.querySelector(".bkm").classList.contains("is2")) step(1); };
     q(".bk-backbtn").onclick = () => step(1);
   }
   const norm = () => { if (view[1] < 0) view = [view[0] - 1, 11]; if (view[1] > 11) view = [view[0] + 1, 0]; };
