@@ -3331,3 +3331,15 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   }
 }
 @media (prefers-reduced-motion: reduce) { .ml-eraser { display: none; } }
+
+/* ===== About manifesto: a narrow reading column, offset right; words fill from grey to ink as you scroll ===== */
+.ab-mf { padding-top: 80px; }
+.mf { display: flex; flex-direction: column; gap: 28px; max-width: 760px; margin-left: auto; margin-right: 4%; }
+.mf h2, .mf p { margin: 0; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.38; font-weight: 400; letter-spacing: -0.02em; color: #222522; text-wrap: pretty; }
+.mf .mf-w { color: #c9cbc9; transition: color .35s ease; }
+.mf .mf-w.on, .mf.mf-all .mf-w { color: #222522; }
+@media (max-width: 767px) {
+  .ab-mf { padding-top: 40px; }
+  .mf { margin: 0; gap: 20px; }
+  .mf h2, .mf p { font-size: 22px; }
+}

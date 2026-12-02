@@ -234,3 +234,29 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ml.classList.add("go"); io.disconnect(); setTimeout(() => ml.classList.add("done"), 3400); } }), { threshold: 0.45 });
   io.observe(ml);
 })();
+
+// About: the manifesto reads itself as you scroll; words fill from grey to ink (after microdose.studio)
+(() => {
+  const box = document.querySelector("[data-mf]");
+  if (!box) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { box.classList.add("mf-all"); return; }
+  const words = [];
+  box.querySelectorAll("h2, p").forEach((el) => {
+    const parts = el.textContent.split(/(\s+)/);
+    el.textContent = "";
+    parts.forEach((t) => { if (/^\s+$/.test(t)) { el.append(t); return; } if (!t) return; const w = document.createElement("span"); w.className = "mf-w"; w.textContent = t; el.append(w); words.push(w); });
+  });
+  let lit = -1, ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = box.getBoundingClientRect(), vh = innerHeight;
+    // reading starts as the block top reaches 80% of the screen and ends as its bottom reaches 35%
+    const start = vh * 0.8, end = vh * 0.35;
+    const p = Math.min(1, Math.max(0, (start - r.top) / ((start - end) + r.height)));
+    const n = Math.round(p * words.length);
+    if (n === lit) return;
+    words.forEach((w, i) => w.classList.toggle("on", i < n)); lit = n;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update); update();
+})();
