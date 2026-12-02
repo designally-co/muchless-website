@@ -2533,3 +2533,35 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .v-bento .hw-g.play .id .dr-h { animation: exFade .4s ease .8s both; }
 .v-bento .hw-g.play .id .dr-l { animation: exFade .45s ease calc(1.3s + var(--k) * .6s) both; }
 .v-bento .hw-g.play .id .state .pend, .v-bento .hw-g.play .id .state .ok { animation-delay: 3.2s; }
+
+/* A focused first project, one path: the invite, a line down into three steps in order (a rail drawn left to right
+   joins them), a line down into the one proposal. No branches, no "if" cards. */
+.fp1 { --ln: rgba(34, 37, 34, .32); }
+.fp1-stem { display: block; width: 1.5px; height: 72px; background: var(--ln); transform-origin: top; }
+.fp1-stem.s1 { transform: scaleY(var(--l1, 0)); }
+.fp1-stem.s2 { transform: scaleY(var(--l3, 0)); }
+.fp1-row { position: relative; width: min(960px, 100%); }
+.fp1-rail { position: absolute; left: calc((100% - 48px) / 6); right: calc((100% - 48px) / 6); top: 50%; height: 1.5px; margin-top: -.75px;
+  background: var(--ln); transform-origin: left; transform: scaleX(var(--l2, 0)); }
+.fp1-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.fp1-steps .fp-if { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 10px; height: auto; width: min(240px, 100%);
+  padding: 16px 20px; border-radius: 12px; background: #fff; box-shadow: none; text-align: center; }
+.fp1-steps .fp-if b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #eceeec;
+  font-size: 13px; font-weight: 600; color: #222522; font-variant-numeric: tabular-nums; }
+.fp1-steps .fp-if:last-child b { background: #c2f03c; }
+.fp1-steps .fp-if-t { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.fp1-steps .fp-if strong { font-size: 15px; font-weight: 500; color: #222522; }
+.fp1-steps .fp-if small { font-size: 13px; color: #848784; }
+.fp1-end { width: min(560px, 100%); height: auto; }
+.fp1-end .fp-doc { flex: none; }
+@media (max-width: 767px) {
+  .fp1-stem { height: 48px; }
+  .fp1-steps { grid-template-columns: 1fr; gap: 16px; }
+  .fp1-rail { left: 50%; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; margin: 0 0 0 -.75px; transform-origin: top; transform: scaleY(var(--l2, 0)); }
+}
+.fp.sc.fp1 > .fp1-stem { align-self: center; width: 1.5px; max-width: 1.5px; flex: none; }
+.fp.sc.fp1 > .fp1-end { align-self: center; width: min(560px, 100%); max-width: 560px; }
+.fp1-steps { align-items: stretch; }
+.fp1-steps .fp-if { width: min(280px, 100%); justify-content: center; }
+.fp1-steps .fp-if small { text-wrap: balance; }
+.fp1-end .fp-cap, .hw-decide .svx-hd p { text-wrap: pretty; }

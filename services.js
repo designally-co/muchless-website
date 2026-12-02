@@ -152,7 +152,7 @@
   // up takes it away again.
   [].forEach.call(document.querySelectorAll(".fp.sc"), function (fp) {
     var parts = [].slice.call(fp.querySelectorAll("[data-at]")), tk = false;
-    var seg = [["--l1", 0.04, 0.14], ["--l2", 0.14, 0.26], ["--l3", 0.26, 0.34], ["--l4", 0.42, 0.54]];
+    var seg = [["--l1", 0.04, 0.14], ["--l2", 0.16, 0.36], ["--l3", 0.40, 0.50]];
     if (still) { parts.forEach(function (el) { el.classList.add("in"); }); seg.forEach(function (x) { fp.style.setProperty(x[0], 1); }); return; }
     var paint = function () {
       tk = false;
