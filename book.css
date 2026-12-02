@@ -562,3 +562,13 @@
   .more .more-menu .mm-ctas a.mm-book { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
   .more .more-menu .mm-ctas a.mm-book:hover { background: #2e312e !important; }
 }
+/* phone menu: services as a two-column grid of tiles (icon over name); the two actions stacked */
+@media (max-width: 767px) {
+  .top .more-menu .mm-sub > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 8px; }
+  .top .more-menu .mm-sub a:not(.mm-all) { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 84px; padding: 12px; margin: 0; border-radius: 8px; }
+  .top .more-menu .mm-sub a:not(.mm-all) small { display: none; }
+  .top .more-menu .mm-sub a:not(.mm-all) svg { margin: 0; width: 20px; height: 20px; }
+  .top .more-menu .mm-sub a:not(.mm-all) strong { font-size: 14px; line-height: 1.3; font-weight: 600; }
+  .top .more-menu .mm-sub .mm-all { grid-column: 1 / -1; margin: 0 0 8px; }
+  .top .more-menu .mm-ctas { grid-template-columns: 1fr; }
+}
