@@ -30,7 +30,7 @@
   // gaps match, whatever the button's width ends up being once the font has loaded.
   {
     const bar = document.querySelector(".top");
-    const cta = bar && bar.querySelector(".top-cta");
+    const cta = bar && bar.querySelector(".top-right");
     const setNudge = () => { if (cta && cta.offsetWidth) bar.style.setProperty("--nudge", ((96 - cta.offsetWidth) / 2).toFixed(1) + "px"); };
     setNudge(); document.fonts && document.fonts.ready.then(setNudge); addEventListener("resize", setNudge);
   }
