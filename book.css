@@ -211,3 +211,5 @@
 .br-wrap.sheet.in { background: rgba(10, 11, 10, .55); }
 .bkm button:focus-visible, .br button:focus-visible, .bk-chips input:focus-visible + span,
 .bkm input:focus-visible, .bkm textarea:focus-visible, .br input:focus-visible, .br textarea:focus-visible, .bk-tz select:focus-visible { outline-color: rgba(255, 255, 255, .7); }
+/* details: the meta list sits at the bottom of its container (desktop) */
+@media (min-width: 768px) { .bkm .bk-meta { margin-top: auto; } .bkm .bk-pick { margin-top: 0; } }
