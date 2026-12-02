@@ -2942,3 +2942,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .s-design .ly.wire { background: rgba(255, 255, 255, .8); }
 .s-build .ui-run .cnt { background: rgba(34, 37, 34, .08); }
 @media (min-width: 1024px) { .hw-del-stage .hw-del-card { scale: 1.18; } .s-define .hw-del-stage .hw-del-card, .s-design .hw-del-stage .hw-del-card { scale: 1.08; transform-origin: top center; } }
+/* lighter stage grey */
+.hw-del-steps > li:has(.hw-del-media.card), .hw-del-steps > li:has(.hw-del-media.card.s-first), .hw-del-steps > li:has(.hw-del-media.card.s-define),
+.hw-del-steps > li:has(.hw-del-media.card.s-build), .hw-del-steps > li:has(.hw-del-media.card.s-review), .hw-del-steps > li:has(.hw-del-media.card.s-understand),
+.hw-del-steps > li:has(.hw-del-media.card.s-design), .hw-del-steps > li:has(.hw-del-media.card.s-introduce) {
+  background: radial-gradient(70% 60% at 62% 62%, #fff, rgba(255, 255, 255, .5) 45%, transparent 75%), linear-gradient(180deg, #f5f6f5 0%, #eff1ef 100%); }
