@@ -82,7 +82,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=41" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=42" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -310,7 +310,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=247")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=249")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -350,7 +350,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=247")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=249")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -459,7 +459,7 @@ INVITE = ('<div class="fp-invite"><div class="fp-inv-main"><span class="fp-date"
        '<span class="fp-inv-t"><span class="fp-meta">' + CAL_IC + 'Tue 9 June · 10:00 – 10:30</span><strong>An initial conversation about your workflow.</strong></span></div>'
        '<div class="fp-inv-foot"><span class="fp-people"><i class="pa"><img src=\"img/people/client-booking-desk.png\" alt=\"Sarah Lin\" width=\"28\" height=\"28\"></i><i class="pb"><svg viewBox=\"0 -183 201 183\" aria-hidden=\"true\"><path fill=\"#222522\" fill-rule=\"evenodd\" d=\"M0 -59.78L123.04 -182.82L200.82 -105.04L111.78 -16L200.82 -16L200.82 0L59.78 0ZM22.63 -59.78L60.81 -97.97L115.97 -42.81L89.15 -16L66.41 -16Z\"/></svg></i></span>'
        '<span class="fp-where"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="9" height="8" rx="1.5"/><path d="M10.5 7l4-2.5v7l-4-2.5"/></svg>Video call · 30 min</span>'
-       '<span class="fp-rsvp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Accepted</span></div></div>')
+       '<span class="fp-rsvp"><span class="pd">Pending</span><span class="ac"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Accepted</span></span></div></div>')
 PROPOSAL = ('<div class="fp-path a"><div class="fp-doc"><span class="fp-doc-h">Your project proposal</span>'
             '<span class="fp-cap">One solution, shaped around your workflow.</span>'
             '<ol class="fp-defs">' + "".join(f'<li><b>{k+1:02d}</b>{t.rstrip(".")}</li>' for k, t in enumerate(G_INCLUDES)) + '</ol></div></div>')
@@ -489,10 +489,10 @@ VIS = {
  "Design": ('<div class="ui-phone"><span class="ui-scr"><small class="k">Lin Studio</small><strong>Book a session</strong>'
      '<span class="ui-days">' + "".join(f'<i class="{"on" if d == "13" else ""}"><small>{w}</small>{d}</i>' for w, d in [("Thu","11"),("Fri","12"),("Sat","13"),("Sun","14")]) + '</span>'
      '<span class="ui-times">' + "".join(f'<i class="{"on" if t == "10:00" else ""}">{t}</i>' for t in ["09:00","10:00","11:00","14:00"]) + '</span>'
-     '<span class="ui-btn">Book Saturday, 10:00</span></span></div>'),
+     '<span class="ui-btn">Book Saturday, 10:00</span></span><i class="cur"></i></div>'),
  # a test run of the new flow against the real workflow
- "Build and test": ('<div class="ui-run"><span class="ui-bar"><b>Test run</b><small>Booking flow</small><em>3 passed</em></span><ul>'
-     + "".join(f'<li><i>{OK_IC}</i><span>{t}</span><small>Passed</small></li>' for t in ["A new booking reaches the calendar", "The client gets a confirmation", "The studio sees the deposit"])
+ "Build and test": ('<div class="ui-run"><span class="ui-bar"><b>Test run</b><small>Booking flow</small><em class="cnt">passed</em></span><ul>'
+     + "".join(f'<li><i class="sp"></i><i class="ck">{OK_IC}</i><span>{t}</span><small><b class="run">Running</b><b class="ok">Passed</b></small></li>' for t in ["A new booking reaches the calendar", "The client gets a confirmation", "The studio sees the deposit"])
      + '</ul></div>'),
  # the handbook the team keeps after handover
  "Introduce and hand over": ('<div class="ui-doc"><nav><b>Studio handbook</b><span class="on">Getting started</span><span>Taking bookings</span><span>Accounts and access</span><span>Who to contact</span></nav>'
@@ -564,7 +564,7 @@ hw += ('  <section class="svx-sec">\n      <div class="fc">\n'
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=247")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=249")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -608,7 +608,7 @@ ab += ab_split("Build a small, trusted studio that businesses return to as their
     "We want lasting relationships grounded in useful work and a clear understanding of each client’s business. We intend to stay lean, develop reusable knowledge and automate our own repeated work. Our way of operating should demonstrate the same care and efficiency we bring to our clients."]))
 ab += ('  <section class="svx-sec">\n' + hd("See it in real projects.") + cases_html(["kin", "bp", "as"]) + '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=247")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=249")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -643,7 +643,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=247")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=249")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -654,7 +654,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=247")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=249")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -662,7 +662,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=247")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=249")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")

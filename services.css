@@ -2722,46 +2722,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .s-build .ui-run { background: #fff; }
 .s-design .ui-phone { margin-top: 40px; box-shadow: 0 30px 60px -24px rgba(34, 37, 34, .55); }
 
-/* motion: replays each time the step becomes active */
-@keyframes dlUp { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
-@keyframes dlPop { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
-@keyframes dlFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes dlDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.hw-del-steps > li .hw-del-stage .hw-del-card, .hw-del-steps > li .hw-del-stage .ly { opacity: 0; }
-.hw-del-steps > li.on .hw-del-stage .hw-del-card { opacity: 1; animation: dlUp .7s cubic-bezier(.2, .7, .2, 1) both; }
-.hw-del-steps > li.on .hw-del-stage .ly { opacity: 1; animation: dlFade .6s ease .15s both; }
-.hw-del-steps > li.on .hw-del-stage .ly.note, .hw-del-steps > li.on .hw-del-stage .ly.toast { animation: dlPop .45s cubic-bezier(.2, .7, .2, 1) var(--d, 1.6s) both; }
-.hw-del-steps > li.on .s-introduce .ly.toast { --d: 1.4s; }
-/* step parts in order */
-.hw-del-steps > li.on .s-first .fp-rsvp { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) .9s both; }
-.hw-del-steps > li.on .s-first .fp-people i { animation: dlPop .35s ease both; } .hw-del-steps > li.on .s-first .fp-people i.pa { animation-delay: .5s; } .hw-del-steps > li.on .s-first .fp-people i.pb { animation-delay: .65s; }
-.hw-del-steps > li.on .s-understand .ui-flow .nd { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) both; }
-.hw-del-steps > li.on .s-understand .ui-flow .nd:nth-child(1) { animation-delay: .4s; } .hw-del-steps > li.on .s-understand .ui-flow .nd:nth-child(3) { animation-delay: .75s; } .hw-del-steps > li.on .s-understand .ui-flow .nd:nth-child(5) { animation-delay: 1.1s; }
-.hw-del-steps > li.on .s-understand .ui-flow .ar { transform-origin: left; animation: dlDraw .3s ease both; }
-.hw-del-steps > li.on .s-understand .ui-flow .ar:nth-child(2) { animation-delay: .6s; } .hw-del-steps > li.on .s-understand .ui-flow .ar:nth-child(4) { animation-delay: .95s; }
-.hw-del-steps > li.on .s-understand .ui-flow .nd em { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) 1.45s both; }
-.hw-del-steps > li.on .s-understand .ly.note { --d: 1.8s; }
-.hw-del-steps > li.on .s-define .fp-defs li { animation: dlPop .35s ease both; }
-.hw-del-steps > li.on .s-define .fp-defs li:nth-child(1) { animation-delay: .5s; } .hw-del-steps > li.on .s-define .fp-defs li:nth-child(2) { animation-delay: .62s; }
-.hw-del-steps > li.on .s-define .fp-defs li:nth-child(3) { animation-delay: .74s; } .hw-del-steps > li.on .s-define .fp-defs li:nth-child(4) { animation-delay: .86s; }
-.hw-del-steps > li.on .s-define .fp-defs li:nth-child(5) { animation-delay: .98s; } .hw-del-steps > li.on .s-define .fp-defs li:nth-child(6) { animation-delay: 1.1s; }
-.hw-del-steps > li.on .s-define .fp-defs li:nth-child(7) { animation-delay: 1.22s; }
-.hw-del-steps > li.on .s-design .ui-days i.on, .hw-del-steps > li.on .s-design .ui-times i.on { animation: dlPop .35s ease .9s both; }
-.hw-del-steps > li.on .s-design .ui-times i.on { animation-delay: 1.15s; }
-.hw-del-steps > li.on .s-design .ui-btn { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) 1.45s both; }
-.hw-del-steps > li.on .s-build .ui-run li { animation: dlPop .35s ease both; }
-.hw-del-steps > li.on .s-build .ui-run li:nth-child(1) { animation-delay: .5s; } .hw-del-steps > li.on .s-build .ui-run li:nth-child(2) { animation-delay: .8s; } .hw-del-steps > li.on .s-build .ui-run li:nth-child(3) { animation-delay: 1.1s; }
-.hw-del-steps > li.on .s-build .ui-bar em { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) 1.4s both; }
-.hw-del-steps > li.on .s-introduce .ui-doc nav span { animation: dlPop .3s ease both; }
-.hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(1) { animation-delay: .45s; } .hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(2) { animation-delay: .55s; }
-.hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(3) { animation-delay: .65s; } .hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(4) { animation-delay: .75s; }
-.hw-del-steps > li.on .s-introduce .ui-doc-body > * { animation: dlFade .4s ease .9s both; }
-.hw-del-steps > li.on .s-review .ui-board .it { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) both; }
-.hw-del-steps > li.on .s-review .ui-board .col:first-child .it:nth-of-type(1) { animation-delay: .5s; }
-.hw-del-steps > li.on .s-review .ui-board .col:first-child .it:nth-of-type(2) { animation-delay: .75s; }
-.hw-del-steps > li.on .s-review .ui-board .it.next { animation-delay: 1.15s; box-shadow: 0 0 0 3px #c2f03c, 0 16px 32px -14px rgba(34, 37, 34, .5); }
-.s-review .ui-board .col { background: rgba(255, 255, 255, .6); }
-
 @media (max-width: 1023px) { .hw-del-media.card { aspect-ratio: 4 / 3; } }
 @media (max-width: 767px) {
   .hw-del-media.card { aspect-ratio: 1 / 1; }
@@ -2803,3 +2763,160 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .hw-del-steps > li .hw-del-stage { padding: 20px 14px 28px; }
 }
 @media (max-width: 767px) { .ui-board { grid-template-columns: 1fr 1fr; gap: 8px; } .ui-board .col { padding: 8px; } .ui-board .it { padding: 10px 8px; font-size: 12px; } }
+
+/* ===== delivery stages, round 2: ink and lime panels (as in Two ways) and a product moment per step ===== */
+.hw-del-steps > li:has(.hw-del-media.card.s-first), .hw-del-steps > li:has(.hw-del-media.card.s-define),
+.hw-del-steps > li:has(.hw-del-media.card.s-build), .hw-del-steps > li:has(.hw-del-media.card.s-review) {
+  background: radial-gradient(95% 70% at 50% 112%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .14) 32%, rgba(255, 255, 255, .04) 60%, transparent 82%),
+              linear-gradient(180deg, #0f100f 0%, #1a1c1a 50%, #232623 100%); }
+.hw-del-steps > li:has(.hw-del-media.card.s-understand), .hw-del-steps > li:has(.hw-del-media.card.s-design), .hw-del-steps > li:has(.hw-del-media.card.s-introduce) {
+  background: radial-gradient(90% 70% at 50% 112%, #5f8a00, rgba(95, 138, 0, .75) 30%, rgba(122, 170, 10, .3) 60%, transparent 85%),
+              linear-gradient(180deg, #c2f03c 0%, #c2f03c 35%, #a9d924 100%); }
+.hw-del-steps > li:has(.s-first) .n, .hw-del-steps > li:has(.s-define) .n, .hw-del-steps > li:has(.s-build) .n, .hw-del-steps > li:has(.s-review) .n { color: #fff; }
+.hw-del-steps > li:has(.s-first) p, .hw-del-steps > li:has(.s-define) p, .hw-del-steps > li:has(.s-build) p, .hw-del-steps > li:has(.s-review) p { color: rgba(255, 255, 255, .7); }
+.hw-del-steps > li:has(.s-understand) p, .hw-del-steps > li:has(.s-design) p, .hw-del-steps > li:has(.s-introduce) p { color: #3d4712; }
+.hw-del-stage .hw-del-card > * { box-shadow: 0 2px 4px rgba(0, 0, 0, .08), 0 30px 60px -24px rgba(0, 0, 0, .55); }
+.s-understand .ui-map { padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, .45); box-shadow: none; }
+.s-understand .ui-bar, .s-understand .ui-bar b { color: #222522; } .s-understand .ui-bar small { color: #3d4712; }
+.s-review .ui-board .col { background: rgba(255, 255, 255, .08); } .s-review .ui-board .h { color: rgba(255, 255, 255, .7); }
+.s-review .ui-board { box-shadow: none; }
+.ly.wk { background: rgba(255, 255, 255, .1); } .ly.wk i { opacity: .8; }
+.s-define .ly.sh.s1 { background: #3a3d3a; } .s-define .ly.sh.s2 { background: #2c2f2c; }
+.s-design .ly.wire { background: rgba(255, 255, 255, .5); }
+.s-design .ui-phone { box-shadow: 0 40px 80px -30px rgba(40, 60, 0, .8); }
+
+/* motion is only staged when the script runs; without it everything is simply shown */
+@keyframes dlRise { from { opacity: 0; transform: translateY(48px) scale(.94); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes dlBack { from { opacity: 0; translate: -40px 20px; filter: blur(12px); } to { opacity: 1; translate: 0 0; filter: none; } }
+@keyframes dlPop { from { opacity: 0; transform: translateY(12px) scale(.9); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes dlSlideL { from { opacity: 0; transform: translateX(36px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes dlWipe { from { clip-path: inset(0 100% 0 0 round 8px); } to { clip-path: inset(0 0 0 0 round 8px); } }
+@keyframes dlDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dlOut { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes dlIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dlSpin { to { transform: rotate(1turn); } }
+@keyframes dlRing { 0% { box-shadow: 0 0 0 0 rgba(194, 240, 60, .9); } 100% { box-shadow: 0 0 0 14px rgba(194, 240, 60, 0); } }
+.hw-del.motion .hw-del-steps > li:not(.play) .hw-del-card, .hw-del.motion .hw-del-steps > li:not(.play) .ly { opacity: 0; }
+.hw-del-steps > li.play .hw-del-card { animation: dlRise .8s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .ly { animation: dlBack .9s cubic-bezier(.16, 1, .3, 1) .2s both; }
+.hw-del-steps > li.play .ly.toast, .hw-del-steps > li.play .ly.note { animation: dlSlideL .55s cubic-bezier(.16, 1, .3, 1) var(--d, 2.2s) both; }
+
+/* First conversation: the invite lands, both people join, Pending turns into Accepted */
+.fp-rsvp { position: relative; overflow: hidden; transition: background .3s; }
+.fp-rsvp .ac { display: inline-flex; align-items: center; gap: 6px; } .fp-rsvp .pd { display: none; }
+.hw-del .fp-rsvp .pd { display: inline; position: absolute; left: 8px; top: 50%; translate: 0 -50%; opacity: 0; }
+.hw-del-steps > li.play .s-first .fp-people i { animation: dlSlideL .45s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .s-first .fp-people i.pa { animation-delay: .6s; } .hw-del-steps > li.play .s-first .fp-people i.pb { animation-delay: .8s; }
+.hw-del-steps > li.play .s-first .fp-rsvp { animation: rsvpBg .01s linear 1.7s both; }
+.hw-del-steps > li.play .s-first .fp-rsvp .pd { animation: dlIn .2s ease .9s both, dlOut .25s ease 1.6s forwards; }
+.hw-del-steps > li.play .s-first .fp-rsvp .ac { animation: dlIn .35s cubic-bezier(.16, 1, .3, 1) 1.75s both; }
+@keyframes rsvpBg { to { background: #c2f03c; } }
+
+/* Understand: the steps are mapped one by one, a marker walks the flow, the slow step lights up */
+.ui-flow { position: relative; }
+.hw-del-steps > li.play .s-understand .ui-flow .nd { animation: dlPop .5s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .s-understand .ui-flow .nd:nth-child(1) { animation-delay: .5s; }
+.hw-del-steps > li.play .s-understand .ui-flow .nd:nth-child(3) { animation-delay: .9s; }
+.hw-del-steps > li.play .s-understand .ui-flow .nd:nth-child(5) { animation-delay: 1.3s; }
+.ui-flow .ar { transform-origin: left; }
+.hw-del-steps > li.play .s-understand .ui-flow .ar { animation: dlDraw .35s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .s-understand .ui-flow .ar:nth-child(2) { animation-delay: .75s; } .hw-del-steps > li.play .s-understand .ui-flow .ar:nth-child(4) { animation-delay: 1.15s; }
+.hw-del-steps > li.play .s-understand .ui-flow .nd.hot { animation: dlPop .5s cubic-bezier(.16, 1, .3, 1) .9s both, dlRing 1s ease-out 2s 2; }
+.hw-del-steps > li.play .s-understand .ui-flow .nd.hot i { animation: hotI .01s linear 2s both; }
+.ui-flow .nd.hot i { background: #f4f5f4; } @keyframes hotI { to { background: #c2f03c; } }
+.hw-del-steps > li.play .s-understand .ui-flow .nd em { animation: dlPop .4s cubic-bezier(.16, 1, .3, 1) 2.1s both; }
+.hw-del-steps > li.play .s-understand .ly.note { --d: 2.6s; }
+
+/* Define: the proposal rises with its sheets fanning out; a lime marker runs down the seven parts */
+.s-define .fp-defs { position: relative; }
+.hw-del-steps > li.play .s-define .fp-defs li { animation: dlWipe .45s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(1) { animation-delay: .6s; } .hw-del-steps > li.play .s-define .fp-defs li:nth-child(2) { animation-delay: .72s; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(3) { animation-delay: .84s; } .hw-del-steps > li.play .s-define .fp-defs li:nth-child(4) { animation-delay: .96s; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(5) { animation-delay: 1.08s; } .hw-del-steps > li.play .s-define .fp-defs li:nth-child(6) { animation-delay: 1.2s; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(7) { animation-delay: 1.32s; }
+.hw-del-steps .hw-del-card .fp-defs li b { transition: none; }
+.hw-del-steps > li.play .s-define .fp-defs li b { animation: numOn .3s ease both; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(1) b { animation-delay: 1.6s; } .hw-del-steps > li.play .s-define .fp-defs li:nth-child(2) b { animation-delay: 1.75s; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(3) b { animation-delay: 1.9s; } .hw-del-steps > li.play .s-define .fp-defs li:nth-child(4) b { animation-delay: 2.05s; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(5) b { animation-delay: 2.2s; } .hw-del-steps > li.play .s-define .fp-defs li:nth-child(6) b { animation-delay: 2.35s; }
+.hw-del-steps > li.play .s-define .fp-defs li:nth-child(7) b { animation-delay: 2.5s; }
+@keyframes numOn { from { background: transparent; } to { background: #c2f03c; color: #222522; } }
+.hw-del-card .fp-defs li b { display: inline-grid; place-items: center; min-width: 26px; height: 20px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.hw-del-steps > li.play .s-define .ly.sh.s1 { animation: dlBack .9s cubic-bezier(.16, 1, .3, 1) .25s both; }
+
+/* Design: a pointer picks Saturday, then 10:00, then presses Book */
+.ui-phone { position: relative; }
+.s-design .ui-days i.on, .s-design .ui-times i.on { transition: none; }
+.hw-del.motion .s-design .ui-days i.on, .hw-del.motion .s-design .ui-times i.on { background: #f4f5f4; color: #222522; }
+.hw-del.motion .s-design .ui-days i.on small { color: #848784; }
+.hw-del-steps > li.play .s-design .ui-days i.on { animation: pick .2s ease 1.55s both; }
+.hw-del-steps > li.play .s-design .ui-days i.on small { animation: pickS .2s ease 1.55s both; }
+.hw-del-steps > li.play .s-design .ui-times i.on { animation: pick .2s ease 2.35s both; }
+@keyframes pick { from { background: #f4f5f4; color: #222522; transform: scale(.92); } to { background: #222522; color: #fff; transform: none; } }
+@keyframes pickS { to { color: rgba(255, 255, 255, .7); } }
+.ui-btn { transition: none; }
+.hw-del.motion .s-design .ui-btn { background: #eef0ee; color: #a3a6a3; }
+.hw-del-steps > li.play .s-design .ui-btn { animation: btnOn .25s ease 2.5s both, press .3s ease 3.15s both; }
+@keyframes btnOn { to { background: #c2f03c; color: #222522; } }
+@keyframes press { 50% { transform: scale(.95); } 100% { transform: none; background: #c2f03c; color: #222522; } }
+.ui-phone .cur { position: absolute; left: 0; top: 0; width: 22px; height: 22px; z-index: 3; opacity: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 2l14 9.5-6.2 1.3L16 20l-3 1.4-3.2-7.3L5 18.5z' fill='%23222522' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
+.hw-del-steps > li.play .s-design .ui-phone .cur { animation: cursor 3.6s cubic-bezier(.65, 0, .35, 1) .8s both; }
+@keyframes cursor {
+  0% { opacity: 0; transform: translate(170px, 230px); }
+  10% { opacity: 1; transform: translate(170px, 230px); }
+  20% { transform: translate(138px, 104px); } 22% { transform: translate(138px, 104px) scale(.85); } 25% { transform: translate(138px, 104px); }
+  42% { transform: translate(82px, 148px); } 44% { transform: translate(82px, 148px) scale(.85); } 47% { transform: translate(82px, 148px); }
+  62% { transform: translate(104px, 192px); } 64% { transform: translate(104px, 192px) scale(.85); } 68% { transform: translate(104px, 192px); }
+  90% { opacity: 1; } 100% { opacity: 0; transform: translate(120px, 230px); } }
+
+/* Build and test: each check runs, then passes; the count climbs to 3 and the booking arrives */
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 3; }
+.ui-run .cnt { counter-reset: n var(--n); }
+.ui-run .cnt::before { content: counter(n) " "; }
+.hw-del-steps > li.play .s-build .ui-run .cnt { animation: count 1.8s steps(3, end) .9s both, cntOn .01s linear 2.7s both; }
+@keyframes count { from { --n: 0; } to { --n: 3; } }
+.hw-del.motion .s-build .ui-run .cnt { background: rgba(34, 37, 34, .08); }
+@keyframes cntOn { to { background: #c2f03c; } }
+.ui-run li { position: relative; }
+.ui-run li .sp { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 2px solid #e6e8e6; border-top-color: #222522; opacity: 0; }
+.ui-run li small b { font-weight: 400; } .ui-run li small .run { display: none; }
+.hw-del.motion .ui-run li small .run { display: inline; position: absolute; right: 0; top: 50%; translate: 0 -50%; opacity: 0; }
+.hw-del.motion .ui-run li small .ok { opacity: 0; }
+.hw-del-steps > li.play .s-build .ui-run li .sp { animation: dlIn .01s linear var(--a) both, dlSpin .6s linear var(--a) infinite, dlOut .15s ease var(--b) forwards; }
+.hw-del-steps > li.play .s-build .ui-run li .ck { animation: dlPop .35s cubic-bezier(.16, 1, .3, 1) var(--b) both; }
+.hw-del-steps > li.play .s-build .ui-run li small .run { animation: dlIn .2s ease var(--a) both, dlOut .15s ease var(--b) forwards; }
+.hw-del-steps > li.play .s-build .ui-run li small .ok { animation: dlIn .25s ease var(--b) both; }
+.hw-del-steps > li.play .s-build .ui-run li span { animation: dlIn .3s ease calc(var(--a) - .1s) both; }
+.s-build .ui-run li:nth-child(1) { --a: .7s; --b: 1.3s; } .s-build .ui-run li:nth-child(2) { --a: 1.3s; --b: 1.9s; } .s-build .ui-run li:nth-child(3) { --a: 1.9s; --b: 2.6s; }
+.hw-del-steps > li.play .s-build .ly.toast { --d: 2.9s; }
+
+/* Introduce and hand over: the handbook pages are walked through in order, then access moves to the studio */
+.ui-doc nav { position: relative; }
+.hw-del.motion .ui-doc nav span.on { background: none; font-weight: 400; color: #6b6e6b; }
+.ui-doc nav::after { content: ""; position: absolute; left: 10px; right: 10px; top: 46px; height: 27px; border-radius: 6px; background: #fff; z-index: 0; opacity: 0; }
+.ui-doc nav span { position: relative; z-index: 1; }
+.hw-del-steps > li.play .s-introduce .ui-doc nav::after { animation: walk 2.4s cubic-bezier(.65, 0, .35, 1) .7s both; }
+@keyframes walk { 0% { opacity: 0; } 8% { opacity: 1; transform: none; } 30% { transform: none; } 40% { transform: translateY(29px); } 58% { transform: translateY(29px); }
+  68% { transform: translateY(58px); } 86% { transform: translateY(58px); } 100% { opacity: 1; transform: translateY(87px); } }
+.ui-doc-body i { transform-origin: left; }
+.hw-del-steps > li.play .s-introduce .ui-doc-body i { animation: dlDraw .5s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .s-introduce .ui-doc-body i:nth-of-type(1) { animation-delay: .9s; } .hw-del-steps > li.play .s-introduce .ui-doc-body i:nth-of-type(2) { animation-delay: 1.05s; }
+.hw-del-steps > li.play .s-introduce .ui-doc-body i:nth-of-type(3) { animation-delay: 1.2s; }
+.hw-del-steps > li.play .s-introduce .ly.toast { --d: 3.1s; }
+
+/* Review: what improved is ticked off, then the next worthwhile step is lifted out and lit */
+.hw-del-steps > li.play .s-review .ui-board .it { animation: dlPop .5s cubic-bezier(.16, 1, .3, 1) both; }
+.hw-del-steps > li.play .s-review .ui-board .col:first-child .it:nth-of-type(1) { animation-delay: .7s; }
+.hw-del-steps > li.play .s-review .ui-board .col:first-child .it:nth-of-type(2) { animation-delay: 1s; }
+.hw-del-steps > li.play .s-review .ui-board .it.next { animation: dlPop .5s cubic-bezier(.16, 1, .3, 1) 1.6s both, lift .6s cubic-bezier(.16, 1, .3, 1) 2.3s both, dlRing 1s ease-out 2.5s 2; }
+@keyframes lift { to { transform: translateY(-6px) rotate(-1.5deg); background: #c2f03c; color: #222522; box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .6); } }
+.s-review .ui-board .it.next { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-del.motion .hw-del-steps > li .hw-del-card, .hw-del.motion .hw-del-steps > li .ly { opacity: 1 !important; }
+  .hw-del-steps > li.play *, .hw-del-steps > li.play .hw-del-card, .hw-del-steps > li.play .ly { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  .ui-phone .cur, .ui-run li .sp { display: none; }
+}
+.hw-del-steps .s-design .ui-phone { width: 210px !important; flex: none; }

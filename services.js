@@ -100,10 +100,21 @@
   });
   [].forEach.call(document.querySelectorAll(".hw-del"), function (sec) {
     var steps = [].slice.call(sec.querySelectorAll(".hw-del-steps > li")), names = [].slice.call(sec.querySelectorAll(".hw-del-names li"));
-    var list = sec.querySelector(".hw-del-names"), tk = false;
+    var list = sec.querySelector(".hw-del-names"), tk = false, cur = -1, loop = 0, seen = false;
+    // the active step plays its moment, then replays every 7s while the section is on screen
+    sec.classList.add("motion");
+    var replay = function () {
+      clearTimeout(loop);
+      steps.forEach(function (s) { s.classList.remove("play"); });
+      if (!seen || cur < 0) return;
+      void sec.offsetWidth; steps[cur].classList.add("play");
+      loop = setTimeout(replay, 7000);
+    };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; replay(); }).observe(sec); else seen = true;
     var paint = function () {
       tk = false; var mid = innerHeight * .5, k = 0;
       steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < mid) k = i; });
+      if (k !== cur) { cur = k; replay(); }
       steps.forEach(function (s, i) {
         s.classList.toggle("on", i === k);
         var v = s.querySelector("video"); if (!v) return;
