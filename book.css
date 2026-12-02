@@ -318,3 +318,4 @@
   .bkm .bk-dw { margin: 12px 0 6px; }
   .bkm .bk-times { gap: 12px; }
 }
+.bkm .bk-dw { margin: 20px 0 14px; } @media (max-width: 767px) { .bkm .bk-dw { margin: 16px 0 12px; } }
