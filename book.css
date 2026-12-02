@@ -368,3 +368,9 @@
 .bkm .bk-foot .bk-pick .pt b { font-size: 15px; }
 .bkm .bk-foot .bk-pick .pt small { line-height: 1.4; }
 @media (max-width: 767px) { .bk-foot { margin-top: 20px; padding-top: 0; } }
+/* the calendar page is exactly as tall as the text beside it */
+.bkm .bk-foot .bk-pick { align-items: stretch; }
+.bk-pick .pg { align-self: stretch; height: auto; }
+.bk-pick .pg b { flex: 1; display: grid; place-items: center; padding: 0 0 2px; }
+.bk-pick .pt { justify-content: center; gap: 1px; }
+.bk-pick .pt small, .bk-pick .pt b { margin: 0; }   /* site-wide small margins must not pad the text block */
