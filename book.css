@@ -172,3 +172,15 @@
   .bk-id { margin: 0; } .bk-id .bk-av { width: 32px; height: 32px; } .bk-id h2 { font-size: 18px; }
   .bkm .bk-th { margin-right: 0; }
 }
+
+/* Google Meet + time zone picker (defaults to Thailand) */
+.bk-meta .gm { flex: none; width: 16px; height: 16px; }
+.bk-tzrow { min-width: 0; }
+.bk-tz { position: relative; display: flex; align-items: center; min-width: 0; flex: 1; margin: -6px 0 -6px -8px; border-radius: 8px; transition: background .15s; }
+.bk-tz:hover { background: var(--soft); }
+.bk-tz select { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; padding: 6px 26px 6px 8px; border: 0; border-radius: 8px; background: transparent;
+  font: inherit; font-size: 14px; color: var(--ink); text-overflow: ellipsis; cursor: pointer; }
+.bk-tz select:focus-visible { outline: 2px solid #8a8f98; outline-offset: 0; }
+.bk-tz svg { position: absolute; right: 6px; width: 14px; height: 14px; color: var(--mut); pointer-events: none; }
+.bk-back .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 767px) { .bk-tzrow { flex-basis: 100%; } }

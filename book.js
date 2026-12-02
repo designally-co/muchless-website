@@ -6,11 +6,10 @@
 (() => {
   const REASSURE = "A short conversation, no commitment. We'll tell you honestly whether we're the right fit.";
   const AREAS = ["Discovery and planning", "Workflow automation", "UX/UI improvement", "Custom apps", "AI integration", "Ongoing care"];
-  const SLOTS = ["09:30", "10:00", "11:00", "13:30", "14:00", "15:30"]; // sample availability
+  const SLOTS = ["09:30", "10:00", "11:00", "13:30", "14:00", "15:30"]; // sample open times, Bangkok time
   const MARK = '<svg viewBox="0 -183 201 183" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 -59.78L123.04 -182.82L200.82 -105.04L111.78 -16L200.82 -16L200.82 0L59.78 0ZM22.63 -59.78L60.81 -97.97L115.97 -42.81L89.15 -16L66.41 -16Z"/></svg>';
   const X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
   const CH = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-  const zone = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, " "); } catch { return ""; } })();
   const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const paths = (sel) => `<div class="bk-chips" role="radiogroup" aria-label="What would you like to discuss?">
@@ -20,24 +19,40 @@
   let last = null; // the element that opened a panel, to return focus
   const lock = (on) => document.documentElement.classList.toggle("bk-lock", on);
 
-  /* ---------- scheduler ---------- */
-  let sched, view, pick, pickT, h24 = false;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const free = (d) => d > today && d.getDay() % 6 !== 0 && (d - today) / 864e5 <= 42;
-  const fmtT = (t) => { if (h24) return t; const [h, m] = t.split(":").map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`; };
+  /* ---------- scheduler ----------
+     The studio works on Thailand time (Asia/Bangkok, UTC+7, no daylight saving). Open slots are set in Bangkok
+     time on Bangkok weekdays; every slot is a fixed instant, shown in whatever time zone the visitor picks, so a
+     slot can move to another hour or even another date in their zone. */
+  const HOME = "Asia/Bangkok", BKK = 7; // hours ahead of UTC
+  const ZONES = (() => { let z = []; try { z = Intl.supportedValuesOf("timeZone"); } catch {} if (!z.length) z = ["Asia/Bangkok", "Asia/Singapore", "Asia/Tokyo", "Asia/Kolkata", "Asia/Dubai", "Europe/London", "Europe/Paris", "America/New_York", "America/Los_Angeles", "Australia/Sydney", "UTC"]; if (!z.includes(HOME)) z.unshift(HOME); return z; })();
+  const zLabel = (z) => z === HOME ? "Thailand (Bangkok)" : z.replace(/_/g, " ").replace(/\//g, " / ");
+  let sched, tz = HOME, h24 = false, byDay, keys, view, pick, pickI;
+  const dkey = (t, z) => new Intl.DateTimeFormat("en-CA", { timeZone: z, year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
+  const kDate = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d, 12)); };
+  const fmtT = (t) => { const s = new Intl.DateTimeFormat(h24 ? "en-GB" : "en-US", { timeZone: tz, hour: h24 ? "2-digit" : "numeric", minute: "2-digit", hour12: !h24 }).format(t); return h24 ? s : s.replace(/\s?([AP]M)$/i, (_, a) => a.toLowerCase()); };
+  function slots() { // every open instant for the next six weeks, grouped by date in the chosen zone
+    const [y, m, d] = dkey(Date.now(), HOME).split("-").map(Number), out = [];
+    for (let i = 1; i <= 42; i++) {
+      const day = new Date(Date.UTC(y, m - 1, d + i)); if (day.getUTCDay() % 6 === 0) continue;
+      for (const t of SLOTS) { const [hh, mm] = t.split(":").map(Number); out.push(Date.UTC(y, m - 1, d + i, hh - BKK, mm)); }
+    }
+    byDay = new Map(); for (const t of out) { const k = dkey(t, tz); (byDay.get(k) || byDay.set(k, []).get(k)).push(t); }
+    keys = [...byDay.keys()].sort();
+  }
 
   function buildSched() {
     sched = el(`<div class="bk-back" hidden><div class="bkm" role="dialog" aria-modal="true" aria-labelledby="bk-t">
       <button class="bk-x" type="button" aria-label="Close">${X}</button>
       <aside class="bk-who"><div class="bk-id"><span class="bk-av">${MARK}</span><h2 id="bk-t">Book a call</h2></div><p>${REASSURE}</p>
-        <ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li>${CH("M2.5 5h8v6h-8zM10.5 7.5l3-2v5l-3-2")}Video call</li>${zone ? `<li>${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}${esc(zone)}</li>` : ""}</ul>
+        <ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li><svg class="gm" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.2 4.2 2.5H10a1 1 0 0 1 1 1v2.3l3.2-2.5c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2v2.3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z" fill="#00ac47" stroke="none"/><path d="M1.5 5.2h2.7V2.5z" fill="#ea4335" stroke="none"/><path d="M1.5 5.2h2.7v5.6H1.5z" fill="#2684fc" stroke="none"/><path d="M1.5 10.8h2.7v2.7H2.5a1 1 0 0 1-1-1z" fill="#0066da" stroke="none"/><path d="M4.2 2.5H10a1 1 0 0 1 1 1v2.3H4.2z" fill="#ffba00" stroke="none"/><path d="M11 5.8 14.2 3.3c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2z" fill="#00832d" stroke="none"/></svg>Google Meet</li>
+          <li class="bk-tzrow">${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}<label class="bk-tz"><span class="sr-only">Time zone</span><select>${ZONES.map((z) => `<option value="${z}"${z === HOME ? " selected" : ""}>${esc(zLabel(z))}</option>`).join("")}</select>${CH("M4 6l4 4 4-4")}</label></li></ul>
         <p class="bk-pick" hidden></p></aside>
       <div class="bk-step s1"><div class="bk-cal"><div class="bk-mh"><b></b><span><button type="button" class="pv" aria-label="Previous month">${CH("M10 4L6 8l4 4")}</button><button type="button" class="nx" aria-label="Next month">${CH("M6 4l4 4-4 4")}</button></span></div>
           <div class="bk-dw">${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => `<span>${d}</span>`).join("")}</div><div class="bk-days"></div></div>
         <div class="bk-times"><div class="bk-th"><b></b><span class="bk-fmt"><button type="button" data-f="12" class="on">12h</button><button type="button" data-f="24">24h</button></span></div><div class="bk-slots"></div></div></div>
       <form class="bk-step s2" action="thanks.html" method="get" hidden>
         <button type="button" class="bk-backbtn">Back</button>
-        <input type="hidden" name="when">
+        <input type="hidden" name="when"><input type="hidden" name="start"><input type="hidden" name="tz">
         <div class="bk-row"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
         <span class="bk-lab">What would you like to discuss?</span>${paths("workflow")}
         <label>What’s in the way, or what would you like to build?<textarea name="what" rows="3"></textarea></label>
@@ -47,30 +62,34 @@
     const q = (s) => sched.querySelector(s);
     q(".bk-x").onclick = closeSched;
     sched.addEventListener("pointerdown", (e) => { if (e.target === sched) closeSched(); });
-    q(".pv").onclick = () => { view.setMonth(view.getMonth() - 1); drawCal(); };
-    q(".nx").onclick = () => { view.setMonth(view.getMonth() + 1); drawCal(); };
+    q(".pv").onclick = () => { view = [view[0], view[1] - 1]; norm(); drawCal(); };
+    q(".nx").onclick = () => { view = [view[0], view[1] + 1]; norm(); drawCal(); };
     sched.querySelectorAll(".bk-fmt button").forEach((b) => b.onclick = () => { h24 = b.dataset.f === "24"; sched.querySelectorAll(".bk-fmt button").forEach((x) => x.classList.toggle("on", x === b)); drawSlots(); });
+    q(".bk-tz select").onchange = (e) => { tz = e.target.value; const keep = pick && byDay.get(pick)?.[0]; slots(); pick = keep ? dkey(keep, tz) : keys[0]; if (!byDay.has(pick)) pick = keys[0]; viewTo(pick); drawCal(); drawSlots(); if (!q(".s2").hidden) step(1); };
     q(".bk-backbtn").onclick = () => step(1);
   }
+  const norm = () => { if (view[1] < 0) view = [view[0] - 1, 11]; if (view[1] > 11) view = [view[0] + 1, 0]; };
+  const viewTo = (k) => { const [y, m] = k.split("-").map(Number); view = [y, m - 1]; };
   function drawCal() {
-    const q = (s) => sched.querySelector(s);
-    q(".bk-mh b").innerHTML = view.toLocaleDateString("en-GB", { month: "long" }) + ` <span>${view.getFullYear()}</span>`;
-    const first = new Date(view.getFullYear(), view.getMonth(), 1), n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-    let h = "<span></span>".repeat(first.getDay());
+    const q = (s) => sched.querySelector(s), [y, m] = view;
+    q(".bk-mh b").innerHTML = new Date(Date.UTC(y, m, 1)).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }) + ` <span>${y}</span>`;
+    const first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), today = dkey(Date.now(), tz);
+    let h = "<span></span>".repeat(first);
     for (let i = 1; i <= n; i++) {
-      const d = new Date(view.getFullYear(), view.getMonth(), i), ok = free(d), on = pick && +d === +pick;
-      h += `<button type="button" data-d="${+d}"${ok ? "" : " disabled"} class="${ok ? "ok" : ""}${on ? " on" : ""}${+d === +today ? " td" : ""}">${i}</button>`;
+      const k = `${y}-${String(m + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`, ok = byDay.has(k);
+      h += `<button type="button" data-k="${k}"${ok ? "" : " disabled"} class="${ok ? "ok" : ""}${k === pick ? " on" : ""}${k === today ? " td" : ""}">${i}</button>`;
     }
     q(".bk-days").innerHTML = h;
-    q(".pv").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
-    q(".nx").disabled = view >= new Date(today.getFullYear(), today.getMonth() + 1, 1);
-    sched.querySelectorAll(".bk-days .ok").forEach((b) => b.onclick = () => { pick = new Date(+b.dataset.d); drawCal(); drawSlots(); });
+    const vk = `${y}-${String(m + 1).padStart(2, "0")}`;
+    q(".pv").disabled = !keys.some((k) => k < vk); q(".nx").disabled = !keys.some((k) => k > vk + "-99");
+    sched.querySelectorAll(".bk-days .ok").forEach((b) => b.onclick = () => { pick = b.dataset.k; drawCal(); drawSlots(); });
   }
   function drawSlots() {
-    const q = (s) => sched.querySelector(s);
-    q(".bk-th b").innerHTML = pick ? pick.toLocaleDateString("en-GB", { weekday: "short" }) + ` <span>${pick.getDate()}</span>` : "";
-    q(".bk-slots").innerHTML = pick ? SLOTS.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}</button>`).join("") : "";
-    sched.querySelectorAll(".bk-slots button").forEach((b, i) => { b.style.setProperty("--i", i); b.onclick = () => { pickT = b.dataset.t; step(2); }; });
+    const q = (s) => sched.querySelector(s), d = pick && kDate(pick);
+    q(".bk-th b").innerHTML = d ? d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }) + ` <span>${d.getUTCDate()}</span>` : "";
+    const list = (pick && byDay.get(pick)) || [];
+    q(".bk-slots").innerHTML = list.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}</button>`).join("");
+    sched.querySelectorAll(".bk-slots button").forEach((b, i) => { b.style.setProperty("--i", i); b.onclick = () => { pickI = +b.dataset.t; step(2); }; });
   }
   function step(n) {
     const s2 = n === 2, q = (s) => sched.querySelector(s);
@@ -78,18 +97,16 @@
     const p = q(".bk-pick");
     p.hidden = !s2;
     if (s2) {
-      const label = pick.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + ", " + fmtT(pickT);
+      const label = new Date(pickI).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }) + ", " + fmtT(pickI);
       p.innerHTML = CH("M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3") + esc(label);
-      q('[name="when"]').value = label;
+      q('[name="when"]').value = label + " (" + zLabel(tz) + ")"; q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
       q('[name="name"]').focus();
     }
     sched.querySelector(".bkm").classList.toggle("is2", s2);
   }
   function openSched(from) {
     if (!sched) buildSched();
-    last = from; view = new Date(today.getFullYear(), today.getMonth(), 1);
-    pick = null; for (let d = new Date(today); ; d.setDate(d.getDate() + 1)) if (free(d)) { pick = new Date(d); break; }
-    view = new Date(pick.getFullYear(), pick.getMonth(), 1);
+    last = from; slots(); pick = keys[0]; viewTo(pick);
     drawCal(); drawSlots(); step(1);
     sched.hidden = false; lock(true);
     requestAnimationFrame(() => { sched.classList.add("in"); sched.querySelector(".bk-days .on")?.focus({ preventScroll: true }); });
