@@ -573,3 +573,9 @@
   .top .more-menu .mm-ctas { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) { .top .more-menu .mm-toggle, .top .more-menu .mm-toggle:hover, .top .more-menu .mm-group.open .mm-toggle, .top .more-menu .mm-group, .top .more-menu .mm-sub { background: transparent !important; } }   /* the open Services row stays on the menu background */
+/* phone services grid: every tile the same compact size; icon beside the name, names up to two lines */
+@media (max-width: 767px) {
+  .top .more-menu .mm-sub a:not(.mm-all) { flex-direction: row; align-items: center; gap: 10px; height: 56px; min-height: 0; padding: 0 12px; }
+  .top .more-menu .mm-sub a:not(.mm-all) svg { width: 18px; height: 18px; flex: none; }
+  .top .more-menu .mm-sub a:not(.mm-all) strong { font-size: 13.5px; line-height: 1.25; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
