@@ -299,3 +299,4 @@
   .bkm .bk-who { gap: 10px; }
 }
 @media (max-width: 767px) { .bkm .bk-meta { flex-direction: column; flex-wrap: nowrap; gap: 10px; } .bk-tzrow { flex-basis: auto; } }
+@media (max-width: 767px) { .bkm .bk-who > p { display: block; } }   /* keep the reassurance line on phones too */
