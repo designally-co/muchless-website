@@ -8,7 +8,7 @@ def header(cur):
     AC = ' aria-current="page"'
     links = "\n    ".join(f'<a href="{h}"{AC if h == cur else ""}>{t}</a>' for h, t in NAV)
     menu = "\n      ".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
-    return f'''<header class="top">
+    return f'''<header class="top docked">
   <div class="top-bar">
   <div class="top-left">
     <a class="logo" href="index.html" aria-label="muchless home"><img class="mark" src="img/muchless-logo-ink.svg" alt="muchless"></a>
@@ -97,7 +97,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="transitions.css?v=2">
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
-<script src="site.js?v=6" defer></script>
+<script src="site.js?v=7" defer></script>
 <link rel="stylesheet" href="type.css?v=9">
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="cta2.css?v=18">
@@ -105,7 +105,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="menu.css?v=10">
 <script src="menu.js?v=7" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">{extra}
-<link rel="stylesheet" href="book.css?v=57"><script src="book.js?v=36" defer></script>
+<link rel="stylesheet" href="book.css?v=58"><script src="book.js?v=38" defer></script>
 </head>
 <body>
 

@@ -1,5 +1,4 @@
-// Shared behaviour for the skeleton pages: the header docks once the page
-// title scrolls under it, and the phone menu opens and closes.
+// Shared behaviour for the skeleton pages: the header is always docked (collapsed), and the phone menu opens and closes.
 (() => {
   const top = document.querySelector(".top");
   const marker = document.querySelector("main h1");
@@ -7,7 +6,7 @@
     let ticking = false;
     const update = () => {
       ticking = false;
-      top.classList.toggle("docked", marker.getBoundingClientRect().top < top.offsetHeight);
+      top.classList.add("docked");   // always docked (collapsed), the hero included
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();

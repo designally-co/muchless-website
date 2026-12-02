@@ -17,6 +17,10 @@
   // only one panel at a time: opening a booking window closes the header's Services menu
   const closeMenu = () => { const t = document.querySelector(".top.menu-open"); if (!t) return; t.classList.remove("menu-open"); t.querySelector("[data-menu]")?.setAttribute("aria-expanded", "false"); };
   const lock = (on) => document.documentElement.classList.toggle("bk-lock", on);
+  // on desktop both panels hang from the docked header, like the Services menu: measure where it ends
+  const anchor = (wrap) => { const bar = document.querySelector(".top .top-bar"); if (!bar) return; const r = bar.getBoundingClientRect();
+    wrap.style.setProperty("--bk-top", Math.round(r.bottom + 6) + "px"); wrap.style.setProperty("--bk-left", Math.round(r.left) + "px");
+    wrap.style.setProperty("--bk-right", Math.round(innerWidth - r.right) + "px"); wrap.style.setProperty("--bk-w", Math.round(r.width) + "px"); };
 
   /* ---------- scheduler ----------
      The studio works on Thailand time (Asia/Bangkok, UTC+7, no daylight saving). Open slots are set in Bangkok
@@ -120,7 +124,7 @@
     closeMenu();
     last = from; slots(); pick = keys[0]; viewTo(pick);
     drawCal(); drawSlots(); step(1);
-    sched.hidden = false; lock(true);
+    lock(true); anchor(sched); sched.hidden = false;
     requestAnimationFrame(() => { sched.classList.add("in"); sched.querySelector(".bk-days .on")?.focus({ preventScroll: true }); });
   }
   function closeSched() { if (!sched || sched.hidden) return; sched.classList.remove("in"); lock(false); setTimeout(() => (sched.hidden = true), 200); last?.focus?.({ preventScroll: true }); }
@@ -146,7 +150,7 @@
     closeMenu();
     last = from;
     const phone = innerWidth < 768;
-    brief.hidden = false; brief.classList.toggle("sheet", phone); lock(true); // centred window on desktop, bottom sheet on phones
+    lock(true); anchor(brief); brief.hidden = false; brief.classList.toggle("sheet", phone); // centred window on desktop, bottom sheet on phones
     requestAnimationFrame(() => { brief.classList.add("in"); brief.querySelector('[name="name"]').focus({ preventScroll: true }); });
   }
   function closeBrief() { if (!brief || brief.hidden) return; brief.classList.remove("in"); lock(false); setTimeout(() => (brief.hidden = true), 180); last?.focus?.({ preventScroll: true }); }
@@ -156,9 +160,13 @@
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const href = a.getAttribute("href") || "";
-    if (/(^|\/)contact\.html$/.test(href) && /book a call/i.test(a.textContent)) { e.preventDefault(); closeBrief(); openSched(a); return; }
+    if (/(^|\/)contact\.html$/.test(href) && /book a call/i.test(a.textContent)) { e.preventDefault(); closeBrief(); if (sched && !sched.hidden && a.closest(".top")) closeSched(); else openSched(a); return; }
     const m = href.match(/(^|\/)contact\.html\?path=(workflow|idea)/);
-    if (m) { e.preventDefault(); closeSched(); openBrief(a, m[2]); }
+    if (m) { e.preventDefault(); closeSched(); if (brief && !brief.hidden && a.closest(".top")) closeBrief(); else openBrief(a, m[2]); }
   }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSched(); closeBrief(); } });
+  // only one panel at a time: opening the Services menu closes a booking panel
+  const topEl = document.querySelector(".top");
+  if (topEl) new MutationObserver(() => { if (topEl.classList.contains("menu-open")) { closeSched(); closeBrief(); } }).observe(topEl, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", () => { if (sched && !sched.hidden) anchor(sched); if (brief && !brief.hidden) anchor(brief); });
 })();

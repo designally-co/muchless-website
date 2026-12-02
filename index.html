@@ -1028,11 +1028,11 @@
 <link rel="stylesheet" href="cta2.css?v=18">
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">
-<link rel="stylesheet" href="book.css?v=57"><script src="book.js?v=36" defer></script>
+<link rel="stylesheet" href="book.css?v=58"><script src="book.js?v=38" defer></script>
 </head>
 <body>
 
-<header class="top">
+<header class="top docked">
   <div class="top-bar">
   <div class="top-left">
     <a class="logo" href="/" aria-label="muchless home" data-intro><img class="mark mark-paper" src="img/muchless-logo-paper.svg" alt="muchless"><img class="mark mark-ink" src="img/muchless-logo-ink.svg" alt="muchless"></a>
@@ -1337,7 +1337,7 @@
     let ticking = false;
     const update = () => {
       ticking = false;
-      top.classList.toggle("docked", marker.getBoundingClientRect().top < headerH);   // headline has reached the header
+      top.classList.add("docked");   // the header always stays docked (collapsed), the hero included
     };
     addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
