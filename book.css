@@ -579,3 +579,22 @@
   .top .more-menu .mm-sub a:not(.mm-all) svg { width: 18px; height: 18px; flex: none; }
   .top .more-menu .mm-sub a:not(.mm-all) strong { font-size: 13.5px; line-height: 1.25; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+
+/* ===== header system on the design system: Ink base, layers made from white over Ink =====
+   base var(--ink) #222522 · surface white 6% · control white 12% · hover white 18% */
+:root { --ink: #222522; --on-ink-1: rgba(255, 255, 255, .06); --on-ink-2: rgba(255, 255, 255, .12); --on-ink-3: rgba(255, 255, 255, .18); }
+.top.docked .top-bar, .top .svc-menu, .top.docked .svc-menu, .top:not(.docked) .svc-menu, .bkm, .br-wrap .br { background: #222522; }
+.bk-back, .br-wrap { --tray: #222522; --box: rgba(255, 255, 255, .06); --soft: rgba(255, 255, 255, .12); --soft2: rgba(255, 255, 255, .18); }
+.bkm { --tray: #222522; }
+.top.docked .svc-menu-grid a, .top.docked .svc-menu-foot { background: rgba(255, 255, 255, .06); }
+.top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible, .top.docked .svc-menu-foot:hover { background: rgba(255, 255, 255, .12); }
+@media (min-width: 768px) { .top.docked .top-right .top-cta:not(.top-idea):hover { background: rgba(255, 255, 255, .06); } }
+@media (max-width: 767px) {
+  .top.docked .top-bar { background: #222522; }
+  .top.docked .more-btn { background: rgba(255, 255, 255, .06); } .top.docked .more-btn:hover { background: rgba(255, 255, 255, .12); }
+  .top .more-menu { background: #222522; }
+  .top .more-menu > a:hover { background: rgba(255, 255, 255, .06); }
+  .top .more-menu .mm-sub a { background: rgba(255, 255, 255, .06); } .top .more-menu .mm-sub a:hover { background: rgba(255, 255, 255, .12); }
+  .top .more-menu .mm-all { background: rgba(255, 255, 255, .06); }
+  .more .more-menu .mm-ctas a.mm-book:hover { background: rgba(255, 255, 255, .06) !important; }
+}
