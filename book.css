@@ -288,3 +288,7 @@
 .more .more-menu a.mm-start { justify-content: center; margin: 8px; padding: 0 16px; border-radius: 8px; text-align: center; font-weight: 700; }
 .more .more-menu a.mm-start:hover { background: #d4f983 !important; }
 .more .more-menu a.mm-start { width: auto; box-sizing: border-box; }
+.br-box.br-id { padding: 20px; }   /* same padding on all four sides, like the form container */
+@media (max-width: 767px) { .br-box.br-id { padding: 16px; } }
+.br-id .bk-id { min-height: 0; } .br-id .bk-x { margin: -4px -10px -4px 0; }   /* the close button does not push the title down */
+.br-id .bk-x { margin-right: -8px; }
