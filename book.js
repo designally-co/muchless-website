@@ -100,13 +100,13 @@
     q(".bk-days").innerHTML = h;
     const vk = `${y}-${String(m + 1).padStart(2, "0")}`;
     q(".pv").disabled = !keys.some((k) => k < vk); q(".nx").disabled = !keys.some((k) => k > vk + "-99");
-    sched.querySelectorAll(".bk-days .ok").forEach((b) => b.onclick = () => { pick = b.dataset.k; drawCal(); drawSlots(); });
+    sched.querySelectorAll(".bk-days .ok").forEach((b) => b.onclick = () => { pick = b.dataset.k; drawCal(); drawSlots(true); });
   }
-  function drawSlots() {
+  function drawSlots(fresh) {
     const q = (s) => sched.querySelector(s), d = pick && kDate(pick);
     q(".bk-th b").innerHTML = d ? d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }) + ` <span>${d.getUTCDate()}</span>` : "";
     const list = (pick && byDay.get(pick)) || [];
-    q(".bk-slots").innerHTML = list.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}</button>`).join("");
+    q(".bk-slots").classList.toggle("fresh", !!fresh); q(".bk-slots").innerHTML = list.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}</button>`).join("");
     sched.querySelectorAll(".bk-slots button").forEach((b, i) => { b.style.setProperty("--i", i); b.onclick = () => { pickI = +b.dataset.t; step(2); }; });
   }
   function step(n) {
@@ -122,7 +122,8 @@
       q('[name="when"]').value = label + " (" + zLabel(tz) + ")" + (tz === HOME ? "" : "; " + bkk(pickI, true)); q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
       setTimeout(() => q('[name="name"]').focus({ preventScroll: true }), 260);
     }
-    glide(() => sched.querySelector(".bkm").classList.toggle("is2", s2));
+    const bx = sched.querySelector(".bkm"); bx.classList.add("stepping"); clearTimeout(bx._st); bx._st = setTimeout(() => bx.classList.remove("stepping"), 450);
+    glide(() => bx.classList.toggle("is2", s2));
   }
   // change the content, then let the window glide from its old height to its new one
   function glide(mutate) {
@@ -140,7 +141,7 @@
     if (!quiet) closeMenu();
     clearTimeout(sched._t);
     last = from; slots(); pick = keys[0]; viewTo(pick);
-    drawCal(); drawSlots(); step(1);
+    drawCal(); drawSlots(); step(1); sched.querySelector(".bkm").classList.remove("stepping");
     lock(true); anchor(sched); sched.hidden = false;
     if (quiet) { sched.classList.add("in"); return; }
     void sched.offsetHeight; requestAnimationFrame(() => { sched.classList.add("in"); sched.querySelector(".bk-days .on")?.focus({ preventScroll: true }); });
@@ -222,10 +223,10 @@
       document.documentElement.classList.remove("bk-swap"); swapping = false;
       if (k === "brief") brief.querySelector('[name="name"]').focus({ preventScroll: true });
     } });
-    tl.to(v, { h: newH, duration: .5, onUpdate: clip }, 0);
+    tl.to(v, { h: newH, duration: .42, ease: "power2.inOut", onUpdate: clip }, 0);
     if (bTop) tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: .32, ease: "power2.out" }, 0);
     else tl.to(a, { opacity: 0, duration: .3, ease: "power2.out" }, 0);
-    tl.fromTo(kids, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out", stagger: .04 }, .12);
+    tl.fromTo(kids, { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.out", stagger: .03 }, .1);
     return true;
   }
   // Services link: switch from an open booking panel to the menu as one movement

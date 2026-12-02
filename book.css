@@ -600,3 +600,11 @@
 }
 /* while GSAP switches panels, CSS transitions stand aside */
 .bk-swap .svc-menu, .bk-swap .svc-menu *, .bk-swap .bk-back, .bk-swap .br-wrap, .bk-swap .bkm, .bk-swap .bkm > *, .bk-swap .br, .bk-swap .br > * { transition: none !important; animation: none !important; }
+
+/* no page scrollbar anywhere: opening a panel (which locks scrolling) never shifts the page sideways */
+html { scrollbar-width: none; } html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+/* entrance animations only when the content actually changes, never when a panel is revealed */
+.bkm:not(.stepping) .bk-step.s1, .bkm:not(.stepping) .bk-step.s2 { animation: none !important; }
+.bk-slots:not(.fresh) button { animation: none; }
+/* the Services menu has the same corners as the booking panels, so switching is one shape */
+@media (min-width: 1024px) { .top .svc-menu { border-radius: 16px; } }
