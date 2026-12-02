@@ -3243,3 +3243,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .hw-way:hover { transform: none; box-shadow: none; }
 .v-bento .hw-way:hover .wf .mail, .v-bento .hw-way:hover .toast, .v-bento .hw-way:hover .phone { transform: none; }
 .v-bento .hw-way:hover .id .src { transform: translateX(calc(var(--k) * 16px)); }
+
+/* FAQ answer that is a list (How we work: good project fit) */
+.qa .qa-list { margin: 8px 0 0; padding-left: 20px; list-style: disc; color: inherit; }
+.qa .qa-list li { margin: 4px 0; }
+.qa .qa-list li::marker { color: #848784; }
+.qa p + .qa-list { margin: -16px 24px 24px; padding-left: 20px; color: #4b4e4b; font-size: 16px; line-height: 25.6px; }
+.qa .qa-list li { margin: 0; }
