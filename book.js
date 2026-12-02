@@ -20,8 +20,10 @@
   const closeMenu = () => { const t = document.querySelector(".top.menu-open"); if (!t) return; t.classList.remove("menu-open"); t.querySelector("[data-menu]")?.setAttribute("aria-expanded", "false"); };
   const lock = (on) => document.documentElement.classList.toggle("bk-lock", on);
   // on desktop both panels hang from the docked header, like the Services menu: measure where it ends
-  const anchor = (wrap) => { const bar = document.querySelector(".top .top-bar"); if (!bar) return; const r = bar.getBoundingClientRect();
-    wrap.style.setProperty("--bk-top", Math.round(r.bottom + 6) + "px"); wrap.style.setProperty("--bk-left", Math.round(r.left) + "px");
+  // the header may have slid away (hide-on-scroll): bring it back, and anchor to where it lands, not where it is mid-slide
+  const anchor = (wrap) => { const top = document.querySelector(".top"), bar = document.querySelector(".top .top-bar"); if (!bar) return;
+    top.classList.remove("top-hidden"); const r = bar.getBoundingClientRect(), landed = bar.offsetTop + bar.offsetHeight;
+    wrap.style.setProperty("--bk-top", Math.round(Math.max(landed, 0) + 6) + "px"); wrap.style.setProperty("--bk-left", Math.round(r.left) + "px");
     wrap.style.setProperty("--bk-right", Math.round(innerWidth - r.right) + "px"); wrap.style.setProperty("--bk-w", Math.round(r.width) + "px"); };
 
   /* ---------- scheduler ----------

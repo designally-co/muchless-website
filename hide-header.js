@@ -8,7 +8,7 @@
   const update = () => {
     ticking = false;
     const y = scrollY, dy = y - last;
-    const menuOpen = top.classList.contains("menu-open") || top.querySelector(".more.open");
+    const menuOpen = top.classList.contains("menu-open") || top.querySelector(".more.open") || document.documentElement.classList.contains("bk-lock");   // or a booking panel
     if (y < 80 || menuOpen) top.classList.remove("top-hidden");
     else if (dy > 4) top.classList.add("top-hidden");
     else if (dy < -4) top.classList.remove("top-hidden");
