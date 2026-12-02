@@ -56,8 +56,7 @@ FOOTER = '''<footer class="site-foot">
       <nav aria-label="Start">
         <h3>Start</h3>
         <a href="contact.html">Book a call</a>
-        <a href="contact.html?path=workflow">Discuss your workflow</a>
-        <a href="contact.html?path=idea">Discuss your idea</a>
+        <a href="contact.html?path=idea">Start a project</a>
         <a href="mailto:hello@muchless.example">hello@muchless.example</a>
       </nav>
       <nav aria-label="Legal">
@@ -76,7 +75,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     <div class="cta-card">
       <div class="cta-copy"><h2 id="cta-h">Much more <span>within reach.</span></h2>
         <p>A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
-        <div class="cta-btns"><a class="btn-primary" href="contact.html?path=workflow">Discuss your workflow</a><a class="btn-line cta-alt" href="contact.html?path=idea">Discuss your idea</a></div>
+        <div class="cta-btns"><a class="btn-primary" href="contact.html?path=idea">Start a project</a><a class="btn-line cta-alt" href="contact.html">Book a call</a></div>
       </div>
       <div class="cta-art" aria-hidden="true"><div class="scene-screen"><img class="on" src="img/hero/01-orders.jpg" alt="" loading="lazy"><img src="img/hero/10-brand-portal.jpg" alt="" loading="lazy"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy"><img src="img/hero/03-assistant.jpg" alt="" loading="lazy"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy"></div><img class="scene-photo" src="img/cta/laptop-cut.webp" srcset="img/cta/laptop-cut-1000.webp 1000w, img/cta/laptop-cut.webp 2000w" sizes="(max-width: 767px) 100vw, 1400px" alt="" width="2000" height="1125" loading="lazy"></div>
     </div>
@@ -106,7 +105,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="menu.css?v=10">
 <script src="menu.js?v=7" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">{extra}
-<link rel="stylesheet" href="book.css?v=28"><script src="book.js?v=27" defer></script>
+<link rel="stylesheet" href="book.css?v=31"><script src="book.js?v=27" defer></script>
 </head>
 <body>
 
@@ -120,7 +119,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 
 {FOOTER}
 <script src="hide-header.js?v=2" defer></script>
-<script src="mobile-menu.js?v=6" defer></script>
+<script src="mobile-menu.js?v=7" defer></script>
 </body>
 </html>
 '''
@@ -214,8 +213,8 @@ CASES = {   # as the homepage tiles: link, name, line, cover, logo, tone, cover 
 USED_IN = {"discovery": ["kin", "bp", "as"], "ai-integration": ["kin", "as"], "workflow-automation": ["kin"],
            "custom-apps": ["kin", "bp", "as"], "ux-ui": ["bp"], "ongoing-care": ["kin", "bp", "as"]}
 GROUPS = [("First step", ["discovery"], None),
-          ("Improve how work gets done", ["workflow-automation", "ux-ui"], ("contact.html?path=workflow", "Discuss your workflow")),
-          ("Build a useful new capability", ["ai-integration", "custom-apps"], ("contact.html?path=idea", "Discuss your idea")),
+          ("Improve how work gets done", ["workflow-automation", "ux-ui"], ("contact.html?path=workflow", "Start a project")),
+          ("Build a useful new capability", ["ai-integration", "custom-apps"], ("contact.html?path=idea", "Start a project")),
           ("After handover", ["ongoing-care"], None)]
 STEPS = [("Understand", "Learn how the work runs today and what gets in the way."),
          ("Define", "Agree the outcome, the scope and how we'll know it worked."),
@@ -439,10 +438,10 @@ HW_GFX = {"img/hero/01-orders.jpg": WF, "img/hero/03-assistant.jpg": ID}
 # 2. two ways to start: a choice of two cards, each with a screen
 ways = [("contact.html?path=workflow", "img/hero/01-orders.jpg", "Improve how work gets done",
          "Help an established business simplify a process, connect its tools or improve an existing system.",
-         "An example would be improving how a studio handles enquiries and bookings, from the first request through to confirmation.", "Discuss your workflow"),
+         "An example would be improving how a studio handles enquiries and bookings, from the first request through to confirmation.", "Start a project"),
         ("contact.html?path=idea", "img/hero/03-assistant.jpg", "Build a useful new capability",
          "Help a business turn an idea into a practical tool or experience.",
-         "An example would be creating a tool that helps a team turn its knowledge and approved source material into content ready for review.", "Discuss your idea")]
+         "An example would be creating a tool that helps a team turn its knowledge and approved source material into content ready for review.", "Start a project")]
 hw += ('  <section class="svx-sec hw-first">\n' + hd("Two ways to start a project.", "Projects may address both needs. The scope follows the business need.").replace("<h2>", "<h1>").replace("</h2>", "</h1>")
        + '      <div class="hw-ways v-bento">' + "".join(
            f'<a class="hw-way" href="{h}"><span class="hw-way-img hw-g" aria-hidden="true">{HW_GFX[im]}</span>'

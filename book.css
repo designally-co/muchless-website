@@ -283,3 +283,8 @@
 .bkm ::placeholder, .br ::placeholder { color: rgba(255, 255, 255, .62); }   /* placeholders readable (about 5:1 on the field) */
 /* button labels a step bolder: header buttons, Send and Book a call */
 .top .top-right .top-cta, .bk-go { font-weight: 700; }
+/* phone menu: Start a project as the menu's last row, a lime button */
+.more-menu .mm-start { display: flex !important; align-items: center; justify-content: center; height: 48px; margin-top: 8px; border-radius: 8px; background: #c2f03c !important; color: #222522 !important; font-size: 15px; font-weight: 700; }
+.more .more-menu a.mm-start { justify-content: center; margin: 8px; padding: 0 16px; border-radius: 8px; text-align: center; font-weight: 700; }
+.more .more-menu a.mm-start:hover { background: #d4f983 !important; }
+.more .more-menu a.mm-start { width: auto; box-sizing: border-box; }

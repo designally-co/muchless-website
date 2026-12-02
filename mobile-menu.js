@@ -1,6 +1,6 @@
 // Phone menu, after Bricx: the menu opens as a full-width card under the header. Services expands in place
 // to list the six service areas (names from the brand guide) and "Explore all services". "Book a call"
-// lives in the header, so it isn't repeated in the menu.
+// lives in the header, so it isn't repeated in the menu; "Start a project" closes the menu.
 (() => {
   const menu = document.getElementById("more-menu");
   if (!menu) return;
@@ -41,6 +41,11 @@
     wrap.classList.toggle("open", open);
     t.setAttribute("aria-expanded", String(open));
   });
+  // "Book a call" sits in the header; "Start a project" has no room there on phones, so it ends the menu
+  const start = document.createElement("a");
+  start.className = "mm-start"; start.href = "contact.html?path=idea"; start.textContent = "Start a project";
+  menu.appendChild(start);
+  start.addEventListener("click", () => { const m = menu.closest(".more"); if (m) { m.classList.remove("open"); m.querySelector(".more-btn")?.setAttribute("aria-expanded", "false"); } });
   // dim the page behind the open menu (tapping the dimmed page closes it, via the existing outside-tap handler)
   const more = menu.closest(".more");
   if (more) new MutationObserver(() => document.body.classList.toggle("menu-dim", more.classList.contains("open")))
