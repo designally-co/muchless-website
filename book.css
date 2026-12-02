@@ -428,3 +428,14 @@
 .bk-back, .br-wrap { --tray: rgba(34, 37, 34, .96); --box: rgba(255, 255, 255, .06); }
 .bkm, .br { background: var(--tray); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .bkm { --tray: rgba(34, 37, 34, .96); }
+
+/* ===== one higher-contrast dark for the dock, the Services menu and both booking panels: #1b1d1b with #262926 inner areas ===== */
+.top.docked .top-bar { background: rgba(27, 29, 27, .96); }
+.top .svc-menu { background: rgba(27, 29, 27, .96); }
+.top .svc-menu-grid a, .top .svc-menu-foot { background: #262926; }
+.top .svc-menu-grid a:hover, .top .svc-menu-grid a:focus-visible, .top .svc-menu-foot:hover { background: #2f332f; }
+.bk-back, .br-wrap { --tray: rgba(27, 29, 27, .96); --box: #262926; }
+.bkm { --tray: rgba(27, 29, 27, .96); }
+.top.docked .svc-menu, .top:not(.docked) .svc-menu { background: rgba(27, 29, 27, .96); }
+.top.docked .svc-menu-grid a, .top.docked .svc-menu-foot { background: #262926; }
+.top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible, .top.docked .svc-menu-foot:hover { background: #2f332f; }
