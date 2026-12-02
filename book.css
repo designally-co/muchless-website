@@ -280,3 +280,4 @@
 .bk-mh b, .bk-th b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .bk-slots button { font-size: 15px; } .bk-days button { font-size: 15px; }
 .bk-step.s2 label { font-size: 14px; }
+.bkm ::placeholder, .br ::placeholder { color: rgba(255, 255, 255, .62); }   /* placeholders readable (about 5:1 on the field) */
