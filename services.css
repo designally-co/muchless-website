@@ -3237,3 +3237,9 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .hw-del-steps .s-design .hw-del-card { scale: 1.08; }
 @media (max-width: 1023px) { .hw-del-steps .s-design .hw-del-card { scale: 1; } .hw-del-steps .hw-del-media.card.s-design .hw-del-stage { padding: 16px; } }
 .s-design .fg-main { height: 344px; }
+
+/* two ways to start: graphics, not links, so no hover response */
+.hw-way { cursor: default; }
+.hw-way:hover { transform: none; box-shadow: none; }
+.v-bento .hw-way:hover .wf .mail, .v-bento .hw-way:hover .toast, .v-bento .hw-way:hover .phone { transform: none; }
+.v-bento .hw-way:hover .id .src { transform: translateX(calc(var(--k) * 16px)); }
