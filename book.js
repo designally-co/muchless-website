@@ -13,8 +13,8 @@
   const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  // preview of the three bottom-of-column options for Start a project: ?brief=1, 2 or 3 (1 by default)
-  try { const v = new URLSearchParams(location.search).get("brief"); document.documentElement.dataset.brief = /^[123]$/.test(v || "") ? v : "1"; } catch {}
+  // preview of the bottom-of-column options for Start a project: ?brief=1, 2, 3 or 4 (4, the reply graphic, by default)
+  try { const v = new URLSearchParams(location.search).get("brief"); document.documentElement.dataset.brief = /^[1234]$/.test(v || "") ? v : "4"; } catch {}
   let last = null; // the element that opened a panel, to return focus
   // only one panel at a time: opening a booking window closes the header's Services menu
   const closeMenu = () => { const t = document.querySelector(".top.menu-open"); if (!t) return; t.classList.remove("menu-open"); t.querySelector("[data-menu]")?.setAttribute("aria-expanded", "false"); };
@@ -158,6 +158,7 @@
         <div class="br-foot">
           <div class="bv bv1"><span class="bv-h">What happens next</span><ol class="br-steps"><li><b>1</b>First conversation</li><li><b>2</b>Understand</li><li><b>3</b>Define</li></ol></div>
           <ul class="bv bv2 bk-meta"><li>${CH("M2.5 4h11v8.5h-11zM2.5 4.5 8 9l5.5-4.5")}Reply by email</li><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}Business hours</li><li>${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}Thailand (Bangkok) · ${esc(off(HOME))}</li></ul>
+          <div class="bv bv4" aria-hidden="true"><div class="rp"><div class="rp-top"><span class="rp-av">${MARK}</span><b>muchless</b><small>1 min</small></div><b class="rp-sub">Re: Your project brief</b><i></i><i></i><i class="s"></i></div><div class="rp-tag"><span></span>Replied by email</div></div>
           <div class="bv bv3"><span class="bv-h">Prefer to talk?</span><a class="br-alt" href="contact.html">Book a call</a><a class="br-mail" href="mailto:hello@muchless.example">hello@muchless.example</a></div>
         </div></div>
       <div class="br-box br-form">
