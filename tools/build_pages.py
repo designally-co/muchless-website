@@ -105,7 +105,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="menu.css?v=10">
 <script src="menu.js?v=7" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">{extra}
-<link rel="stylesheet" href="book.css?v=42"><script src="book.js?v=29" defer></script>
+<link rel="stylesheet" href="book.css?v=44"><script src="book.js?v=30" defer></script>
 </head>
 <body>
 
