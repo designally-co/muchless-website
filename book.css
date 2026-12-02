@@ -281,3 +281,5 @@
 .bk-slots button { font-size: 15px; } .bk-days button { font-size: 15px; }
 .bk-step.s2 label { font-size: 14px; }
 .bkm ::placeholder, .br ::placeholder { color: rgba(255, 255, 255, .62); }   /* placeholders readable (about 5:1 on the field) */
+/* button labels a step bolder: header buttons, Send and Book a call */
+.top .top-right .top-cta, .bk-go { font-weight: 700; }
