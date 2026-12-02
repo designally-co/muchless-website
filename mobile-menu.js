@@ -1,6 +1,6 @@
 // Phone menu, after Bricx: the menu opens as a full-width card under the header. Services expands in place
-// to list the six service areas (names from the brand guide) and "Explore all services". "Book a call"
-// lives in the header, so it isn't repeated in the menu; "Start a project" closes the menu.
+// to list the six service areas (names from the brand guide) and "Explore all services". The header's "Book a call"
+// is removed from the menu list; on phones the menu ends with Start a project and Book a call, which close it.
 (() => {
   const menu = document.getElementById("more-menu");
   if (!menu) return;
@@ -42,10 +42,12 @@
     t.setAttribute("aria-expanded", String(open));
   });
   // "Book a call" sits in the header; "Start a project" has no room there on phones, so it ends the menu
-  const start = document.createElement("a");
-  start.className = "mm-start"; start.href = "contact.html?path=idea"; start.textContent = "Start a project";
-  menu.appendChild(start);
-  start.addEventListener("click", () => { const m = menu.closest(".more"); if (m) { m.classList.remove("open"); m.querySelector(".more-btn")?.setAttribute("aria-expanded", "false"); } });
+  // on phones both actions live at the end of the menu: Start a project (lime) and Book a call (outline)
+  const ctas = document.createElement("div");
+  ctas.className = "mm-ctas";
+  ctas.innerHTML = '<a class="mm-start" href="contact.html?path=idea">Start a project</a><a class="mm-book" href="contact.html">Book a call</a>';
+  menu.appendChild(ctas);
+  ctas.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { const m = menu.closest(".more"); if (m) { m.classList.remove("open"); m.querySelector(".more-btn")?.setAttribute("aria-expanded", "false"); } }));
   // dim the page behind the open menu (tapping the dimmed page closes it, via the existing outside-tap handler)
   const more = menu.closest(".more");
   if (more) new MutationObserver(() => document.body.classList.toggle("menu-dim", more.classList.contains("open")))

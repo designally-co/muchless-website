@@ -551,3 +551,14 @@
   .top .more-menu .mm-sub small { color: rgba(255, 255, 255, .6); }
   .top .more-menu .mm-all { background: #2e312e; color: #fff; }
 }
+
+/* phones: Book a call moves into the menu; the open menu is exactly the dock's width */
+@media (max-width: 767px) {
+  .top.docked .top-right .top-cta { display: none !important; }
+  .top .more-menu { left: 12px; right: 12px; top: 74px; border-radius: 12px; }
+  .top .more-menu .mm-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
+  .more .more-menu .mm-ctas a { display: flex; align-items: center; justify-content: center; height: 48px; margin: 0; padding: 0 12px; border-radius: 8px; font-size: 15px; font-weight: 700; }
+  .more .more-menu .mm-ctas a.mm-start { background: #c2f03c !important; color: #222522 !important; }
+  .more .more-menu .mm-ctas a.mm-book { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+  .more .more-menu .mm-ctas a.mm-book:hover { background: #2e312e !important; }
+}
