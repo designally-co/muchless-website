@@ -514,3 +514,8 @@
   .top.docked .top-right .top-cta:not(.top-idea) { background: #2e312e; box-shadow: none; color: #fff; }
   .top.docked .top-right .top-cta:not(.top-idea):hover { background: #3a3d3a; }
 }
+/* header Book a call stays an outline button */
+@media (min-width: 768px) {
+  .top.docked .top-right .top-cta:not(.top-idea) { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); color: #fff; }
+  .top.docked .top-right .top-cta:not(.top-idea):hover { background: #2e312e; }
+}
