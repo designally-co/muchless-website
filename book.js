@@ -42,7 +42,6 @@
 
   function buildSched() {
     sched = el(`<div class="bk-back" hidden><div class="bkm" role="dialog" aria-modal="true" aria-labelledby="bk-t">
-      <button class="bk-x" type="button" aria-label="Close">${X}</button>
       <aside class="bk-who"><div class="bk-id"><span class="bk-av">${MARK}</span><h2 id="bk-t">Book a call</h2></div><p>${REASSURE}</p>
         <ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li><svg class="gm" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.2 4.2 2.5H10a1 1 0 0 1 1 1v2.3l3.2-2.5c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2v2.3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z" fill="#00ac47" stroke="none"/><path d="M1.5 5.2h2.7V2.5z" fill="#ea4335" stroke="none"/><path d="M1.5 5.2h2.7v5.6H1.5z" fill="#2684fc" stroke="none"/><path d="M1.5 10.8h2.7v2.7H2.5a1 1 0 0 1-1-1z" fill="#0066da" stroke="none"/><path d="M4.2 2.5H10a1 1 0 0 1 1 1v2.3H4.2z" fill="#ffba00" stroke="none"/><path d="M11 5.8 14.2 3.3c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2z" fill="#00832d" stroke="none"/></svg>Google Meet</li>
           <li class="bk-tzrow">${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}<label class="bk-tz"><span class="sr-only">Time zone</span><select>${ZONES.map((z) => `<option value="${z}"${z === HOME ? " selected" : ""}>${esc(zLabel(z))}</option>`).join("")}</select>${CH("M4 6l4 4 4-4")}</label></li></ul>
@@ -60,7 +59,6 @@
     </div></div>`);
     document.body.append(sched);
     const q = (s) => sched.querySelector(s);
-    q(".bk-x").onclick = closeSched;
     sched.addEventListener("pointerdown", (e) => { if (e.target === sched) closeSched(); });
     q(".pv").onclick = () => { view = [view[0], view[1] - 1]; norm(); drawCal(); };
     q(".nx").onclick = () => { view = [view[0], view[1] + 1]; norm(); drawCal(); };

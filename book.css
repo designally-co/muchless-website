@@ -216,3 +216,5 @@
 /* no scrollbar in the time column */
 .bk-slots { scrollbar-width: none; } .bk-slots::-webkit-scrollbar { display: none; }
 .bk-days > span { aspect-ratio: 1; }
+/* no close button: the 12h/24h switch owns the top-right corner (Esc or a click outside closes) */
+.bkm .bk-th, .bkm .bk-step.s2 .bk-backbtn { margin-right: 0; }
