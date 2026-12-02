@@ -17,6 +17,8 @@
       <label><input type="radio" name="path" value="idea"${sel === "idea" ? " checked" : ""}><span>Your idea</span></label></div>`;
 
   let last = null; // the element that opened a panel, to return focus
+  // only one panel at a time: opening a booking window closes the header's Services menu
+  const closeMenu = () => { const t = document.querySelector(".top.menu-open"); if (!t) return; t.classList.remove("menu-open"); t.querySelector("[data-menu]")?.setAttribute("aria-expanded", "false"); };
   const lock = (on) => document.documentElement.classList.toggle("bk-lock", on);
 
   /* ---------- scheduler ----------
@@ -118,6 +120,7 @@
   }
   function openSched(from) {
     if (!sched) buildSched();
+    closeMenu();
     last = from; slots(); pick = keys[0]; viewTo(pick);
     drawCal(); drawSlots(); step(1);
     sched.hidden = false; lock(true);
@@ -143,6 +146,7 @@
   }
   function openBrief(from, path) {
     if (!brief) buildBrief();
+    closeMenu();
     last = from;
     brief.querySelector(`[name="path"][value="${path}"]`).checked = true;
     const f = brief.querySelector(".br"), phone = innerWidth < 768;
