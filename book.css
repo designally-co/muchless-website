@@ -526,3 +526,28 @@
   .top.docked .top-links { justify-self: start; margin-left: 32px; transform: none !important; }
 }
 @media (min-width: 768px) { .top.docked .top-left { min-width: 0; } }   /* the logo column hugs the logo */
+
+/* ===== phones: the same dark dock as desktop, floating with 12px around it ===== */
+@media (max-width: 767px) {
+  .top.docked .top-bar { width: calc(100% - 24px); margin: 12px auto 0; padding: 8px 8px 8px 16px; min-height: 0; border-radius: 12px; background: #1b1d1b; color: #fff; box-shadow: none; }
+  .top.docked .top-bar .mark { width: 100px; filter: none; color: #fff; }
+  .top.docked .logo, .top.docked .logo svg { color: #fff; }
+  .top.docked .top-right { gap: 8px; }
+  .top.docked .top-right .top-cta:not(.top-idea) { height: 40px; padding: 0 16px; border-radius: 8px; background: #c2f03c; color: #222522; box-shadow: none; }
+  .top.docked .more-btn { width: 40px; height: 40px; border-radius: 8px; background: #2e312e; color: #fff; box-shadow: none; }
+  .top.docked .more-btn:hover { background: #3a3d3a; }
+  .top.docked .more-btn svg, .top.docked .more-btn span, .top.docked .more-btn i { color: #fff; }
+  .top::before { display: none; }
+}
+/* phone menu on the header layers: base #1b1d1b, tiles #2e312e */
+@media (max-width: 767px) {
+  .top .more-menu { background: #1b1d1b; color: #fff; box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .5); }
+  .top .more-menu > a, .top .more-menu .mm-toggle { color: #fff; background: transparent; }
+  .top .more-menu > a:hover, .top .more-menu .mm-toggle:hover { background: #2e312e; }
+  .top .more-menu .mm-toggle svg { stroke: #fff; color: #fff; }
+  .top .more-menu .mm-sub a { background: #2e312e; color: #fff; }
+  .top .more-menu .mm-sub a:hover { background: #3a3d3a; }
+  .top .more-menu .mm-sub svg { stroke: #fff; }
+  .top .more-menu .mm-sub small { color: rgba(255, 255, 255, .6); }
+  .top .more-menu .mm-all { background: #2e312e; color: #fff; }
+}
