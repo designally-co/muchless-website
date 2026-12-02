@@ -29,7 +29,10 @@
   let sched, tz = HOME, h24 = false, byDay, keys, view, pick, pickI;
   const dkey = (t, z) => new Intl.DateTimeFormat("en-CA", { timeZone: z, year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
   const kDate = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d, 12)); };
-  const fmtT = (t) => { const s = new Intl.DateTimeFormat(h24 ? "en-GB" : "en-US", { timeZone: tz, hour: h24 ? "2-digit" : "numeric", minute: "2-digit", hour12: !h24 }).format(t); return h24 ? s : s.replace(/\s?([AP]M)$/i, (_, a) => a.toLowerCase()); };
+  const fmtT = (t, z = tz) => { const s = new Intl.DateTimeFormat(h24 ? "en-GB" : "en-US", { timeZone: z, hour: h24 ? "2-digit" : "numeric", minute: "2-digit", hour12: !h24 }).format(t); return h24 ? s : s.replace(/\s?([AP]M)$/i, (_, a) => a.toLowerCase()); };
+  // the same moment in Bangkok, shown whenever the visitor picks another zone
+  const bkkDay = (t, long) => new Date(t).toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", timeZone: HOME } : { weekday: "short", day: "numeric", timeZone: HOME });
+  const bkk = (t, long) => tz === HOME ? "" : `${bkkDay(t, long)}, ${fmtT(t, HOME)} in Bangkok`;
   function slots() { // every open instant for the next six weeks, grouped by date in the chosen zone
     const [y, m, d] = dkey(Date.now(), HOME).split("-").map(Number), out = [];
     for (let i = 1; i <= 42; i++) {
@@ -87,7 +90,7 @@
     const q = (s) => sched.querySelector(s), d = pick && kDate(pick);
     q(".bk-th b").innerHTML = d ? d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }) + ` <span>${d.getUTCDate()}</span>` : "";
     const list = (pick && byDay.get(pick)) || [];
-    q(".bk-slots").innerHTML = list.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}</button>`).join("");
+    q(".bk-slots").innerHTML = list.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}${tz === HOME ? "" : `<small>${bkk(t)}</small>`}</button>`).join("");
     sched.querySelectorAll(".bk-slots button").forEach((b, i) => { b.style.setProperty("--i", i); b.onclick = () => { pickI = +b.dataset.t; step(2); }; });
   }
   function step(n) {
@@ -97,8 +100,8 @@
     p.hidden = !s2;
     if (s2) {
       const label = new Date(pickI).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }) + ", " + fmtT(pickI);
-      p.innerHTML = CH("M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3") + esc(label);
-      q('[name="when"]').value = label + " (" + zLabel(tz) + ")"; q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
+      p.innerHTML = CH("M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2.5v3M10.5 2.5v3") + `<span>${esc(label)}${tz === HOME ? "" : `<small>${esc(bkk(pickI, true))}</small>`}</span>`;
+      q('[name="when"]').value = label + " (" + zLabel(tz) + ")" + (tz === HOME ? "" : "; " + bkk(pickI, true)); q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
       q('[name="name"]').focus();
     }
     sched.querySelector(".bkm").classList.toggle("is2", s2);
