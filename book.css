@@ -292,3 +292,9 @@
 @media (max-width: 767px) { .br-box.br-id { padding: 16px; } }
 .br-id .bk-id { min-height: 0; } .br-id .bk-x { margin: -4px -10px -4px 0; }   /* the close button does not push the title down */
 .br-id .bk-x { margin-right: -8px; }
+/* phones: everything stacks (keep last, after the desktop grid rules) */
+@media (max-width: 767px) {
+  .bkm { grid-template-columns: 1fr; grid-template-rows: none; }
+  .bkm .bk-step.s1 { grid-template-columns: 1fr; }
+  .bkm .bk-who { gap: 10px; }
+}
