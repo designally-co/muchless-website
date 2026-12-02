@@ -300,3 +300,21 @@
 }
 @media (max-width: 767px) { .bkm .bk-meta { flex-direction: column; flex-wrap: nowrap; gap: 10px; } .bk-tzrow { flex-basis: auto; } }
 @media (max-width: 767px) { .bkm .bk-who > p { display: block; } }   /* keep the reassurance line on phones too */
+
+/* scheduler proximity: title + line as one group, details as another; same padding on every container */
+.bkm .bk-who { gap: 0; padding: 20px; }
+.bkm .bk-who .bk-id { margin: 0; }
+.bkm .bk-who > p { margin: 6px 0 0; }
+.bkm .bk-meta { gap: 12px; }
+.bkm .bk-pick { margin-top: 12px; }
+.bkm .bk-cal, .bkm .bk-times, .bkm .bk-step.s2 { padding: 20px; }
+.bkm .bk-dw { margin: 16px 0 8px; }
+.bkm .bk-times { gap: 16px; }
+.bkm .bk-step.s2 { gap: 20px; }
+@media (min-width: 768px) { .bkm .bk-meta { margin-top: auto; padding-top: 24px; } }
+@media (max-width: 767px) {
+  .bkm .bk-who, .bkm .bk-cal, .bkm .bk-times, .bkm .bk-step.s2 { padding: 16px; }
+  .bkm .bk-meta { margin-top: 20px; gap: 10px; }
+  .bkm .bk-dw { margin: 12px 0 6px; }
+  .bkm .bk-times { gap: 12px; }
+}
