@@ -422,3 +422,5 @@
 }
 /* Start a project is the dock's width too, like Services and Book a call */
 @media (min-width: 768px) { .br-wrap .br { left: var(--bk-left, 50%); right: auto; width: var(--bk-w, 920px); } }
+/* name and email side by side on desktop (both forms); stacked on phones */
+@media (min-width: 768px) { .br-g:has(> [name="email"]) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
