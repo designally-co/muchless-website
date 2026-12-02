@@ -45,3 +45,13 @@
 .top.docked .svc-menu-foot:hover { background: rgba(255, 255, 255, .12); }
 
 @media (max-width: 1023px) { .svc-menu { display: none; } }
+
+/* always dark, in the expanded header too (matches the dark booking windows) */
+.top .svc-menu { background: rgba(34, 37, 34, .96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 48px -20px rgba(0, 0, 0, .5); }
+.top .svc-menu-grid a { background: rgba(255, 255, 255, .06); color: #ffffff; }
+.top .svc-menu-grid a:hover, .top .svc-menu-grid a:focus-visible { background: rgba(255, 255, 255, .12); }
+.top .svc-menu-grid svg { stroke: #ffffff; }
+.top .svc-menu-grid small { color: rgba(255, 255, 255, .55); }
+.top .svc-menu-foot { background: rgba(255, 255, 255, .06); color: #ffffff; }
+.top .svc-menu-foot:hover { background: rgba(255, 255, 255, .12); }

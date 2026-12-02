@@ -184,3 +184,30 @@
 .bk-tz svg { position: absolute; right: 6px; width: 14px; height: 14px; color: var(--mut); pointer-events: none; }
 .bk-back .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 767px) { .bk-tzrow { flex-basis: 100%; } }
+
+/* ===== dark only: the scheduler and brief match the dark header and Services menu ===== */
+.bk-back, .br-wrap { --tray: #1b1d1b; --box: #262926; --mut: rgba(255, 255, 255, .6); --soft: rgba(255, 255, 255, .07); --soft2: rgba(255, 255, 255, .13); --line: rgba(255, 255, 255, .08); color: #fff; }
+.bk-back.in { background: rgba(10, 11, 10, .55); }
+.bkm { background: var(--tray); --tray: #1b1d1b; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 32px 80px -16px rgba(0, 0, 0, .6); }
+.bkm .bk-who, .bkm .bk-cal, .bkm .bk-times, .bkm .bk-step.s2 { background: var(--box); }
+.bkm .bk-pick { background: var(--soft); }
+.bk-x { color: var(--mut); } .bk-x:hover, .bkm .bk-x:hover { background: var(--soft2); color: #fff; }
+.bk-mh button, .bk-backbtn { color: #fff; } .bk-mh button:hover:not(:disabled), .bk-backbtn:hover { background: var(--soft2); }
+.bk-dw span { color: var(--mut); }
+.bk-days button { color: rgba(255, 255, 255, .28); }
+.bk-days button.ok { background: var(--soft); color: #fff; } .bk-days button.ok:hover { background: var(--soft2); }
+.bk-days button.on, .bk-days button.on:hover { background: #fff; color: #222522; }
+.bk-fmt { background: var(--soft); } .bk-fmt button { color: var(--mut); } .bk-fmt button.on { background: var(--soft2); color: #fff; box-shadow: none; }
+.bk-slots button { background: var(--soft); color: #fff; } .bk-slots button:hover { background: #fff; color: #222522; }
+.bk-tz:hover { background: var(--soft); } .bk-tz select { color: #fff; } .bk-tz select option { color: #222522; background: #fff; }
+.bkm input:not([type=radio]):not([type=checkbox]), .bkm textarea, .br input:not([type=radio]):not([type=checkbox]), .br textarea { background: var(--soft); color: #fff; }
+.bkm input:focus, .bkm textarea:focus, .br input:focus, .br textarea:focus { background: var(--soft2); }
+.bkm ::placeholder, .br ::placeholder { color: rgba(255, 255, 255, .4); }
+.bk-chips span { background: var(--soft); color: #fff; } .bk-chips label:hover span { background: var(--soft2); }
+.bk-chips input:checked + span { background: #fff; color: #222522; }
+.bk-lab em { color: var(--mut); }
+.br { background: var(--box); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 56px -16px rgba(0, 0, 0, .6); }
+.br-sub { color: var(--mut); }
+.br-wrap.sheet.in { background: rgba(10, 11, 10, .55); }
+.bkm button:focus-visible, .br button:focus-visible, .bk-chips input:focus-visible + span,
+.bkm input:focus-visible, .bkm textarea:focus-visible, .br input:focus-visible, .br textarea:focus-visible, .bk-tz select:focus-visible { outline-color: rgba(255, 255, 255, .7); }
