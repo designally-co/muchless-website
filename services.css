@@ -3017,3 +3017,101 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   90% { opacity: 1; } 100% { opacity: 0; transform: translate(240px, 270px); } }
 @media (max-width: 767px) { .ui-phone .pin.p1 { left: 110px; } .ui-phone .pin.p2 { left: 60px; top: 236px; } }
 @media (max-width: 767px) { .fp-agreed { top: -12px; right: 12px; } .ui-phone .pin.p1 { left: 118px; top: 52px; } }
+
+/* ===== supporting components around each stage's main UI ===== */
+.hw-del-stage .ly { box-sizing: border-box; }
+.hw-del-stage .ly img { display: block; width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.hw-del-stage .ly .av { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: #eceeec; font-size: 10px; font-weight: 600; color: #222522; overflow: hidden; }
+.hw-del-stage .ly .av img { width: 100%; height: 100%; border-radius: 0; }
+.hw-del-stage .ly .av.m { background: #c2f03c; } .hw-del-stage .ly .av.m svg { width: 14px; height: 14px; }
+.hw-del-stage .ly .av.b { background: #dcebfb; } .hw-del-stage .ly .av.c { background: #ece7fb; }
+.lift { box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 20px 40px -20px rgba(34, 37, 34, .35); }
+/* a faint app window behind the main UI, for context */
+.ly.app { left: 12%; right: 12%; top: 4%; bottom: -12%; border-radius: 14px; background: rgba(255, 255, 255, .55); box-shadow: 0 1px 2px rgba(34, 37, 34, .05);
+  display: grid; grid-template-columns: 120px 1fr; grid-template-rows: 32px 1fr; transform: translateZ(-80px); }
+.app-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid rgba(34, 37, 34, .06); }
+.app-bar i { width: 8px; height: 8px; border-radius: 50%; background: #dfe2df; } .app-bar b { margin-left: 8px; font-size: 11px; font-weight: 500; color: #848784; }
+.app-side { display: flex; flex-direction: column; gap: 8px; padding: 14px 12px; border-right: 1px solid rgba(34, 37, 34, .06); }
+.app-side i { height: 8px; border-radius: 2px; background: #e6e8e6; } .app-side i:nth-child(2) { width: 70%; } .app-side i:nth-child(4) { width: 50%; }
+/* Understand: what the studio said in the workshop */
+.ly.quote { left: 3%; bottom: 9%; width: 230px; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: #fff; font-size: 13px; line-height: 1.45; color: #222522;
+  rotate: -2deg; box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 20px 40px -20px rgba(34, 37, 34, .35); transform: translateZ(30px); }
+.q-who { display: flex; align-items: center; gap: 8px; } .q-who b { font-size: 11px; font-weight: 500; color: #6b6e6b; }
+/* Define: the approval comes in */
+.ly.toast.appr { right: 5%; top: 30%; } .ly.toast.appr img { width: 28px; height: 28px; }
+.hw-del-steps > li.play .s-define .ly.toast.appr { --d: 3.1s; }
+/* Design: the same page on desktop behind the phone, and who is reviewing */
+.ly.brw { left: 5%; top: 14%; width: 340px; border-radius: 12px; background: #fff; overflow: hidden; transform: translateZ(-60px) rotate(-3deg);
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 24px 48px -24px rgba(34, 37, 34, .35); }
+.brw-bar { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; background: #f4f5f4; }
+.brw-bar i { width: 7px; height: 7px; border-radius: 50%; background: #dfe2df; } .brw-bar b { margin: 0 auto; font-size: 10px; font-weight: 500; color: #848784; padding: 2px 10px; border-radius: 4px; background: #fff; }
+.brw-body { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.brw-h { width: 50%; height: 12px; border-radius: 2px; background: #222522; }
+.brw-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .brw-row i { height: 30px; border-radius: 6px; background: #f4f5f4; } .brw-row i:nth-child(3) { background: #222522; }
+.brw-row.t { grid-template-columns: repeat(3, 1fr); } .brw-row.t i { height: 18px; } .brw-row.t i:nth-child(2) { background: #222522; } .brw-row.t i:nth-child(3) { background: #f4f5f4; }
+.brw-btn { width: 40%; height: 22px; border-radius: 6px; background: #c2f03c; }
+.ly.who { right: 9%; top: 16%; display: flex; align-items: center; gap: 0; padding: 6px 12px 6px 6px; border-radius: 999px; background: #fff;
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 16px 32px -16px rgba(34, 37, 34, .35); }
+.ly.who .av + .av { margin-left: -8px; } .ly.who small { margin-left: 8px; font-size: 12px; font-weight: 500; color: #222522; }
+.ly.who { border-radius: 10px; }
+.hw-del-steps > li.play .s-design .ly.who { animation: dlSlideL .5s cubic-bezier(.16, 1, .3, 1) .6s both; }
+.s-design .ly.wire { display: none; }
+/* Build and test: the studio calendar where the test booking lands */
+.ly.mcal { right: 4%; top: 30%; width: 220px; border-radius: 12px; background: #fff; overflow: hidden; transform: translateZ(-40px) rotate(2deg);
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 24px 48px -24px rgba(34, 37, 34, .35); }
+.mcal-h { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px; border-bottom: 1px solid rgba(34, 37, 34, .07); font-size: 12px; }
+.mcal-h b { font-weight: 500; } .mcal-h small { font-size: 11px; color: #848784; }
+.mcal-g { display: grid; grid-template-columns: 40px 1fr; gap: 6px 8px; align-items: center; padding: 10px 12px 12px; }
+.mcal-g i { font-style: normal; font-size: 10px; color: #848784; font-variant-numeric: tabular-nums; }
+.mcal-g span { height: 26px; border-radius: 6px; background: #f4f5f4; font-size: 11px; font-weight: 600; display: flex; align-items: center; padding: 0 8px; }
+.mcal-g span.new { background: #c2f03c; box-shadow: inset 3px 0 0 #222522; }
+.s-build .ly.toast { left: 6%; right: auto; top: 16%; }
+.hw-del-steps > li.play .s-build .mcal-g span.new { animation: dlWipe .5s cubic-bezier(.16, 1, .3, 1) 1.3s both; }
+/* Hand over: the live booking page the team now runs, and who was walked through it */
+.ly.live { left: 5%; top: 18%; width: 190px; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #fff; transform: translateZ(-50px) rotate(-3deg);
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 24px 48px -24px rgba(34, 37, 34, .35); }
+.live-h { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #222522; }
+.live-h i { width: 8px; height: 8px; border-radius: 2px; background: #6bbf2a; box-shadow: 0 0 0 3px rgba(107, 191, 42, .2); }
+.ly.live strong { font-size: 14px; font-weight: 500; }
+.live-r { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; } .live-r i { height: 26px; border-radius: 6px; background: #f4f5f4; } .live-r i:nth-child(2) { background: #222522; }
+.live-b { height: 26px; border-radius: 6px; background: #c2f03c; }
+.ly.team { right: 6%; top: 14%; display: flex; align-items: center; padding: 6px 12px 6px 6px; border-radius: 10px; background: #fff;
+  box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 16px 32px -16px rgba(34, 37, 34, .35); }
+.ly.team .av + .av { margin-left: -8px; } .ly.team small { margin-left: 8px; font-size: 12px; font-weight: 500; }
+.hw-del-steps > li.play .s-introduce .ly.team { animation: dlSlideL .5s cubic-bezier(.16, 1, .3, 1) 2.2s both; }
+@keyframes livePulse { 50% { box-shadow: 0 0 0 6px rgba(107, 191, 42, 0); } }
+.hw-del-steps > li.play .s-introduce .live-h i { animation: livePulse 1.2s ease-in-out infinite; }
+/* Review: before and now */
+.ly.ba { left: 4%; top: 50%; translate: 0 -50%; width: 210px; display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.ba-c { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(34, 37, 34, .08), 0 16px 32px -16px rgba(34, 37, 34, .3); }
+.ba-c small { font-size: 11px; font-weight: 500; color: #848784; } .ba-c > span { display: flex; flex-wrap: wrap; gap: 4px; }
+.ba-c i { font-style: normal; font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 6px; background: #f4f5f4; color: #6b6e6b; text-decoration: line-through; text-decoration-color: rgba(34, 37, 34, .35); }
+.ba-c.now i { background: #c2f03c; color: #222522; text-decoration: none; }
+.ba-ar { align-self: center; width: 1.5px; height: 16px; background: rgba(34, 37, 34, .3); }
+.hw-del-steps > li.play .s-review .ly.ba .ba-c.now { animation: dlPop .45s cubic-bezier(.16, 1, .3, 1) 1.2s both; }
+.s-review .hw-del-card { margin-left: 12%; }
+/* phones: keep the main UI and the one notification; the rest is context for wider screens */
+@media (max-width: 1023px) { .ly.app, .ly.quote, .ly.brw, .ly.who, .ly.mcal, .ly.live, .ly.team, .ly.ba { display: none; } .s-review .hw-del-card { margin-left: 0; } }
+.ly.who, .ly.team { width: max-content; flex-wrap: nowrap; white-space: nowrap; flex-direction: row; }
+@media (min-width: 1024px) {
+  .s-build .hw-del-card { margin-right: 22%; }
+  .ly.mcal { right: 3%; top: 26%; transform: translateZ(10px) rotate(2deg); }
+  .s-build .ly.toast { left: 4%; top: 12%; }
+  .ly.ba { top: 18%; translate: none; }
+  .ly.team { top: 7%; }
+}
+/* First conversation: the call itself, once the invite is accepted */
+.ly.call { right: 5%; bottom: 10%; width: 220px; padding: 8px; border-radius: 14px; background: #222522; transform: translateZ(40px) rotate(2deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 24px 48px -20px rgba(0, 0, 0, .55); }
+.call-t { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.call-t .tile { position: relative; display: grid; place-items: center; height: 76px; border-radius: 8px; background: #3a3d3a; overflow: hidden; }
+.call-t .tile img { width: 40px !important; height: 40px !important; border-radius: 50% !important; }
+.call-t .tile.m { background: #c2f03c; } .call-t .tile.m svg { width: 28px; height: 28px; }
+.call-t .tile small { position: absolute; left: 6px; bottom: 4px; font-size: 10px; font-weight: 500; color: #fff; }
+.call-t .tile.m small { color: #222522; }
+.call-c { display: flex; justify-content: center; gap: 8px; padding-top: 8px; }
+.call-c i { width: 22px; height: 22px; border-radius: 6px; background: #3a3d3a; } .call-c i.end { width: 34px; background: #e5484d; }
+.hw-del-steps > li.play .s-first .ly.call { animation: dlSlideL .55s cubic-bezier(.16, 1, .3, 1) 2.3s both; }
+.s-first .hw-del-card { margin-right: 10%; }
+@media (max-width: 1023px) { .ly.call { display: none; } .s-first .hw-del-card { margin-right: 0; } }
+@media (max-width: 767px) { .hw-del-steps .s-build .ly.toast, .hw-del-steps .s-introduce .ly.toast { top: auto; left: auto; right: 10px; bottom: 12px; } .s-build .hw-del-stage, .s-introduce .hw-del-stage { padding-bottom: 76px; } }
