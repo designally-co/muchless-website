@@ -125,7 +125,7 @@
     last = from; slots(); pick = keys[0]; viewTo(pick);
     drawCal(); drawSlots(); step(1);
     lock(true); anchor(sched); sched.hidden = false;
-    requestAnimationFrame(() => { sched.classList.add("in"); sched.querySelector(".bk-days .on")?.focus({ preventScroll: true }); });
+    void sched.offsetHeight; requestAnimationFrame(() => { sched.classList.add("in"); sched.querySelector(".bk-days .on")?.focus({ preventScroll: true }); });
   }
   function closeSched() { if (!sched || sched.hidden) return; sched.classList.remove("in"); lock(false); setTimeout(() => (sched.hidden = true), 200); last?.focus?.({ preventScroll: true }); }
 
@@ -150,7 +150,7 @@
     last = from;
     const phone = innerWidth < 768;
     lock(true); anchor(brief); brief.hidden = false; brief.classList.toggle("sheet", phone); // centred window on desktop, bottom sheet on phones
-    requestAnimationFrame(() => { brief.classList.add("in"); brief.querySelector('[name="name"]').focus({ preventScroll: true }); });
+    void brief.offsetHeight; requestAnimationFrame(() => { brief.classList.add("in"); brief.querySelector('[name="name"]').focus({ preventScroll: true }); });
   }
   function closeBrief() { if (!brief || brief.hidden) return; brief.classList.remove("in"); lock(false); setTimeout(() => (brief.hidden = true), 180); last?.focus?.({ preventScroll: true }); }
 
