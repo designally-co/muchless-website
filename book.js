@@ -74,8 +74,13 @@
     document.body.append(sched);
     const q = (s) => sched.querySelector(s);
     sched.addEventListener("pointerdown", (e) => { if (e.target === sched) closeSched(); });
-    q(".pv").onclick = () => { view = [view[0], view[1] - 1]; norm(); drawCal(); };
-    q(".nx").onclick = () => { view = [view[0], view[1] + 1]; norm(); drawCal(); };
+    const month = (d) => { glide(() => { view = [view[0], view[1] + d]; norm(); drawCal(); });
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const ease = { duration: 380, easing: "cubic-bezier(.16, 1, .3, 1)" };
+      q(".bk-days").animate([{ opacity: 0, transform: `translateX(${d * 20}px)` }, { opacity: 1, transform: "none" }], ease);
+      q(".bk-mh b").animate([{ opacity: 0, transform: `translateX(${d * 10}px)` }, { opacity: 1, transform: "none" }], ease); };
+    q(".pv").onclick = () => month(-1);
+    q(".nx").onclick = () => month(1);
     sched.querySelectorAll(".bk-fmt button").forEach((b) => b.onclick = () => { h24 = b.dataset.f === "24"; sched.querySelectorAll(".bk-fmt button").forEach((x) => x.classList.toggle("on", x === b)); drawSlots(); });
     q(".bk-tz select").onchange = (e) => { tz = e.target.value; const keep = pick && byDay.get(pick)?.[0]; slots(); pick = keep ? dkey(keep, tz) : keys[0]; if (!byDay.has(pick)) pick = keys[0]; viewTo(pick); drawCal(); drawSlots(); if (sched.querySelector(".bkm").classList.contains("is2")) step(1); };
     q(".bk-backbtn").onclick = () => step(1);
@@ -91,7 +96,7 @@
       const k = `${y}-${String(m + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`, ok = byDay.has(k);
       h += `<button type="button" data-k="${k}"${ok ? "" : " disabled"} class="${ok ? "ok" : ""}${k === pick ? " on" : ""}${k === today ? " td" : ""}">${i}</button>`;
     }
-    h += "<span></span>".repeat(42 - first - n); // always six rows, so switching months never resizes the window
+    h += "<span></span>".repeat((7 - (first + n) % 7) % 7); // finish the last week only; the window follows the month's height
     q(".bk-days").innerHTML = h;
     const vk = `${y}-${String(m + 1).padStart(2, "0")}`;
     q(".pv").disabled = !keys.some((k) => k < vk); q(".nx").disabled = !keys.some((k) => k > vk + "-99");
@@ -117,16 +122,17 @@
       q('[name="when"]').value = label + " (" + zLabel(tz) + ")" + (tz === HOME ? "" : "; " + bkk(pickI, true)); q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
       setTimeout(() => q('[name="name"]').focus({ preventScroll: true }), 260);
     }
-    // each step hugs its own content; the window glides between the two heights
+    glide(() => sched.querySelector(".bkm").classList.toggle("is2", s2));
+  }
+  // change the content, then let the window glide from its old height to its new one
+  function glide(mutate) {
     const box = sched.querySelector(".bkm"), from = box.offsetHeight, open = !sched.hidden && sched.classList.contains("in");
-    box.classList.toggle("is2", s2);
+    mutate();
     if (!open || matchMedia("(prefers-reduced-motion: reduce)").matches || innerWidth < 768) return;
-    box.style.height = "auto"; const to = box.offsetHeight;
-    if (Math.abs(to - from) < 2) { box.style.height = ""; return; }
-    box.style.height = from + "px"; void box.offsetHeight;
-    box.style.transition = "height .4s cubic-bezier(.16, 1, .3, 1), clip-path .5s cubic-bezier(.16, 1, .3, 1)"; box.style.height = to + "px";
-    const done = (e) => { if (e.propertyName !== "height") return; box.style.height = ""; box.style.transition = ""; box.removeEventListener("transitionend", done); };
-    box.addEventListener("transitionend", done);
+    box.getAnimations().forEach((an) => an.cancel());
+    box.style.height = "auto"; const to = box.offsetHeight; box.style.height = "";
+    if (Math.abs(to - from) < 2) return;
+    box.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 400, easing: "cubic-bezier(.16, 1, .3, 1)" });
   }
   function openSched(from) {
     if (!sched) buildSched();
