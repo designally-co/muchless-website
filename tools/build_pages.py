@@ -102,10 +102,10 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="cta2.css?v=18">
 <script src="cta2.js?v=2" defer></script>
-<link rel="stylesheet" href="menu.css?v=10">
+<link rel="stylesheet" href="menu.css?v=11">
 <script src="menu.js?v=7" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">{extra}
-<link rel="stylesheet" href="book.css?v=58"><script src="book.js?v=38" defer></script>
+<link rel="stylesheet" href="book.css?v=59"><script src="book.js?v=38" defer></script>
 </head>
 <body>
 

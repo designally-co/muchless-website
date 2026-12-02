@@ -420,3 +420,5 @@
   .bkm { left: var(--bk-left, 50%); width: var(--bk-w, 920px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 48px -20px rgba(0, 0, 0, .5); }   /* the dock's width, as the Services menu */
   .br-wrap .br { left: auto; right: var(--bk-right, 16px); width: min(600px, var(--bk-w, 600px)); }   /* under Start a project, flush with the dock's right edge */
 }
+/* Start a project is the dock's width too, like Services and Book a call */
+@media (min-width: 768px) { .br-wrap .br { left: var(--bk-left, 50%); right: auto; width: var(--bk-w, 920px); } }
