@@ -319,3 +319,7 @@
   .bkm .bk-times { gap: 12px; }
 }
 .bkm .bk-dw { margin: 20px 0 14px; } @media (max-width: 767px) { .bkm .bk-dw { margin: 16px 0 12px; } }
+/* scheduler details step: same form pattern as Start a project */
+.bkm .bk-step.s2 { gap: 24px; }
+.bkm .bk-step.s2 textarea { min-height: 120px; }
+.bkm .bk-step.s2 .bk-backbtn { margin-bottom: -8px; }

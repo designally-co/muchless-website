@@ -64,10 +64,9 @@
       <form class="bk-step s2" action="thanks.html" method="get" hidden>
         <button type="button" class="bk-backbtn">Back</button>
         <input type="hidden" name="when"><input type="hidden" name="start"><input type="hidden" name="tz">
-        <div class="bk-row"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
-        
-        <label>What’s in the way, or what would you like to build?<textarea name="what" rows="3"></textarea></label>
-        <button class="bk-go" type="submit">Book a call</button></form>
+        <div class="br-g"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
+        <div class="br-g"><textarea name="what" rows="3" placeholder="What’s in the way, or what would you like to build?" aria-label="What’s in the way, or what would you like to build?"></textarea>
+          <button class="bk-go" type="submit">Book a call</button></div></form>
     </div></div>`);
     document.body.append(sched);
     const q = (s) => sched.querySelector(s);
