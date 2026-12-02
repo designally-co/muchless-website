@@ -133,7 +133,7 @@
       <div class="br-box">
         <div class="bk-row"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
         
-        <span class="bk-lab">Which areas? <em>Optional</em></span>
+        <span class="bk-lab">What do you need? <em>Optional</em></span>
         <div class="bk-chips multi">${AREAS.map((a) => `<label><input type="checkbox" name="area" value="${a}"><span>${a}</span></label>`).join("")}</div>
         <span class="bk-lab">Budget <em>Optional</em></span>
         <input name="budget" placeholder="Rough budget, if you have one" aria-label="Budget, optional">
