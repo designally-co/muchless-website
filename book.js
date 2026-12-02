@@ -136,7 +136,7 @@
           <div class="bk-chips multi">${AREAS.map((a) => `<label><input type="checkbox" name="area" value="${a}"><span>${a}</span></label>`).join("")}</div></div>
         <div class="br-g"><span class="bk-lab">Budget <em>Optional</em></span><input name="budget" placeholder="Rough budget, if you have one" aria-label="Budget, optional"></div>
         <div class="br-g"><textarea name="what" rows="3" placeholder="What’s in the way, or what would you like to build?" aria-label="What’s in the way, or what would you like to build?" required></textarea>
-          <button class="bk-go" type="submit">Send</button></div></div></form></div>`);
+          <button class="bk-go" type="submit">Send brief</button></div></div></form></div>`);
     document.body.append(brief);
     brief.querySelector(".bk-x").onclick = closeBrief;
     brief.addEventListener("pointerdown", (e) => { if (e.target === brief) closeBrief(); });
