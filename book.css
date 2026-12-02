@@ -450,3 +450,11 @@
   .br-box.br-id { padding: 20px; border-radius: 12px; background: var(--box); justify-content: flex-start; gap: 6px; }
   .br .br-sub { max-width: none; }
 }
+
+/* one field system for both forms: same field height, note box, spacing and button */
+.bkm .bk-step.s2, .br .br-form { gap: 24px; }
+.bkm .bk-step.s2 .br-g, .br .br-form .br-g { gap: 8px; }
+.bkm .bk-step.s2 > .br-g:last-child { flex: none; }
+.bkm .bk-step.s2 textarea, .br .br-form textarea { flex: none; height: 120px; min-height: 120px; resize: none; }
+.bkm .bk-step.s2 .bk-go, .br .br-form .bk-go { margin-top: 8px; }
+.bkm .bk-step.s2 > .br-g:last-child { margin-top: auto; }
