@@ -354,3 +354,6 @@
 .bk-pick .pt { display: flex; flex-direction: column; gap: 2px; }
 .bk-pick .pt b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
 .bk-pick .pt small { font-size: 13px; font-weight: 400; color: var(--mut); }
+/* details step: the date graphic now says length, place and zone, so the left list steps aside */
+.bkm .bk-meta { transition: opacity .25s ease, visibility 0s linear 0s; }
+.bkm.is2 .bk-meta { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }

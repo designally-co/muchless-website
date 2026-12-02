@@ -111,7 +111,7 @@
       const part = (o) => new Date(pickI).toLocaleDateString("en-GB", { ...o, timeZone: tz });
       // a small calendar page (month over day) beside the weekday and time, so it reads as the booking, not a field
       p.innerHTML = `<span class="pg" aria-hidden="true"><i>${esc(part({ month: "short" }))}</i><b>${esc(part({ day: "numeric" }))}</b></span>`
-        + `<span class="pt"><b>${esc(part({ weekday: "long" }))}, ${esc(fmtT(pickI))}</b><small>${tz === HOME ? "30 min · Google Meet" : esc(bkk(pickI, true))}</small></span>`;
+        + `<span class="pt"><b>${esc(part({ weekday: "long" }))}, ${esc(fmtT(pickI))}</b><small>30 min · Google Meet · ${esc(zLabel(tz))}</small>${tz === HOME ? "" : `<small>${esc(bkk(pickI, true))}</small>`}</span>`;
       q('[name="when"]').value = label + " (" + zLabel(tz) + ")" + (tz === HOME ? "" : "; " + bkk(pickI, true)); q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
       setTimeout(() => q('[name="name"]').focus({ preventScroll: true }), 260);
     }
