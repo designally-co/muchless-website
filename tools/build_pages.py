@@ -82,7 +82,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=40" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=41" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -310,7 +310,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=241")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=247")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -350,7 +350,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=241")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=247")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -504,12 +504,23 @@ VIS = {
 
 DEL = [("First conversation", "A short conversation about your workflow and what you'd like to improve.", ("html", INVITE))] + \
       [(t, d, ("html", PROPOSAL if t == "Define" else VIS[t])) for k, (t, d) in enumerate(G_STEPS)]
-def del_media(m):
+# extra layers behind / around each step's UI, for depth (they pop in after the main UI)
+LAYERS = {
+ "First conversation": '<span class="ly wk"><i style="--c:1;--r:2"></i><i style="--c:2;--r:4"></i><i style="--c:4;--r:1"></i><i style="--c:5;--r:3"></i></span>',
+ "Understand": '<span class="ly note">Mapped with the team</span>',
+ "Define": '<i class="ly sh s2"></i><i class="ly sh s1"></i>',
+ "Design": '<span class="ly wire"><i></i><i></i><i class="s"></i><i></i><i class="b"></i></span>',
+ "Build and test": '<span class="ly toast"><b>' + OK_IC + '</b><span>New booking<small>Sat 13 June · 10:00</small></span></span>',
+ "Introduce and hand over": '<span class="ly toast"><b>' + OK_IC + '</b><span>Access transferred<small>Owner: the studio</small></span></span>',
+ "Review": '',
+}
+def del_media(t, m):
     if m[0] == "html":
-        return f'<span class="hw-del-media card" aria-hidden="true"><span class="hw-del-card">{m[1]}</span></span>'
+        return (f'<span class="hw-del-media card s-{t.split()[0].lower()}" aria-hidden="true"><span class="hw-del-stage">{LAYERS.get(t, "")}'
+                f'<span class="hw-del-card">{m[1]}</span></span></span>')
     return (f'<span class="hw-del-media" aria-hidden="true"><video src="img/placeholder/{m[1]}.mp4#t=0.1" data-fallback="{SHOTS[m[1]][0]}" '
             'muted loop playsinline preload="metadata"></video></span>')
-details = "".join(f'<li data-k="{k}"><div class="txt"><span class="n">{t}</span><p>{d}</p></div>{del_media(m)}</li>' for k, (t, d, m) in enumerate(DEL))
+details = "".join(f'<li data-k="{k}"><div class="txt"><span class="n">{t}</span><p>{d}</p></div>{del_media(t, m)}</li>' for k, (t, d, m) in enumerate(DEL))
 hw += ('  <section class="svx-sec hw-del">\n'
        '      <div class="hw-del-side"><h2>How delivery works.</h2><p class="lead">Begin with one meaningful improvement that can be introduced and used by the business. Each proposal identifies the milestones and dependencies affecting delivery.</p>'
        '</div>\n'
@@ -553,7 +564,7 @@ hw += ('  <section class="svx-sec">\n      <div class="fc">\n'
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=241")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=247")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -597,7 +608,7 @@ ab += ab_split("Build a small, trusted studio that businesses return to as their
     "We want lasting relationships grounded in useful work and a clear understanding of each client’s business. We intend to stay lean, develop reusable knowledge and automate our own repeated work. Our way of operating should demonstrate the same care and efficiency we bring to our clients."]))
 ab += ('  <section class="svx-sec">\n' + hd("See it in real projects.") + cases_html(["kin", "bp", "as"]) + '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=241")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=247")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -632,7 +643,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=241")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=247")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -643,7 +654,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=241")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=247")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -651,7 +662,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=241")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=247")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")

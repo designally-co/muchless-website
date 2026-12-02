@@ -99,7 +99,7 @@
     v.addEventListener("error", function () { if (v.dataset.fallback) { v.poster = v.dataset.fallback; v.removeAttribute("src"); v.load(); } }, true);
   });
   [].forEach.call(document.querySelectorAll(".hw-del"), function (sec) {
-    var steps = [].slice.call(sec.querySelectorAll(".hw-del-steps li")), names = [].slice.call(sec.querySelectorAll(".hw-del-names li"));
+    var steps = [].slice.call(sec.querySelectorAll(".hw-del-steps > li")), names = [].slice.call(sec.querySelectorAll(".hw-del-names li"));
     var list = sec.querySelector(".hw-del-names"), tk = false;
     var paint = function () {
       tk = false; var mid = innerHeight * .5, k = 0;

@@ -2678,3 +2678,128 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ui-flow .nd { min-width: 0; padding: 12px 6px 10px; font-size: 12px; } .ui-flow .nd i { width: 28px; height: 28px; }
   .ui-doc { grid-template-columns: 112px 1fr; } .ui-board { grid-template-columns: 1fr; }
 }
+
+/* ===== delivery step visuals, staged like Two ways: a soft neutral panel with a bloom from the bottom, the UI on a
+   slightly tilted plane, a second layer behind or beside it for depth, and the parts arriving one after another each
+   time the step becomes the active one ===== */
+.hw-del-media.card { position: relative; display: block; padding: 0; overflow: hidden; perspective: 1400px;
+  background: radial-gradient(95% 70% at 50% 112%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .35) 45%, transparent 78%),
+              linear-gradient(180deg, #dfe2df 0%, #e8eae8 100%); }
+.hw-del-media.card.s-build { background: radial-gradient(95% 75% at 50% 112%, rgba(255, 255, 255, .3), rgba(255, 255, 255, .1) 35%, transparent 70%),
+              linear-gradient(180deg, #0f100f 0%, #1c1e1c 55%, #262926 100%); }
+.hw-del-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 36px;
+  transform-style: preserve-3d; transform: rotateX(var(--rx, 10deg)) rotateY(var(--ry, -10deg)) rotateZ(var(--rz, 1deg)); }
+.s-understand .hw-del-stage, .s-build .hw-del-stage, .s-review .hw-del-stage { --ry: 10deg; --rz: -1deg; }
+.s-define .hw-del-stage, .s-design .hw-del-stage { --rx: 0deg; --ry: 0deg; --rz: 0deg; align-items: flex-start; padding-bottom: 0; }
+.hw-del-stage .hw-del-card { position: relative; z-index: 2; width: min(400px, 100%); }
+.s-understand .hw-del-card, .s-review .hw-del-card, .s-introduce .hw-del-card { width: min(440px, 100%); }
+.hw-del-stage .hw-del-card > * { box-shadow: 0 2px 4px rgba(34, 37, 34, .06), 0 24px 48px -20px rgba(34, 37, 34, .35); }
+.s-understand .hw-del-card > *, .s-review .hw-del-card > *, .s-design .hw-del-card > * { box-shadow: none; }
+.hw-del-stage .ly { position: absolute; z-index: 1; }
+
+/* layers */
+.ly.wk { left: 10%; top: 10%; width: 62%; height: 62%; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr); gap: 6px; padding: 12px;
+  border-radius: 14px; background: rgba(255, 255, 255, .55); transform: translateZ(-60px) rotate(-4deg); }
+.ly.wk i { grid-column: var(--c); grid-row: var(--r); border-radius: 6px; background: #dcebfb; }
+.ly.wk i:nth-child(2) { background: #ece7fb; } .ly.wk i:nth-child(3) { background: #eceeec; }
+.ly.note { right: 8%; bottom: 14%; padding: 10px 14px; border-radius: 4px 12px 12px 12px; background: #222522; color: #fff; font-size: 13px; font-weight: 500;
+  transform: rotate(-3deg); box-shadow: 0 16px 32px -16px rgba(0, 0, 0, .5); }
+.ly.sh { top: 52px; left: 50%; width: min(400px, 80%); height: 100%; border-radius: 12px; }
+.ly.sh.s1 { background: #f4f5f4; transform: translateX(-50%) rotate(3deg) translateY(-14px); }
+.ly.sh.s2 { background: #eceeec; transform: translateX(-50%) rotate(-4deg) translateY(-22px); }
+.s-define .hw-del-stage { padding-top: 48px; }
+.ly.wire { left: 12%; top: 20%; width: 150px; display: flex; flex-direction: column; gap: 8px; padding: 18px 12px; border-radius: 20px; background: rgba(255, 255, 255, .6);
+  transform: translateZ(-80px) rotate(-8deg); }
+.ly.wire i { height: 8px; border-radius: 2px; background: #d6dad6; } .ly.wire i:nth-child(2) { width: 60%; } .ly.wire i.s { height: 44px; }
+.ly.wire i.b { height: 20px; width: 70%; background: #bfc3bf; }
+.ly.toast { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 12px; background: #fff; font-size: 13px; font-weight: 500; color: #222522;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .08), 0 20px 40px -16px rgba(0, 0, 0, .45); z-index: 3; }
+.ly.toast b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #c2f03c; }
+.ly.toast svg { width: 14px; height: 14px; stroke-width: 2; }
+.ly.toast span { display: flex; flex-direction: column; } .ly.toast small { font-size: 11px; font-weight: 400; color: #6b6e6b; }
+.s-build .ly.toast { right: 6%; top: 10%; transform: translateZ(40px); }
+.s-introduce .ly.toast { right: 5%; bottom: 12%; transform: translateZ(40px); }
+.s-build .ui-run { background: #fff; }
+.s-design .ui-phone { margin-top: 40px; box-shadow: 0 30px 60px -24px rgba(34, 37, 34, .55); }
+
+/* motion: replays each time the step becomes active */
+@keyframes dlUp { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes dlPop { from { opacity: 0; transform: translateY(10px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes dlFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dlDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hw-del-steps > li .hw-del-stage .hw-del-card, .hw-del-steps > li .hw-del-stage .ly { opacity: 0; }
+.hw-del-steps > li.on .hw-del-stage .hw-del-card { opacity: 1; animation: dlUp .7s cubic-bezier(.2, .7, .2, 1) both; }
+.hw-del-steps > li.on .hw-del-stage .ly { opacity: 1; animation: dlFade .6s ease .15s both; }
+.hw-del-steps > li.on .hw-del-stage .ly.note, .hw-del-steps > li.on .hw-del-stage .ly.toast { animation: dlPop .45s cubic-bezier(.2, .7, .2, 1) var(--d, 1.6s) both; }
+.hw-del-steps > li.on .s-introduce .ly.toast { --d: 1.4s; }
+/* step parts in order */
+.hw-del-steps > li.on .s-first .fp-rsvp { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) .9s both; }
+.hw-del-steps > li.on .s-first .fp-people i { animation: dlPop .35s ease both; } .hw-del-steps > li.on .s-first .fp-people i.pa { animation-delay: .5s; } .hw-del-steps > li.on .s-first .fp-people i.pb { animation-delay: .65s; }
+.hw-del-steps > li.on .s-understand .ui-flow .nd { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) both; }
+.hw-del-steps > li.on .s-understand .ui-flow .nd:nth-child(1) { animation-delay: .4s; } .hw-del-steps > li.on .s-understand .ui-flow .nd:nth-child(3) { animation-delay: .75s; } .hw-del-steps > li.on .s-understand .ui-flow .nd:nth-child(5) { animation-delay: 1.1s; }
+.hw-del-steps > li.on .s-understand .ui-flow .ar { transform-origin: left; animation: dlDraw .3s ease both; }
+.hw-del-steps > li.on .s-understand .ui-flow .ar:nth-child(2) { animation-delay: .6s; } .hw-del-steps > li.on .s-understand .ui-flow .ar:nth-child(4) { animation-delay: .95s; }
+.hw-del-steps > li.on .s-understand .ui-flow .nd em { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) 1.45s both; }
+.hw-del-steps > li.on .s-understand .ly.note { --d: 1.8s; }
+.hw-del-steps > li.on .s-define .fp-defs li { animation: dlPop .35s ease both; }
+.hw-del-steps > li.on .s-define .fp-defs li:nth-child(1) { animation-delay: .5s; } .hw-del-steps > li.on .s-define .fp-defs li:nth-child(2) { animation-delay: .62s; }
+.hw-del-steps > li.on .s-define .fp-defs li:nth-child(3) { animation-delay: .74s; } .hw-del-steps > li.on .s-define .fp-defs li:nth-child(4) { animation-delay: .86s; }
+.hw-del-steps > li.on .s-define .fp-defs li:nth-child(5) { animation-delay: .98s; } .hw-del-steps > li.on .s-define .fp-defs li:nth-child(6) { animation-delay: 1.1s; }
+.hw-del-steps > li.on .s-define .fp-defs li:nth-child(7) { animation-delay: 1.22s; }
+.hw-del-steps > li.on .s-design .ui-days i.on, .hw-del-steps > li.on .s-design .ui-times i.on { animation: dlPop .35s ease .9s both; }
+.hw-del-steps > li.on .s-design .ui-times i.on { animation-delay: 1.15s; }
+.hw-del-steps > li.on .s-design .ui-btn { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) 1.45s both; }
+.hw-del-steps > li.on .s-build .ui-run li { animation: dlPop .35s ease both; }
+.hw-del-steps > li.on .s-build .ui-run li:nth-child(1) { animation-delay: .5s; } .hw-del-steps > li.on .s-build .ui-run li:nth-child(2) { animation-delay: .8s; } .hw-del-steps > li.on .s-build .ui-run li:nth-child(3) { animation-delay: 1.1s; }
+.hw-del-steps > li.on .s-build .ui-bar em { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) 1.4s both; }
+.hw-del-steps > li.on .s-introduce .ui-doc nav span { animation: dlPop .3s ease both; }
+.hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(1) { animation-delay: .45s; } .hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(2) { animation-delay: .55s; }
+.hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(3) { animation-delay: .65s; } .hw-del-steps > li.on .s-introduce .ui-doc nav span:nth-of-type(4) { animation-delay: .75s; }
+.hw-del-steps > li.on .s-introduce .ui-doc-body > * { animation: dlFade .4s ease .9s both; }
+.hw-del-steps > li.on .s-review .ui-board .it { animation: dlPop .4s cubic-bezier(.2, .7, .2, 1) both; }
+.hw-del-steps > li.on .s-review .ui-board .col:first-child .it:nth-of-type(1) { animation-delay: .5s; }
+.hw-del-steps > li.on .s-review .ui-board .col:first-child .it:nth-of-type(2) { animation-delay: .75s; }
+.hw-del-steps > li.on .s-review .ui-board .it.next { animation-delay: 1.15s; box-shadow: 0 0 0 3px #c2f03c, 0 16px 32px -14px rgba(34, 37, 34, .5); }
+.s-review .ui-board .col { background: rgba(255, 255, 255, .6); }
+
+@media (max-width: 1023px) { .hw-del-media.card { aspect-ratio: 4 / 3; } }
+@media (max-width: 767px) {
+  .hw-del-media.card { aspect-ratio: 1 / 1; }
+  .hw-del-stage { padding: 20px 14px; --rx: 6deg !important; --ry: -6deg; }
+  .s-define .hw-del-stage, .s-design .hw-del-stage { --rx: 0deg !important; --ry: 0deg; padding-top: 24px; }
+  .ly.wk, .ly.wire { display: none; }
+  .ly.note, .ly.toast { font-size: 12px; } .s-build .ly.toast { top: 6%; right: 4%; } .s-introduce .ly.toast { bottom: 6%; right: 4%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-del-steps > li .hw-del-stage *, .hw-del-steps > li .hw-del-stage .hw-del-card, .hw-del-steps > li .hw-del-stage .ly { animation: none !important; opacity: 1 !important; }
+}
+.s-design .hw-del-stage { align-items: flex-end; padding-top: 24px; }
+.s-design .ui-phone { margin: 0 auto; width: 210px; }
+.s-design .ui-scr { padding-bottom: 40px; }
+.ly.wk { left: 6%; top: 8%; width: 58%; height: 66%; transform: translateZ(-60px) rotate(-6deg); background: rgba(255, 255, 255, .75); }
+/* layout: the stage is the hero of each step (wider and taller), the step text a narrower column beside it */
+@media (min-width: 1024px) {
+  .hw-del-steps > li { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 24px; padding: 16px 16px 16px 40px; border-radius: 20px; }
+  .hw-del-media.card { aspect-ratio: 16 / 10; border-radius: 14px; clip-path: inset(0 round 14px); }
+  .hw-del-stage .hw-del-card { width: min(440px, 80%); }
+  .s-understand .hw-del-card, .s-review .hw-del-card, .s-introduce .hw-del-card { width: min(480px, 84%); }
+}
+
+/* visual-led steps (like the Two ways cards): each step is one stage, its name and line at the top, the UI below */
+.hw-del-steps > li:has(.hw-del-media.card) { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 20px;
+  background: radial-gradient(95% 60% at 50% 108%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .35) 45%, transparent 78%), linear-gradient(180deg, #e6e8e6 0%, #eef0ee 100%); }
+.hw-del-steps > li:has(.hw-del-media.card.s-build) { background: radial-gradient(95% 60% at 50% 108%, rgba(255, 255, 255, .28), rgba(255, 255, 255, .08) 35%, transparent 70%),
+  linear-gradient(180deg, #0f100f 0%, #1c1e1c 55%, #262926 100%); }
+.hw-del-steps > li:has(.hw-del-media.card.s-build) .n { color: #fff; } .hw-del-steps > li:has(.hw-del-media.card.s-build) p { color: rgba(255, 255, 255, .7); }
+.hw-del-steps > li:has(.hw-del-media.card) .txt { gap: 8px; padding: 32px 40px 0; }
+.hw-del-steps > li:has(.hw-del-media.card) .txt p { max-width: 44ch; font-size: 16px; }
+.hw-del-steps > li .hw-del-media.card, .hw-del-steps > li .hw-del-media.card.s-build { aspect-ratio: auto; height: 420px; border-radius: 0; clip-path: none; background: none; }
+.hw-del-steps > li .hw-del-stage { padding: 28px 40px 40px; }
+.hw-del-steps > li .s-define .hw-del-stage, .hw-del-steps > li .s-design .hw-del-stage { padding-bottom: 0; }
+@media (min-width: 1024px) { .hw-del-steps > li:has(.hw-del-media.card) { padding: 0; } }
+@media (max-width: 767px) {
+  .hw-del-steps > li:has(.hw-del-media.card) .txt { padding: 24px 20px 0; }
+  .hw-del-steps > li .hw-del-media.card { height: 340px; }
+  .hw-del-steps > li .hw-del-stage { padding: 20px 14px 28px; }
+}
+@media (max-width: 767px) { .ui-board { grid-template-columns: 1fr 1fr; gap: 8px; } .ui-board .col { padding: 8px; } .ui-board .it { padding: 10px 8px; font-size: 12px; } }
