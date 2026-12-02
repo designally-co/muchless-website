@@ -250,3 +250,6 @@
 .br-id .bk-id { justify-content: space-between; align-items: flex-start; }
 .br-id .bk-x { position: static; flex: none; margin: -4px -6px 0 0; }
 .br .br-sub { max-width: 400px; text-wrap: balance; }
+/* brief: name and email stacked; the note box starts tall */
+.br .bk-row { grid-template-columns: 1fr; }
+.br textarea { min-height: 120px; }
