@@ -135,15 +135,17 @@
     box.style.overflow = "hidden"; // no scrollbar flashing in while the height moves
     box.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 400, easing: "cubic-bezier(.16, 1, .3, 1)" }).finished.then(() => { box.style.overflow = ""; }, () => { box.style.overflow = ""; });
   }
-  function openSched(from) {
+  function openSched(from, quiet) {
     if (!sched) buildSched();
-    closeMenu();
+    if (!quiet) closeMenu();
+    clearTimeout(sched._t);
     last = from; slots(); pick = keys[0]; viewTo(pick);
     drawCal(); drawSlots(); step(1);
     lock(true); anchor(sched); sched.hidden = false;
+    if (quiet) { sched.classList.add("in"); return; }
     void sched.offsetHeight; requestAnimationFrame(() => { sched.classList.add("in"); sched.querySelector(".bk-days .on")?.focus({ preventScroll: true }); });
   }
-  function closeSched() { if (!sched || sched.hidden) return; sched.classList.remove("in"); lock(false); setTimeout(() => (sched.hidden = true), 200); last?.focus?.({ preventScroll: true }); }
+  function closeSched() { if (!sched || sched.hidden) return; sched.classList.remove("in"); lock(false); clearTimeout(sched._t); sched._t = setTimeout(() => (sched.hidden = true), 200); last?.focus?.({ preventScroll: true }); }
 
   /* ---------- brief popover ---------- */
   let brief;
@@ -160,28 +162,89 @@
     document.body.append(brief);
     brief.addEventListener("pointerdown", (e) => { if (e.target === brief) closeBrief(); });
   }
-  function openBrief(from, path) {
+  function openBrief(from, path, quiet) {
     if (!brief) buildBrief();
-    closeMenu();
+    if (!quiet) closeMenu();
+    clearTimeout(brief._t);
     last = from;
     const phone = innerWidth < 768;
     lock(true); anchor(brief); brief.hidden = false; brief.classList.toggle("sheet", phone); // centred window on desktop, bottom sheet on phones
+    if (quiet) { brief.classList.add("in"); return; }
     void brief.offsetHeight; requestAnimationFrame(() => { brief.classList.add("in"); brief.querySelector('[name="name"]').focus({ preventScroll: true }); });
   }
-  function closeBrief() { if (!brief || brief.hidden) return; brief.classList.remove("in"); lock(false); setTimeout(() => (brief.hidden = true), 180); last?.focus?.({ preventScroll: true }); }
+  function closeBrief() { if (!brief || brief.hidden) return; brief.classList.remove("in"); lock(false); clearTimeout(brief._t); brief._t = setTimeout(() => (brief.hidden = true), 180); last?.focus?.({ preventScroll: true }); }
+
+
+  /* ---------- switching between header panels (Services, Book a call, Start a project) ----------
+     One sheet reshaping: both panels share the dock's top edge and width, so GSAP moves the bottom edge
+     from the old height to the new one while the upper panel cross-fades and the new content settles in. */
+  let swapping = false;
+  const GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
+  if (!window.gsap && innerWidth >= 768) { const sc = document.createElement("script"); sc.src = GSAP; sc.async = true; document.head.append(sc); }
+  const topBar = document.querySelector(".top");
+  const openKind = () => topBar && topBar.classList.contains("menu-open") ? "svc"
+    : sched && !sched.hidden && sched.classList.contains("in") ? "sched"
+    : brief && !brief.hidden && brief.classList.contains("in") ? "brief" : null;
+  const panel = (k) => k === "svc" ? document.querySelector(".top .svc-menu") : k === "sched" ? sched?.querySelector(".bkm") : brief?.querySelector(".br");
+  const wrapOf = (k) => k === "sched" ? sched : k === "brief" ? brief : null;
+  const svcLink = topBar && topBar.querySelector('.top-links a[href$="services.html"]');
+  function showNow(k, from, path) {   // reveal a panel at once (CSS transitions are off during a swap)
+    if (k === "svc") { topBar.classList.add("menu-open"); svcLink?.setAttribute("aria-expanded", "true"); }
+    else if (k === "sched") openSched(from, true); else openBrief(from, path, true);
+  }
+  function hideNow(k) {
+    if (k === "svc") { topBar.classList.remove("menu-open"); svcLink?.setAttribute("aria-expanded", "false"); return; }
+    const w = wrapOf(k); if (!w) return; clearTimeout(w._t); w.classList.remove("in"); w.hidden = true;
+  }
+  function swapTo(k, from, path) {
+    const was = openKind(), g = window.gsap;
+    if (!was || was === k) return false;
+    if (!g || innerWidth < 768 || matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    const a = panel(was), oldH = a.getBoundingClientRect().height;
+    swapping = true; document.documentElement.classList.add("bk-swap");
+    showNow(k, from, path);
+    const b = panel(k), newH = b.getBoundingClientRect().height;
+    if (k === "svc") lock(false); else lock(true);
+    // the Services menu sits above the booking panels; whichever panel is on top does the fading
+    const bTop = k === "svc" || (was !== "svc" && false);
+    const wa = wrapOf(was), wb = wrapOf(k);
+    if (!bTop && wa) wa.style.zIndex = 10;
+    const radius = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
+    const ra = radius(a), rb = radius(b), v = { h: oldH };
+    const clip = () => { a.style.clipPath = `inset(0 0 ${Math.max(0, oldH - v.h)}px 0 round ${ra}px)`; b.style.clipPath = `inset(0 0 ${Math.max(0, newH - v.h)}px 0 round ${rb}px)`; };
+    clip();
+    const kids = [...b.children].filter((c) => !c.matches(".bk-step.s2, .bk-step.s1") || getComputedStyle(c).display !== "none");
+    const tl = g.timeline({ defaults: { ease: "power3.inOut" }, onComplete: () => {
+      hideNow(was);
+      [a, b].forEach((el) => { el.style.clipPath = ""; el.style.opacity = ""; });
+      kids.forEach((c) => { c.style.opacity = ""; c.style.transform = ""; });
+      if (wa) wa.style.zIndex = "";
+      document.documentElement.classList.remove("bk-swap"); swapping = false;
+      if (k === "brief") brief.querySelector('[name="name"]').focus({ preventScroll: true });
+    } });
+    tl.to(v, { h: newH, duration: .5, onUpdate: clip }, 0);
+    if (bTop) tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: .32, ease: "power2.out" }, 0);
+    else tl.to(a, { opacity: 0, duration: .3, ease: "power2.out" }, 0);
+    tl.fromTo(kids, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out", stagger: .04 }, .12);
+    return true;
+  }
+  // Services link: switch from an open booking panel to the menu as one movement
+  svcLink?.addEventListener("click", (e) => {
+    if (openKind() && openKind() !== "svc" && swapTo("svc")) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
 
   /* ---------- wiring ---------- */
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const href = a.getAttribute("href") || "";
-    if (/(^|\/)contact\.html$/.test(href) && /book a call/i.test(a.textContent)) { e.preventDefault(); closeBrief(); if (sched && !sched.hidden && a.closest(".top")) closeSched(); else openSched(a); return; }
+    if (/(^|\/)contact\.html$/.test(href) && /book a call/i.test(a.textContent)) { e.preventDefault(); if (swapTo("sched", a)) return; closeBrief(); if (sched && !sched.hidden && a.closest(".top")) closeSched(); else openSched(a); return; }
     const m = href.match(/(^|\/)contact\.html\?path=(workflow|idea)/);
-    if (m) { e.preventDefault(); closeSched(); if (brief && !brief.hidden && a.closest(".top")) closeBrief(); else openBrief(a, m[2]); }
+    if (m) { e.preventDefault(); if (swapTo("brief", a, m[2])) return; closeSched(); if (brief && !brief.hidden && a.closest(".top")) closeBrief(); else openBrief(a, m[2]); }
   }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSched(); closeBrief(); } });
   // only one panel at a time: opening the Services menu closes a booking panel
   const topEl = document.querySelector(".top");
-  if (topEl) new MutationObserver(() => { if (topEl.classList.contains("menu-open")) { closeSched(); closeBrief(); } }).observe(topEl, { attributes: true, attributeFilter: ["class"] });
+  if (topEl) new MutationObserver(() => { if (!swapping && topEl.classList.contains("menu-open")) { closeSched(); closeBrief(); } }).observe(topEl, { attributes: true, attributeFilter: ["class"] });
   addEventListener("resize", () => { if (sched && !sched.hidden) anchor(sched); if (brief && !brief.hidden) anchor(brief); });
 })();

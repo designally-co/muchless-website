@@ -598,3 +598,5 @@
   .top .more-menu .mm-all { background: rgba(255, 255, 255, .06); }
   .more .more-menu .mm-ctas a.mm-book:hover { background: rgba(255, 255, 255, .06) !important; }
 }
+/* while GSAP switches panels, CSS transitions stand aside */
+.bk-swap .svc-menu, .bk-swap .svc-menu *, .bk-swap .bk-back, .bk-swap .br-wrap, .bk-swap .bkm, .bk-swap .bkm > *, .bk-swap .br, .bk-swap .br > * { transition: none !important; animation: none !important; }
