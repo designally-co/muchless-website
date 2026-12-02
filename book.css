@@ -465,3 +465,7 @@
 @media (min-width: 768px) { .br-g.br-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
 .br-g.br-two { gap: 16px; }
 @media (min-width: 768px) { .br-g.br-two { gap: 8px; } }
+/* Book a call details: the note box grows to fill the space, so there is no empty gap above it */
+.bkm .bk-step.s2 > .br-g:last-child { flex: 1; margin-top: 0; min-height: 0; }
+.bkm .bk-step.s2 > .br-g:last-child .br-f { flex: 1; min-height: 0; }
+.bkm .bk-step.s2 textarea { flex: 1; height: auto; min-height: 120px; }
