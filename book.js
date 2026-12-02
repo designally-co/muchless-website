@@ -129,7 +129,7 @@
   let brief;
   function buildBrief() {
     brief = el(`<div class="br-wrap" hidden><form class="br" role="dialog" aria-modal="true" aria-labelledby="br-t" action="thanks.html" method="get">
-      <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">Start a project</h2><button class="bk-x" type="button" aria-label="Close">${X}</button></div><p class="br-sub">We reply in a minute during business hours.</p></div>
+      <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">Start a project</h2><button class="bk-x" type="button" aria-label="Close">${X}</button></div><p class="br-sub">We’ll email you back within a minute during business hours.</p></div>
       <div class="br-box br-form">
         <div class="br-g"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
         <div class="br-g"><span class="bk-lab">What do you need? <em>Optional</em></span>
