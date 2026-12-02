@@ -7,10 +7,10 @@
 /* --- scheduler modal --- */
 .bk-back { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(34, 37, 34, 0); transition: background .2s; }
 .bk-back.in { background: rgba(34, 37, 34, .42); }
-.bk { position: relative; display: grid; grid-template-columns: 240px minmax(0, 1fr); width: min(880px, 100%); max-height: calc(100dvh - 48px); overflow: auto;
+.bkm { position: relative; display: grid; grid-template-columns: 240px minmax(0, 1fr); width: min(880px, 100%); max-height: calc(100dvh - 48px); overflow: auto;
   border-radius: 16px; background: #fff; box-shadow: 0 24px 64px -16px rgba(34, 37, 34, .45);
   opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .2s, transform .35s cubic-bezier(.16, 1, .3, 1); }
-.bk-back.in .bk { opacity: 1; transform: none; }
+.bk-back.in .bkm { opacity: 1; transform: none; }
 .bk-x { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--mut); cursor: pointer; }
 .bk-x:hover { background: var(--soft); color: var(--ink); } .bk-x svg { width: 16px; height: 16px; }
 .bk-who { display: flex; flex-direction: column; gap: 8px; padding: 28px 24px; border-right: 1px solid var(--line); }
@@ -47,7 +47,7 @@
   font-variant-numeric: tabular-nums; cursor: pointer; animation: bkIn .3s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 30ms) both; transition: border-color .15s, background .15s; }
 .bk-slots button:hover { border-color: var(--ink); }
 @keyframes bkIn { from { opacity: 0; transform: translateY(4px); } }
-.bk button:focus-visible, .br button:focus-visible, .bk-chips input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bkm button:focus-visible, .br button:focus-visible, .bk-chips input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* step 2: details */
 .bk-step.s2 { display: flex; flex-direction: column; gap: 14px; padding: 24px 28px 28px; }
@@ -56,9 +56,9 @@
 .bk-step.s2 label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
 .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .bk-lab { font-size: 13px; font-weight: 500; } .bk-lab em { font-style: normal; font-weight: 400; color: var(--mut); }
-.bk input:not([type=radio]):not([type=checkbox]), .bk textarea, .br input:not([type=radio]):not([type=checkbox]), .br textarea {
+.bkm input:not([type=radio]):not([type=checkbox]), .bkm textarea, .br input:not([type=radio]):not([type=checkbox]), .br textarea {
   width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 14px; color: var(--ink); resize: vertical; }
-.bk input:focus, .bk textarea:focus, .br input:focus, .br textarea:focus { outline: none; border-color: var(--ink); }
+.bkm input:focus, .bkm textarea:focus, .br input:focus, .br textarea:focus { outline: none; border-color: var(--ink); }
 .bk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .bk-chips label { display: inline-flex !important; cursor: pointer; }
 .bk-chips input { position: absolute; opacity: 0; pointer-events: none; }
@@ -82,7 +82,7 @@
 /* phones: scheduler full sheet, brief bottom sheet */
 @media (max-width: 767px) {
   .bk-back { padding: 0; align-items: end; }
-  .bk { grid-template-columns: 1fr; width: 100%; max-height: 92dvh; border-radius: 16px 16px 0 0; transform: translateY(40px); }
+  .bkm { grid-template-columns: 1fr; width: 100%; max-height: 92dvh; border-radius: 16px 16px 0 0; transform: translateY(40px); }
   .bk-who { padding: 20px 20px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
   .bk-who > p, .bk-who small { display: none; } .bk-who .bk-av { width: 32px; height: 32px; } .bk-who .bk-av svg { width: 18px; height: 18px; }
   .bk-meta { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; margin-top: 4px; font-size: 13px; }
@@ -96,7 +96,7 @@
   .br-wrap.sheet .br { left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-height: 92dvh; overflow: auto; border-radius: 16px 16px 0 0; transform: translateY(40px); }
   .br-wrap.sheet.in .br { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .bk, .br, .bk-slots button { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bkm, .br, .bk-slots button { transition: none; animation: none; } }
 
 /* header: Book a call becomes the quiet button beside Discuss your idea (desktop) */
 .top .top-right { gap: 8px; }
@@ -114,3 +114,25 @@
   .top .top-right .top-cta:not(.top-idea):hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 }
 @media (min-width: 768px) and (max-width: 1023px) { .top .top-right .top-cta:not(.top-idea) { display: none; } }
+
+/* header bar + panels (Buk design language: one header, a set-apart side panel, aligned column headers) */
+.bkm { grid-template-columns: 248px minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 0; }
+.bk-hd { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); }
+.bk-hd .bk-av { width: 32px; height: 32px; border-radius: 8px; } .bk-hd .bk-av svg { width: 18px; height: 18px; }
+.bk-hd h2 { flex: 1; margin: 0; font-size: 18px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.bkm .bk-hd .bk-x { position: static; }
+.bkm .bk-who { gap: 16px; padding: 24px 20px; background: #f6f7f6; border-right: 1px solid var(--line); border-radius: 0 0 0 16px; }
+.bkm .bk-who > p { font-size: 14px; }
+.bkm .bk-meta { margin: 0; }
+.bkm .bk-cal { padding: 24px; }
+.bkm .bk-times { padding: 24px 20px; }
+.bkm .bk-mh, .bkm .bk-th { height: 32px; min-height: 0; margin: 0; }
+.bkm .bk-dw { margin-top: 20px; }
+.bkm .bk-step.s2 { padding: 24px; }
+@media (max-width: 767px) {
+  .bkm { grid-template-columns: 1fr; }
+  .bk-hd { position: sticky; top: 0; z-index: 2; height: 56px; padding: 0 8px 0 16px; background: #fff; border-radius: 16px 16px 0 0; }
+  .bkm .bk-who { padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .bkm .bk-who > p { display: none; }
+  .bkm .bk-cal { padding: 16px 16px 8px; } .bkm .bk-times { padding: 12px 16px 24px; } .bkm .bk-step.s2 { padding: 16px; }
+}
