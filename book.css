@@ -399,3 +399,8 @@
 .bk-pick .pt b + small { margin-top: 0; }
 .bkm .bk-foot .bk-pick .pg { width: auto; aspect-ratio: 1; }   /* square, as tall as the text */
 .bkm .bk-foot .bk-pick .pg { width: 51px; aspect-ratio: auto; }   /* = the three text lines (18 + 16 + 16 + 1px gaps) */
+/* two lines: time with its zone offset, then Google Meet · 30 min; the page stays square to them */
+.bk-pick .pt b em { font-style: normal; font-weight: 500; color: var(--mut); }
+.bkm .bk-foot .bk-pick .pg { width: 35px; }
+.bk-pick .pg i { font-size: 8px; padding: 1px 0; letter-spacing: .02em; }
+.bk-pick .pg b { font-size: 14px; padding: 0; }
