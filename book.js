@@ -33,13 +33,13 @@
   // the same moment in Bangkok, shown whenever the visitor picks another zone
   const bkkDay = (t, long) => new Date(t).toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", timeZone: HOME } : { weekday: "short", day: "numeric", timeZone: HOME });
   const bkk = (t, long) => tz === HOME ? "" : `${bkkDay(t, long)}, ${fmtT(t, HOME)} in Bangkok`;
-  function slots() { // every open instant for the next six weeks, grouped by date in the chosen zone
+  function slots() { // every open instant for the next six weeks, grouped by its Bangkok date (the calendar shows the studio's days)
     const [y, m, d] = dkey(Date.now(), HOME).split("-").map(Number), out = [];
     for (let i = 1; i <= 42; i++) {
       const day = new Date(Date.UTC(y, m - 1, d + i)); if (day.getUTCDay() % 6 === 0) continue;
       for (const t of SLOTS) { const [hh, mm] = t.split(":").map(Number); out.push(Date.UTC(y, m - 1, d + i, hh - BKK, mm)); }
     }
-    byDay = new Map(); for (const t of out) { const k = dkey(t, tz); (byDay.get(k) || byDay.set(k, []).get(k)).push(t); }
+    byDay = new Map(); for (const t of out) { const k = dkey(t, HOME); (byDay.get(k) || byDay.set(k, []).get(k)).push(t); }
     keys = [...byDay.keys()].sort();
   }
 
@@ -66,7 +66,7 @@
     q(".pv").onclick = () => { view = [view[0], view[1] - 1]; norm(); drawCal(); };
     q(".nx").onclick = () => { view = [view[0], view[1] + 1]; norm(); drawCal(); };
     sched.querySelectorAll(".bk-fmt button").forEach((b) => b.onclick = () => { h24 = b.dataset.f === "24"; sched.querySelectorAll(".bk-fmt button").forEach((x) => x.classList.toggle("on", x === b)); drawSlots(); });
-    q(".bk-tz select").onchange = (e) => { tz = e.target.value; const keep = pick && byDay.get(pick)?.[0]; slots(); pick = keep ? dkey(keep, tz) : keys[0]; if (!byDay.has(pick)) pick = keys[0]; viewTo(pick); drawCal(); drawSlots(); if (!q(".s2").hidden) step(1); };
+    q(".bk-tz select").onchange = (e) => { tz = e.target.value; drawSlots(); if (!q(".s2").hidden) step(1); };
     q(".bk-backbtn").onclick = () => step(1);
   }
   const norm = () => { if (view[1] < 0) view = [view[0] - 1, 11]; if (view[1] > 11) view = [view[0] + 1, 0]; };
@@ -74,7 +74,7 @@
   function drawCal() {
     const q = (s) => sched.querySelector(s), [y, m] = view;
     q(".bk-mh b").innerHTML = new Date(Date.UTC(y, m, 1)).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }) + ` <span>${y}</span>`;
-    const first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), today = dkey(Date.now(), tz);
+    const first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), today = dkey(Date.now(), HOME);
     let h = "<span></span>".repeat(first);
     for (let i = 1; i <= n; i++) {
       const k = `${y}-${String(m + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`, ok = byDay.has(k);
@@ -90,7 +90,7 @@
     const q = (s) => sched.querySelector(s), d = pick && kDate(pick);
     q(".bk-th b").innerHTML = d ? d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" }) + ` <span>${d.getUTCDate()}</span>` : "";
     const list = (pick && byDay.get(pick)) || [];
-    q(".bk-slots").innerHTML = list.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}${tz === HOME ? "" : `<small>${bkk(t)}</small>`}</button>`).join("");
+    q(".bk-slots").innerHTML = list.map((t) => `<button type="button" data-t="${t}">${fmtT(t)}</button>`).join("");
     sched.querySelectorAll(".bk-slots button").forEach((b, i) => { b.style.setProperty("--i", i); b.onclick = () => { pickI = +b.dataset.t; step(2); }; });
   }
   function step(n) {
