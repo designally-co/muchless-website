@@ -13,8 +13,8 @@
   const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  // preview of the bottom-of-column options for Start a project: ?brief=1, 2, 3 or 4 (4, the reply graphic, by default)
-  try { const v = new URLSearchParams(location.search).get("brief"); document.documentElement.dataset.brief = /^[1234]$/.test(v || "") ? v : "4"; } catch {}
+  // preview of the bottom-of-column options for Start a project: ?brief=1, 2, 3 or 4 (1, "What happens next", by default until a graphic is chosen)
+  try { const v = new URLSearchParams(location.search).get("brief"); document.documentElement.dataset.brief = /^[1234]$/.test(v || "") ? v : "1"; } catch {}
   let last = null; // the element that opened a panel, to return focus
   // only one panel at a time: opening a booking window closes the header's Services menu
   const closeMenu = () => { const t = document.querySelector(".top.menu-open"); if (!t) return; t.classList.remove("menu-open"); t.querySelector("[data-menu]")?.setAttribute("aria-expanded", "false"); };
