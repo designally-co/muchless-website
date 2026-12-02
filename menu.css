@@ -57,3 +57,5 @@
 .top .svc-menu-foot:hover { background: rgba(255, 255, 255, .12); }
 /* the panel is exactly the dock's width (920px, or the page width minus 16px each side) */
 @media (min-width: 1024px) { .top .svc-menu { left: max(16px, calc(50% - 460px)); right: max(16px, calc(50% - 460px)); } }
+/* one underline at a time: while the Services menu is open it belongs to Services, then returns to the current page */
+.top.menu-open .top-links a[aria-current="page"]:not([data-menu])::after { transform: scaleX(0); }
