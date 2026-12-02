@@ -298,3 +298,4 @@
   .bkm .bk-step.s1 { grid-template-columns: 1fr; }
   .bkm .bk-who { gap: 10px; }
 }
+@media (max-width: 767px) { .bkm .bk-meta { flex-direction: column; flex-wrap: nowrap; gap: 10px; } .bk-tzrow { flex-basis: auto; } }
