@@ -259,3 +259,10 @@
 .br-g .bk-lab { margin: 0; }
 .br-g .bk-go { margin-top: 8px; }
 .br-id { gap: 6px; }
+/* whole brief: header text inset to line up with the form inside its container; even outer padding */
+.br { padding: 8px; gap: 0; }
+.br-box.br-id { padding: 16px 20px 20px; gap: 4px; }
+.br-id .bk-id { align-items: center; min-height: 32px; }
+.br-id .bk-x { margin: 0 -10px 0 0; }
+.br .br-form { padding: 20px; }
+@media (max-width: 767px) { .br-box.br-id { padding: 12px 16px 16px; } .br .br-form { padding: 16px; } .br-id .bk-x { margin-right: -8px; } }
