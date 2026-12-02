@@ -424,3 +424,7 @@
 @media (min-width: 768px) { .br-wrap .br { left: var(--bk-left, 50%); right: auto; width: var(--bk-w, 920px); } }
 /* name and email side by side on desktop (both forms); stacked on phones */
 @media (min-width: 768px) { .br-g:has(> [name="email"]) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
+/* one dark for every header panel: the same ink and blur as the header and the Services menu; inner areas use its tile tint */
+.bk-back, .br-wrap { --tray: rgba(34, 37, 34, .96); --box: rgba(255, 255, 255, .06); }
+.bkm, .br { background: var(--tray); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.bkm { --tray: rgba(34, 37, 34, .96); }
