@@ -106,7 +106,7 @@
   }
   function step(n) {
     const s2 = n === 2, q = (s) => sched.querySelector(s);
-    q(".s1").inert = s2; q(".s2").inert = !s2; // both steps share one space; CSS cross-fades them
+    q(".s1").inert = s2; q(".s2").inert = !s2;
     const p = q(".bk-pick");
     if (s2) {
       const label = new Date(pickI).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: tz }) + ", " + fmtT(pickI);
@@ -117,7 +117,16 @@
       q('[name="when"]').value = label + " (" + zLabel(tz) + ")" + (tz === HOME ? "" : "; " + bkk(pickI, true)); q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
       setTimeout(() => q('[name="name"]').focus({ preventScroll: true }), 260);
     }
-    sched.querySelector(".bkm").classList.toggle("is2", s2);
+    // each step hugs its own content; the window glides between the two heights
+    const box = sched.querySelector(".bkm"), from = box.offsetHeight, open = !sched.hidden && sched.classList.contains("in");
+    box.classList.toggle("is2", s2);
+    if (!open || matchMedia("(prefers-reduced-motion: reduce)").matches || innerWidth < 768) return;
+    box.style.height = "auto"; const to = box.offsetHeight;
+    if (Math.abs(to - from) < 2) { box.style.height = ""; return; }
+    box.style.height = from + "px"; void box.offsetHeight;
+    box.style.transition = "height .4s cubic-bezier(.16, 1, .3, 1), clip-path .5s cubic-bezier(.16, 1, .3, 1)"; box.style.height = to + "px";
+    const done = (e) => { if (e.propertyName !== "height") return; box.style.height = ""; box.style.transition = ""; box.removeEventListener("transitionend", done); };
+    box.addEventListener("transitionend", done);
   }
   function openSched(from) {
     if (!sched) buildSched();

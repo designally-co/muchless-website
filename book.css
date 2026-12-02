@@ -486,3 +486,16 @@
   .bkm, .br-wrap .br, .bkm > .bk-who, .br-wrap .br > * { transition: none !important; translate: none !important; }
   .bkm, .br-wrap .br { clip-path: none; }
 }
+
+/* ===== panels hug their content: no minimum; the scheduler's steps each take only their own height; note boxes can be dragged taller ===== */
+@media (min-width: 768px) { .bkm, .br-wrap .br { min-height: 0; } }
+.bkm:not(.is2) .bk-step.s2, .bkm.is2 .bk-step.s1 { display: none; }
+.bkm.is2 .bk-step.s2 { animation: bkStep .4s cubic-bezier(.16, 1, .3, 1) both; }
+.bkm:not(.is2) .bk-step.s1 { animation: bkStepBack .4s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes bkStep { from { opacity: 0; transform: translateX(16px); } }
+@keyframes bkStepBack { from { opacity: 0; transform: translateX(-16px); } }
+.bkm .bk-step.s2 > .br-g:last-child { flex: none; }
+.bkm .bk-step.s2 > .br-g:last-child .br-f { flex: none; }
+.bkm .bk-step.s2 textarea, .br .br-form textarea { flex: none; height: 120px; min-height: 120px; resize: vertical; }
+.bkm .bk-who { align-self: stretch; }
+@media (prefers-reduced-motion: reduce) { .bkm .bk-step { animation: none !important; } }
