@@ -310,7 +310,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=238")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=241")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -350,7 +350,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=238")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=241")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -468,8 +468,42 @@ PROPOSAL = ('<div class="fp-path a"><div class="fp-doc"><span class="fp-doc-h">Y
 names = "".join(f'<li data-k="{k}">{t}</li>' for k, (t, d) in enumerate(G_STEPS))
 # each step carries a clip (local placeholder) that falls back to one of our own screens
 STEP_MEDIA = ["discovery", "workflow-automation", "ux-ui", "custom-apps", "ai-integration", "ongoing-care"]
+# each step shows a small product card in the same style as the invite. They follow one illustrative client (a photo
+# studio's bookings); names, file names and tasks are mock content, the step wording comes from the guide.
+def ic(d): return f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
+OK_IC = ic("M3.5 8.5l3 3 6-6.5")
+def dc(meta, title, rows, foot):
+    return (f'<div class="dc"><div class="dc-main"><span class="dc-meta">{meta}</span><strong>{title}</strong>'
+            f'<ul class="dc-rows">{rows}</ul></div><div class="dc-foot">{foot}</div></div>')
+def row(t, tag="", on=False, done=False):
+    mark = f'<b class="dc-ok">{OK_IC}</b>' if done else '<b class="dc-dot"></b>'
+    return f'<li class="{"on" if on else ""}">{mark}<span>{t}</span>{f"<em>{tag}</em>" if tag else ""}</li>'
+VIS = {
+ # a process map of today's workflow, the slow step marked to improve
+ "Understand": ('<div class="ui-map"><span class="ui-bar"><b>Booking process</b><small>Today</small></span><div class="ui-flow">'
+     '<span class="nd"><i>' + ic("M2 4h12v8H2zM2 4l6 5 6-5") + '</i>Enquiry<small>Email</small></span><span class="ar"></span>'
+     '<span class="nd hot"><i>' + ic("M2 3h12v10H2zM2 6.5h12M2 10h12M6 3v10") + '</i>Booking<small>Spreadsheet</small><em>To improve</em></span><span class="ar"></span>'
+     '<span class="nd"><i>' + ic("M4 2.5l2 3-1.5 1.5a8 8 0 0 0 4.5 4.5L10.5 10l3 2-1 2C7 14 2 9 2 3.5z") + '</i>Confirmation<small>Phone call</small></span>'
+     '</div></div>'),
+ # the booking screen being designed, inside a phone
+ "Design": ('<div class="ui-phone"><span class="ui-scr"><small class="k">Lin Studio</small><strong>Book a session</strong>'
+     '<span class="ui-days">' + "".join(f'<i class="{"on" if d == "13" else ""}"><small>{w}</small>{d}</i>' for w, d in [("Thu","11"),("Fri","12"),("Sat","13"),("Sun","14")]) + '</span>'
+     '<span class="ui-times">' + "".join(f'<i class="{"on" if t == "10:00" else ""}">{t}</i>' for t in ["09:00","10:00","11:00","14:00"]) + '</span>'
+     '<span class="ui-btn">Book Saturday, 10:00</span></span></div>'),
+ # a test run of the new flow against the real workflow
+ "Build and test": ('<div class="ui-run"><span class="ui-bar"><b>Test run</b><small>Booking flow</small><em>3 passed</em></span><ul>'
+     + "".join(f'<li><i>{OK_IC}</i><span>{t}</span><small>Passed</small></li>' for t in ["A new booking reaches the calendar", "The client gets a confirmation", "The studio sees the deposit"])
+     + '</ul></div>'),
+ # the handbook the team keeps after handover
+ "Introduce and hand over": ('<div class="ui-doc"><nav><b>Studio handbook</b><span class="on">Getting started</span><span>Taking bookings</span><span>Accounts and access</span><span>Who to contact</span></nav>'
+     '<div class="ui-doc-body"><strong>Getting started</strong><i></i><i></i><i class="s"></i><span class="ui-own"><img src="img/people/client-booking-desk.png" alt="" width="24" height="24">Owner: the studio</span></div></div>'),
+ # a small board: what improved, and the next worthwhile step
+ "Review": ('<div class="ui-board"><div class="col"><span class="h">Improved</span><span class="it done"><i>' + OK_IC + '</i>Online booking</span><span class="it done"><i>' + OK_IC + '</i>Automatic confirmations</span></div>'
+     '<div class="col"><span class="h">Next step</span><span class="it next">Online deposits</span></div></div>'),
+}
+
 DEL = [("First conversation", "A short conversation about your workflow and what you'd like to improve.", ("html", INVITE))] + \
-      [(t, d, ("html", PROPOSAL) if t == "Define" else ("vid", STEP_MEDIA[k])) for k, (t, d) in enumerate(G_STEPS)]
+      [(t, d, ("html", PROPOSAL if t == "Define" else VIS[t])) for k, (t, d) in enumerate(G_STEPS)]
 def del_media(m):
     if m[0] == "html":
         return f'<span class="hw-del-media card" aria-hidden="true"><span class="hw-del-card">{m[1]}</span></span>'
@@ -519,7 +553,7 @@ hw += ('  <section class="svx-sec">\n      <div class="fc">\n'
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a_}</p></details>' for k, (q, a_) in enumerate(SVC_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=238")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=241")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -563,7 +597,7 @@ ab += ab_split("Build a small, trusted studio that businesses return to as their
     "We want lasting relationships grounded in useful work and a clear understanding of each client’s business. We intend to stay lean, develop reusable knowledge and automate our own repeated work. Our way of operating should demonstrate the same care and efficiency we bring to our clients."]))
 ab += ('  <section class="svx-sec">\n' + hd("See it in real projects.") + cases_html(["kin", "bp", "as"]) + '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=238")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=241")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -598,7 +632,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=238")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=241")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -609,7 +643,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=238")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=241")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -617,7 +651,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=238")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=241")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")

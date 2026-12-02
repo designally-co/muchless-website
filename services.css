@@ -2583,3 +2583,98 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .hw-del-card .fp-inv-main { gap: 12px; padding: 14px; }
 }
 .hw-del-card .fp-defs li, .hw-del-card .fp-defs li:hover { background: none !important; }
+
+/* delivery step cards: one family with the invite (white, 16px corners, a meta line, a title, rows, a foot) */
+.dc { display: flex; flex-direction: column; width: 100%; border-radius: 16px; background: #fff; color: #222522; box-shadow: 0 1px 2px rgba(34, 37, 34, .06); }
+.dc-main { display: flex; flex-direction: column; gap: 4px; padding: 20px; }
+.dc-meta { font-size: 13px; color: #6b6e6b; }
+.dc-main > strong { font-size: 18px; font-weight: 500; line-height: 1.35; }
+.dc-rows { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dc-rows li { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 10px; background: #f4f5f4; font-size: 14px; color: #4b4e4b; }
+.dc-rows li.on { background: #f1fbd2; color: #222522; }
+.dc-rows li em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #c2f03c; color: #222522; white-space: nowrap; }
+.dc-dot { width: 8px; height: 8px; border-radius: 2px; background: #b8bbb8; flex: none; }
+.dc-rows li.on .dc-dot { background: #222522; }
+.dc-ok { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: #c2f03c; flex: none; }
+.dc-ok svg { width: 12px; height: 12px; fill: none; stroke: #222522; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dc-foot { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid rgba(34, 37, 34, .08); font-size: 13px; color: #6b6e6b; }
+.dc-chip { margin-left: auto; height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; background: #f4f5f4; color: #222522; font-weight: 500; white-space: nowrap; }
+.dc-chip.lime { background: #c2f03c; }
+.dc-foot .fp-people { display: inline-flex; }
+.dc-bar { flex: 1; max-width: 120px; height: 6px; border-radius: 2px; background: #c2f03c; }
+.dc-rows li.dc-shot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; padding: 12px; background: #f4f5f4; }
+.dc-scr { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 8px; background: #fff; }
+.dc-scr i { display: block; height: 8px; border-radius: 2px; background: #e6e8e6; }
+.dc-scr i:nth-child(2) { width: 70%; } .dc-scr i.s { height: 28px; background: #eef0ee; }
+.dc-scr i.b { height: 16px; width: 60%; margin-top: 4px; background: #222522; }
+@media (max-width: 767px) { .dc-main { padding: 16px; } .dc-foot { padding: 12px 16px; } .dc-main > strong { font-size: 16px; } .dc-rows li { font-size: 13px; } }
+
+/* the step list's own li rules (grid, padding, fade) must not reach the rows inside the cards */
+.hw-del-steps .hw-del-card li { display: flex; flex-direction: row; grid-template-columns: none; justify-content: flex-start; align-items: center; min-height: 0; opacity: 1;
+  gap: 10px; padding: 0; border-radius: 0; background: none; transition: none; box-shadow: none; }
+.hw-del-steps .hw-del-card .dc-rows li { min-height: 40px; padding: 0 12px; border-radius: 10px; background: #f4f5f4; }
+.hw-del-steps .hw-del-card .dc-rows li.on { background: #f1fbd2; }
+.hw-del-steps .hw-del-card .dc-rows li.dc-shot { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; padding: 12px; }
+.hw-del-steps .hw-del-card .fp-defs li { gap: 12px; padding: 8px 0; border-top: 1px solid rgba(34, 37, 34, .07); }
+.hw-del-steps .hw-del-card .fp-defs li:first-child { border-top: 0; }
+
+/* delivery step visuals as the UI each step is about (no generic card) */
+.hw-del-card { width: 100%; }
+.hw-del-media.card .hw-del-card:has(.fp-invite), .hw-del-media.card .hw-del-card:has(.fp-doc) { width: min(440px, 100%); }
+.hw-del-card svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ui-bar { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b6e6b; }
+.ui-bar b { font-weight: 500; color: #222522; }
+.ui-bar em { margin-left: auto; font-style: normal; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #c2f03c; color: #222522; }
+/* Understand: process map */
+.ui-map { display: flex; flex-direction: column; gap: 20px; }
+.ui-flow { display: flex; align-items: center; }
+.ui-flow .ar { flex: 1; min-width: 12px; height: 1.5px; background: rgba(34, 37, 34, .32); position: relative; }
+.ui-flow .ar::after { content: ""; position: absolute; right: 0; top: -3px; border: 3.5px solid transparent; border-left: 5px solid rgba(34, 37, 34, .5); border-right: 0; }
+.ui-flow .nd { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 12px 12px; min-width: 92px; border-radius: 12px; background: #fff;
+  font-size: 13px; font-weight: 500; color: #222522; text-align: center; }
+.ui-flow .nd small { font-size: 11px; font-weight: 400; color: #848784; }
+.ui-flow .nd i { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 6px; border-radius: 8px; background: #f4f5f4; }
+.ui-flow .nd.hot { box-shadow: inset 0 0 0 1.5px #222522; }
+.ui-flow .nd.hot i { background: #c2f03c; }
+.ui-flow .nd em { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 6px; background: #222522; color: #fff; }
+/* Design: the booking screen in a phone */
+.ui-phone { width: 220px; margin: 0 auto -32px; padding: 8px 8px 0; border-radius: 32px 32px 0 0; background: #222522; }
+.ui-scr { display: flex; flex-direction: column; gap: 10px; padding: 22px 14px 18px; border-radius: 25px 25px 0 0; background: #fff; }
+.ui-scr .k { font-size: 11px; color: #848784; } .ui-scr strong { font-size: 17px; font-weight: 500; margin-top: -6px; }
+.ui-days, .ui-times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ui-days i, .ui-times i { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 8px; background: #f4f5f4; font-style: normal; font-size: 13px; font-weight: 500; }
+.ui-days i small { font-size: 10px; font-weight: 400; color: #848784; }
+.ui-times i { font-size: 11px; }
+.ui-days i.on, .ui-times i.on { background: #222522; color: #fff; } .ui-days i.on small { color: rgba(255, 255, 255, .7); }
+.ui-btn { display: grid; place-items: center; height: 38px; margin-top: 4px; border-radius: 8px; background: #c2f03c; font-size: 13px; font-weight: 600; }
+.hw-del-media.card:has(.ui-phone) { align-items: flex-end; padding-bottom: 0; overflow: hidden; }
+/* Build and test: test run */
+.ui-run { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: #fff; }
+.ui-run ul { list-style: none; margin: 0; padding: 0; }
+.hw-del-steps .hw-del-card .ui-run li { gap: 10px; min-height: 40px; border-top: 1px solid rgba(34, 37, 34, .07); font-size: 13px; color: #222522; }
+.ui-run li i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: #c2f03c; }
+.ui-run li i svg { width: 12px; height: 12px; stroke-width: 2; }
+.ui-run li small { margin-left: auto; font-size: 12px; color: #6b6e6b; font-variant-numeric: tabular-nums; }
+/* Hand over: handbook page */
+.ui-doc { display: grid; grid-template-columns: 150px 1fr; border-radius: 12px; background: #fff; overflow: hidden; min-height: 220px; }
+.ui-doc nav { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: #f4f5f4; font-size: 12px; color: #6b6e6b; }
+.ui-doc nav b { padding: 0 8px 8px; font-size: 13px; font-weight: 500; color: #222522; }
+.ui-doc nav span { padding: 6px 8px; border-radius: 6px; } .ui-doc nav span.on { background: #fff; color: #222522; font-weight: 500; }
+.ui-doc-body { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.ui-doc-body strong { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.ui-doc-body i { display: block; height: 8px; border-radius: 2px; background: #eceeec; } .ui-doc-body i.s { width: 60%; }
+.ui-own { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; font-size: 12px; color: #6b6e6b; }
+.ui-own img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+/* Review: board */
+.ui-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ui-board .col { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #f4f5f4; }
+.ui-board .h { font-size: 12px; font-weight: 500; color: #6b6e6b; padding: 0 2px 2px; }
+.ui-board .it { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 500; color: #222522; }
+.ui-board .it i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; background: #c2f03c; flex: none; }
+.ui-board .it i svg { width: 12px; height: 12px; stroke-width: 2; }
+.ui-board .it.next { background: #222522; color: #fff; }
+@media (max-width: 767px) {
+  .ui-flow .nd { min-width: 0; padding: 12px 6px 10px; font-size: 12px; } .ui-flow .nd i { width: 28px; height: 28px; }
+  .ui-doc { grid-template-columns: 112px 1fr; } .ui-board { grid-template-columns: 1fr; }
+}
