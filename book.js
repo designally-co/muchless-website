@@ -28,8 +28,8 @@
 
   function buildSched() {
     sched = el(`<div class="bk-back" hidden><div class="bkm" role="dialog" aria-modal="true" aria-labelledby="bk-t">
-      <header class="bk-hd"><span class="bk-av">${MARK}</span><h2 id="bk-t">Book a call</h2><button class="bk-x" type="button" aria-label="Close">${X}</button></header>
-      <aside class="bk-who"><p>${REASSURE}</p>
+      <button class="bk-x" type="button" aria-label="Close">${X}</button>
+      <aside class="bk-who"><div class="bk-id"><span class="bk-av">${MARK}</span><h2 id="bk-t">Book a call</h2></div><p>${REASSURE}</p>
         <ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li>${CH("M2.5 5h8v6h-8zM10.5 7.5l3-2v5l-3-2")}Video call</li>${zone ? `<li>${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}${esc(zone)}</li>` : ""}</ul>
         <p class="bk-pick" hidden></p></aside>
       <div class="bk-step s1"><div class="bk-cal"><div class="bk-mh"><b></b><span><button type="button" class="pv" aria-label="Previous month">${CH("M10 4L6 8l4 4")}</button><button type="button" class="nx" aria-label="Next month">${CH("M6 4l4 4-4 4")}</button></span></div>

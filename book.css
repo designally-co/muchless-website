@@ -156,3 +156,19 @@
   .bkm .bk-hd { background: var(--tray); border-radius: 16px 16px 0 0; }
   .bkm .bk-who { border: 0; padding: 12px 16px; }
 }
+
+/* logo and title live in the details container; close sits in the tray's top-right corner */
+.bkm { padding: 8px; grid-template-rows: auto; }
+.bkm > .bk-x { position: absolute; top: 16px; right: 16px; }
+.bk-id { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.bk-id .bk-av { width: 36px; height: 36px; border-radius: 8px; } .bk-id .bk-av svg { width: 20px; height: 20px; }
+.bk-id h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.bkm .bk-th { margin-right: 40px; }
+.bkm .bk-step.s2 .bk-backbtn { margin-right: 40px; }
+@media (max-width: 767px) {
+  .bkm { padding: 8px; }
+  .bkm > .bk-x { top: 14px; right: 14px; }
+  .bkm .bk-who { gap: 10px; padding: 14px 16px; }
+  .bk-id { margin: 0; } .bk-id .bk-av { width: 32px; height: 32px; } .bk-id h2 { font-size: 18px; }
+  .bkm .bk-th { margin-right: 0; }
+}
