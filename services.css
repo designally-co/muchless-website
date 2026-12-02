@@ -2520,3 +2520,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc-top p { margin-top: 12px; }
 .band-dark .pc-list { margin-top: 20px; padding: 0 28px 24px; }
 @media (max-width: 767px) { .svx-sec.band-dark { padding: 40px 16px 16px; border-radius: 20px; } .band-dark .pc-top { padding: 24px 20px 0; } .band-dark .pc-list { padding: 0 20px 20px; } }
+/* the Confirmed state reads like the other chips in the list: same size and weight, lime kept, no check */
+.v-bento .hw-way .sh-r .state > span { gap: 0; font-weight: 500; }
+.sh-r .state .ok i { display: none; }
