@@ -79,6 +79,7 @@
       const k = `${y}-${String(m + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`, ok = byDay.has(k);
       h += `<button type="button" data-k="${k}"${ok ? "" : " disabled"} class="${ok ? "ok" : ""}${k === pick ? " on" : ""}${k === today ? " td" : ""}">${i}</button>`;
     }
+    h += "<span></span>".repeat(42 - first - n); // always six rows, so switching months never resizes the window
     q(".bk-days").innerHTML = h;
     const vk = `${y}-${String(m + 1).padStart(2, "0")}`;
     q(".pv").disabled = !keys.some((k) => k < vk); q(".nx").disabled = !keys.some((k) => k > vk + "-99");
