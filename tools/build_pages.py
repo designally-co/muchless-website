@@ -310,7 +310,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=276")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=279")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -350,7 +350,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=276")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=279")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -579,7 +579,7 @@ HW_FAQ = SVC_FAQ + [("What makes a project a good fit?", fit_ans)]
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary>{a_ if a_.startswith("<") else f"<p>{a_}</p>"}</details>' for k, (q, a_) in enumerate(HW_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=276")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=279")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -602,28 +602,26 @@ PRACTICE = ["Examine the existing workflow with the people who use it.", "Agree 
             "Begin with a focused, useful version and improve it through real use.", "Test the complete experience, including waiting, errors, exceptions and recovery.",
             "Explain costs, dependencies, ownership and ongoing responsibilities before handover."]
 ab = '<div class="svx ab">\n'
-ab += ('  <section class="svx-top">\n    <h1>Give businesses the capability to go further.</h1>\n'
+# hero: the mission with its line directly under it
+ab += ('  <section class="svx-top ab-top">\n    <h1>Give businesses the capability to go further.</h1>\n'
        '    <p class="svx-desc">AI, design and automation for business.</p>\n  </section>\n')
+# why we exist: purpose and the benefit to people, trimmed from the guide's foundation (no new wording)
 ab += ab_split("Useful technology should be within reach of businesses of all sizes.", paras([
-    "muchless exists to expand what businesses can do. We create room to improve how they operate, act on ideas and pursue opportunities. The aim is a more capable business, with less time, cost and complexity standing in the way of its ambitions.",
-    "Budget, technical knowledge and complexity can prevent a business from accessing tools that would make a meaningful difference. We believe access means being able to afford a solution, understand it and use it confidently."]))
-ab += ab_split("Give people more choice over how they spend their time.", paras([
-    "We make everyday business work easier to get done. People should experience the improvement through simpler processes, clearer decisions and less time spent on routine administration. The solution should fit how the business operates and remain manageable in daily use.",
-    "Reducing the effort absorbed by running a business creates room for other priorities. That might mean looking after customers, developing an idea, learning something new or finishing the day earlier. The value of that time belongs to the person who gets it back."]))
-ab += ab_split("muchless brings business understanding and thoughtful design together.", paras([
-    "We begin by understanding how work happens, where effort accumulates and what people need to accomplish. That understanding guides the solution.",
-    "We use AI to reduce the effort and cost of creating useful technology. Thoughtful design makes that technology approachable and effective in practice.",
-    "We consider the whole experience: how a system works, how someone uses it and what happens when something goes wrong. Routine work should need less attention, while important decisions remain clear and controllable."]))
-ab += ab_split("The values behind our work.", rows(VALUES))
-ab += ab_split("How we put this into practice.", nlist(PRACTICE), "These principles guide our decisions. Their application can change to suit the project.")
-ab += ab_split("More becomes possible when running the business takes much less.", paras([
-    "muchless expresses the belief that a business can achieve more while demanding less of the people behind it.",
-    "“Less” refers to the time and effort needed to get work done. It represents a lighter burden of running the business and greater freedom to choose where attention goes. The name gives us a way to recognise progress: less effort keeping things moving, less complexity as the business grows and more room for what comes next."]))
-ab += ab_split("Build a small, trusted studio that businesses return to as their needs develop.", paras([
-    "We want lasting relationships grounded in useful work and a clear understanding of each client’s business. We intend to stay lean, develop reusable knowledge and automate our own repeated work. Our way of operating should demonstrate the same care and efficiency we bring to our clients."]))
-ab += ('  <section class="svx-sec">\n' + hd("See it in real projects.") + cases_html(["kin", "bp", "as"]) + '  </section>\n')
+    "muchless exists to expand what businesses can do. We create room to improve how they operate, act on ideas and pursue opportunities.",
+    "Budget, technical knowledge and complexity can prevent a business from accessing tools that would make a meaningful difference. We believe access means being able to afford a solution, understand it and use it confidently.",
+    "Reducing the effort absorbed by running a business creates room for other priorities. That might mean looking after customers, developing an idea, learning something new or finishing the day earlier."]))
+# values: a compact two-column list, title and one line each, no numbering
+ab += ab_split("The values behind our work.", '<ul class="ab-vals">' + "".join(f'<li><h3>{t.rstrip(".")}</h3><p>{d}</p></li>' for t, d in VALUES) + '</ul>')
+# the name: the page's one moment, set large, with the ambition as a quiet line
+ab += ('  <section class="svx-sec ab-name">\n      <div class="ab-name-in">'
+       f'<span class="ab-mark" aria-hidden="true">{MARK}</span>'
+       '<h2>More becomes possible when running the business takes much less.</h2>'
+       '<div class="ab-name-cols"><p>muchless expresses the belief that a business can achieve more while demanding less of the people behind it.</p>'
+       '<p>“Less” refers to the time and effort needed to get work done. It represents a lighter burden of running the business and greater freedom to choose where attention goes.</p></div>'
+       '<p class="ab-amb"><span>Our ambition</span>Build a small, trusted studio that businesses return to as their needs develop.</p>'
+       '</div>\n  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=276")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=279")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -658,7 +656,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=276")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=279")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -669,7 +667,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=276")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=279")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -677,7 +675,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=276")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=279")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")
