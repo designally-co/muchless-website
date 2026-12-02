@@ -500,3 +500,17 @@
 .bkm .bk-who { align-self: stretch; }
 @media (prefers-reduced-motion: reduce) { .bkm .bk-step { animation: none !important; } }
 .bkm, .br-wrap .br { scrollbar-width: none; } .bkm::-webkit-scrollbar, .br-wrap .br::-webkit-scrollbar { display: none; }   /* panels never show a scrollbar */
+
+/* ===== header system: solid, no see-through, one set of layers for the dock, Services and both booking panels =====
+   base #1b1d1b · surface #2e312e · control #3a3d3a (hover #454845) · text #fff / muted rgba(255,255,255,.6) */
+.top.docked .top-bar, .top .svc-menu, .top.docked .svc-menu, .top:not(.docked) .svc-menu, .bkm, .br-wrap .br {
+  background: #1b1d1b; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bk-back, .br-wrap { --tray: #1b1d1b; --box: #2e312e; --soft: #3a3d3a; --soft2: #454845; }
+.bkm { --tray: #1b1d1b; }
+.top.docked .svc-menu-grid a, .top.docked .svc-menu-foot { background: #2e312e; }
+.top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible, .top.docked .svc-menu-foot:hover { background: #3a3d3a; }
+/* the quiet header button is a surface, not an outline */
+@media (min-width: 768px) {
+  .top.docked .top-right .top-cta:not(.top-idea) { background: #2e312e; box-shadow: none; color: #fff; }
+  .top.docked .top-right .top-cta:not(.top-idea):hover { background: #3a3d3a; }
+}
