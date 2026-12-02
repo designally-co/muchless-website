@@ -223,3 +223,14 @@
   });
 
 })();
+
+// About: the "much less / much more" moment plays once when it scrolls into view
+(() => {
+  const ml = document.querySelector(".ml");
+  if (!ml) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { ml.classList.add("go", "done"); return; }
+  const ul = ml.querySelector(".ml-less ul"), setW = () => ml.style.setProperty("--w", ul.offsetWidth + "px");
+  setW(); addEventListener("resize", setW);
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ml.classList.add("go"); io.disconnect(); setTimeout(() => ml.classList.add("done"), 3400); } }), { threshold: 0.45 });
+  io.observe(ml);
+})();
