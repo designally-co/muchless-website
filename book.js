@@ -149,16 +149,8 @@
     closeMenu();
     last = from;
     brief.querySelector(`[name="path"][value="${path}"]`).checked = true;
-    const f = brief.querySelector(".br"), phone = innerWidth < 768;
-    brief.hidden = false; brief.classList.toggle("sheet", phone); lock(phone);
-    if (!phone) {
-      const r = from.getBoundingClientRect(), w = f.offsetWidth, h = f.offsetHeight;
-      let x = Math.min(Math.max(16, r.left + r.width / 2 - w / 2), innerWidth - w - 16);
-      let y = r.bottom + 10; if (y + h > innerHeight - 16) y = Math.max(16, r.top - h - 10);
-      if (y + h > innerHeight - 16) y = Math.max(16, (innerHeight - h) / 2);
-      f.style.left = x + "px"; f.style.top = y + "px";
-      f.style.transformOrigin = `${r.left + r.width / 2 - x}px ${y > r.top ? 0 : h}px`;
-    } else { f.style.left = f.style.top = ""; }
+    const phone = innerWidth < 768;
+    brief.hidden = false; brief.classList.toggle("sheet", phone); lock(true); // centred window on desktop, bottom sheet on phones
     requestAnimationFrame(() => { brief.classList.add("in"); brief.querySelector('[name="name"]').focus({ preventScroll: true }); });
   }
   function closeBrief() { if (!brief || brief.hidden) return; brief.classList.remove("in"); lock(false); setTimeout(() => (brief.hidden = true), 180); last?.focus?.({ preventScroll: true }); }
@@ -173,5 +165,4 @@
     if (m) { e.preventDefault(); closeSched(); openBrief(a, m[2]); }
   }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSched(); closeBrief(); } });
-  addEventListener("resize", () => { if (brief && !brief.hidden && !brief.classList.contains("sheet")) closeBrief(); });
 })();

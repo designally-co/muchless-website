@@ -17,7 +17,7 @@ def header(cur):
     {links}
   </nav>
   <div class="top-right">
-  <a class="top-cta" href="contact.html">Book a call</a><a class="top-cta top-idea" href="contact.html?path=idea">Discuss your idea</a>
+  <a class="top-cta" href="contact.html">Book a call</a><a class="top-cta top-idea" href="contact.html?path=idea">Start a project</a>
   <div class="more">
     <button class="more-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-menu"><span class="mb-l"></span><span class="mb-l"></span></button>
     <nav class="more-menu" id="more-menu">
@@ -106,7 +106,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="menu.css?v=10">
 <script src="menu.js?v=7" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">{extra}
-<link rel="stylesheet" href="book.css?v=17"><script src="book.js?v=16" defer></script>
+<link rel="stylesheet" href="book.css?v=18"><script src="book.js?v=17" defer></script>
 </head>
 <body>
 
