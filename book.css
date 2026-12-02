@@ -346,3 +346,11 @@
 .bkm .bk-step.s2 { gap: 20px; }
 .bkm .bk-step.s2 > .br-g:last-child { flex: 1; min-height: 0; }
 .bkm .bk-step.s2 textarea { flex: 1; min-height: 72px; resize: none; }
+/* the chosen time as a graphic: a calendar page beside the time, no field-like box */
+.bkm .bk-s2top .bk-pick { gap: 14px; padding: 0; background: none; align-items: center; }
+.bk-pick .pg { flex: none; display: flex; flex-direction: column; align-items: center; width: 52px; overflow: hidden; border-radius: 10px; background: #fff; color: #222522; }
+.bk-pick .pg i { align-self: stretch; padding: 3px 0 2px; background: #c2f03c; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1.2; text-align: center; text-transform: uppercase; letter-spacing: .04em; }
+.bk-pick .pg b { padding: 2px 0 6px; font-size: 22px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bk-pick .pt { display: flex; flex-direction: column; gap: 2px; }
+.bk-pick .pt b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.bk-pick .pt small { font-size: 13px; font-weight: 400; color: var(--mut); }
