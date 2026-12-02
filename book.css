@@ -439,3 +439,7 @@
 .top.docked .svc-menu, .top:not(.docked) .svc-menu { background: rgba(27, 29, 27, .96); }
 .top.docked .svc-menu-grid a, .top.docked .svc-menu-foot { background: #262926; }
 .top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible, .top.docked .svc-menu-foot:hover { background: #2f332f; }
+/* inner layer a step lighter so it separates clearly from the #1b1d1b background */
+.bk-back, .br-wrap { --box: #2e312e; }
+.top.docked .svc-menu-grid a, .top.docked .svc-menu-foot { background: #2e312e; }
+.top.docked .svc-menu-grid a:hover, .top.docked .svc-menu-grid a:focus-visible, .top.docked .svc-menu-foot:hover { background: #383b38; }
