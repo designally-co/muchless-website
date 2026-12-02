@@ -12,9 +12,6 @@
   const CH = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
   const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const paths = (sel) => `<div class="bk-chips" role="radiogroup" aria-label="What would you like to discuss?">
-      <label><input type="radio" name="path" value="workflow"${sel === "workflow" ? " checked" : ""}><span>Improve how work gets done</span></label>
-      <label><input type="radio" name="path" value="idea"${sel === "idea" ? " checked" : ""}><span>Build a useful new capability</span></label></div>`;
 
   let last = null; // the element that opened a panel, to return focus
   // only one panel at a time: opening a booking window closes the header's Services menu
@@ -68,7 +65,7 @@
         <button type="button" class="bk-backbtn">Back</button>
         <input type="hidden" name="when"><input type="hidden" name="start"><input type="hidden" name="tz">
         <div class="bk-row"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
-        <span class="bk-lab">What do you need?</span>${paths("workflow")}
+        
         <label>What’s in the way, or what would you like to build?<textarea name="what" rows="3"></textarea></label>
         <button class="bk-go" type="submit">Book a call</button></form>
     </div></div>`);
@@ -135,7 +132,7 @@
       <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">What would you like to discuss?</h2><button class="bk-x" type="button" aria-label="Close">${X}</button></div><p class="br-sub">${REASSURE}</p></div>
       <div class="br-box">
         <div class="bk-row"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></div>
-        <span class="bk-lab">What do you need?</span>${paths("idea")}
+        
         <span class="bk-lab">Which areas? <em>Optional</em></span>
         <div class="bk-chips multi">${AREAS.map((a) => `<label><input type="checkbox" name="area" value="${a}"><span>${a}</span></label>`).join("")}</div>
         <span class="bk-lab">Budget <em>Optional</em></span>
@@ -150,7 +147,6 @@
     if (!brief) buildBrief();
     closeMenu();
     last = from;
-    brief.querySelector(`[name="path"][value="${path}"]`).checked = true;
     const phone = innerWidth < 768;
     brief.hidden = false; brief.classList.toggle("sheet", phone); lock(true); // centred window on desktop, bottom sheet on phones
     requestAnimationFrame(() => { brief.classList.add("in"); brief.querySelector('[name="name"]').focus({ preventScroll: true }); });
