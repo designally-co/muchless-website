@@ -245,3 +245,4 @@
 @media (min-width: 768px) { .br-wrap .br { width: 460px; } }
 @media (max-width: 767px) { .br-wrap.sheet .br { border-radius: 16px 16px 0 0; } .br-box { padding: 16px; } }
 .br-box.br-id { background: transparent; padding: 12px 12px 8px; }   /* title sits on the tray, only the form is a container */
+@media (min-width: 768px) { .br-wrap .br { width: min(600px, 100%); } }
