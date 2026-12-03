@@ -3723,3 +3723,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .v-bento .hw-way .id .dr-l { font-size: 11.5px; line-height: 1.45; }
   .v-bento .hw-way .id .ph-foot .state > span { height: 34px; font-size: 12px; border-radius: 10px; }
 }
+/* phones: both "ways" cards share one height; the phone mockup is larger and runs off the card's right and bottom edges */
+@media (max-width: 767px) {
+  .v-bento .hw-way, .v-bento .hw-way:nth-child(2) { height: 536px; }
+  .v-bento .hw-way .ex-stage.id { zoom: 1; height: 400px; }
+}
