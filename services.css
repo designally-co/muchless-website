@@ -3514,3 +3514,26 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-facts .ic { background: rgba(255, 255, 255, .08); }
 }
 @media (max-width: 1023px) { .ab-facts li { box-shadow: none; background: rgba(255, 255, 255, .06); } }
+
+/* About hero: the window as a well-set document. One reading column: the title with the mark, a table of properties
+   (label in grey with its icon, value in white), the line as the body, the founder's signature to close. */
+.ab-doc { display: grid; gap: 32px; max-width: 640px; margin: 0 auto; padding: 48px 32px 56px; }
+.ab-doc-h { display: flex; align-items: center; gap: 16px; }
+.ab-doc-h b { font-size: clamp(26px, 1.2vw + 16px, 36px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; color: #fff; }
+.ab-doc .ab-st-mark { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+.ab-props { display: grid; gap: 2px; margin: 0; }
+.ab-props > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 16px; padding: 10px 12px; margin: 0 -12px; border-radius: 8px; }
+.ab-props > div:hover { background: rgba(255, 255, 255, .05); }
+.ab-props dt { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .55); }
+.ab-props dt svg { width: 16px; height: 16px; flex: none; }
+.ab-props dd { margin: 0; font-size: 15px; font-weight: 500; color: #fff; }
+.ab-doc-p { margin: 0; font-size: clamp(18px, .5vw + 14px, 22px); line-height: 1.55; letter-spacing: -0.015em; color: #fff; text-wrap: pretty; }
+.ab-doc .ab-sign { margin-top: -4px; }
+@media (min-width: 1024px) {
+  .ab-panel { min-height: 700px; }
+  .ab-art { width: min(860px, calc(100% - 112px)); }
+}
+@media (max-width: 767px) {
+  .ab-doc { padding: 28px 20px 32px; gap: 24px; }
+  .ab-props > div { grid-template-columns: 1fr; gap: 4px; }
+}
