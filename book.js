@@ -173,7 +173,7 @@
   let brief;
   function buildBrief() {
     brief = el(`<div class="br-wrap" hidden><form class="br" role="dialog" aria-modal="true" aria-labelledby="br-t" action="thanks.html" method="get">
-      <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">Start a project</h2></div><p class="br-sub">We’ll email you back within a minute during business hours.</p>
+      <div class="br-box br-id"><div class="bk-id"><h2 id="br-t">Start a project</h2><button class="bk-x br-close" type="button" aria-label="Close">${CH("M4 4l8 8M12 4l-8 8")}</button></div><p class="br-sub">We’ll email you back within a minute during business hours.</p>
         <div class="br-foot">
           <div class="bv bv1"><span class="bv-h">What happens next</span><ol class="br-steps"><li><b>1</b>First conversation</li><li><b>2</b>Understand</li><li><b>3</b>Define</li></ol></div>
           <ul class="bv bv2 bk-meta"><li>${CH("M2.5 4h11v8.5h-11zM2.5 4.5 8 9l5.5-4.5")}Reply by email</li><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}Business hours</li><li>${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}Thailand (Bangkok) · ${esc(off(HOME))}</li></ul>
@@ -190,6 +190,7 @@
           <button class="bk-go" type="submit">Send brief</button></div></div></form></div>`);
     document.body.append(brief);
     brief.addEventListener("pointerdown", (e) => { if (e.target === brief) closeBrief(); });
+    brief.querySelector(".br-close").addEventListener("click", closeBrief);
   }
   function openBrief(from, path, quiet) {
     if (!brief) buildBrief();
