@@ -3663,3 +3663,9 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-panel::before { width: 130%; bottom: -55%; aspect-ratio: 2.2 / 1;
   background: radial-gradient(closest-side, rgba(194, 240, 60, .62), rgba(194, 240, 60, .26) 50%, rgba(194, 240, 60, .06) 78%, rgba(194, 240, 60, 0)); filter: blur(10px); }
 .ab-panel::before { bottom: -45%; background: radial-gradient(closest-side, rgba(194, 240, 60, .85), rgba(194, 240, 60, .4) 48%, rgba(194, 240, 60, .1) 76%, rgba(194, 240, 60, 0)); }
+/* softer: a wide, low lime light blended into the ink (screen), so it lifts the card rather than painting it */
+.ab-panel::before { width: 120%; bottom: -60%; aspect-ratio: 2.4 / 1; mix-blend-mode: screen; filter: blur(40px);
+  background: radial-gradient(closest-side, rgba(194, 240, 60, .34), rgba(194, 240, 60, .14) 50%, rgba(194, 240, 60, .04) 78%, rgba(194, 240, 60, 0)); }
+.ab-panel.in::before { opacity: .9; }
+.ab-panel::before { bottom: -50%; filter: blur(32px);
+  background: radial-gradient(closest-side, rgba(194, 240, 60, .55), rgba(194, 240, 60, .22) 50%, rgba(194, 240, 60, .06) 78%, rgba(194, 240, 60, 0)); }
