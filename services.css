@@ -3413,7 +3413,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
    and the much-more items arrive in their place. services.js sets --x (how far the eraser has crossed) and --m. */
 .tr-pin { height: 340vh; margin-top: 8px; }
 .tr { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-.tr-row { display: flex; align-items: baseline; gap: .28em; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.15; font-weight: 400; letter-spacing: -0.04em; color: #222522; }
+.tr-row { display: flex; justify-content: center; align-items: baseline; gap: .28em; font-size: clamp(44px, 5.8vw, 104px); line-height: 1.15; font-weight: 400; letter-spacing: -0.04em; color: #222522; }
 .tr-lead { flex: none; white-space: nowrap; }
 .tr-lw { display: inline-grid; justify-items: start; vertical-align: baseline; }
 .tr-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .08em; }
@@ -3422,12 +3422,14 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .tr-less { clip-path: inset(-10% -2% -10% var(--x, 0px)); }
 .tr-lw .tr-more { clip-path: inset(-10% calc(100% - var(--x, 0px)) -10% -2%); }
 .tr-list .tr-more { opacity: var(--m, 0); transform: translateY(calc((1 - var(--m, 0)) * .25em)); }
-.tr-eraser { position: absolute; left: 0; top: 0; font-size: clamp(36px, 4.6vw, 76px); width: .8em; height: auto; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.tr-eraser { position: absolute; left: 0; top: 0; font-size: clamp(44px, 5.8vw, 104px); width: .8em; height: auto; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 .tr-eraser svg { display: block; width: 100%; height: auto; }
 .tr-eraser.on { opacity: 1; }
 @media (max-width: 767px) {
   .tr-pin { height: 300vh; }
-  .tr-row, .tr-eraser { font-size: clamp(20px, 6vw, 30px); }
+  .tr-row, .tr-eraser { font-size: clamp(30px, 9vw, 44px); }
+  .tr-row { flex-direction: column; align-items: center; gap: .1em; text-align: center; }   /* phones: "Much less" sits above its items, all centred */
+  .tr-list li { justify-items: center; }
 }
 /* less motion: no hold and no eraser; the sentence as it ends, "Much more" and the four things it makes room for */
 .tr-pin.still { height: auto; } .tr-pin.still .tr { position: static; height: auto; padding: 32px 0; }
