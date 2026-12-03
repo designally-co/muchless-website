@@ -3435,3 +3435,9 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* less motion: no hold and no eraser; the sentence as it starts, "Much less time, cost, complexity" */
 .tr-pin.still { height: auto; } .tr-pin.still .tr { position: static; height: auto; padding: 32px 0; }
 .tr-pin.still .tr-end { position: static; translate: none; margin: 40px auto 0; opacity: 1; transform: none; visibility: visible; }
+
+/* the name section shares one centre line: the heading and its line sit centred above the trade, which is centred too */
+.ab-name-hd { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.ab-name-hd h2 { max-width: 20ch; }
+.ab-name-hd p { max-width: 46ch; text-wrap: balance; }
+.ab-name { gap: 0; }
