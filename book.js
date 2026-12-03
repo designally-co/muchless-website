@@ -91,7 +91,7 @@
     // time zone menu: a custom list that opens above its row (native selects can't be styled)
     const tzBox = q(".bk-tz"), tzBtn = q(".bk-tz-btn"), tzList = q(".bk-tz-list");
     const tzOpen = (on) => { tzList.hidden = !on; tzBtn.setAttribute("aria-expanded", String(on)); tzBox.classList.toggle("open", on);
-      if (on) { const sel = tzList.querySelector('[aria-selected="true"]'); sel?.scrollIntoView({ block: "center" }); (sel || tzList.querySelector("[role=option]")).focus({ preventScroll: true }); } };
+      if (on) { const sel = tzList.querySelector('[aria-selected="true"]'); if (sel) tzList.scrollTop = sel.offsetTop - (tzList.clientHeight - sel.offsetHeight) / 2; (sel || tzList.querySelector("[role=option]")).focus({ preventScroll: true }); } };
     tzBtn.onclick = () => tzOpen(tzList.hidden);
     sched.addEventListener("pointerdown", (e) => { if (!tzList.hidden && !tzBox.contains(e.target)) tzOpen(false); });
     tzList.addEventListener("keydown", (e) => {
