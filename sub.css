@@ -1,0 +1,87 @@
+/* The subtraction story on the homepage. A tall wrapper pins the section while it scrolls past.
+   Each step, the eraser from the mark rubs one piece of everyday clutter out. What's left
+   collapses into one line, the eraser rubs that down to the mark's short stroke, and the
+   stroke opens into a real product screen. Everything is in the site's neutrals; lime only
+   arrives with the finished screen. */
+
+.sub-pin { height: 520vh; }
+.sub { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: 5fr 7fr;
+  gap: 72px; align-items: center; padding: 112px 0 56px; }
+.sub-copy { display: grid; gap: 20px; align-content: center; }
+.sub-pin .sub-copy h2 { font-size: clamp(36px, 2.4vw + 14px, 64px); font-weight: 400; line-height: 1.04; letter-spacing: -0.04em; max-width: 12ch; }
+.sub-copy h2 { min-height: 3.2em; transition: opacity .35s ease, transform .5s var(--ease); }
+.sub-copy h2.swap { opacity: 0; transform: translateY(8px); }
+.sub-copy p { font-size: 18px; line-height: 28px; color: var(--mute); max-width: 40ch; }
+
+/* the stage keeps the product screen's proportions, so the last step fills it exactly */
+.sub-stage { position: relative; aspect-ratio: 1440 / 1024; width: 100%; max-height: calc(100svh - 168px); justify-self: center;
+  color: var(--mute); font-size: clamp(11px, .55vw + 6px, 15px); line-height: 1.35; }
+.sub-stage .it { position: absolute; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+  transition: transform .7s var(--ease), opacity .4s ease .25s, clip-path .62s var(--ease); }
+.sub-stage .it b { color: #222522; font-weight: 700; }
+.sub-stage .drift .it, .sub-stage.drift .it { animation: st-drift 7s ease-in-out infinite alternate; }
+.sub-stage.drift .it:nth-child(2n) { animation-duration: 9s; animation-delay: -3s; }
+.sub-stage.drift .it:nth-child(3n) { animation-duration: 11s; animation-delay: -5s; }
+@keyframes st-drift { to { translate: 5px -7px; } }
+
+.st-sticky { left: 3%; top: 6%; width: 22%; aspect-ratio: 1; background: #e7e9e7; padding: 1em; border-radius: 4px; --r: -6deg;
+  color: #222522; font-weight: 700; }
+.st-sheet { left: 30%; top: 3%; width: 42%; background: #ffffff; border-radius: 8px; overflow: hidden; --r: 3deg;
+  box-shadow: 0 0 0 1px rgba(34, 37, 34, .08), 0 12px 28px -18px rgba(34, 37, 34, .35); }
+.st-sheet table { border-collapse: collapse; width: 100%; font-size: .9em; font-variant-numeric: tabular-nums; }
+.st-sheet th { background: #e7e9e7; text-align: left; padding: .45em .6em; color: #222522; font-weight: 700; }
+.st-sheet td { background: #f2f3f2; padding: .45em .6em; border-top: 2px solid #ffffff; }
+.st-mail { left: 8%; top: 44%; width: 46%; background: #f2f3f2; border-radius: 8px; padding: .8em 1em; --r: -2deg; }
+.st-mail b { display: block; }
+.st-chat { left: 62%; top: 38%; width: 30%; background: #e7e9e7; border-radius: 14px 14px 14px 4px; padding: .8em 1em; --r: 4deg; color: #222522; }
+.st-inv { left: 4%; top: 66%; width: 24%; background: #f2f3f2; border-radius: 6px; padding: .8em .9em; --r: 5deg; }
+.st-inv.two { left: 10%; top: 71%; --r: -3deg; }
+.st-inv span { display: block; font-size: .9em; font-variant-numeric: tabular-nums; }
+.st-tabs { left: 40%; top: 74%; width: 46%; display: flex; gap: 3px; --r: -4deg; }
+.st-tabs i { font-style: normal; flex: 1; background: #e7e9e7; border-radius: 6px 6px 0 0; padding: .6em .5em; font-size: .9em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-apps { left: 70%; top: 88%; display: flex; gap: .45em; --r: 2deg; }
+.st-apps i { width: 2.3em; height: 2.3em; border-radius: .6em; background: #e7e9e7; display: block; }
+.st-apps i:nth-child(2n) { background: #f2f3f2; }
+
+/* rubbed out: wiped from left to right as the eraser passes */
+.sub-stage .it.gone { clip-path: inset(0 0 0 100%); opacity: 0; transition: clip-path .62s var(--ease), opacity .15s ease .6s, transform .7s var(--ease); }
+/* the last pieces collapse into one line */
+.sub-stage .it.fold { --x: 0; --y: 0; --r: 0deg; opacity: 0; transform: translateY(var(--fy, 0)) scaleY(.04); transition: transform .55s var(--ease), opacity .3s ease .25s; }
+
+.st-eraser { position: absolute; left: 0; top: 0; width: 10%; height: auto; color: #222522; opacity: 0; z-index: 3; pointer-events: none;
+  transition: opacity .3s ease; }
+.st-line { position: absolute; background: #222522; opacity: 0; z-index: 2; transition: opacity .3s ease; }
+.st-shot { position: absolute; z-index: 4; left: var(--sx, 50%); top: var(--sy, 50%); width: var(--sw, 0); height: var(--sh, 0);
+  background: #222522; overflow: hidden; opacity: 0; border-radius: 0;
+  transition: left .8s var(--ease), top .8s var(--ease), width .8s var(--ease), height .8s var(--ease),
+    border-radius .8s var(--ease), background-color .5s ease; }
+.st-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; opacity: 0; transition: opacity .5s ease .45s; }
+.sub-stage.open .st-shot { opacity: 1; left: 0; top: 0; width: 100%; height: 100%; border-radius: 12px; background: #f2f3f2;
+  box-shadow: 0 0 0 4px #ffffff, 0 30px 60px -30px rgba(34, 37, 34, .35); }
+.sub-stage.open .st-shot img { opacity: 1; }
+.sub-stage.open .st-eraser, .sub-stage.open .st-line { opacity: 0 !important; }
+
+/* the minus above the closing line: the mark's short stroke, square ends */
+.minus-mark { display: block; width: 56px; height: 6px; background: #222522; margin-bottom: 4px; }
+
+@media (max-width: 1023px) {
+  .sub { grid-template-columns: 1fr; gap: 28px; align-content: center; padding: 88px 0 32px; }
+  .sub-copy h2 { min-height: 2.2em; }
+  .sub-copy p { display: none; }
+  .sub-stage { max-height: none; }
+}
+@media (max-width: 767px) {
+  .sub-pin { height: 480vh; }
+  .sub-stage { font-size: 9px; }
+  .st-apps { left: 64%; }
+}
+
+/* less motion: no pin and no scrubbing, just the before and the after */
+@media (prefers-reduced-motion: reduce) {
+  .sub-pin { height: auto; }
+  .sub { position: static; height: auto; grid-template-columns: 1fr; padding: 120px 0 40px; }
+  .sub-copy h2 { min-height: 0; }
+  .sub-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .sub-stage .it, .st-shot, .st-shot img { transition: none !important; animation: none !important; }
+}
