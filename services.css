@@ -3603,3 +3603,16 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-sign-line { display: block; width: 100%; height: 1px; background: rgba(34, 37, 34, .25); margin-bottom: 12px; }
 .ab-signoff b { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: #222522; }
 .ab-win.ab-co .ab-signoff small { font-size: 13px; line-height: 18px; color: #848784; }
+
+/* About hero: the signature as a pen signs it, after the user's reference. "Nick" in a flowing script (Mrs Saint
+   Delafield) with a long rising stroke under it, written in from left to right; the name and role follow in type. */
+.ab-sig-type { position: relative; display: block; width: auto; margin: 0 0 6px -6px; padding: 0 70px 10px 0;
+  font-family: "Mrs Saint Delafield", "Brush Script MT", cursive; font-size: 76px; line-height: .9; font-weight: 400; letter-spacing: 0; color: #222522; filter: none !important; }
+.ab-swash { position: absolute; left: 22px; bottom: -2px; width: 190px; height: auto; overflow: visible; }
+.ab-swash path { fill: none; stroke: #222522; stroke-width: 1.8; stroke-linecap: round; }
+.ab-signoff { width: auto; }
+.ab-signoff .ab-sign-line { display: none; }
+@media (max-width: 767px) { .ab-sig-type { font-size: 60px; } .ab-swash { width: 150px; } }
+.ab-art .ab-swash { width: 190px; height: 32px; stroke: none; }   /* the card's 16px icon rule must not shrink the stroke */
+.ab-signoff .ab-sig.ab-sig-type { width: auto; margin: 0 0 6px -6px; }
+@media (max-width: 767px) { .ab-art .ab-swash { width: 150px; height: 26px; } }
