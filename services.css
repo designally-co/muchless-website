@@ -3725,7 +3725,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 }
 /* phones: both "ways" cards share one height; the phone mockup is larger and runs off the card's right and bottom edges */
 @media (max-width: 767px) {
-  .v-bento .hw-way, .v-bento .hw-way:nth-child(2) { height: 536px; }
+  .v-bento .hw-way, .v-bento .hw-way:nth-child(2) { height: 440px; }
   .v-bento .hw-way .ex-stage.id { zoom: 1; height: 400px; }
 }
 /* phones: the three source files sit high, beside the phone's upper screen, so they don't cover its button */
