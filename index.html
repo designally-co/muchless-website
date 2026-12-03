@@ -299,7 +299,7 @@
   .sig.wait .sig-pen path:nth-child(2) { transition-duration: 1.3s; transition-delay: .8s; }
   .sig.wait .sig-pen path:nth-child(3) { transition-duration: .15s; transition-delay: 2.1s; }
   .sig.wait.on .sig-pen path { stroke-dashoffset: 0; }
-  @media (prefers-reduced-motion: reduce) { .sig.wait .sig-pen path { stroke-dashoffset: 0; transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sig.wait .sig-pen path { stroke-dashoffset: 0; transition: none; } .sig.wait strong, .sig.wait span { opacity: 1; transform: none; transition: none; } }
   .sig.wait.on strong, .sig.wait.on span { opacity: 1; transform: none; transition-delay: .9s; }
   @media (prefers-reduced-motion: reduce) { .belief .w { color: #222522; transition: none; } }
 
@@ -1109,7 +1109,7 @@
   <div class="hp belief-pin">
   <section class="belief hp-in" aria-label="What we believe">
     <div class="belief-sign">
-      <div class="sig"><svg class="sig-pen" viewBox="0 0 280 140" role="img" aria-label="Signed, Nick"><path pathLength="1" d="M18 134C40 92 70 40 92 16C100 8 106 14 104 26C100 60 92 100 90 118C89 128 96 130 102 122C118 102 138 76 154 54"/><path pathLength="1" d="M108 112C116 104 124 98 130 100C134 104 126 116 132 118C142 120 152 106 160 104C166 102 164 114 170 114C178 114 188 100 200 86C216 64 234 34 236 22C238 12 228 14 222 26C210 52 198 88 196 108C206 96 216 92 220 98C222 104 212 108 210 112C222 112 244 110 266 110"/><path pathLength="1" d="M131 80L134 88"/></svg><strong>Nick</strong><span>Founder, muchless</span></div>
+      <div class="sig wait"><svg class="sig-pen" viewBox="0 0 280 140" role="img" aria-label="Signed, Nick"><path pathLength="1" d="M18 134C40 92 70 40 92 16C100 8 106 14 104 26C100 60 92 100 90 118C89 128 96 130 102 122C118 102 138 76 154 54"/><path pathLength="1" d="M108 112C116 104 124 98 130 100C134 104 126 116 132 118C142 120 152 106 160 104C166 102 164 114 170 114C178 114 188 100 200 86C216 64 234 34 236 22C238 12 228 14 222 26C210 52 198 88 196 108C206 96 216 92 220 98C222 104 212 108 210 112C222 112 244 110 266 110"/><path pathLength="1" d="M131 80L134 88"/></svg><strong>Nick</strong><span>Founder, muchless</span></div>
     </div>
     <div class="belief-text">
       <p data-reveal>Most businesses don't need more software. They need the work they already do to take less effort.</p>
@@ -1391,8 +1391,20 @@
     });
     if (words.length) {
       // the signature appears only once all the text is lit
+      // (.wait is in the markup so the signature is hidden from the first paint, never drawn on landing)
       const sig = matchMedia("(prefers-reduced-motion: reduce)").matches ? null : document.querySelector(".belief .sig");
-      if (sig) sig.classList.add("wait");
+      // While the signature is being written (about 2.3s) the page may not scroll past the end of the pinned
+      // section, so the statement and signature stay on screen until the pen lifts.
+      const SIG_MS = 2400;
+      let holdUntil = 0, endY = Infinity;
+      const holding = () => performance.now() < holdUntil;
+      const clamp = () => { if (holding() && scrollY > endY) scrollTo(0, endY); };
+      const block = (e) => { if (holding() && scrollY >= endY - 2) e.preventDefault(); };
+      addEventListener("wheel", (e) => { if (e.deltaY > 0) block(e); }, { passive: false });
+      let ty = 0;
+      addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; }, { passive: true });
+      addEventListener("touchmove", (e) => { if (e.touches[0].clientY < ty) block(e); }, { passive: false });
+      addEventListener("keydown", (e) => { if (["ArrowDown", "PageDown", " ", "End"].includes(e.key)) block(e); });
       let ticking = false;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const paint = () => {
@@ -1404,7 +1416,7 @@
         // scroll; the words finish a little early so the full text holds for a moment.
         const pin = document.querySelector(".belief-pin").getBoundingClientRect();
         const travel = Math.max(1, pin.height - innerHeight);
-        const p = Math.min(1, Math.max(0, -pin.top / (travel * 0.85)));
+        const p = Math.min(1, Math.max(0, -pin.top / (travel * 0.7)));
         // a lime front sweeps through the words, as on the section headings: grey ahead of it, lime at the
         // front, then each word settles to ink
         const N = words.length, W = 6, front = p * (N + W);
@@ -1415,7 +1427,14 @@
           const m = t < 0.3 ? 0 : (t - 0.3) / 0.7, L = [168, 216, 42], K = [34, 37, 34];
           w.style.color = "rgb(" + L.map((v, j) => Math.round(v + (K[j] - v) * m)).join(",") + ")";
         });
-        if (sig) sig.classList.toggle("on", front >= N + W - 0.1);
+        if (sig) {
+          const done = front >= N + W - 0.1, was = sig.classList.contains("on");
+          sig.classList.toggle("on", done);
+          // the moment the signature starts, hold the page at the end of the pinned section until it is written
+          if (done && !was) { endY = scrollY + pin.top + travel; holdUntil = performance.now() + SIG_MS; }
+          if (!done) holdUntil = 0;
+          clamp();
+        }
       };
       addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
       addEventListener("resize", paint);
