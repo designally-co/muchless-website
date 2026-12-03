@@ -3424,7 +3424,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .tr-end { position: absolute; left: 50%; top: 50%; width: min(100%, 24ch); margin: 0; padding: 0; translate: -50% -50%; text-align: center; align-items: center;
   font-size: clamp(28px, 2.6vw + 10px, 52px); line-height: 1.15; letter-spacing: -0.035em; color: #222522; text-wrap: balance;
   opacity: var(--m, 0); transform: translateY(calc((1 - var(--m, 0)) * 16px)); visibility: hidden; }
-.tr-eraser { position: absolute; left: 0; top: 0; font-size: clamp(44px, 5.8vw, 104px); width: .8em; height: auto; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.tr-eraser { position: absolute; left: 0; top: 0; font-size: clamp(44px, 5.8vw, 104px); width: 1.2em; height: auto; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 .tr-eraser svg { display: block; width: 100%; height: auto; }
 .tr-eraser.on { opacity: 1; }
 @media (max-width: 767px) {
