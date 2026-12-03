@@ -3399,14 +3399,14 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-panel.on .ab-doc-b mark { background-size: 100% 40%; }
 .ab-panel.on .ab-ai { opacity: 1; transform: none; }
 
-/* UX/UI: a booking screen on a phone; the slot is picked and the booking confirmed */
-.ab-ph { position: absolute; left: 50%; top: 0; width: 248px; height: 520px; margin-left: -124px; padding: 8px; border-radius: 44px; background: #222522;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 40px 70px -30px rgba(40, 60, 0, .6); }
-.ab-ph-scr { height: 100%; border-radius: 36px; background: #fff; color: #222522; overflow: hidden; }
-.ab-ph-st { display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 22px 0 26px; font-size: 13px; }
-.ab-ph-st b { font-weight: 600; } .ab-ph-st .isl { width: 76px; height: 22px; border-radius: 11px; background: #222522; }
-.ab-ph-st .bat { width: 20px; height: 10px; border-radius: 3px; border: 1.5px solid #222522; }
-.ab-ph-b { padding: 10px 16px; display: grid; gap: 12px; }
+/* UX/UI: a booking screen on the iPhone 18 Pro Max frame How we work uses (img/mockup, 490 x 1000, screen opening at
+   25,22 / 440 x 956); the slot is picked and the booking confirmed */
+.ab-ph { position: absolute; left: 50%; top: 0; width: 270px; aspect-ratio: 490 / 1000; margin-left: -135px;
+  filter: drop-shadow(0 2px 3px rgba(52, 74, 0, .25)) drop-shadow(0 28px 36px rgba(52, 74, 0, .4)); }
+.ab-ph::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: url("img/mockup/iphone-18-pro-max-black.png") center / 100% 100% no-repeat; }
+.ab-ph-scr { position: absolute; left: 5.1%; top: 2.2%; width: 89.8%; height: 95.6%; border-radius: 13% / 6%; background: #fff; color: #222522; overflow: hidden; }
+img.ab-ph-st { display: block; width: 100%; height: auto; margin-top: .45%; }
+.ab-ph-b { padding: 8px 16px; display: grid; gap: 12px; }
 .ab-ph-b small { font-size: 12px; color: #6b6e6b; } .ab-ph-b h4 { margin: -8px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
 .ab-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .ab-days span { display: grid; justify-items: center; gap: 2px; padding: 8px 0; border-radius: 10px; background: #f2f3f2; font-size: 11px; color: #6b6e6b; }
