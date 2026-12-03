@@ -3547,7 +3547,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-props dt { color: #6b6e6b; }
 .ab-win.ab-co .ab-sig { filter: none; }
 .ab-win.ab-co .ab-sign small { color: #6b6e6b; }
-@media (min-width: 1024px) { .ab-panel { min-height: 780px; } }   /* room for the stacked title and the signature, with the window still running off the foot */
+@media (min-width: 1024px) { .ab-panel { min-height: 660px; } }   /* room for the stacked title and the signature, with the window still running off the foot */
 
 /* About hero document, type hierarchy: the title leads, the line reads as its standfirst (grouped close under it, one
    step down in size and colour), the facts are quiet reference text, and the signature closes */
@@ -3566,3 +3566,4 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-art::after { background: #f2f3f2; transform: translate(3%, 8px) rotate(3.5deg); transform-origin: 50% 100%; }
 .ab-win.ab-co { z-index: 1; }
 @media (max-width: 1023px) { .ab-art::before, .ab-art::after { display: none; } }
+@media (min-width: 1024px) { .ab-art { margin-top: 48px; } .ab-doc { padding-top: 36px; } }   /* the shorter card keeps the signature in view */
