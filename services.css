@@ -3579,3 +3579,12 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   border-bottom: 1px solid rgba(34, 37, 34, .12); font-size: 12px; letter-spacing: .01em; color: #848784; font-variant-numeric: tabular-nums; }
 .ab-props { padding-top: 24px; border-top: 1px solid rgba(34, 37, 34, .12); margin-top: -12px; }
 @media (min-width: 1024px) { .ab-doc { padding-top: 28px; } }
+
+/* About hero: even spacing. The sheet has one inner margin on every side (56px, 64px at the sides), the content uses its
+   full width, and the sheet sits 80px under the card's top edge. Small paper corners (6px) under the card's 20px. */
+@media (min-width: 1024px) {
+  .ab-doc { max-width: none; margin: 0; padding: 56px 64px 64px; }
+  .ab-art { margin-top: 64px; }
+}
+.ab-win.ab-co, .ab-art::before, .ab-art::after { border-radius: 6px 6px 0 0; }
+@media (max-width: 1023px) { .ab-doc { padding: 32px 28px 36px; } .ab-win.ab-co { border-radius: 6px; } }
