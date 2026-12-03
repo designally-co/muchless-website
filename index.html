@@ -1120,7 +1120,15 @@
     .hs-nav { position: static; transform: none; flex-direction: row; justify-content: flex-start; margin-top: 24px; grid-row: 2; }
     .hs-dots { flex-direction: row; }
     .hs-mark { transform: translateX(calc(var(--cur, 0) * 16px)); }
+    /* phones: the points slide sideways and the buttons point left and right; a swipe moves them too */
+    .hs-arrow svg { transform: rotate(-90deg); }
+    .hs-body { touch-action: pan-y; }
   }
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .hs-pane.in { animation-name: hsInX; } .hs-pane.out { animation-name: hsOutX; }
+  }
+  @keyframes hsInX { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 48px)); } to { opacity: 1; transform: none; } }
+  @keyframes hsOutX { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(calc(var(--dir, 1) * -48px)); } }
   .faqs-list { display: flex; flex-direction: column; gap: 12px; }
   .qa { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .1); transition: background-color .25s ease, box-shadow .25s ease; }
   .qa[open] { background: #f6f7f6; box-shadow: none; }
@@ -1520,7 +1528,10 @@ if(!still){var seen=false,held=false,t=0;var tick=function(){clearInterval(t);if
 new IntersectionObserver(function(e){seen=e[0].isIntersecting;tick();},{threshold:.4}).observe(sec);
 sec.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){held=true;tick();}});sec.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){held=false;tick();}});
 sec.addEventListener("focusin",function(){held=true;tick();});sec.addEventListener("focusout",function(e){if(!sec.contains(e.relatedTarget)){held=false;tick();}});
-sec.addEventListener("click",tick);}})();
+sec.addEventListener("click",tick);}
+// a sideways swipe on the frames moves to the next or previous point
+var sx=0,sy=0;sec.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+sec.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1),dx<0?1:-1);}},{passive:true});})();
 (function(){var w=document.querySelector(".why");if(!w)return;if(!("IntersectionObserver" in window)){w.classList.add("in");return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add("in");o.disconnect();}},{threshold:.25});o.observe(w.querySelector(".hs")||w);})();
 
   // Full header over the hero; a centred dock once you scroll past the hero's
