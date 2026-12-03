@@ -3456,3 +3456,31 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .tr-pin.still .tr-head { position: static; translate: none; margin: 0 auto 48px; opacity: 1; transform: none; }
 .tr-pin.still .tr-row { opacity: 1; transform: none; }
 .tr-head .tr-brand { color: #5a7d08 !important; font-weight: 700; }   /* the company's name in deep green: the user's exception to type.css's one-colour headings */
+
+/* About hero, polished after How we work's cards: the company window on the left at a larger size, its three facts as
+   cards floating over its right edge (like How we work's file chips), arriving one after another as the card comes in. */
+@media (min-width: 1024px) {
+  .ab-panel { min-height: 600px; }
+  .ab-art { margin: 64px 56px 0; }
+  .ab-win.ab-co { right: 30%; }
+  .ab-co-in { grid-template-columns: 1fr; padding: 40px 44px 0; }
+  .ab-co-main { gap: 22px; }
+  .ab-co-main .ab-st-h { padding-bottom: 4px; }
+  .ab-co-main p { max-width: 30ch; font-size: clamp(24px, 1vw + 14px, 30px); line-height: 1.32; letter-spacing: -0.025em; }
+  .ab-st-mark { width: 48px; height: 48px; border-radius: 12px; } .ab-st-mark svg { width: 28px; height: 26px; }
+  .ab-st-h b { font-size: 17px; } .ab-st-h small { font-size: 14px; }
+  .ab-sig { width: 160px; }
+  .ab-facts { position: absolute; right: 0; top: 56px; width: min(380px, 40%); gap: 14px; z-index: 2; }
+  .ab-facts li { padding: 16px 18px; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgba(34, 37, 34, .05), 0 28px 56px -24px rgba(40, 60, 0, .45);
+    opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .8s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(.35s + var(--k) * .14s); }
+  .ab-facts li:nth-child(2) { margin-left: -56px; margin-right: 56px; }   /* the middle card steps left over the window, so the three read as placed, not stacked */
+  .ab-facts .ic { width: 44px; height: 44px; border-radius: 12px; background: #f2f3f2; }
+  .ab-panel.in .ab-facts li { opacity: 1; transform: none; }
+  .ab-win.ab-co { opacity: 0; transform: translateY(24px); transition: opacity .5s ease, transform .9s cubic-bezier(.22, 1, .36, 1); }
+  .ab-panel.in .ab-win.ab-co { opacity: 1; transform: none; }
+}
+@media (max-width: 1023px) {
+  .ab-facts { margin-top: 12px; }
+  .ab-facts li { background: #fff; box-shadow: 0 16px 32px -20px rgba(40, 60, 0, .4); }
+}
+@media (prefers-reduced-motion: reduce) { .ab-facts li, .ab-win.ab-co { opacity: 1 !important; transform: none !important; transition: none !important; } }
