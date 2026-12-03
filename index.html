@@ -1536,15 +1536,15 @@ sec.style.setProperty("--dir",dir);old.classList.remove("on");old.classList.add(
 [].forEach.call(sec.querySelectorAll(".hs-dot"),function(d){d.addEventListener("click",function(){show(+d.dataset.k);});});
 // auto slide: the next point every 5s while the stepper is on screen; it waits while the pointer or focus is on it,
 // starts its count again after a click, and never runs with reduced motion
-var phone=matchMedia("(max-width: 767px)").matches;
-if(!still&&!phone){var seen=false,held=false,t=0;var tick=function(){clearInterval(t);if(seen&&!held)t=setInterval(function(){show(cur+1,1);},5000);};
+var mq=matchMedia("(max-width: 767px)");   // phones: a swipe row that scrolls on its own, so no auto slide and no scripted swipe
+if(!still){var seen=false,held=false,t=0;var tick=function(){clearInterval(t);if(seen&&!held&&!mq.matches)t=setInterval(function(){show(cur+1,1);},5000);};
 new IntersectionObserver(function(e){seen=e[0].isIntersecting;tick();},{threshold:.4}).observe(sec);
 sec.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){held=true;tick();}});sec.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){held=false;tick();}});
 sec.addEventListener("focusin",function(){held=true;tick();});sec.addEventListener("focusout",function(e){if(!sec.contains(e.relatedTarget)){held=false;tick();}});
-sec.addEventListener("click",tick);}
+sec.addEventListener("click",tick);mq.addEventListener("change",tick);}
 // a sideways swipe on the frames moves to the next or previous point
 var sx=0,sy=0;sec.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-sec.addEventListener("touchend",function(e){if(phone)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1),dx<0?1:-1);}},{passive:true});})();
+sec.addEventListener("touchend",function(e){if(mq.matches)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(cur+(dx<0?1:-1),dx<0?1:-1);}},{passive:true});})();
 (function(){var w=document.querySelector(".why");if(!w)return;if(!("IntersectionObserver" in window)){w.classList.add("in");return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add("in");o.disconnect();}},{threshold:.25});o.observe(w.querySelector(".hs")||w);})();
 
   // Full header over the hero; a centred dock once you scroll past the hero's
