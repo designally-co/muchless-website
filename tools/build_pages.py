@@ -314,7 +314,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=334")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=336")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -354,7 +354,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=334")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=336")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -583,7 +583,7 @@ HW_FAQ = SVC_FAQ + [("What makes a project a good fit?", fit_ans)]
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary>{a_ if a_.startswith("<") else f"<p>{a_}</p>"}</details>' for k, (q, a_) in enumerate(HW_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=334")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=336")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -614,6 +614,8 @@ AB_PROPS = [(_ic("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"), "What we do", 
             (_ic("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z"), "Working hours", "Weekdays, Bangkok time (UTC+7)"),
             (_ic("M8 14s5-4.5 5-8.5A5 5 0 0 0 3 5.5C3 9.5 8 14 8 14zM8 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"), "Studio", "Bangkok, Thailand")]
 AB_CO = ('<div class="ab-win ab-co"><div class="ab-doc">'   # a sheet of paper: no window bar
+         # a running head, as a printed document has: what it is on the left, the page on the right, a rule under them
+         '<div class="ab-doc-run"><span>muchless · Company profile</span><span>Page 1</span></div>'
          f'<div class="ab-doc-h"><span class="ab-st-mark">{MARK}</span><b>About muchless</b></div>'
          '<p class="ab-doc-p">muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.</p>'
          '<dl class="ab-props">' + "".join(f'<div><dt>{ic}{k}</dt><dd>{v}</dd></div>' for ic, k, v in AB_PROPS) + '</dl>'
@@ -660,7 +662,7 @@ ab += ('  <section class="svx-sec ab-name">\n'
 
        '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=334")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=336")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -695,7 +697,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=334")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=336")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -706,7 +708,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=334")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=336")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -714,7 +716,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=334")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=336")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")

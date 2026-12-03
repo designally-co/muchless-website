@@ -3547,7 +3547,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-props dt { color: #6b6e6b; }
 .ab-win.ab-co .ab-sig { filter: none; }
 .ab-win.ab-co .ab-sign small { color: #6b6e6b; }
-@media (min-width: 1024px) { .ab-panel { min-height: 720px; } }   /* room for the stacked title and the signature, with the window still running off the foot */
+@media (min-width: 1024px) { .ab-panel { min-height: 760px; } }   /* room for the stacked title and the signature, with the window still running off the foot */
 
 /* About hero document, type hierarchy: the title leads, the line reads as its standfirst (grouped close under it, one
    step down in size and colour), the facts are quiet reference text, and the signature closes */
@@ -3572,3 +3572,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-win.ab-co, .ab-art::before, .ab-art::after { border-radius: 8px 8px 0 0; }
 @media (min-width: 1024px) { .ab-doc { padding-top: 56px; } }
 @media (max-width: 1023px) { .ab-win.ab-co { border-radius: 8px; } }
+
+/* About hero: the sheet carries a document's furniture: a running head with the page number and a rule under it, and a
+   rule between the standfirst and the facts (lines belong to the printed page here, as they would on paper) */
+.ab-doc-run { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: -8px;
+  border-bottom: 1px solid rgba(34, 37, 34, .12); font-size: 12px; letter-spacing: .01em; color: #848784; font-variant-numeric: tabular-nums; }
+.ab-props { padding-top: 24px; border-top: 1px solid rgba(34, 37, 34, .12); margin-top: -12px; }
+@media (min-width: 1024px) { .ab-doc { padding-top: 28px; } }
