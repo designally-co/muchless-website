@@ -3732,3 +3732,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 767px) { .v-bento .hw-way .id .srcs { top: 48px; } }
 /* phones: the three source-file cards are smaller, so they cover less of the phone */
 @media (max-width: 767px) { .v-bento .hw-way .id .srcs { zoom: .76; } }
+/* phones: tighter card text */
+@media (max-width: 767px) {
+  .v-bento .hw-way .hw-way-txt, .v-bento .hw-way:nth-child(2) .hw-way-txt { gap: 6px; padding: 20px 20px 0; }
+  .v-bento .hw-way-txt strong { font-size: 18px; }
+  .v-bento .hw-way-txt span { font-size: 14px; line-height: 1.45; }
+  .v-bento .hw-way .ex-stage { margin-top: 16px; }
+}
