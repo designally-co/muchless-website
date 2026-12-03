@@ -63,7 +63,7 @@
 
   function buildSched() {
     sched = el(`<div class="bk-back" hidden><div class="bkm" role="dialog" aria-modal="true" aria-labelledby="bk-t">
-      <aside class="bk-who"><div class="bk-id"><h2 id="bk-t">Book a call</h2></div><p>${REASSURE}</p>
+      <aside class="bk-who"><div class="bk-id"><h2 id="bk-t">Book a call</h2><button class="bk-x br-close" type="button" aria-label="Close">${CH("M4 4l8 8M12 4l-8 8")}</button></div><p>${REASSURE}</p>
         <div class="bk-foot"><ul class="bk-meta"><li>${CH("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z")}30 min</li><li><svg class="gm" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.2 4.2 2.5H10a1 1 0 0 1 1 1v2.3l3.2-2.5c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2v2.3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1z" fill="#00ac47" stroke="none"/><path d="M1.5 5.2h2.7V2.5z" fill="#ea4335" stroke="none"/><path d="M1.5 5.2h2.7v5.6H1.5z" fill="#2684fc" stroke="none"/><path d="M1.5 10.8h2.7v2.7H2.5a1 1 0 0 1-1-1z" fill="#0066da" stroke="none"/><path d="M4.2 2.5H10a1 1 0 0 1 1 1v2.3H4.2z" fill="#ffba00" stroke="none"/><path d="M11 5.8 14.2 3.3c.3-.2.8 0 .8.4v8.6c0 .4-.5.6-.8.4L11 10.2z" fill="#00832d" stroke="none"/></svg>Google Meet</li>
           <li class="bk-tzrow">${CH("M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12")}<div class="bk-tz"><button type="button" class="bk-tz-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Time zone"><span class="bk-tz-v"><span class="bk-tz-n">${esc(short(zLabel(MINE)))}</span><span class="bk-tz-o">${off(MINE) ? ` · ${esc(off(MINE))}` : ""}</span></span>${CH("M4 6l4 4 4-4")}</button><div class="bk-tz-list" role="listbox" aria-label="Time zone" hidden>${NAMES.has(MINE) ? "" : `<div class="bk-tz-g" role="group" aria-label="Your time zone"><small>Your time zone</small>${zOpt(MINE)}</div>`}${GROUPS.map(([g, list]) => `<div class="bk-tz-g" role="group" aria-label="${g}"><small>${g}</small>${list.map(([z]) => zOpt(z)).join("")}</div>`).join("")}</div></div></li></ul><p class="bk-pick" aria-live="polite"></p></div></aside>
       <div class="bk-step s1"><div class="bk-cal"><div class="bk-mh"><b></b><span><button type="button" class="pv" aria-label="Previous month">${CH("M10 4L6 8l4 4")}</button><button type="button" class="nx" aria-label="Next month">${CH("M6 4l4 4-4 4")}</button></span></div>
@@ -79,6 +79,7 @@
     document.body.append(sched);
     const q = (s) => sched.querySelector(s);
     sched.addEventListener("pointerdown", (e) => { if (e.target === sched) closeSched(); });
+    q(".br-close").addEventListener("click", closeSched);
     const month = (d) => { glide(() => { view = [view[0], view[1] + d]; norm(); drawCal(); });
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const ease = { duration: 380, easing: "cubic-bezier(.16, 1, .3, 1)" };

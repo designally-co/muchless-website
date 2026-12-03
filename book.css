@@ -718,3 +718,8 @@ html[data-brief="5"] .br-foot .bv5 { display: flex; }
   .br-id .bk-id { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .br-id .br-close { display: grid; flex: none; margin: -4px -8px -4px 0; }
 }
+/* phones: Book a call gets the same close button in its first column's top-right corner */
+@media (max-width: 767px) {
+  .bkm .bk-who .bk-id { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bkm .bk-who .br-close { display: grid; position: static; flex: none; margin: -4px -8px -4px 0; }
+}
