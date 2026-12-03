@@ -85,7 +85,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=53" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=54" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -649,7 +649,10 @@ ab += ('  <section class="svx-sec ab-name">\n'
        '      <div class="tr-pin" data-trade><div class="tr" aria-label="Much less time, cost and complexity">'
        '<div class="tr-row" aria-hidden="true"><span class="tr-lead">Much less</span>'
        '<ol class="tr-list">' + "".join(f'<li><span class="tr-less">{l.lower()}</span></li>' for l in LESS) + '</ol></div>'
-       '<span class="tr-eraser" aria-hidden="true">' + MARK.replace('<path ', '<path fill="#ffffff" d="M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0Z"/><path ', 1) + '</span></div></div>\n'
+       # the eraser on its own (the mark's eraser without the short line, as drawn in Figma), with a white body so the
+       # letters it passes over don't show through it
+       '<span class="tr-eraser" aria-hidden="true"><svg viewBox="0 -183 201 183" aria-hidden="true"><path fill="#ffffff" d="M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0Z"/>'
+       '<path fill="#222522" fill-rule="evenodd" d="M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0ZM22.63 -59.78L60.81 -97.97L115.97 -42.81L89.15 -16L66.41 -16Z"/></svg></span></div></div>\n'
 
 
        '      <p class="ab-amb"><span>Our ambition</span>Build a small, trusted studio that businesses return to as their needs develop.</p>\n'
