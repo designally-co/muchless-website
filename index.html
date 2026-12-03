@@ -1058,25 +1058,22 @@
      panel with a white title, and the real content in a white card inside it */
   .hs-mesh { position: relative; display: grid; place-items: center; isolation: isolate; }
   .hs-pane[data-k="0"] .hs-mesh { background:
-    radial-gradient(45% 55% at 18% 22%, rgba(194, 240, 60, .85), rgba(194, 240, 60, 0) 70%),
-    radial-gradient(50% 60% at 85% 85%, rgba(90, 125, 8, .9), rgba(90, 125, 8, 0) 70%),
-    radial-gradient(40% 45% at 80% 15%, rgba(244, 245, 244, .55), rgba(244, 245, 244, 0) 70%),
-    linear-gradient(160deg, #3b4a2a, #1d201d); }
+    radial-gradient(70% 60% at 15% 10%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(150deg, #c2f03c 0%, #93c622 30%, #4f7410 62%, #222522 100%); }
   .hs-pane[data-k="1"] .hs-mesh { background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .55) 48%, rgba(255, 255, 255, 0) 60%),
-    radial-gradient(55% 60% at 10% 90%, rgba(46, 72, 10, .95), rgba(46, 72, 10, 0) 70%),
-    radial-gradient(50% 55% at 90% 80%, rgba(90, 125, 8, .75), rgba(90, 125, 8, 0) 70%),
-    linear-gradient(170deg, #d9f98f, #a9d61f); }
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .45) 45%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(165deg, #f4f5f4 0%, #e4f6b2 38%, #c2f03c 72%, #9fcc1d 100%); }
   .hs-pane[data-k="2"] .hs-mesh { background:
-    radial-gradient(50% 60% at 15% 90%, rgba(194, 240, 60, .9), rgba(194, 240, 60, 0) 70%),
-    radial-gradient(45% 50% at 25% 10%, rgba(244, 245, 244, .5), rgba(244, 245, 244, 0) 70%),
-    radial-gradient(50% 55% at 90% 20%, rgba(90, 125, 8, .7), rgba(90, 125, 8, 0) 70%),
-    linear-gradient(200deg, #4d5a45, #1d201d); }
-  .hs-mesh::before { content: ""; position: absolute; inset: 0; z-index: -1; filter: blur(0); opacity: .35; mix-blend-mode: overlay; pointer-events: none;
+    radial-gradient(70% 60% at 100% 100%, rgba(194, 240, 60, .55), rgba(194, 240, 60, 0) 65%),
+    linear-gradient(200deg, #3d403d 0%, #222522 50%, #2a3612 80%, #4b6a0a 100%); }
+  /* faint rings, as in the reference, centred behind the panel */
+  .hs-mesh::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .07) 0 1px, rgba(255, 255, 255, 0) 1px 96px); }
+  .hs-mesh::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18; mix-blend-mode: soft-light; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .hs-glass { position: relative; width: min(360px, 74%); padding: 4px 6px 6px; border-radius: 18px; background: rgba(255, 255, 255, .2);
-    -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3), 0 24px 60px -24px rgba(0, 0, 0, .45); }
+  .hs-glass { position: relative; width: min(360px, 74%); padding: 4px 6px 6px; border-radius: 18px; background: rgba(255, 255, 255, .16);
+    -webkit-backdrop-filter: blur(24px) saturate(120%); backdrop-filter: blur(24px) saturate(120%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 30px 60px -30px rgba(0, 0, 0, .35); }
   .hs-gt, .hs-gf { margin: 0; padding: 10px 12px; text-align: center; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .92); }
   .hs-gf { padding: 8px 12px 6px; font-size: 12px; font-weight: 400; color: rgba(255, 255, 255, .8); }
   .hs-pane[data-k="1"] .hs-gt, .hs-pane[data-k="1"] .hs-gf { color: #222522; }
