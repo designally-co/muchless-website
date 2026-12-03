@@ -3744,6 +3744,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* desktop: each source-file card is only as wide as its name, no empty space after it */
 @media (min-width: 768px) { .v-bento .hw-way .id .src { width: max-content; } }
 /* the phone's back link: an iOS-style chevron, about the height of the capitals */
-.ph-back { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; }
-.ph-back svg { width: 9px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 767px) { .v-bento .hw-way .id .ph-back svg { width: 7px; height: 13px; } }
+.ph-back { display: inline-flex; align-items: center; gap: 3px; margin-left: -2px; }
+.ph-back svg { width: 6px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 767px) { .v-bento .hw-way .id .ph-back svg { width: 5px; height: 9px; } }
