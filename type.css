@@ -97,11 +97,18 @@ h1, h2, h3, h4, .hw-del-steps .n, .hw-way-txt strong { text-wrap: balance; }
 p, li, summary { text-wrap: pretty; }
 
 /* ---- phones: one type scale for every page ----
-   page title 40 · closing banner 36 · section heading 30 · card title 20 · body 16 · supporting text 15 grey.
-   Each role is one size on every page, and each step is clearly apart from the next. */
+   On desktop a section heading and the card titles under it sit side by side, so size reads clearly. Stacked on a
+   phone they sit right on top of each other, so the steps are set wider here than on desktop:
+   page title 42 · closing banner 36 · section heading 34 · case title 24 · card title 18 · body 16 · supporting 15.
+   Section heading to card title is close to 2×, and the two also differ in weight (400 vs 500) and tracking. */
 @media (max-width: 767px) {
-  html body main h1, html body main .hero h1, html body main .wk-head h1, html body main .page-head h1 { font-size: 40px; line-height: 1.06; }
+  html body main h1:not(#_) { font-size: 42px; line-height: 1.04; letter-spacing: -0.04em; }
   html body main .cta-copy h2, html body main #cta-h { font-size: 36px; line-height: 1.04; font-weight: 500; }
-  html body main .svx-inc-pane h3 { font-size: 20px; }
-  html body main .hw-del-steps .n { font-size: 22px; }
+  /* section headings (the About statements are set as text, not headings, and keep their own size) */
+  html body main :is(#stories-h, #services-h, #why-h, #faqs-h, .ab-v-h),
+  html body main :is(.svx-sec, .svx-area) h2:not(.tr-head):not(.mf > h2):not(#_) { font-size: 34px; line-height: 1.06; letter-spacing: -0.035em; font-weight: 400; }
+  html body main .case-foot h2 { font-size: 24px; line-height: 1.15; }
+  /* card and step titles (":not(#_)" only lifts specificity above older page rules) */
+  html body main :is(.hs-txt, .svx-card, .svx-steps li, .ab-v-list li, .svx-inc-pane) h3:not(#_) { font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
+  html body main .hw-del-steps .n { font-size: 20px; }
 }
