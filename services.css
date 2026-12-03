@@ -3739,3 +3739,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .v-bento .hw-way-txt span { font-size: 14px; line-height: 1.45; }
   .v-bento .hw-way .ex-stage { margin-top: 16px; }
 }
+/* phones: source-file cards only as wide as their names need */
+@media (max-width: 767px) { .v-bento .hw-way .id .srcs { width: 188px; } }
