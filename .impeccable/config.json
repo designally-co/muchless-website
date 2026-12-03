@@ -92,6 +92,15 @@
         ],
         "createdAt": "2026-11-30T07:37:44.808Z",
         "reason": "Claude: the final banner's monitor cross-fades three product screens (cta.js); the two waiting screens sit at opacity 0 by design and each takes its turn on screen every 3.4s"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T09:14:19.863Z",
+        "reason": "User request: homepage stepper frames copy their reference (glass panel holding a white content card)"
       }
     ]
   }
