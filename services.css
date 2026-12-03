@@ -3694,3 +3694,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-sig-pen path { stroke-dashoffset: 0; }
 }
 @media (max-width: 1023px) { .ab-art { margin-top: 150px; } }   /* breathing room above the scaled stack (about 40px on a phone) */
+
+/* the trade on phones reads as it does on desktop: "Much less" beside its items, one sentence per line, sized to fit */
+@media (max-width: 767px) {
+  .tr-row { flex-direction: row; align-items: baseline; justify-content: center; gap: .28em; text-align: left; }
+  .tr-row, .tr-eraser { font-size: clamp(22px, 7vw, 34px); }
+  .tr-list li { justify-items: start; }
+}
