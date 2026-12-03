@@ -3455,3 +3455,4 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* less motion: the three parts one under another, nothing held */
 .tr-pin.still .tr-head { position: static; translate: none; margin: 0 auto 48px; opacity: 1; transform: none; }
 .tr-pin.still .tr-row { opacity: 1; transform: none; }
+.tr-head .tr-brand { color: #5a7d08; }   /* the company's own name, in the deep green of the words it removes */
