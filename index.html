@@ -986,6 +986,44 @@
   .hs-pane.on { visibility: visible; }
   .hs-shot { margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #f4f5f4; }
   .hs-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  /* the stepper frames hold small UI graphics, drawn at a fixed size and scaled to fit the frame */
+  .hs-gfx { display: grid; place-items: center; }
+  .hs-gfx .wy { position: relative; width: 420px; height: 260px; zoom: var(--gz, 1.2); }
+  .wy-win { position: absolute; border-radius: 10px; background: #ffffff; color: #222522; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(34, 37, 34, .06), 0 12px 32px -16px rgba(34, 37, 34, .28); }
+  .wy-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 16px 8px; }
+  .wy-bar b { font-size: 13px; font-weight: 600; }
+  .wy-bar small { font-size: 12px; color: #848784; }
+  /* 1: a message becomes a booking */
+  .wy-mail { left: 0; top: 0; width: 68%; z-index: 2; }
+  .wy-msg { display: flex; align-items: center; gap: 12px; padding: 4px 16px 16px; }
+  .wy-av { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #eef0ee; font-size: 11px; font-weight: 600; color: #4b4e4b; }
+  .wy-t { display: grid; gap: 2px; min-width: 0; } .wy-t strong { font-size: 13px; font-weight: 600; }
+  .wy-t small { font-size: 12px; color: #6b6e6b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wy-cal { right: 0; bottom: 0; width: 74%; }
+  .wy-slot { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px; padding: 0 16px 8px; }
+  .wy-slot span { font-size: 12px; color: #848784; font-variant-numeric: tabular-nums; }
+  .wy-slot i { display: block; padding: 6px 10px; border-radius: 6px; background: #eef0ee; font-style: normal; font-size: 12px; font-weight: 500; }
+  .wy-slot.new i { background: #c2f03c; }
+  .wy-slot i.free { background: none; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .1); color: #848784; font-weight: 400; }
+  .wy-slot:last-child { padding-bottom: 16px; }
+  /* 2: three separate costs */
+  .wy-2, .wy-3 { display: flex; align-items: center; }
+  .hs-gfx .wy-2, .hs-gfx .wy-3 { width: 360px; }
+  .wy-cost, .wy-tasks { position: relative; width: 100%; }
+  .wy-row { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 12px; padding: 8px 16px; font-size: 13px; }
+  .wy-row s { display: block; width: 12px; height: 3px; background: #222522; }   /* the minus, not a dot */
+  .wy-row s.g { background: #a6a9a6; } .wy-row s.l { background: #8fb52a; }
+  .wy-row em { padding: 3px 8px; border-radius: 6px; background: #eef0ee; font-style: normal; font-size: 12px; color: #4b4e4b; }
+  .wy-foot { margin-top: 8px; padding: 12px 16px 16px; background: #fafafa; font-size: 12px; color: #6b6e6b; }
+  /* 3: a short list people use every day */
+  .wy-task { display: flex; align-items: center; gap: 12px; padding: 8px 16px; font-size: 13px; }
+  .wy-task i { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(34, 37, 34, .25); }
+  .wy-task.done i { background: #c2f03c; box-shadow: none; }
+  .wy-task i svg { width: 12px; height: 12px; fill: none; stroke: #222522; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .wy-task.done span { color: #848784; }
+  .wy-prog { height: 4px; margin: 12px 16px 16px; background: #eef0ee; }
+  .wy-prog b { display: block; width: 66%; height: 100%; background: #222522; }
   .hs-txt { padding-right: 76px; }
   body main .why .hs-txt h3 { margin: 0; font-size: clamp(22px, .5vw + 18px, 26px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #222522; }
   body main .why .hs-txt p { margin: 12px 0 0; max-width: 46ch; font-size: 16px; line-height: 1.55; color: #4b4e4b; }
@@ -1005,6 +1043,7 @@
   @keyframes hsIn { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 40px)); } to { opacity: 1; transform: none; } }
   @keyframes hsOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--dir, 1) * -40px)); } }
   @media (max-width: 1023px) {
+    .hs-gfx .wy { zoom: .68; }
     .hs-pane { grid-template-columns: 1fr; gap: 24px; align-items: start; }
     .hs-txt { padding-right: 0; }
     .hs-nav { position: static; transform: none; flex-direction: row; justify-content: flex-start; margin-top: 24px; grid-row: 2; }
@@ -1325,7 +1364,7 @@
         <h2 id="why-h">Much more possible with the team you have.</h2>
         <p class="why-sub">More capacity for the business and more time for the people running it.</p>
         </div>
-      <div class="hs" aria-roledescription="carousel"><div class="hs-body"><div class="hs-pane on" data-k="0"><figure class="hs-shot"><img src="img/hero/01-orders.jpg" alt="" loading="lazy" width="1440" height="1024"></figure><div class="hs-txt"><h3>We connect the solution to the business.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></div></div><div class="hs-pane" data-k="1"><figure class="hs-shot"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy" width="1440" height="1024"></figure><div class="hs-txt"><h3>We make the commitment manageable.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></div></div><div class="hs-pane" data-k="2"><figure class="hs-shot"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy" width="1440" height="1024"></figure><div class="hs-txt"><h3>We design for everyday use.</h3><p>We consider how people understand, navigate and use the solution.</p></div></div><div class="hs-nav"><button type="button" class="hs-arrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button><span class="hs-dots"><button type="button" class="hs-dot" data-k="0" aria-label="Part 1"></button><button type="button" class="hs-dot" data-k="1" aria-label="Part 2"></button><button type="button" class="hs-dot" data-k="2" aria-label="Part 3"></button><i class="hs-mark" aria-hidden="true"></i></span><button type="button" class="hs-arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div></div></div>
+      <div class="hs" aria-roledescription="carousel"><div class="hs-body"><div class="hs-pane on" data-k="0"><figure class="hs-shot hs-gfx"><div class="wy wy-1" aria-hidden="true"><div class="wy-win wy-mail"><div class="wy-bar"><b>Mail</b><small>Inbox</small></div><div class="wy-msg"><span class="wy-av">SL</span><span class="wy-t"><strong>Sarah Lin</strong><small>Could we book Saturday morning?</small></span></div></div><div class="wy-win wy-cal"><div class="wy-bar"><b>Bookings</b><small>Sat 13 June</small></div><div class="wy-slot"><span>09:00</span><i>Headshots</i></div><div class="wy-slot new"><span>10:00</span><i>Portrait · Sarah Lin</i></div><div class="wy-slot"><span>11:00</span><i class="free">Free</i></div></div></div></figure><div class="hs-txt"><h3>We connect the solution to the business.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></div></div><div class="hs-pane" data-k="1"><figure class="hs-shot hs-gfx"><div class="wy wy-2" aria-hidden="true"><div class="wy-win wy-cost"><div class="wy-bar"><b>Proposal</b><small>Costs</small></div><div class="wy-row"><s></s><span>Project fee</span><em>Fixed</em></div><div class="wy-row"><s class="g"></s><span>Running costs</span><em>Monthly</em></div><div class="wy-row"><s class="l"></s><span>Ongoing care</span><em>Optional</em></div><div class="wy-foot">Three separate costs, agreed up front</div></div></div></figure><div class="hs-txt"><h3>We make the commitment manageable.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></div></div><div class="hs-pane" data-k="2"><figure class="hs-shot hs-gfx"><div class="wy wy-3" aria-hidden="true"><div class="wy-win wy-tasks"><div class="wy-bar"><b>Today</b><small>2 of 3 done</small></div><div class="wy-task done"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></i><span>Confirm Saturday bookings</span></div><div class="wy-task done"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></i><span>Send this week’s invoices</span></div><div class="wy-task"><i></i><span>Reorder packaging</span></div><div class="wy-prog"><b></b></div></div></div></figure><div class="hs-txt"><h3>We design for everyday use.</h3><p>We consider how people understand, navigate and use the solution.</p></div></div><div class="hs-nav"><button type="button" class="hs-arrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button><span class="hs-dots"><button type="button" class="hs-dot" data-k="0" aria-label="Part 1"></button><button type="button" class="hs-dot" data-k="1" aria-label="Part 2"></button><button type="button" class="hs-dot" data-k="2" aria-label="Part 3"></button><i class="hs-mark" aria-hidden="true"></i></span><button type="button" class="hs-arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div></div></div>
     </div>
   </section>
 
