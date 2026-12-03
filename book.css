@@ -678,15 +678,41 @@ html[data-brief="4"] .br-foot .bv4 { display: flex; }
 @media (max-width: 767px) { .bk-tz-list { width: min(300px, calc(100vw - 64px)); } }
 
 /* Start a project, bottom of the left column (default, ?brief=5): the closing banner's display (img/cta/display.png,
-   screen cut-out at 2.07% / 2.8%, 95.86% x 71.29%) with real project screens fading through it, so visitors see the
-   kind of thing they will get */
+   screen cut-out at 2.07% / 2.8%, 95.86% x 71.29%) on its own small stage: a dark gradient lit by a lime glow behind
+   the screen, a slow band of light sweeping across, and real project screens drifting and crossfading on the display.
+   The stand fades into the panel. */
 html[data-brief="5"] .br-foot .bv5 { display: flex; }
 .br-foot .bv5 { gap: 12px; }
-.br-dev { position: relative; width: 100%; }
-.br-mon { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none; }
+.br-dev { position: relative; isolation: isolate; overflow: hidden; padding: 22px 18px 0; border-radius: 14px;
+  background: radial-gradient(120% 70% at 50% 110%, rgba(194, 240, 60, .18), transparent 60%),
+    linear-gradient(160deg, #3a3e3a 0%, #262926 45%, #181a18 100%); }
+.br-dev::before { content: ""; position: absolute; inset: -40% -60%; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .07) 48%, rgba(255, 255, 255, .02) 54%, transparent 62%);
+  animation: brSweep 7s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes brSweep { from { transform: translateX(-35%); } to { transform: translateX(35%); } }
+.br-glow { position: absolute; z-index: -1; left: 50%; top: 40%; width: 135%; aspect-ratio: 1.5; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(194, 240, 60, .7), rgba(194, 240, 60, .25) 45%, rgba(194, 240, 60, .06) 70%, transparent);
+  filter: blur(10px); animation: brGlow 3s ease-in-out infinite alternate; }
+/* the light pooling on the floor under the stand */
+.br-dev::after { content: ""; position: absolute; left: 15%; right: 15%; bottom: -18px; height: 40px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(194, 240, 60, .35), transparent); filter: blur(6px); }
+@keyframes brGlow { from { opacity: .55; scale: .92; } to { opacity: 1; scale: 1.04; } }
+.br-mon { position: relative; z-index: 1; display: block; width: 100%; height: auto; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 98%); mask-image: linear-gradient(#000 72%, transparent 98%); }
+.br-in { position: relative; }
 .br-scr { position: absolute; z-index: 0; left: 2.07%; top: 2.8%; width: 95.86%; height: 71.29%; overflow: hidden; background: #fff; }
-.br-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0;
-  animation: brScr 15s linear infinite; animation-delay: calc(var(--i) * 3s); }
-.br-scr img:first-child { opacity: 1; }
-@keyframes brScr { 0% { opacity: 0; } 4% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .br-scr img { animation: none; } }
+.br-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform-origin: 20% 10%;
+  animation: brScr 15s cubic-bezier(.45, 0, .2, 1) infinite; animation-delay: calc(var(--i) * 3s); }
+@keyframes brScr {
+  0% { opacity: 0; transform: scale(1.14) translate(2%, 3%); }
+  6% { opacity: 1; }
+  20% { opacity: 1; }
+  27% { opacity: 0; transform: scale(1) translate(0, 0); }
+  100% { opacity: 0; transform: scale(1); } }
+/* a soft sheen over the glass */
+.br-scr::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .22), transparent 38%), linear-gradient(0deg, rgba(34, 37, 34, .12), transparent 30%); }
+@media (prefers-reduced-motion: reduce) {
+  .br-dev::before, .br-glow { animation: none; }
+  .br-scr img { animation: none; } .br-scr img:first-child { opacity: 1; }
+}
