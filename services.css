@@ -3747,3 +3747,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ph-back { display: inline-flex; align-items: center; gap: 3px; margin-left: -2px; }
 .ph-back svg { width: 6px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 767px) { .v-bento .hw-way .id .ph-back svg { width: 5px; height: 9px; } }
+
+/* About statement: the right half of the page, starting at the screen's midline (the page column is centred) */
+@media (min-width: 1024px) { .ab-mf .mf { width: 50%; max-width: none; margin-left: auto; margin-right: 0; } }

@@ -1012,7 +1012,13 @@
   /* the belief statement set like the About page's statement: regular weight, 34px at most, a 760px right-hand column */
   body main .belief-text { justify-self: end; gap: 28px; width: 100%; max-width: 760px; margin-right: 4%; }
   body main .belief-text p, body main .belief-pin .belief-text p { max-width: none; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.38; font-weight: 400; letter-spacing: -0.02em; text-wrap: pretty; }
-  @media (min-width: 1024px) { body main .belief { grid-template-columns: minmax(0, 1fr) minmax(0, calc(760px + 4%)); } }
+  /* the statement and the FAQ list take the right half: the page column is centred, so half of it starts at the screen's midline */
+  @media (min-width: 1024px) {
+    body main .belief { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+    body main .belief-text { max-width: none; margin-right: 0; }
+    html body main .faqs .hp-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+    body main .faqs-head { padding-right: 48px; }
+  }
   /* the pinned statement is only as tall as its content (not a full screen), so once it lets go the case studies
      follow right under it instead of after a screen of empty space */
   body main .belief-pin .belief { height: auto; padding-bottom: 0; }
