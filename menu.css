@@ -1,4 +1,4 @@
-/* Services menu, after the Bricx header: hovering (or focusing) "Services" opens a panel under the
+/* Header menus (Services, Company), after the Bricx header: hovering (or focusing) "Services" opens a panel under the
    header with the six service areas (ungrouped, as in the brand strategy) and an "Explore all services" bar. */
 
 .svc-menu {
@@ -9,7 +9,7 @@
   opacity: 0; visibility: hidden; transform: translateY(-6px);
   transition: opacity .2s ease, transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .3s;
 }
-.top.menu-open .svc-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .3s cubic-bezier(.22, 1, .36, 1); }
+.top.menu-open .svc-menu.on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .3s cubic-bezier(.22, 1, .36, 1); }
 .svc-menu-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 12px 8px; }
 .svc-menu-grid a { height: 100%; display: grid; grid-template-columns: 18px 1fr; align-content: start; column-gap: 12px; row-gap: 2px; padding: 14px 16px; margin: 0; border-radius: 6px; background: #f6f7f6; color: #222522; transition: background .2s; }
 .svc-menu-grid a:hover, .svc-menu-grid a:focus-visible { background: #eef0ee; outline: none; }   /* each service in its own box */
@@ -22,7 +22,7 @@
 .svc-menu-foot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 /* the nav link shows it is open */
-.top.menu-open .top-links a[data-menu]::after { transform: scaleX(1); }
+.top.menu-open .top-links a[data-menu][aria-expanded="true"]::after { transform: scaleX(1); }
 
 /* the panel is always the dock's width; its colours follow the header: white under the light
    header, Ink under the dark dock. */
@@ -58,4 +58,8 @@
 /* the panel is exactly the dock's width (920px, or the page width minus 16px each side) */
 @media (min-width: 1024px) { .top .svc-menu { left: max(16px, calc(50% - 460px)); right: max(16px, calc(50% - 460px)); } }
 /* one underline at a time: while the Services menu is open it belongs to Services, then returns to the current page */
-.top.menu-open .top-links a[aria-current="page"]:not([data-menu])::after { transform: scaleX(0); }
+.top.menu-open .top-links a[aria-current="page"]:not([aria-expanded="true"])::after { transform: scaleX(0); }
+
+/* Company: its two pages side by side, no footer bar */
+.co-menu .svc-menu-grid { grid-template-columns: repeat(2, 1fr); padding-bottom: 10px; }
+.co-menu .svc-menu-grid a { padding: 16px; }

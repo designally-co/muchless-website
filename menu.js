@@ -1,9 +1,11 @@
-// Services menu: clicking "Services" in the header opens a panel of the service
-// areas under the header, as wide as the header it hangs from and in its colours. It closes when the pointer leaves, on Escape, or when the page scrolls.
+// Header menus: clicking "Services" or "Company" in the header opens its panel under the header, as wide as the
+// dock it hangs from and in its colours. One is open at a time. It closes when the pointer leaves, on Escape, or
+// when the page scrolls. book.js drives the same menus through window.mlMenu when it swaps panels.
 (() => {
   const top = document.querySelector(".top");
-  const link = top && top.querySelector('.top-links a[href$="services.html"]');
-  if (!top || !link) return;
+  if (!top) return;
+  const svcLink = top.querySelector('.top-links a[href$="services.html"]');
+  const coLink = top.querySelector(".top-links a[data-company]");
 
   const icon = {
     map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
@@ -12,51 +14,65 @@
     layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
     app: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/>',
     care: '<path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
+    about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    steps: '<path d="M4 18h5v-5h5V8h6"/><circle cx="4" cy="18" r="1.2"/><circle cx="20" cy="8" r="1.2"/>',
   };
-  // The service areas with the brand guide's names and "what it covers" text, in the guide's order, ungrouped as the guide has them.
-  const items = [
-    ["discovery", "map", "Discovery and planning", "Define a practical project from a real problem."],
-    ["ai-integration", "spark", "AI integration", "Bring AI into documents, knowledge and content."],
-    ["workflow-automation", "flow", "Workflow automation", "Connect your tools and automate repeated steps."],
-    ["custom-apps", "app", "Custom apps", "Build internal tools, portals and customer apps."],
-    ["ux-ui", "layout", "UX/UI improvement", "Improve an existing app’s usability and journeys."],
-    ["ongoing-care", "care", "Ongoing care", "Agreed maintenance and support after handover."],
+  const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
+  const card = ([href, ic, name, tag]) => `<li><a href="${href}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[ic]}</svg><strong>${name}</strong><small>${tag}</small></a></li>`;
+
+  // Services: the service areas with the brand guide's names and "what it covers" text, in the guide's order.
+  const services = [
+    ["services/discovery.html", "map", "Discovery and planning", "Define a practical project from a real problem."],
+    ["services/ai-integration.html", "spark", "AI integration", "Bring AI into documents, knowledge and content."],
+    ["services/workflow-automation.html", "flow", "Workflow automation", "Connect your tools and automate repeated steps."],
+    ["services/custom-apps.html", "app", "Custom apps", "Build internal tools, portals and customer apps."],
+    ["services/ux-ui.html", "layout", "UX/UI improvement", "Improve an existing app’s usability and journeys."],
+    ["services/ongoing-care.html", "care", "Ongoing care", "Agreed maintenance and support after handover."],
   ];
-  const panel = document.createElement("div");
-  panel.className = "svc-menu";
-  panel.id = "svc-menu";
-  panel.innerHTML = '<ul class="svc-menu-grid">' +
-    items.map(([slug, ic, name, tag]) => `<li><a href="services/${slug}.html"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[ic]}</svg><strong>${name}</strong><small>${tag}</small></a></li>`).join("") +
-    "</ul>" +
-    '<a class="svc-menu-foot" href="services.html">Explore all services <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>';
-  top.appendChild(panel);
-  link.dataset.menu = "";
-  link.setAttribute("aria-haspopup", "true");
-  link.setAttribute("aria-expanded", "false");
-  link.setAttribute("aria-controls", "svc-menu");
+  // Company: the two pages about us; each line is its page's own description, trimmed
+  const company = [
+    ["about.html", "about", "About", "Useful technology within reach of more businesses."],
+    ["how-we-work.html", "steps", "How we work", "How a project starts, runs and continues after handover."],
+  ];
+
+  const menus = {};
+  function build(key, link, items, foot) {
+    if (!link) return;
+    const panel = document.createElement("div");
+    panel.className = "svc-menu" + (key === "co" ? " co-menu" : "");
+    panel.id = key + "-menu";
+    panel.innerHTML = `<ul class="svc-menu-grid">${items.map(card).join("")}</ul>` + (foot ? `<a class="svc-menu-foot" href="${foot[0]}">${foot[1]} ${arrow}</a>` : "");
+    top.appendChild(panel);
+    link.dataset.menu = key;
+    link.setAttribute("aria-haspopup", "true");
+    link.setAttribute("aria-expanded", "false");
+    link.setAttribute("aria-controls", panel.id);
+    menus[key] = { link, panel };
+    // clicking the link opens and closes its panel instead of leaving the page (as Bricx)
+    link.addEventListener("click", (e) => { e.preventDefault(); top.dataset.open === key && top.classList.contains("menu-open") ? close() : open(key); });
+    panel.addEventListener("focusout", (e) => { if (!panel.contains(e.relatedTarget) && e.relatedTarget !== link) later(); });
+  }
 
   let closeTimer = 0;
-  const open = () => {
+  function open(key) {
     clearTimeout(closeTimer);
-    if (top.classList.contains("menu-open")) return;
+    if (!menus[key]) return;
+    Object.entries(menus).forEach(([k, m]) => { const on = k === key; m.panel.classList.toggle("on", on); m.link.setAttribute("aria-expanded", String(on)); });
+    top.dataset.open = key;
     top.classList.add("menu-open");
-    link.setAttribute("aria-expanded", "true");
-  };
-  const close = () => {
+  }
+  function close() {
     top.classList.remove("menu-open");
-    link.setAttribute("aria-expanded", "false");
-  };
+    Object.values(menus).forEach((m) => m.link.setAttribute("aria-expanded", "false"));
+  }
   const later = () => { clearTimeout(closeTimer); closeTimer = setTimeout(close, 160); };
 
-  // Clicking "Services" opens and closes the panel instead of leaving the page (as Bricx); the panel's
-  // "Explore all services" link goes to the overview. A click outside the header closes it.
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    top.classList.contains("menu-open") ? close() : open();
-  });
+  build("svc", svcLink, services, ["services.html", "Explore all services"]);
+  build("co", coLink, company);
+  window.mlMenu = { open, close, which: () => (top.classList.contains("menu-open") ? top.dataset.open : null), panel: (k) => menus[k]?.panel, link: (k) => menus[k]?.link };
+
   document.addEventListener("pointerdown", (e) => { if (top.classList.contains("menu-open") && !top.contains(e.target)) close(); });
-  panel.addEventListener("focusout", (e) => { if (!panel.contains(e.relatedTarget) && e.relatedTarget !== link) later(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("menu-open")) { close(); link.focus(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("menu-open")) { const k = top.dataset.open; close(); menus[k]?.link.focus(); } });
   addEventListener("scroll", () => { if (top.classList.contains("menu-open")) close(); }, { passive: true });
   // the header changing state (docking) while open would move the panel under the pointer, so close it
   let docked = top.classList.contains("docked");

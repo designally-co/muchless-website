@@ -17,7 +17,7 @@
   try { const v = new URLSearchParams(location.search).get("brief"); document.documentElement.dataset.brief = /^[12345]$/.test(v || "") ? v : "5"; } catch {}
   let last = null; // the element that opened a panel, to return focus
   // only one panel at a time: opening a booking window closes the header's Services menu
-  const closeMenu = () => { const t = document.querySelector(".top.menu-open"); if (!t) return; t.classList.remove("menu-open"); t.querySelector("[data-menu]")?.setAttribute("aria-expanded", "false"); };
+  const closeMenu = () => window.mlMenu?.close();
   const lock = (on) => document.documentElement.classList.toggle("bk-lock", on);
   // on desktop both panels hang from the docked header, like the Services menu: measure where it ends
   // the header may have slid away (hide-on-scroll): bring it back, and anchor to where it lands, not where it is mid-slide
@@ -211,18 +211,19 @@
   const GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js";
   if (!window.gsap && innerWidth >= 768) { const sc = document.createElement("script"); sc.src = GSAP; sc.async = true; document.head.append(sc); }
   const topBar = document.querySelector(".top");
-  const openKind = () => topBar && topBar.classList.contains("menu-open") ? "svc"
+  const openKind = () => window.mlMenu?.which() ? window.mlMenu.which()
     : sched && !sched.hidden && sched.classList.contains("in") ? "sched"
     : brief && !brief.hidden && brief.classList.contains("in") ? "brief" : null;
-  const panel = (k) => k === "svc" ? document.querySelector(".top .svc-menu") : k === "sched" ? sched?.querySelector(".bkm") : brief?.querySelector(".br");
+  const isMenu = (k) => k === "svc" || k === "co";
+  const panel = (k) => isMenu(k) ? window.mlMenu?.panel(k) : k === "sched" ? sched?.querySelector(".bkm") : brief?.querySelector(".br");
   const wrapOf = (k) => k === "sched" ? sched : k === "brief" ? brief : null;
-  const svcLink = topBar && topBar.querySelector('.top-links a[href$="services.html"]');
+  const svcLink = topBar && topBar.querySelector('.top-links a[href$="services.html"]'), coLink = topBar && topBar.querySelector(".top-links a[data-company]");
   function showNow(k, from, path) {   // reveal a panel at once (CSS transitions are off during a swap)
-    if (k === "svc") { topBar.classList.add("menu-open"); svcLink?.setAttribute("aria-expanded", "true"); }
+    if (isMenu(k)) window.mlMenu?.open(k);
     else if (k === "sched") openSched(from, true); else openBrief(from, path, true);
   }
   function hideNow(k) {
-    if (k === "svc") { topBar.classList.remove("menu-open"); svcLink?.setAttribute("aria-expanded", "false"); return; }
+    if (isMenu(k)) { if (window.mlMenu?.which() === k) window.mlMenu.close(); return; }
     const w = wrapOf(k); if (!w) return; clearTimeout(w._t); w.classList.remove("in"); w.hidden = true;
   }
   function swapTo(k, from, path) {
@@ -233,9 +234,9 @@
     swapping = true; document.documentElement.classList.add("bk-swap");
     showNow(k, from, path);
     const b = panel(k), newH = b.getBoundingClientRect().height;
-    if (k === "svc") lock(false); else lock(true);
+    if (isMenu(k)) lock(false); else lock(true);
     // the Services menu sits above the booking panels; whichever panel is on top does the fading
-    const bTop = k === "svc" || (was !== "svc" && false);
+    const bTop = isMenu(k);
     const wa = wrapOf(was), wb = wrapOf(k);
     if (!bTop && wa) wa.style.zIndex = 10;
     const radius = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
@@ -257,10 +258,11 @@
     tl.fromTo(kids, { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.out", stagger: .03 }, .1);
     return true;
   }
-  // Services link: switch from an open booking panel to the menu as one movement
-  svcLink?.addEventListener("click", (e) => {
-    if (openKind() && openKind() !== "svc" && swapTo("svc")) { e.preventDefault(); e.stopImmediatePropagation(); }
-  }, true);
+  // Services and Company links: switch from an open booking panel (or the other menu) to this menu as one movement
+  [["svc", svcLink], ["co", coLink]].forEach(([k, l]) => l?.addEventListener("click", (e) => {
+    const was = openKind();
+    if (was && was !== k && !(isMenu(was) && isMenu(k)) && swapTo(k)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true));
 
   /* ---------- wiring ---------- */
   document.addEventListener("click", (e) => {

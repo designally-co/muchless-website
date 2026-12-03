@@ -6,7 +6,11 @@ REASSURE = "A short conversation, no commitment. We'll tell you honestly whether
 
 def header(cur):
     AC = ' aria-current="page"'
-    links = "\n    ".join(f'<a href="{h}"{AC if h == cur else ""}>{t}</a>' for h, t in NAV)
+    # the header shows Work, Services and Company; Company opens a menu holding About and How we work (menu.js).
+    # Without the script its link goes to About. The phone menu keeps all four links and groups them (mobile-menu.js).
+    TOP = [("work.html", "Work"), ("services.html", "Services"), ("about.html", "Company")]
+    COMPANY = ("about.html", "how-we-work.html")
+    links = "\n    ".join(f'<a href="{h}"{" data-company" if t == "Company" else ""}{AC if h == cur or (t == "Company" and cur in COMPANY) else ""}>{t}</a>' for h, t in TOP)
     menu = "\n      ".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     return f'''<header class="top docked">
   <div class="top-bar">
@@ -102,10 +106,10 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="cta2.css?v=18">
 <script src="cta2.js?v=2" defer></script>
-<link rel="stylesheet" href="menu.css?v=12">
-<script src="menu.js?v=7" defer></script>
+<link rel="stylesheet" href="menu.css?v=13">
+<script src="menu.js?v=8" defer></script>
 <link rel="stylesheet" href="footer.css?v=11">{extra}
-<link rel="stylesheet" href="book.css?v=99"><script src="book.js?v=57" defer></script>
+<link rel="stylesheet" href="book.css?v=99"><script src="book.js?v=58" defer></script>
 </head>
 <body>
 
@@ -119,7 +123,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 
 {FOOTER}
 <script src="hide-header.js?v=3" defer></script>
-<script src="mobile-menu.js?v=9" defer></script>
+<script src="mobile-menu.js?v=10" defer></script>
 </body>
 </html>
 '''

@@ -41,6 +41,23 @@
     wrap.classList.toggle("open", open);
     t.setAttribute("aria-expanded", String(open));
   });
+  // Company: About and How we work become one group, as in the desktop header's Company menu (menu.js)
+  const hw = [...menu.querySelectorAll("a")].find((a) => /how-we-work\.html$/.test(a.getAttribute("href") || ""));
+  const ab = [...menu.querySelectorAll("a")].find((a) => /about\.html$/.test(a.getAttribute("href") || ""));
+  if (hw && ab) {
+    const co = document.createElement("div");
+    co.className = "mm-group";
+    co.innerHTML =
+      '<button class="mm-toggle" type="button" aria-expanded="false" aria-controls="mm-co">Company' +
+      '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>' +
+      '<div class="mm-sub" id="mm-co"><div>' +
+      '<a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><strong>About</strong><small>Useful technology within reach of more businesses.</small></a>' +
+      '<a href="how-we-work.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h5v-5h5V8h6"/><circle cx="4" cy="18" r="1.2"/><circle cx="20" cy="8" r="1.2"/></svg><strong>How we work</strong><small>How a project starts, runs and continues after handover.</small></a>' +
+      '</div></div>';
+    hw.replaceWith(co); ab.remove();
+    const ct = co.querySelector(".mm-toggle");
+    ct.addEventListener("click", () => { const o = !co.classList.contains("open"); co.classList.toggle("open", o); ct.setAttribute("aria-expanded", String(o)); });
+  }
   // "Book a call" sits in the header; "Start a project" has no room there on phones, so it ends the menu
   // on phones both actions live at the end of the menu: Start a project (lime) and Book a call (outline)
   const ctas = document.createElement("div");
