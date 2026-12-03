@@ -261,22 +261,21 @@
   addEventListener("resize", update); update();
 })();
 
-// About hero (after getsphere.com): the three cards take turns playing their service. Pointing at a card holds it;
-// the turns pause off screen.
+// About hero: the founder's signature writes itself in when the card comes into view, and the studio card keeps
+// Bangkok's time, open on weekdays 09:00–18:00 (the studio works on Thailand time, UTC+7).
 (() => {
-  const fig = document.querySelector(".ab-stage");
-  if (!fig) return;
-  const cards = [...fig.querySelectorAll(".ab-panel")];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = -1, timer = null, held = false, seen = true;
-  const show = (k) => { if (k === cur) return; cur = k; cards.forEach((c, i) => c.classList.toggle("on", i === k)); };
-  const next = () => show((cur + 1) % cards.length);
-  const run = () => { clearInterval(timer); timer = null; if (!reduce && seen && !held) timer = setInterval(next, 3400); };
-  cards.forEach((c, i) => {
-    c.addEventListener("pointerenter", () => { held = true; show(i); run(); });
-    c.addEventListener("pointerleave", () => { held = false; run(); });
-  });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(fig);
-  setTimeout(() => show(0), reduce ? 0 : 600);
-  run();
+  const stage = document.querySelector(".ab-stage");
+  if (!stage) return;
+  new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .4 })
+    .observe(stage.querySelector(".ab-panel"));
+  const time = stage.querySelector("[data-bkk-time]"), open = stage.querySelector("[data-bkk-open]");
+  if (!time) return;
+  const tick = () => {
+    const now = new Date(Date.now() + 7 * 3600e3), h = now.getUTCHours(), m = now.getUTCMinutes(), d = now.getUTCDay();
+    time.textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+    const on = d >= 1 && d <= 5 && h >= 9 && h < 18;
+    open.classList.toggle("is-open", on);
+    open.querySelector("em").textContent = on ? "Open" : "Closed";
+  };
+  tick(); setInterval(tick, 15000);
 })();
