@@ -3438,6 +3438,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 
 /* the name section shares one centre line: the heading and its line sit centred above the trade, which is centred too */
 .ab-name-hd { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
-.ab-name-hd h2 { max-width: 20ch; }
+.ab-name-hd h2 { max-width: 24ch; font-size: clamp(32px, 2.8vw + 14px, 60px); line-height: 1.1; }
 .ab-name-hd p { max-width: 46ch; text-wrap: balance; }
 .ab-name { gap: 0; }
