@@ -3764,3 +3764,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .svx-inc-pane .txt p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #6b6e6b; }
   .svx-inc-body > .svx-inc-nav, .svx-inc-nav { display: none; }
 }
+/* "Other service areas" on phones: swipe only (no buttons), and the row runs to both screen edges so a card slides
+   off the edge instead of being cut at the page padding; at rest the first card still lines up with the text */
+@media (max-width: 767px) {
+  .svx-car .svx-car-nav { display: none; }
+  .svx-car-track { gap: 12px; margin: 0 -16px; padding: 0 16px; scroll-padding-inline: 16px; }
+  .svx-car-track .svx-card-v { flex-basis: 84%; }
+}
