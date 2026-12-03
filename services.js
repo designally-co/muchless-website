@@ -224,7 +224,8 @@
 
 })();
 
-// About: the trade. "Much less" reads into each item on its right ("Much less time"). While the section holds the screen
+// About: the name section as one scroll story. First the belief holds the centre, then it gives way to the trade:
+// "Much less" reads into each item on its right ("Much less time"). While the section holds the screen
 // the eraser rubs the items out one by one, and after each the next moves up beside "Much less". Then "Much less"
 // fades away and the ambition appears in its place. Scrolling back puts everything back.
 // Smoothness: the drawn progress glides towards the scroll position (so wheel steps don't jump), and every position is
@@ -233,11 +234,12 @@
   const pin = document.querySelector("[data-trade]");
   if (!pin) return;
   const box = pin.querySelector(".tr"), list = pin.querySelector(".tr-list"), rows = [...list.children], lead = pin.querySelector(".tr-lead"), end = pin.querySelector(".tr-end"), er = pin.querySelector(".tr-eraser");
+  const head = pin.querySelector(".tr-head"), row = pin.querySelector(".tr-row");
   const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (m) => m * m * (3 - 2 * m);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { pin.classList.add("still"); return; }
   let W = [], X = [], Y = [], H = 0, EW = 0, EH = 0, top = 0, span = 1;
   const measure = () => {
-    list.style.transform = "";
+    list.style.transform = ""; row.style.setProperty("--r", "1");   // measure the trade where it rests, fully in
     const bb = box.getBoundingClientRect();
     rows.forEach((r, i) => { const t = r.querySelector(".tr-less").getBoundingClientRect(); W[i] = t.width + 8; X[i] = t.left - bb.left; Y[i] = t.top - bb.top + t.height * 0.82; });
     H = rows[1] ? rows[1].offsetTop - rows[0].offsetTop : 0;
@@ -246,7 +248,11 @@
   };
   let cur = -1, want = 0, raf = 0;
   const draw = (p) => {
-    const qa = clamp((p - 0.04) / 0.72), qb = clamp((p - 0.78) / 0.08), qc = clamp((p - 0.87) / 0.09);
+    // the belief first, then the trade, then the ambition, each taking the centre in turn
+    const h = 1 - ease(clamp((p - 0.1) / 0.08)), rin = ease(clamp((p - 0.17) / 0.07));
+    const qa = clamp((p - 0.26) / 0.52), qb = clamp((p - 0.8) / 0.07), qc = clamp((p - 0.88) / 0.08);
+    head.style.setProperty("--h", h.toFixed(3)); head.style.visibility = h > 0 ? "visible" : "hidden";
+    row.style.setProperty("--r", rin.toFixed(3));
     let active = -1, ax = 0, up = 0;
     // each item's turn: the eraser crosses it (first 80%), then the items below move up a line to sit beside "Much less"
     rows.forEach((row, i) => {
@@ -262,7 +268,7 @@
     lead.style.transform = `translate3d(0, ${(-ease(qb) * 12).toFixed(2)}px, 0)`;
     end.style.setProperty("--m", ease(qc).toFixed(3));
     end.style.visibility = qc > 0 ? "visible" : "hidden";
-    if (active < 0) { er.classList.remove("on"); return; }
+    if (active < 0 || rin < 1) { er.classList.remove("on"); return; }
     // the eraser's foot (30% in from its left) rides the wiping edge, its base on the line's baseline
     er.style.transform = `translate3d(${(X[active] + ax - EW * 0.3).toFixed(2)}px, ${(Y[active] + dy - EH).toFixed(2)}px, 0)`;
     er.classList.add("on");

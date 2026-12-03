@@ -3441,3 +3441,17 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-name-hd h2 { max-width: 24ch; font-size: clamp(32px, 2.8vw + 14px, 60px); line-height: 1.1; }
 .ab-name-hd p { max-width: 46ch; text-wrap: balance; }
 .ab-name { gap: 0; }
+
+/* the name section as one scroll story: the belief, then the trade, then the ambition, each taking the centre in turn
+   (services.js sets --h on the belief, --r on the trade and --m on the ambition) */
+.tr-pin { height: 820vh; }
+@media (max-width: 767px) { .tr-pin { height: 660vh; } }
+.tr-head { position: absolute; left: 50%; top: 50%; width: min(100%, 24ch); margin: 0; translate: -50% -50%; text-align: center;
+  font-size: clamp(32px, 2.8vw + 14px, 60px); line-height: 1.1; font-weight: 400; letter-spacing: -0.04em; color: #222522; text-wrap: balance;
+  opacity: var(--h, 1); transform: translateY(calc((1 - var(--h, 1)) * -24px)); }
+.tr-row { opacity: var(--r, 0); transform: translateY(calc((1 - var(--r, 0)) * 24px)); }
+.tr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.ab-name { padding-top: 0; }
+/* less motion: the three parts one under another, nothing held */
+.tr-pin.still .tr-head { position: static; translate: none; margin: 0 auto 48px; opacity: 1; transform: none; }
+.tr-pin.still .tr-row { opacity: 1; transform: none; }
