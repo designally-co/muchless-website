@@ -683,13 +683,13 @@ html[data-brief="4"] .br-foot .bv4 { display: flex; }
 html[data-brief="5"] .br-foot .bv5 { display: flex; }
 .br-foot .bv5 { gap: 14px; }
 .br-dev { position: relative; padding: 0 0 8% 0; }
-.br-desk { position: relative; margin-left: 14%; padding: 3.5%; border-radius: 10px; background: #f4f5f4;
+.br-desk { position: relative; margin-left: 14%; padding: 3.5%; border-radius: 6px; background: #f4f5f4;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 40px -18px rgba(0, 0, 0, .7); }
-.br-scr { position: relative; aspect-ratio: 1440 / 1024; border-radius: 4px; overflow: hidden; background: #fff; }
+.br-scr { position: relative; aspect-ratio: 1440 / 1024; border-radius: 2px; overflow: hidden; background: #fff; }
 /* the phone: no device frame, just the screen with rounded corners and a light rim, as in the reference */
-.br-ph { position: absolute; left: 0; bottom: 0; width: 32%; aspect-ratio: 474 / 1024; padding: 3px; border-radius: 16px; background: #f4f5f4;
+.br-ph { position: absolute; left: 0; bottom: 0; width: 32%; aspect-ratio: 474 / 1024; padding: 2px; border-radius: 8px; background: #f4f5f4;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 32px -12px rgba(0, 0, 0, .7); }
-.br-ph-scr { position: relative; width: 100%; height: 100%; border-radius: 13px; overflow: hidden; background: #fff; }
+.br-ph-scr { position: relative; width: 100%; height: 100%; border-radius: 6px; overflow: hidden; background: #fff; }
 .br-scr img, .br-ph-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0;
   animation: brScr 16s ease-in-out infinite; animation-delay: calc(var(--i) * 4s); }
 @keyframes brScr { 0% { opacity: 0; } 5% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
