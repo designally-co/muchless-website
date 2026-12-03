@@ -3538,3 +3538,13 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 }
 .ab-doc .ab-st-mark { background: #c2f03c; } .ab-doc .ab-st-mark svg path { fill: #222522; }   /* the mark: an ink eraser on a lime tile */
 .ab-props > div { cursor: default; }   /* properties to read, not to press */
+
+/* About hero: the document in the light theme, on the dark card */
+.ab-win.ab-co { background: #ffffff; color: #222522; box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 40px 80px -36px rgba(0, 0, 0, .8); }
+.ab-win.ab-co .ab-bar { border-bottom-color: rgba(34, 37, 34, .08); }
+.ab-win.ab-co .ab-bar em { color: #4b4e4b; }
+.ab-doc-h b, .ab-props dd, .ab-doc-p { color: #222522; }
+.ab-props dt { color: #6b6e6b; }
+.ab-win.ab-co .ab-sig { filter: none; }
+.ab-win.ab-co .ab-sign small { color: #6b6e6b; }
+@media (min-width: 1024px) { .ab-panel { min-height: 780px; } }   /* room for the stacked title and the signature, with the window still running off the foot */
