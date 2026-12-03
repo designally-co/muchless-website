@@ -3594,3 +3594,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-art::before, .ab-art::after { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
 .ab-doc-run { border-bottom: 0; padding-bottom: 0; }
 .ab-props { border-top: 0; padding-top: 0; margin-top: 0; }
+/* the running head keeps its rule underneath (the only line in the document) */
+.ab-doc-run { padding-bottom: 14px; border-bottom: 1px solid rgba(34, 37, 34, .12); }
