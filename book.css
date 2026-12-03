@@ -694,3 +694,9 @@ html[data-brief="5"] .br-foot .bv5 { display: flex; }
   animation: brScr 16s ease-in-out infinite; animation-delay: calc(var(--i) * 4s); }
 @keyframes brScr { 0% { opacity: 0; } 5% { opacity: 1; } 25% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .br-scr img, .br-ph-scr img { animation: none; } .br-scr img:first-child, .br-ph-scr img:first-child { opacity: 1; } }
+
+/* phones: the sheets never climb under the header. Their top stays at least 128px down (the header plus a band of
+   backdrop to tap to close), and when the content is taller they scroll inside instead of growing upward */
+@media (max-width: 767px) {
+  .bkm, .br-wrap.sheet .br { max-height: calc(100dvh - 128px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+}
