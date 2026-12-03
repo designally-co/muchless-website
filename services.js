@@ -299,16 +299,23 @@
     el.textContent = "";
     parts.forEach((t) => { if (/^\s+$/.test(t)) { el.append(t); return; } if (!t) return; const w = document.createElement("span"); w.className = "mf-w"; w.textContent = t; el.append(w); words.push(w); });
   });
-  let lit = -1, ticking = false;
+  let ticking = false;
+  const N = words.length, W = 6, L = [168, 216, 42], K = [34, 37, 34];
   const update = () => {
     ticking = false;
     const r = box.getBoundingClientRect(), vh = innerHeight;
     // reading starts as the block top reaches 80% of the screen and ends as its bottom reaches 35%
     const start = vh * 0.8, end = vh * 0.35;
     const p = Math.min(1, Math.max(0, (start - r.top) / ((start - end) + r.height)));
-    const n = Math.round(p * words.length);
-    if (n === lit) return;
-    words.forEach((w, i) => w.classList.toggle("on", i < n)); lit = n;
+    // a lime front sweeps through the words, as on the homepage: grey ahead of it, lime at the front, then ink
+    const front = p * (N + W);
+    words.forEach((w, i) => {
+      const t = Math.max(0, Math.min(1, (front - i) / W));
+      w.classList.toggle("on", t >= 1);
+      if (t <= 0 || t >= 1) { w.style.removeProperty("color"); return; }
+      const m = t < 0.3 ? 0 : (t - 0.3) / 0.7;
+      w.style.color = "rgb(" + L.map((v, j) => Math.round(v + (K[j] - v) * m)).join(",") + ")";
+    });
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", update); update();
