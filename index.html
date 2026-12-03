@@ -1135,8 +1135,9 @@
     .hs-pane, .hs-pane.on { flex: 0 0 84%; visibility: visible; scroll-snap-align: start; animation: none !important; transform: none; opacity: 1; }
     .hs-pane.out { display: none; }
     .hs-nav { display: none; }
-    body main .why .hs-txt h3 { font-size: 18px; }
-    body main .why .hs-txt p { font-size: 14px; }
+    .hs-pane, .hs-pane.on { gap: 16px; }
+    body main .why .hs-txt h3 { font-size: 21px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #222522; }
+    body main .why .hs-txt p { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #6b6e6b; }
   }
   @keyframes hsInX { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 48px)); } to { opacity: 1; transform: none; } }
   @keyframes hsOutX { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(calc(var(--dir, 1) * -48px)); } }
