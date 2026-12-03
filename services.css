@@ -3676,3 +3676,20 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   radial-gradient(50% 42% at 50% 104%, rgba(194, 240, 60, .26), rgba(194, 240, 60, .08) 55%, rgba(194, 240, 60, 0) 100%),
   linear-gradient(180deg, #272a27 0%, #1e201e 60%, #1a1c1a 100%); }
 .ab-panel::before { display: none; }
+
+/* About hero on tablets and phones: the same layout as desktop, drawn at the desktop size (860px wide) and scaled down
+   to fit the card with zoom (services.js sets --k). It is decoration at this size, so it needn't be readable. */
+@media (max-width: 1023px) {
+  .ab-panel { min-height: 0; padding: 0; }
+  .ab-art { zoom: var(--k, .4); width: 860px; height: 700px; flex: none; margin: 64px auto 0; }
+  .ab-win.ab-co { position: absolute; left: 0; right: 0; top: 0; bottom: -24px; border-radius: 6px 6px 0 0; }
+  .ab-doc { padding: 56px 64px 64px; gap: 36px; }
+  .ab-doc-h b { font-size: 42px; }
+  .ab-doc-p { font-size: 19px; }
+  .ab-props > div { grid-template-columns: 200px 1fr; gap: 16px; }
+  .ab-art .ab-sig-pen { width: 180px; }
+  .ab-art::before, .ab-art::after { display: block; }
+  .ab-art::before { transform: translate(-4%, 18px) rotate(-5deg); }
+  .ab-art::after { transform: translate(3%, 8px) rotate(3.5deg); }
+  .ab-sig-pen path { stroke-dashoffset: 0; }
+}
