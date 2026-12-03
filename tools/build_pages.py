@@ -609,14 +609,14 @@ PRACTICE = ["Examine the existing workflow with the people who use it.", "Agree 
 # wording is the site's own: the page description, the ambition, the homepage FAQ's "who we work with" and the founder.
 def _ic(d): return f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
 AB_BAR = lambda t: f'<div class="ab-bar"><i class="r"></i><i class="y"></i><i class="g"></i><em>{t}</em></div>'
-# the window is a document about the company: its title, a table of properties, the line, and the founder's signature
+# the window is a document about the company: its title, the line, a table of properties, and the founder's signature
 AB_PROPS = [(_ic("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"), "What we do", "AI, design and automation"),
             (_ic("M2.5 4h11v8.5h-11zM2.5 4.5 8 9l5.5-4.5"), "Replies", "By email, within a minute during business hours"),
             (_ic("M8 14s5-4.5 5-8.5A5 5 0 0 0 3 5.5C3 9.5 8 14 8 14zM8 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"), "Studio", "Bangkok, Thailand")]
 AB_CO = ('<div class="ab-win ab-co">' + AB_BAR("About muchless") + '<div class="ab-doc">'
          f'<div class="ab-doc-h"><span class="ab-st-mark">{MARK}</span><b>About muchless</b></div>'
-         '<dl class="ab-props">' + "".join(f'<div><dt>{ic}{k}</dt><dd>{v}</dd></div>' for ic, k, v in AB_PROPS) + '</dl>'
          '<p class="ab-doc-p">muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.</p>'
+         '<dl class="ab-props">' + "".join(f'<div><dt>{ic}{k}</dt><dd>{v}</dd></div>' for ic, k, v in AB_PROPS) + '</dl>'
          '<div class="ab-sign"><img class="ab-sig" src="img/signature-nick.svg" alt="" width="160" height="80"><small>Nick, Founder</small></div>'
          '</div></div>')
 ab = '<div class="svx ab">\n'
