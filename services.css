@@ -3567,3 +3567,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-win.ab-co { z-index: 1; }
 @media (max-width: 1023px) { .ab-art::before, .ab-art::after { display: none; } }
 @media (min-width: 1024px) { .ab-art { margin-top: 80px; } .ab-doc { padding-top: 36px; } }   /* the shorter card keeps the signature in view */
+
+/* About hero: the document is a sheet of paper, not a window: no title bar, small corners like the sheets under it */
+.ab-win.ab-co, .ab-art::before, .ab-art::after { border-radius: 8px 8px 0 0; }
+@media (min-width: 1024px) { .ab-doc { padding-top: 56px; } }
+@media (max-width: 1023px) { .ab-win.ab-co { border-radius: 8px; } }
