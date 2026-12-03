@@ -3651,3 +3651,15 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-panel.in .ab-art::before { opacity: 1; transform: translate(-4%, 18px) rotate(-5deg); }
   .ab-panel.in .ab-art::after { opacity: 1; transform: translate(3%, 8px) rotate(3.5deg); }
 }
+
+/* About hero: a lime glow on the card under the document stack, as if the page were lit from beneath; it comes up as
+   the document lands */
+.ab-panel::before { content: ""; position: absolute; left: 50%; bottom: -18%; width: min(1100px, 90%); aspect-ratio: 2 / 1; translate: -50% 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(194, 240, 60, .42), rgba(194, 240, 60, .14) 55%, rgba(194, 240, 60, 0)); filter: blur(24px);
+  opacity: 0; transition: opacity 1.2s ease .5s; }
+.ab-panel.in::before { opacity: 1; }
+.ab-panel > .ab-art { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .ab-panel::before { opacity: 1; transition: none; } }
+.ab-panel::before { width: 130%; bottom: -55%; aspect-ratio: 2.2 / 1;
+  background: radial-gradient(closest-side, rgba(194, 240, 60, .62), rgba(194, 240, 60, .26) 50%, rgba(194, 240, 60, .06) 78%, rgba(194, 240, 60, 0)); filter: blur(10px); }
+.ab-panel::before { bottom: -45%; background: radial-gradient(closest-side, rgba(194, 240, 60, .85), rgba(194, 240, 60, .4) 48%, rgba(194, 240, 60, .1) 76%, rgba(194, 240, 60, 0)); }
