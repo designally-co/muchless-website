@@ -289,13 +289,18 @@
   .sig-mark { width: 168px; height: 52px; border-bottom: 1.5px solid #222522; display: grid; place-items: end start;
     font-size: 12px; color: #848784; padding-bottom: 4px; margin-bottom: 12px; }   /* placeholder: replace with the signature SVG */
   .sig strong { color: #222522; font-size: 15px; }
-  .sig-img { width: 160px; height: auto; margin: 0 0 8px -10px; }
   /* Nick's signature waits until every word of the belief is lit, then writes itself left to right
      and his name and title fade in under it (script below adds .wait, then .on) */
-  .sig.wait .sig-img { clip-path: inset(0 100% 0 0); transition: clip-path 1.3s cubic-bezier(.45, 0, .2, 1); }
   .sig.wait strong, .sig.wait span { opacity: 0; transform: translateY(4px); transition: opacity .5s ease, transform .5s ease; }
-  .sig.wait.on .sig-img { clip-path: inset(0 0 0 0); }
-  .sig.wait.on strong, .sig.wait.on span { opacity: 1; transform: none; transition-delay: .9s; }   /* mock signature: replace img/signature-nick.svg with the real one */
+  /* the pen signature from the About page: drawn stroke by stroke once the belief is lit */
+  .sig-pen { display: block; width: 160px; height: auto; margin: 0 0 8px -4px; overflow: visible; }
+  .sig-pen path { fill: none; stroke: #222522; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .sig.wait .sig-pen path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.6, 0, .3, 1); }
+  .sig.wait .sig-pen path:nth-child(2) { transition-duration: 1.3s; transition-delay: .8s; }
+  .sig.wait .sig-pen path:nth-child(3) { transition-duration: .15s; transition-delay: 2.1s; }
+  .sig.wait.on .sig-pen path { stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: reduce) { .sig.wait .sig-pen path { stroke-dashoffset: 0; transition: none; } }
+  .sig.wait.on strong, .sig.wait.on span { opacity: 1; transform: none; transition-delay: .9s; }
   @media (prefers-reduced-motion: reduce) { .belief .w { color: #222522; transition: none; } }
 
   /* 2. two ways to start: two halves, one erases work, one adds a capability */
@@ -1104,7 +1109,7 @@
   <div class="hp belief-pin">
   <section class="belief hp-in" aria-label="What we believe">
     <div class="belief-sign">
-      <div class="sig"><img class="sig-img" src="img/signature-nick.svg" alt="Nick's signature" width="160" height="80"><strong>Nick</strong><span>Founder, muchless</span></div>
+      <div class="sig"><svg class="sig-pen" viewBox="0 0 280 140" role="img" aria-label="Signed, Nick"><path pathLength="1" d="M18 134C40 92 70 40 92 16C100 8 106 14 104 26C100 60 92 100 90 118C89 128 96 130 102 122C118 102 138 76 154 54"/><path pathLength="1" d="M108 112C116 104 124 98 130 100C134 104 126 116 132 118C142 120 152 106 160 104C166 102 164 114 170 114C178 114 188 100 200 86C216 64 234 34 236 22C238 12 228 14 222 26C210 52 198 88 196 108C206 96 216 92 220 98C222 104 212 108 210 112C222 112 244 110 266 110"/><path pathLength="1" d="M131 80L134 88"/></svg><strong>Nick</strong><span>Founder, muchless</span></div>
     </div>
     <div class="belief-text">
       <p data-reveal>Most businesses don't need more software. They need the work they already do to take less effort.</p>
