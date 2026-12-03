@@ -60,14 +60,10 @@
 /* one underline at a time: while the Services menu is open it belongs to Services, then returns to the current page */
 .top.menu-open .top-links a[aria-current="page"]:not([aria-expanded="true"])::after { transform: scaleX(0); }
 
-/* Company (after the reference the user supplied): its two pages as tall cards side by side, the name at the top,
-   the minus at the top right, the line at the foot; no icon, no footer bar */
+/* Company (after the reference the user supplied): its two pages as tall cards side by side, the name at the top, the line at the foot; no icon, no footer bar */
 .co-menu .svc-menu-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; }
 .top .co-menu .svc-menu-grid a { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
   min-height: 150px; padding: 20px 24px; border-radius: 10px; }
 .co-menu .svc-menu-grid svg { display: none; }
 .co-menu .svc-menu-grid strong { font-size: 18px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
 .co-menu .svc-menu-grid small { max-width: 30ch; font-size: 14px; line-height: 20px; }
-.co-menu .svc-menu-grid a::after { content: ""; position: absolute; top: 31px; right: 24px; width: 14px; height: 3px; background: #ffffff;   /* the minus, square ends */
-  transform-origin: right; transition: transform .3s cubic-bezier(.22, 1, .36, 1), background-color .2s ease; }
-.co-menu .svc-menu-grid a:hover::after, .co-menu .svc-menu-grid a:focus-visible::after { transform: scaleX(1.6); background: #c2f03c; }
