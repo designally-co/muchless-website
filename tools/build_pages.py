@@ -81,7 +81,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=49" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=50" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -310,7 +310,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=289")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=293")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -350,7 +350,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=289")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=293")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -579,7 +579,7 @@ HW_FAQ = SVC_FAQ + [("What makes a project a good fit?", fit_ans)]
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary>{a_ if a_.startswith("<") else f"<p>{a_}</p>"}</details>' for k, (q, a_) in enumerate(HW_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=289")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=293")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -601,32 +601,25 @@ PRACTICE = ["Examine the existing workflow with the people who use it.", "Agree 
             "Reuse useful tools and build where the business needs something different.", "Apply AI where it contributes to the result or makes delivery more efficient.",
             "Begin with a focused, useful version and improve it through real use.", "Test the complete experience, including waiting, errors, exceptions and recovery.",
             "Explain costs, dependencies, ownership and ongoing responsibilities before handover."]
-# hero: the company, not the services. Two bento cards at the How we work hero's polish: a note from the founder as a
-# real mail window (his words are the homepage's belief copy), and the studio card with a live Bangkok clock (services.js).
+# hero: the company, in one card at the How we work hero's polish: one window that says who muchless is. All the
+# wording is the site's own: the page description, the ambition, the homepage FAQ's "who we work with" and the founder.
 def _ic(d): return f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/></svg>'
 AB_BAR = lambda t: f'<div class="ab-bar"><i class="r"></i><i class="y"></i><i class="g"></i><em>{t}</em></div>'
-AB_NOTE = ('<div class="ab-win ab-mail">' + AB_BAR("Mail") +
-           '<div class="ab-mail-h"><span class="ab-av">N</span><span class="ab-from"><b>Nick</b><small>Founder, muchless</small></span><time>Today</time></div>'
-           '<div class="ab-mail-b"><p>Most businesses don’t need more software. They need the work they already do to take less effort.</p>'
-           '<p>So we start with how your business actually runs, then design and build what removes the repeated steps, the searching and the waiting.</p>'
-           '<img class="ab-sig" src="img/signature-nick.svg" alt="" width="160" height="80"></div></div>')
-AB_STUDIO = ('<div class="ab-win ab-studio">' + AB_BAR("muchless") +
-             f'<div class="ab-st-h"><span class="ab-st-mark">{MARK}</span><span><b>muchless</b><small>Studio</small></span></div>'
-             '<div class="ab-clock"><small>Now in Bangkok</small><b data-bkk-time>10:00</b><span class="ab-open" data-bkk-open><i></i><em>Open</em></span></div>'
-             '<ul class="ab-facts">'
-             + "".join(f'<li><span class="ic">{ic}</span><span>{k}</span><b>{v}</b></li>' for ic, k, v in [
-                 (_ic("M8 14s5-4.5 5-8.5A5 5 0 0 0 3 5.5C3 9.5 8 14 8 14zM8 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"), "Based in", "Bangkok, Thailand"),
-                 (_ic("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z"), "Time zone", "UTC+7"),
-                 (_ic("M2.5 4h11v8.5h-11zM2.5 4.5 8 9l5.5-4.5"), "Replies", "By email, within a minute")])
-             + '</ul></div>')
-AB_PANELS = [("From the founder", AB_NOTE), ("The studio", AB_STUDIO)]
+AB_CO = ('<div class="ab-win ab-co">' + AB_BAR("About muchless") + '<div class="ab-co-in">'
+         f'<div class="ab-co-main"><div class="ab-st-h"><span class="ab-st-mark">{MARK}</span><span><b>muchless</b><small>Studio · Bangkok, Thailand</small></span></div>'
+         '<p>muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.</p>'
+         '<div class="ab-sign"><img class="ab-sig" src="img/signature-nick.svg" alt="" width="160" height="80"><small>Nick, Founder</small></div></div>'
+         '<ul class="ab-facts">'
+         + "".join(f'<li><span class="ic">{ic}</span><span class="t"><small>{k}</small><b>{v}</b></span></li>' for ic, k, v in [
+             (_ic("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"), "What we do", "AI, design and automation"),
+             (_ic("M5.5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM1.5 13c0-2.2 1.8-4 4-4s4 1.8 4 4M11 7a1.7 1.7 0 1 0 0-3.4M12 9c1.6.3 2.5 1.8 2.5 4"), "Who we work with", "Established businesses with lean teams"),
+             (_ic("M8 1.5l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.2 4.1 13.3l.9-4.3-3.2-3 4.3-.5z"), "Our ambition", "A small, trusted studio businesses return to")])
+         + '</ul></div></div>')
 ab = '<div class="svx ab">\n'
 # hero: the mission with its line directly under it
 ab += ('  <section class="svx-top ab-top">\n    <h1>Give businesses the capability to go further.</h1>\n'
        '    <p class="svx-desc">AI, design and automation for business.</p>\n'
-       '    <div class="ab-stage">'
-       + "".join(f'<div class="ab-panel"><div class="ab-tag"><b>{n}</b></div><div class="ab-art" aria-hidden="true">{art}</div></div>' for n, art in AB_PANELS)
-       + '</div>\n  </section>\n')
+       f'    <div class="ab-stage"><div class="ab-panel"><div class="ab-art" aria-hidden="true">{AB_CO}</div></div></div>\n  </section>\n')
 # why we exist: a manifesto that reads itself as you scroll (after microdose.studio): each word fills from grey to ink.
 # The guide's foundation, trimmed; the heading is the first line, set at the same size.
 ab += ('  <section class="svx-sec ab-mf">\n      <div class="mf" data-mf>'
@@ -653,7 +646,7 @@ ab += ('  <section class="svx-sec ab-name">\n'
        '      <p class="ab-amb"><span>Our ambition</span>Build a small, trusted studio that businesses return to as their needs develop.</p>\n'
        '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=289")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=293")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -688,7 +681,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=289")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=293")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -699,7 +692,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=289")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=293")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -707,7 +700,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=289")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=293")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")

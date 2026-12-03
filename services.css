@@ -3353,14 +3353,13 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 
 /* About hero: the company, not the services. Two bento cards at the How we work hero's polish: a note from the
    founder as a real mail window, and the studio card with a live Bangkok clock (services.js). */
-.ab .ab-stage { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.ab-panel { position: relative; display: flex; flex-direction: column; min-height: 560px; border-radius: 20px; overflow: hidden; isolation: isolate; }
-.ab-panel:nth-child(1) { color: #fff; background: radial-gradient(90% 70% at 85% 0%, rgba(255, 255, 255, .12), transparent 60%), linear-gradient(160deg, #3a3d3a 0%, #222522 55%, #171917 100%); }
-.ab-panel:nth-child(2) { color: #222522; background: radial-gradient(90% 70% at 90% 0%, rgba(255, 255, 255, .45), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(60, 90, 0, .22), transparent 70%),
+.ab .ab-stage { width: 100%; margin: 0; }
+.ab-panel { position: relative; display: flex; flex-direction: column; min-height: 500px; border-radius: 20px; overflow: hidden; isolation: isolate; }
+.ab-panel { color: #222522; background: radial-gradient(90% 70% at 90% 0%, rgba(255, 255, 255, .45), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(60, 90, 0, .22), transparent 70%),
   linear-gradient(155deg, #d9f86a 0%, #c2f03c 50%, #a5d21f 100%); }
 .ab-tag { position: relative; z-index: 2; padding: 40px 40px 0; }
 .ab-tag b { font-size: clamp(28px, 1vw + 20px, 36px); line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; }
-.ab-art { position: relative; flex: 1; margin: 40px 40px 0; }
+.ab-art { position: relative; flex: 1; margin: 56px clamp(24px, 6vw, 96px) 0; }
 
 /* shared window: white, macOS bar, lifted off the colour; it runs off the card's foot like How we work's windows */
 .ab-win { position: absolute; left: 0; right: 0; top: 0; bottom: -24px; background: #fff; color: #222522; border-radius: 14px 14px 0 0; overflow: hidden;
@@ -3370,41 +3369,30 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-bar em { flex: 1; margin-right: 40px; text-align: center; font-style: normal; font-size: 12px; font-weight: 500; color: #4b4e4b; }
 .ab-art svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
-/* the founder's note */
-.ab-mail-h { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 20px 24px 0; }
-.ab-av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #222522; color: #c2f03c; font-size: 16px; font-weight: 700; }
-.ab-from { display: grid; gap: 2px; } .ab-from b { font-size: 15px; font-weight: 600; } .ab-from small { font-size: 13px; color: #6b6e6b; }
-.ab-mail-h time { font-size: 12px; color: #6b6e6b; }
-.ab-mail-b { padding: 24px 24px 0; display: grid; gap: 14px; }
-.ab-mail-b p { margin: 0; max-width: 46ch; font-size: 17px; line-height: 1.55; letter-spacing: -0.01em; color: #222522; text-wrap: pretty; }
-.ab-sig { width: 140px; height: auto; margin-top: 4px; clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1) .5s; }
+/* the one window: who we are on the left, where the studio is on the right */
+.ab-co-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; padding: 32px 32px 0; }
+.ab-co-main { display: grid; gap: 16px; align-content: start; }
+.ab-co-main .ab-st-h { padding: 0 0 8px; }
+.ab-co-main p { margin: 0; max-width: 34ch; font-size: clamp(20px, .8vw + 14px, 24px); line-height: 1.4; letter-spacing: -0.02em; color: #222522; text-wrap: pretty; }
+.ab-sign { display: grid; gap: 2px; margin-top: 4px; } .ab-sign small { font-size: 13px; color: #6b6e6b; }
+.ab-sig { width: 140px; height: auto; clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1) .5s; }
 .ab-panel.in .ab-sig { clip-path: inset(0 0 0 0); }
-
-/* the studio card */
 .ab-st-h { display: flex; align-items: center; gap: 12px; padding: 20px 24px 0; }
 .ab-st-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #f2f3f2; }
 .ab-st-mark svg { width: 24px; height: 22px; stroke: none; }
 .ab-st-h span:last-child { display: grid; gap: 2px; } .ab-st-h b { font-size: 15px; font-weight: 600; } .ab-st-h small { font-size: 13px; color: #6b6e6b; }
-.ab-clock { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 12px; margin: 20px 24px 0; padding: 20px; border-radius: 12px; background: #f2f3f2; }
-.ab-clock small { grid-column: 1 / -1; font-size: 13px; color: #6b6e6b; }
-.ab-clock b { font-size: 48px; line-height: 1; font-weight: 400; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.ab-open { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; }
-.ab-open i { width: 8px; height: 8px; border-radius: 50%; background: #848784; }
-.ab-open em { font-style: normal; }
-.ab-open.is-open i { background: #5a7d08; box-shadow: 0 0 0 3px rgba(194, 240, 60, .5); }
-.ab-facts { margin: 12px 24px 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.ab-facts li { display: grid; grid-template-columns: 32px auto 1fr; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #f2f3f2; font-size: 14px; }
-.ab-facts .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #fff; color: #4b4e4b; }
-.ab-facts li > span:nth-child(2) { color: #6b6e6b; } .ab-facts b { justify-self: end; font-weight: 600; text-align: right; }
+.ab-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; align-content: start; }
+.ab-facts li { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #f2f3f2; }
+.ab-facts .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #fff; color: #4b4e4b; }
+.ab-facts .t { display: grid; gap: 2px; } .ab-facts small { font-size: 13px; color: #6b6e6b; } .ab-facts b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 
 @media (max-width: 1023px) {
-  .ab .ab-stage { grid-template-columns: 1fr; }
-  .ab-panel { min-height: 520px; }
+  .ab-co-in { grid-template-columns: 1fr; gap: 24px; }
+  .ab-panel { min-height: 0; } .ab-win { position: relative; bottom: auto; } .ab-co-in { padding-bottom: 32px; }
 }
 @media (max-width: 767px) {
   .ab-panel { min-height: 500px; border-radius: 16px; }
   .ab-tag { padding: 28px 24px 0; } .ab-art { margin: 28px 16px 0; }
-  .ab-mail-b p { font-size: 15px; }
-  .ab-clock b { font-size: 40px; }
-}
+  .ab-co-main p { font-size: 16px; } .ab-co-in { padding: 24px 20px 24px; }
+  }
 @media (prefers-reduced-motion: reduce) { .ab-sig { clip-path: none; transition: none; } }

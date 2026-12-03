@@ -261,21 +261,9 @@
   addEventListener("resize", update); update();
 })();
 
-// About hero: the founder's signature writes itself in when the card comes into view, and the studio card keeps
-// Bangkok's time, open on weekdays 09:00–18:00 (the studio works on Thailand time, UTC+7).
+// About hero: the founder's signature writes itself in when the card comes into view
 (() => {
-  const stage = document.querySelector(".ab-stage");
-  if (!stage) return;
-  new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .4 })
-    .observe(stage.querySelector(".ab-panel"));
-  const time = stage.querySelector("[data-bkk-time]"), open = stage.querySelector("[data-bkk-open]");
-  if (!time) return;
-  const tick = () => {
-    const now = new Date(Date.now() + 7 * 3600e3), h = now.getUTCHours(), m = now.getUTCMinutes(), d = now.getUTCDay();
-    time.textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
-    const on = d >= 1 && d <= 5 && h >= 9 && h < 18;
-    open.classList.toggle("is-open", on);
-    open.querySelector("em").textContent = on ? "Open" : "Closed";
-  };
-  tick(); setInterval(tick, 15000);
+  const panel = document.querySelector(".ab-stage .ab-panel");
+  if (!panel) return;
+  new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .4 }).observe(panel);
 })();
