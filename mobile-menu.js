@@ -36,11 +36,8 @@
     '<a class="mm-all" href="services.html">Explore all services <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>';
   svc.replaceWith(wrap);
   const t = wrap.querySelector(".mm-toggle");
-  // one group open at a time: opening Services or Company closes the other
-  const only = (g) => menu.querySelectorAll(".mm-group.open").forEach((o) => { if (o !== g) { o.classList.remove("open"); o.querySelector(".mm-toggle")?.setAttribute("aria-expanded", "false"); } });
   t.addEventListener("click", () => {
     const open = !wrap.classList.contains("open");
-    if (open) only(wrap);
     wrap.classList.toggle("open", open);
     t.setAttribute("aria-expanded", String(open));
   });
@@ -59,7 +56,7 @@
       '</div></div>';
     hw.replaceWith(co); ab.remove();
     const ct = co.querySelector(".mm-toggle");
-    ct.addEventListener("click", () => { const o = !co.classList.contains("open"); if (o) only(co); co.classList.toggle("open", o); ct.setAttribute("aria-expanded", String(o)); });
+    ct.addEventListener("click", () => { const o = !co.classList.contains("open"); co.classList.toggle("open", o); ct.setAttribute("aria-expanded", String(o)); });
   }
   // "Book a call" sits in the header; "Start a project" has no room there on phones, so it ends the menu
   // on phones both actions live at the end of the menu: Start a project (lime) and Book a call (outline)
