@@ -261,26 +261,21 @@
   addEventListener("resize", update); update();
 })();
 
-// About hero (after getsphere.com): the line's three words take turns. The current one gets the minus under it and
-// its service's panel lifts. Pointing at a word holds it; the turns pause off screen.
+// About hero (after getsphere.com): the three cards take turns playing their service. Pointing at a card holds it;
+// the turns pause off screen.
 (() => {
-  const cap = document.querySelector("[data-cap]"), fig = document.querySelector(".ab-stage");
-  if (!cap || !fig) return;
-  const words = [...cap.querySelectorAll(".ab-w")], cards = [...fig.querySelectorAll(".ab-panel")];
+  const fig = document.querySelector(".ab-stage");
+  if (!fig) return;
+  const cards = [...fig.querySelectorAll(".ab-panel")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cur = -1, timer = null, held = false, seen = true;
-  const show = (k) => {
-    if (k === cur) return;
-    cur = k;
-    words.forEach((w, i) => w.classList.toggle("on", i === k));
-    cards.forEach((c, i) => c.classList.toggle("on", i === k));
-  };
-  const next = () => show((cur + 1) % words.length);
+  const show = (k) => { if (k === cur) return; cur = k; cards.forEach((c, i) => c.classList.toggle("on", i === k)); };
+  const next = () => show((cur + 1) % cards.length);
   const run = () => { clearInterval(timer); timer = null; if (!reduce && seen && !held) timer = setInterval(next, 3400); };
-  [words, cards].forEach((list) => list.forEach((w, i) => {
-    w.addEventListener("pointerenter", () => { held = true; show(i); run(); });
-    w.addEventListener("pointerleave", () => { held = false; run(); });
-  }));
+  cards.forEach((c, i) => {
+    c.addEventListener("pointerenter", () => { held = true; show(i); run(); });
+    c.addEventListener("pointerleave", () => { held = false; run(); });
+  });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(fig);
   setTimeout(() => show(0), reduce ? 0 : 600);
   run();

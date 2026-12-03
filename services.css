@@ -3351,13 +3351,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab .ab-top .ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 767px) { .ab .ab-top .ab-photo { margin-top: 16px; border-radius: 14px; aspect-ratio: 4 / 3; } .ab .ab-top .ab-photo img { object-position: 60% 50%; } }
 
-/* About hero: the line's three words take turns (after getsphere.com); the current one sits on the minus (the mark's
-   short stroke) and its bento card plays its service as real UI, at the polish of the How we work hero. */
-.ab .ab-cap .ab-w { position: relative; color: var(--svx-mute); transition: color .4s ease; cursor: default; }
-.ab .ab-cap .ab-w::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: #222522;
-  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-.ab .ab-cap .ab-w.on { color: #222522; }
-.ab .ab-cap .ab-w.on::after { transform: scaleX(1); }
+/* About hero: three bento cards take turns (after getsphere.com), each playing its service as real UI, at the polish
+   of the How we work hero. */
 
 .ab .ab-stage { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ab-panel { position: relative; display: flex; flex-direction: column; min-height: 580px; border-radius: 20px; overflow: hidden; isolation: isolate; }
@@ -3459,5 +3454,5 @@ img.ab-ph-st { display: block; width: 100%; height: auto; margin-top: .45%; }
   .ab-art { width: calc(100% - 32px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ab-panel *, .ab-panel *::before, .ab-panel *::after, .ab .ab-cap .ab-w::after { transition: none !important; }
+  .ab-panel *, .ab-panel *::before, .ab-panel *::after { transition: none !important; }
 }
