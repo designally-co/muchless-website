@@ -102,7 +102,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <script src="transitions.js"></script>
 <script src="logo.js"></script>
 <script src="site.js?v=7" defer></script>
-<link rel="stylesheet" href="type.css?v=9">
+<link rel="stylesheet" href="type.css?v=11">
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="cta2.css?v=18">
 <script src="cta2.js?v=2" defer></script>
