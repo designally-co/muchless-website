@@ -1113,8 +1113,8 @@
   @keyframes hsOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--dir, 1) * -40px)); } }
   @media (max-width: 1023px) {
     .hs-gfx .wy { zoom: .68; }
-    .hs-mesh { aspect-ratio: auto; padding: 32px 0; } .hs-glass { width: 84%; }
-    .hs-mesh.has-photo { aspect-ratio: 4 / 3; padding: 0; }   /* a photo frame keeps its shape; only the graphic frame sizes to its panel */
+    /* same 16:10 frame as desktop; the glass panel is drawn at its desktop size and scaled to fit */
+    .hs-mesh, .hs-mesh.has-photo { aspect-ratio: 16 / 10; padding: 0; } .hs-glass { width: 360px; zoom: .55; }
     .hs-pane { grid-template-columns: 1fr; gap: 24px; align-items: start; }
     .hs-txt { padding-right: 0; }
     .hs-nav { position: static; transform: none; flex-direction: row; justify-content: flex-start; margin-top: 24px; grid-row: 2; }
