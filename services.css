@@ -3707,3 +3707,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 767px) { .ab-name .tr-head { font-size: clamp(22px, 6.6vw, 28px); } }
 /* phones: the two "ways" cards show their mockups at a smaller scale, so each card is about 130px shorter */
 @media (max-width: 767px) { .v-bento .hw-way .ex-stage { zoom: .72; height: 440px; } }
+/* phones: card text one step down, in line with the page's other phone cards */
+@media (max-width: 767px) {
+  .v-bento .hw-way-txt strong { font-size: 24px; line-height: 1.15; }
+  .v-bento .hw-way-txt span { font-size: 15px; line-height: 1.5; }
+}
