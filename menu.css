@@ -67,3 +67,7 @@
 .co-menu .svc-menu-grid svg { display: none; }
 .co-menu .svc-menu-grid strong { font-size: 18px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
 .co-menu .svc-menu-grid small { max-width: 30ch; font-size: 14px; line-height: 20px; }
+
+/* one text size for every menu card (Services and Company): the name at 15px medium, the line at 13px in light grey */
+.top .svc-menu-grid strong, .top .co-menu .svc-menu-grid strong { font-size: 15px; line-height: 21px; font-weight: 500; letter-spacing: -0.01em; }
+.top .svc-menu-grid small, .top .co-menu .svc-menu-grid small { font-size: 13px; line-height: 18px; }
