@@ -3641,3 +3641,13 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-sig-pen path:nth-child(2) { transition-delay: 1.9s; }
   .ab-sig-pen path:nth-child(3) { transition-delay: 3.2s; }
 }
+
+/* the document rises first; the blank sheets only fan out from behind it once it has landed */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .ab-win.ab-co { transition-delay: 0s; }
+  .ab-art::before, .ab-art::after { opacity: 0; transform: none; transition: transform .8s cubic-bezier(.16, 1, .3, 1), opacity .2s ease; }
+  .ab-art::before { transition-delay: .95s; }
+  .ab-art::after { transition-delay: 1.05s; }
+  .ab-panel.in .ab-art::before { opacity: 1; transform: translate(-4%, 18px) rotate(-5deg); }
+  .ab-panel.in .ab-art::after { opacity: 1; transform: translate(3%, 8px) rotate(3.5deg); }
+}
