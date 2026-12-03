@@ -649,9 +649,9 @@ ab += ('  <section class="svx-sec ab-name">\n'
        '      <div class="tr-pin" data-trade><div class="tr" aria-label="Much less time, cost and complexity">'
        '<div class="tr-row" aria-hidden="true"><span class="tr-lead">Much less</span>'
        '<ol class="tr-list">' + "".join(f'<li><span class="tr-less">{l.lower()}</span></li>' for l in LESS) + '</ol></div>'
-       # the eraser on its own (the mark's eraser without the short line, as drawn in Figma), its body lime so it reads
+       # the eraser on its own (the mark's eraser without the short line, as drawn in Figma), its sleeve deep lime and its face white, so it reads
        # as the one bright thing on the screen and the letters it passes over don't show through it
-       '<span class="tr-eraser" aria-hidden="true"><svg viewBox="0 -183 201 183" aria-hidden="true"><path fill="#c2f03c" d="M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0Z"/>'
+       '<span class="tr-eraser" aria-hidden="true"><svg viewBox="0 -183 201 183" aria-hidden="true"><path fill="#ffffff" d="M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0Z"/>'
        '<path fill="#5a7d08" fill-rule="evenodd" d="M0 -59.78L123.04 -182.82L200.82 -105.04L95.78 0L59.78 0ZM22.63 -59.78L60.81 -97.97L115.97 -42.81L89.15 -16L66.41 -16Z"/></svg></span>'
        # when everything is rubbed out, "Much less" goes too and the ambition takes its place
        '<p class="tr-end">Our ambition is to build a small, trusted studio that businesses return to as their needs develop.</p></div></div>\n'
