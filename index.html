@@ -977,20 +977,40 @@
   .faqs-head h2 { font-size: clamp(32px, 1.6vw + 22px, 48px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; max-width: 10ch; }
   .faqs-head p { margin: 16px 0 0; color: #7d807d; font-size: 15px; line-height: 20.6px; max-width: 30ch; }   /* the small grey line every section heading has */
 
-  /* "Much more possible", set like the services page's "What it covers": heading and line on the left two thirds,
-     a small label and a numbered list on the right third */
-  body main .why .wy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  html body main .why .why-head { grid-column: 1 / span 2; display: block; padding-right: 56px; }
-  html body main .why .why-sub { margin: 16px 0 0 !important; align-self: auto; max-width: 46ch; text-align: left !important; color: #6b6e6b; font-size: 16px; line-height: 1.55; }
-  .wy-label { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: #6b6e6b; }
-  body main .why .wy-list { display: block; list-style: none; margin: 0; padding: 0; gap: 0; background: none; border-radius: 0; border-top: 1px solid rgba(34, 37, 34, .1); }
-  body main .why .wy-list li, body main .why .wy-list li:first-child { display: flex; gap: 20px; margin: 0; padding: 16px 0; border: 0; border-bottom: 1px solid rgba(34, 37, 34, .1); border-radius: 0; background: none; flex-direction: row; }
-  body main .why .wy-list li::before { content: none; }
-  .wy-list li > span { flex: none; min-width: 24px; padding-top: 3px; font-size: 14px; color: #6b6e6b; font-variant-numeric: tabular-nums; }
-  body main .why .wy-list h3 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; color: #222522; }
-  body main .why .wy-list p { margin: 4px 0 0; max-width: none; font-size: 15px; line-height: 1.5; color: #6b6e6b; }
-  @media (max-width: 1023px) { body main .why .wy-grid { grid-template-columns: 1fr; gap: 40px; } body main .why .why-head { grid-column: auto; padding-right: 0; } }
-  @media (max-width: 767px) { body main .why .wy-list h3 { font-size: 16px; } }
+  /* "Much more possible": a stepper like the service pages' "What it covers" — the heading above, then one point at a
+     time: a real screen on the left, the point on the right, and up/down buttons with square markers on the far right */
+  html body main .why .why-head { display: block; margin-bottom: 48px; }
+  html body main .why .why-sub { margin: 16px 0 0 !important; max-width: 46ch; text-align: left !important; color: #6b6e6b; font-size: 16px; line-height: 1.55; }
+  .hs-body { position: relative; display: grid; overflow: hidden; }
+  .hs-pane { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; visibility: hidden; }
+  .hs-pane.on { visibility: visible; }
+  .hs-shot { margin: 0; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #f4f5f4; }
+  .hs-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .hs-txt { padding-right: 76px; }
+  body main .why .hs-txt h3 { margin: 0; font-size: clamp(22px, .5vw + 18px, 26px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #222522; }
+  body main .why .hs-txt p { margin: 12px 0 0; max-width: 46ch; font-size: 16px; line-height: 1.55; color: #4b4e4b; }
+  .hs-nav { position: absolute; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .hs-arrow { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: #f4f5f4; color: #222522; cursor: pointer; transition: background-color .2s; }
+  .hs-arrow:hover { background: #e9ece9; }
+  .hs-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hs-arrow:focus-visible, .hs-dot:focus-visible { outline: 2px solid #222522; outline-offset: 2px; }
+  .hs-dots { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .hs-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 2px; background: #d6d9d6; cursor: pointer; }
+  .hs-mark { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 2px; background: #222522; pointer-events: none;
+    transform: translateY(calc(var(--cur, 0) * 16px)); transition: transform .4s cubic-bezier(.65, 0, .35, 1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hs-pane.in { animation: hsIn .6s cubic-bezier(.65, 0, .35, 1) both; }
+    .hs-pane.out { visibility: visible; animation: hsOut .6s cubic-bezier(.65, 0, .35, 1) both; pointer-events: none; }
+  }
+  @keyframes hsIn { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 40px)); } to { opacity: 1; transform: none; } }
+  @keyframes hsOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--dir, 1) * -40px)); } }
+  @media (max-width: 1023px) {
+    .hs-pane { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    .hs-txt { padding-right: 0; }
+    .hs-nav { position: static; transform: none; flex-direction: row; justify-content: flex-start; margin-top: 24px; grid-row: 2; }
+    .hs-dots { flex-direction: row; }
+    .hs-mark { transform: translateX(calc(var(--cur, 0) * 16px)); }
+  }
   .faqs-list { display: flex; flex-direction: column; gap: 12px; }
   .qa { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .1); transition: background-color .25s ease, box-shadow .25s ease; }
   .qa[open] { background: #f6f7f6; box-shadow: none; }
@@ -1300,12 +1320,12 @@
 
   <!-- 4. Why muchless -->
   <section class="why" aria-labelledby="why-h">
-    <div class="hp-in wy-grid">
+    <div class="hp-in hs-wrap">
       <div class="why-head">
         <h2 id="why-h">Much more possible with the team you have.</h2>
         <p class="why-sub">More capacity for the business and more time for the people running it.</p>
         </div>
-      <div class="wy-cov"><p class="wy-label">How we work</p><ol class="wy-list"><li><span>01</span><div><h3>We connect the solution to the business.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></div></li><li><span>02</span><div><h3>We make the commitment manageable.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></div></li><li><span>03</span><div><h3>We design for everyday use.</h3><p>We consider how people understand, navigate and use the solution.</p></div></li></ol></div>
+      <div class="hs" aria-roledescription="carousel"><div class="hs-body"><div class="hs-pane on" data-k="0"><figure class="hs-shot"><img src="img/hero/01-orders.jpg" alt="" loading="lazy" width="1440" height="1024"></figure><div class="hs-txt"><h3>We connect the solution to the business.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></div></div><div class="hs-pane" data-k="1"><figure class="hs-shot"><img src="img/hero/05-team-projects.jpg" alt="" loading="lazy" width="1440" height="1024"></figure><div class="hs-txt"><h3>We make the commitment manageable.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></div></div><div class="hs-pane" data-k="2"><figure class="hs-shot"><img src="img/hero/08-frame-6.jpg" alt="" loading="lazy" width="1440" height="1024"></figure><div class="hs-txt"><h3>We design for everyday use.</h3><p>We consider how people understand, navigate and use the solution.</p></div></div><div class="hs-nav"><button type="button" class="hs-arrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button><span class="hs-dots"><button type="button" class="hs-dot" data-k="0" aria-label="Part 1"></button><button type="button" class="hs-dot" data-k="1" aria-label="Part 2"></button><button type="button" class="hs-dot" data-k="2" aria-label="Part 3"></button><i class="hs-mark" aria-hidden="true"></i></span><button type="button" class="hs-arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div></div></div>
     </div>
   </section>
 
@@ -1376,7 +1396,15 @@
 <script src="footer.js?v=1" defer></script>
 
 <script>
-(function(){var w=document.querySelector(".why");if(!w)return;if(!("IntersectionObserver" in window)){w.classList.add("in");return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add("in");o.disconnect();}},{threshold:.25});o.observe(w.querySelector("ol"));})();
+// "Much more possible": the stepper — up/down and the markers move one point at a time; the next point rises in as the
+// current one leaves, and going back reverses it
+(function(){var sec=document.querySelector(".why .hs");if(!sec)return;var panes=[].slice.call(sec.querySelectorAll(".hs-pane")),n=panes.length,cur=0,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function show(k,dir){var next=(k+n)%n;if(next===cur)return;dir=dir||(next>cur?1:-1);var old=panes[cur],neu=panes[next];cur=next;sec.style.setProperty("--cur",cur);
+if(still){panes.forEach(function(p,i){p.classList.toggle("on",i===cur);});return;}
+sec.style.setProperty("--dir",dir);old.classList.remove("on");old.classList.add("out");neu.classList.add("on","in");setTimeout(function(){old.classList.remove("out");neu.classList.remove("in");},600);}
+[].forEach.call(sec.querySelectorAll(".hs-arrow"),function(b){b.addEventListener("click",function(){show(cur+ +b.dataset.dir,+b.dataset.dir);});});
+[].forEach.call(sec.querySelectorAll(".hs-dot"),function(d){d.addEventListener("click",function(){show(+d.dataset.k);});});})();
+(function(){var w=document.querySelector(".why");if(!w)return;if(!("IntersectionObserver" in window)){w.classList.add("in");return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add("in");o.disconnect();}},{threshold:.25});o.observe(w.querySelector(".hs")||w);})();
 
   // Full header over the hero; a centred dock once you scroll past the hero's
   // headline (the page can be too short to scroll the whole hero away).
