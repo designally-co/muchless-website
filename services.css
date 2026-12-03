@@ -3536,5 +3536,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-doc { padding: 28px 20px 32px; gap: 24px; }
   .ab-props > div { grid-template-columns: 1fr; gap: 4px; }
 }
-.ab-doc .ab-st-mark svg path { fill: #c2f03c; }   /* the mark in lime on the document's title */
+.ab-doc .ab-st-mark { background: #c2f03c; } .ab-doc .ab-st-mark svg path { fill: #222522; }   /* the mark: an ink eraser on a lime tile */
 .ab-props > div { cursor: default; }   /* properties to read, not to press */
