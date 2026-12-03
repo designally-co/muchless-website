@@ -3709,6 +3709,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 767px) { .v-bento .hw-way .ex-stage { zoom: .72; height: 440px; } }
 /* phones: card text one step down, in line with the page's other phone cards */
 @media (max-width: 767px) {
-  .v-bento .hw-way-txt strong { font-size: 24px; line-height: 1.15; }
+  .v-bento .hw-way-txt strong { font-size: 20px; line-height: 1.2; letter-spacing: -0.015em; }
   .v-bento .hw-way-txt span { font-size: 15px; line-height: 1.5; }
 }
+/* phones: the second card's phone mockup is scaled down less than the windows in the first card */
+@media (max-width: 767px) { .v-bento .hw-way .ex-stage.id { zoom: .9; height: 400px; } .v-bento .hw-way .id .srcs { width: 220px; max-width: none; } }
