@@ -895,6 +895,24 @@
   .services.hp { background: #222522; color: #ffffff; border-radius: 24px; padding-left: 44px; padding-right: 44px; }
   /* full screen, not a box: the ink runs edge to edge while the content keeps the page's column */
   .services.hp { border-radius: 0; padding-left: 0; padding-right: 0; box-shadow: 0 0 0 100vmax #222522; clip-path: inset(0 -100vmax); }
+  /* services hierarchy: section heading, then the open service, then the closed ones.
+     Closed rows step back; the open row and its description lead; actions are real buttons, never underlined. */
+  body main .services .acc-n { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .4); }
+  body main .services .acc-name { font-size: 24px; line-height: 1.15; color: rgba(255, 255, 255, .55); transition: color .2s ease; }
+  body main .services .acc-item.open .acc-name, body main .services .acc-row:hover .acc-name { color: #ffffff; }
+  body main .services .acc-item.open .acc-n { color: rgba(255, 255, 255, .7); }
+  body main .services .acc-copy { gap: 24px; }
+  body main .services .acc-copy p { max-width: 34ch; font-size: 20px; line-height: 1.45; letter-spacing: -0.015em; color: rgba(255, 255, 255, .9); }
+  body main .services .acc-copy a { display: inline-flex; align-items: center; margin-top: 0; padding: 12px 18px; border-radius: 8px;
+    background: rgba(255, 255, 255, .1); color: #ffffff; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em;
+    text-decoration: none; transition: background-color .2s ease; }
+  body main .services .acc-copy a:hover { background: rgba(255, 255, 255, .18); color: #ffffff; }
+  body main .services .svc-all { background: #ffffff; color: #222522; box-shadow: none; font-size: 15px; font-weight: 600; }
+  body main .services .svc-all:hover { background: #e8eae8; }
+  @media (max-width: 767px) {
+    body main .services .acc-name { font-size: 20px; }
+    body main .services .acc-copy p { font-size: 17px; }
+  }
   .services .svc-head h2 { color: #ffffff; }
   .services .svc-side p { color: rgba(255, 255, 255, .6); }
   .services .svc-all:focus-visible { outline-color: #ffffff; }
@@ -1177,7 +1195,7 @@
       <ul class="acc-list">
         <li class="acc-item open">
           <button class="acc-row" type="button" aria-expanded="true" aria-controls="svc-0" id="svc-h-0">
-            <span class="acc-n">(01)</span><span class="acc-name">Discovery and planning</span>
+            <span class="acc-n">01</span><span class="acc-name">Discovery and planning</span>
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-0" role="region" aria-labelledby="svc-h-0"><div class="acc-panel-in">
@@ -1190,7 +1208,7 @@
         </li>
         <li class="acc-item">
           <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-1" id="svc-h-1">
-            <span class="acc-n">(02)</span><span class="acc-name">AI integration</span>
+            <span class="acc-n">02</span><span class="acc-name">AI integration</span>
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-1" role="region" aria-labelledby="svc-h-1"><div class="acc-panel-in">
@@ -1203,7 +1221,7 @@
         </li>
         <li class="acc-item">
           <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-2" id="svc-h-2">
-            <span class="acc-n">(03)</span><span class="acc-name">Workflow automation</span>
+            <span class="acc-n">03</span><span class="acc-name">Workflow automation</span>
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-2" role="region" aria-labelledby="svc-h-2"><div class="acc-panel-in">
@@ -1216,7 +1234,7 @@
         </li>
         <li class="acc-item">
           <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-3" id="svc-h-3">
-            <span class="acc-n">(04)</span><span class="acc-name">Custom apps</span>
+            <span class="acc-n">04</span><span class="acc-name">Custom apps</span>
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-3" role="region" aria-labelledby="svc-h-3"><div class="acc-panel-in">
@@ -1229,7 +1247,7 @@
         </li>
         <li class="acc-item">
           <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-4" id="svc-h-4">
-            <span class="acc-n">(05)</span><span class="acc-name">UX/UI improvement</span>
+            <span class="acc-n">05</span><span class="acc-name">UX/UI improvement</span>
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-4" role="region" aria-labelledby="svc-h-4"><div class="acc-panel-in">
@@ -1242,7 +1260,7 @@
         </li>
         <li class="acc-item">
           <button class="acc-row" type="button" aria-expanded="false" aria-controls="svc-5" id="svc-h-5">
-            <span class="acc-n">(06)</span><span class="acc-name">Ongoing care</span>
+            <span class="acc-n">06</span><span class="acc-name">Ongoing care</span>
             <span class="acc-ico" aria-hidden="true"><svg class="ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg><svg class="plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></span>
           </button>
           <div class="acc-panel" id="svc-5" role="region" aria-labelledby="svc-h-5"><div class="acc-panel-in">
