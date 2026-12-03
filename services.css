@@ -3523,7 +3523,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-doc .ab-st-mark { width: 52px; height: 52px; border-radius: 12px; flex: none; }
 .ab-props { display: grid; gap: 2px; margin: 0; }
 .ab-props > div { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 16px; padding: 10px 12px; margin: 0 -12px; border-radius: 8px; }
-.ab-props > div:hover { background: rgba(255, 255, 255, .05); }
 .ab-props dt { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .55); }
 .ab-props dt svg { width: 16px; height: 16px; flex: none; }
 .ab-props dd { margin: 0; font-size: 15px; font-weight: 500; color: #fff; }
@@ -3537,3 +3536,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-doc { padding: 28px 20px 32px; gap: 24px; }
   .ab-props > div { grid-template-columns: 1fr; gap: 4px; }
 }
+.ab-doc .ab-st-mark svg path { fill: #c2f03c; }   /* the mark in lime on the document's title */
+.ab-props > div { cursor: default; }   /* properties to read, not to press */
