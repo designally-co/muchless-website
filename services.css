@@ -3502,3 +3502,15 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-facts li { background: #333633; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 28px 56px -24px rgba(0, 0, 0, .75); }
 }
 @media (max-width: 1023px) { .ab-facts li { background: #333633; box-shadow: 0 16px 32px -20px rgba(0, 0, 0, .6); } }
+
+/* About hero: the window centred in the card, the three facts inside it beside the line */
+@media (min-width: 1024px) {
+  .ab-art { margin: 64px auto 0; width: min(1000px, calc(100% - 112px)); }
+  .ab-win.ab-co { left: 0; right: 0; }
+  .ab-co-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .ab-facts { position: static; width: auto; gap: 10px; }
+  .ab-facts li { opacity: 1; transform: none; box-shadow: none; background: rgba(255, 255, 255, .06); }
+  .ab-facts li:nth-child(2) { margin: 0; }
+  .ab-facts .ic { background: rgba(255, 255, 255, .08); }
+}
+@media (max-width: 1023px) { .ab-facts li { box-shadow: none; background: rgba(255, 255, 255, .06); } }
