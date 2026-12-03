@@ -975,6 +975,7 @@
   .faqs .hp-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
   .faqs-head { position: sticky; top: 120px; }
   .faqs-head h2 { font-size: clamp(32px, 1.6vw + 22px, 48px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; max-width: 10ch; }
+  .faqs-head p { margin: 16px 0 0; color: #7d807d; font-size: 15px; line-height: 20.6px; max-width: 30ch; }   /* the small grey line every section heading has */
   .faqs-list { display: flex; flex-direction: column; gap: 12px; }
   .qa { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(34, 37, 34, .1); transition: background-color .25s ease, box-shadow .25s ease; }
   .qa[open] { background: #f6f7f6; box-shadow: none; }
@@ -1301,7 +1302,7 @@
   <!-- 6. Closing action: the shared banner (cta.css) -->
   <section class="faqs hp" aria-labelledby="faqs-h">
     <div class="hp-in">
-      <div class="faqs-head"><h2 id="faqs-h">Your questions, answered.</h2></div>
+      <div class="faqs-head"><h2 id="faqs-h">Your questions, answered.</h2><p>What a project costs, what happens after handover and how we use AI.</p></div>
       <div class="faqs-list">
           <details class="qa" name="faq" open><summary>What does a project cost?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><p>The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment. Clients should see three separate costs: the project fee, running costs and ongoing care.</p></details>
           <details class="qa" name="faq"><summary>What are running costs?<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><p>Hosting, software subscriptions, AI usage and other services the solution needs. We show an expected monthly running cost, with assumptions where usage can vary.</p></details>
