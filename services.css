@@ -3596,3 +3596,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-props { border-top: 0; padding-top: 0; margin-top: 0; }
 /* the running head keeps its rule underneath (the only line in the document) */
 .ab-doc-run { padding-bottom: 14px; border-bottom: 1px solid rgba(34, 37, 34, .12); }
+
+/* About hero: a letter's sign-off. The signature sits on a signing line; under it the name and the role */
+.ab-signoff { display: grid; justify-items: start; gap: 0; margin-top: 8px; width: 220px; }
+.ab-signoff .ab-sig { width: 150px; margin: 0 0 -10px 6px; position: relative; z-index: 1; }
+.ab-sign-line { display: block; width: 100%; height: 1px; background: rgba(34, 37, 34, .25); margin-bottom: 12px; }
+.ab-signoff b { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; color: #222522; }
+.ab-win.ab-co .ab-signoff small { font-size: 13px; line-height: 18px; color: #848784; }
