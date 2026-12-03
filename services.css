@@ -3750,3 +3750,17 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 
 /* About statement: the right half of the page, starting at the screen's midline (the page column is centred) */
 @media (min-width: 1024px) { .ab-mf .mf { width: 50%; max-width: none; margin-left: auto; margin-right: 0; } }
+/* "What it covers" on phones, like the homepage "Much more possible": a swipeable row, each part a little narrower
+   than the screen so the next one peeks in; image on top (16:10, as on desktop), title and text under it; no buttons */
+@media (max-width: 767px) {
+  .svx-inc-body { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .svx-inc-body::-webkit-scrollbar { display: none; }
+  .svx-inc-pane, .svx-inc-pane.on, .svx-inc-pane.out { display: grid; flex: 0 0 84%; grid-template-columns: 1fr; gap: 16px;
+    align-content: start; align-items: start; scroll-snap-align: start; animation: none !important; opacity: 1; transform: none; visibility: visible; }
+  .svx-inc-pane .svx-inc-shot { order: -1; aspect-ratio: 16 / 10; padding: 0; }
+  .svx-inc-pane .svx-inc-shot.own { padding: 16px; }
+  .svx-inc-pane .txt { display: block; padding: 0; }
+  .svx-inc-pane .txt p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #6b6e6b; }
+  .svx-inc-body > .svx-inc-nav, .svx-inc-nav { display: none; }
+}
