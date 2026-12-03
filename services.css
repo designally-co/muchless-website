@@ -3484,3 +3484,21 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-facts li { background: #fff; box-shadow: 0 16px 32px -20px rgba(40, 60, 0, .4); }
 }
 @media (prefers-reduced-motion: reduce) { .ab-facts li, .ab-win.ab-co { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+/* About hero: the founder's words on a dark card, drawn as square pixels (services.js). They assemble when the card
+   comes into view and scatter from the pointer, then settle back. The real text stays in the page for readers;
+   with reduced motion, or without the script, it is shown as ordinary type. */
+.ab-panel.ab-speech { min-height: 560px; padding: clamp(28px, 4vw, 64px); gap: 28px; color: #fff;
+  background: radial-gradient(90% 70% at 85% 0%, rgba(255, 255, 255, .1), transparent 60%), radial-gradient(60% 60% at 0% 100%, rgba(194, 240, 60, .08), transparent 70%),
+    linear-gradient(160deg, #343734 0%, #222522 50%, #161816 100%); }
+.sp-canvas { display: block; flex: 1; width: 100%; min-height: 280px; cursor: default; touch-action: pan-y; }
+.sp-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.sp-text p { margin: 0; }
+.sp-sign { position: relative; z-index: 1; }
+.sp-sign .ab-sig { filter: invert(1); width: 150px; }
+.sp-sign small { color: rgba(255, 255, 255, .6); }
+/* without the pixels: the words as type */
+.ab-speech.static .sp-canvas { display: none; }
+.ab-speech.static .sp-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; flex: 1; display: flex; align-items: center; }
+.ab-speech.static .sp-text p { max-width: 22ch; font-size: clamp(32px, 3vw + 12px, 64px); line-height: 1.12; letter-spacing: -0.035em; color: #fff; }
+@media (max-width: 767px) { .ab-panel.ab-speech { min-height: 520px; } }
