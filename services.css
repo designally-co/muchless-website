@@ -3547,7 +3547,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-props dt { color: #6b6e6b; }
 .ab-win.ab-co .ab-sig { filter: none; }
 .ab-win.ab-co .ab-sign small { color: #6b6e6b; }
-@media (min-width: 1024px) { .ab-panel { min-height: 660px; } }   /* room for the stacked title and the signature, with the window still running off the foot */
+@media (min-width: 1024px) { .ab-panel { min-height: 690px; } }   /* room for the stacked title and the signature, with the window still running off the foot */
 
 /* About hero document, type hierarchy: the title leads, the line reads as its standfirst (grouped close under it, one
    step down in size and colour), the facts are quiet reference text, and the signature closes */
