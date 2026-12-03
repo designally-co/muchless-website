@@ -1512,7 +1512,14 @@ function show(k,dir){var next=(k+n)%n;if(next===cur)return;dir=dir||(next>cur?1:
 if(still){panes.forEach(function(p,i){p.classList.toggle("on",i===cur);});return;}
 sec.style.setProperty("--dir",dir);old.classList.remove("on");old.classList.add("out");neu.classList.add("on","in");setTimeout(function(){old.classList.remove("out");neu.classList.remove("in");},600);}
 [].forEach.call(sec.querySelectorAll(".hs-arrow"),function(b){b.addEventListener("click",function(){show(cur+ +b.dataset.dir,+b.dataset.dir);});});
-[].forEach.call(sec.querySelectorAll(".hs-dot"),function(d){d.addEventListener("click",function(){show(+d.dataset.k);});});})();
+[].forEach.call(sec.querySelectorAll(".hs-dot"),function(d){d.addEventListener("click",function(){show(+d.dataset.k);});});
+// auto slide: the next point every 5s while the stepper is on screen; it waits while the pointer or focus is on it,
+// starts its count again after a click, and never runs with reduced motion
+if(!still){var seen=false,held=false,t=0;var tick=function(){clearInterval(t);if(seen&&!held)t=setInterval(function(){show(cur+1,1);},5000);};
+new IntersectionObserver(function(e){seen=e[0].isIntersecting;tick();},{threshold:.4}).observe(sec);
+sec.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){held=true;tick();}});sec.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"){held=false;tick();}});
+sec.addEventListener("focusin",function(){held=true;tick();});sec.addEventListener("focusout",function(e){if(!sec.contains(e.relatedTarget)){held=false;tick();}});
+sec.addEventListener("click",tick);}})();
 (function(){var w=document.querySelector(".why");if(!w)return;if(!("IntersectionObserver" in window)){w.classList.add("in");return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add("in");o.disconnect();}},{threshold:.25});o.observe(w.querySelector(".hs")||w);})();
 
   // Full header over the hero; a centred dock once you scroll past the hero's
