@@ -3252,8 +3252,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .qa .qa-list li { margin: 0; }
 
 /* ===== About (unslopped): hero line under the headline, compact values, the name as the page's one moment ===== */
-.ab .ab-top { flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: 48px; }
-.ab .ab-top p.svx-desc { max-width: none; font-size: 20px; line-height: 1.4; text-align: left; color: var(--svx-mute); }
+/* hero: headline left, its line on the right as on the other pages, the cards full width under both */
+.ab .ab-top { flex-wrap: wrap; padding-bottom: 48px; }
+.ab .ab-top .ab-stage { flex: 0 0 100%; }
+@media (max-width: 767px) { .ab .ab-top { flex-direction: column; align-items: flex-start; gap: 16px; } }
 .ab-vals { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; margin: 0; padding: 0; list-style: none; }
 .ab-vals h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: #222522; }
 .ab-vals p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--svx-mute); }
@@ -3357,7 +3359,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab .ab-cap .ab-w.on { color: #222522; }
 .ab .ab-cap .ab-w.on::after { transform: scaleX(1); }
 
-.ab .ab-stage { width: 100%; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ab .ab-stage { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ab-panel { position: relative; display: flex; flex-direction: column; min-height: 580px; border-radius: 20px; overflow: hidden; isolation: isolate; }
 .ab-panel:nth-child(1) { color: #fff; background: radial-gradient(90% 70% at 85% 0%, rgba(255, 255, 255, .12), transparent 60%), linear-gradient(160deg, #3a3d3a 0%, #222522 55%, #171917 100%); }
 .ab-panel:nth-child(2) { color: #222522; background: radial-gradient(90% 70% at 90% 0%, rgba(255, 255, 255, .45), transparent 60%), radial-gradient(70% 60% at 0% 100%, rgba(60, 90, 0, .22), transparent 70%),
