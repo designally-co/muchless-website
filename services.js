@@ -332,16 +332,15 @@
     dpr = Math.min(2, devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    const size = Math.max(26, Math.min(72, W * 0.06)), lh = size * 1.12, maxW = Math.min(W, size * 13);
     const off = document.createElement("canvas"); off.width = cv.width; off.height = cv.height;
     const o = off.getContext("2d");
     o.scale(dpr, dpr); o.fillStyle = "#fff"; o.textBaseline = "alphabetic";
-    o.font = `400 ${size}px Mulish, "Helvetica Neue", Arial, sans-serif`;
-    if ("letterSpacing" in o) o.letterSpacing = `${(-0.035 * size).toFixed(2)}px`;
-    const lines = [];
-    let line = "";
-    text.split(/\s+/).forEach((w) => { const t = line ? line + " " + w : w; if (o.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
-    if (line) lines.push(line);
+    // the largest size at which the words, wrapped to the card's full width, still fit its height
+    const setFont = (sz) => { o.font = `400 ${sz}px Mulish, "Helvetica Neue", Arial, sans-serif`; if ("letterSpacing" in o) o.letterSpacing = `${(-0.035 * sz).toFixed(2)}px`; };
+    const wrap = () => { const out = []; let line = ""; text.split(/\s+/).forEach((w) => { const t = line ? line + " " + w : w; if (o.measureText(t).width > W && line) { out.push(line); line = w; } else line = t; }); if (line) out.push(line); return out; };
+    let size = 220, lines = [];
+    for (; size > 24; size -= 2) { setFont(size); lines = wrap(); if (lines.length * size * 1.08 <= H * 0.96 && lines.every((l) => o.measureText(l).width <= W)) break; }
+    const lh = size * 1.08;
     const y0 = (H - lines.length * lh) / 2 + size * 0.85;
     lines.forEach((l, i) => o.fillText(l, 0, y0 + i * lh));
     const gap = Math.max(2, Math.round(size / 18)) * dpr, data = o.getImageData(0, 0, off.width, off.height).data;
