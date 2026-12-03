@@ -710,3 +710,5 @@ html[data-brief="5"] .br-foot .bv5 { display: flex; }
 }
 /* phones: the screens graphic stays a small accent beside the form, not a hero */
 @media (max-width: 767px) { .br-dev { width: min(240px, 66%); } .br-foot { padding-top: 16px; } }
+/* phones: no screens graphic in Start a project; the form follows the intro directly */
+@media (max-width: 767px) { html[data-brief="5"] .br-foot { display: none; } }
