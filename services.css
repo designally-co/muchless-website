@@ -3413,7 +3413,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
    services.js sets --x, how far the eraser has crossed each item. */
 .tr-pin { height: 620vh; margin-top: 8px; }   /* a long hold, so each word takes a good stretch of scrolling to erase */
 .tr { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-.tr-row { display: flex; justify-content: center; align-items: baseline; gap: .28em; font-size: clamp(44px, 5.8vw, 104px); line-height: 1.15; font-weight: 400; letter-spacing: -0.04em; color: #222522; }
+.tr-row { display: flex; justify-content: center; align-items: baseline; gap: .28em; font-size: clamp(44px, 5.8vw, 104px); line-height: 1.15; font-weight: 400; letter-spacing: -0.04em; color: #5a7d08; }
 .tr-lead { flex: none; white-space: nowrap; }
 .tr-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .08em; will-change: transform; }
 .tr-list li { display: grid; justify-items: start; }
