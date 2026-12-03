@@ -3419,7 +3419,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .tr-list li { display: grid; justify-items: start; }
 .tr-list li > span { grid-area: 1 / 1; white-space: nowrap; }
 .tr-less { clip-path: inset(-10% -2% -10% var(--x, 0px)); }
-.tr-lead { clip-path: inset(-10% -2% -10% var(--x, 0px)); }
 /* the ambition takes the sentence's place once everything is rubbed out */
 .tr-end { position: absolute; left: 50%; top: 50%; width: min(100%, 24ch); margin: 0; padding: 0; translate: -50% -50%; text-align: center; align-items: center;
   font-size: clamp(28px, 2.6vw + 10px, 52px); line-height: 1.15; letter-spacing: -0.035em; color: #222522; text-wrap: balance;

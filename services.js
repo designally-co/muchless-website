@@ -225,16 +225,16 @@
 })();
 
 // About: the trade. "Much less" reads into each item on its right ("Much less time"). While the section holds the screen
-// the eraser rubs the items out one by one, and after each the next moves up beside "Much less". Then it rubs "Much
-// less" out too, and the ambition appears in its place. Scrolling back puts everything back.
+// the eraser rubs the items out one by one, and after each the next moves up beside "Much less". Then "Much less"
+// fades away and the ambition appears in its place. Scrolling back puts everything back.
 (() => {
   const pin = document.querySelector("[data-trade]");
   if (!pin) return;
   const box = pin.querySelector(".tr"), list = pin.querySelector(".tr-list"), rows = [...list.children], lead = pin.querySelector(".tr-lead"), end = pin.querySelector(".tr-end"), er = pin.querySelector(".tr-eraser");
   const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (m) => m * m * (3 - 2 * m);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { pin.classList.add("still"); return; }
-  let W = [], WL = 0, H = 0;
-  const measure = () => { W = rows.map((r) => r.querySelector(".tr-less").offsetWidth + 8); WL = lead.offsetWidth + 8; H = rows[1] ? rows[1].offsetTop - rows[0].offsetTop : 0; };
+  let W = [], H = 0;
+  const measure = () => { W = rows.map((r) => r.querySelector(".tr-less").offsetWidth + 8); H = rows[1] ? rows[1].offsetTop - rows[0].offsetTop : 0; };
   let ticking = false;
   const update = () => {
     ticking = false;
@@ -250,9 +250,9 @@
       if (e > 0 && e < 1) { target = row.querySelector(".tr-less"); tx = x; }
     });
     list.style.transform = `translateY(${(-up * H).toFixed(1)}px)`;
-    const xl = qb * WL;
-    lead.style.setProperty("--x", xl.toFixed(1) + "px");
-    if (qb > 0 && qb < 1) { target = lead; tx = xl; }
+    // "Much less" fades away on its own (no eraser), and the ambition comes in after it
+    lead.style.opacity = (1 - ease(qb)).toFixed(3);
+    lead.style.transform = `translateY(${(-ease(qb) * 12).toFixed(1)}px)`;
     end.style.setProperty("--m", ease(qc).toFixed(3));
     end.style.visibility = qc > 0 ? "visible" : "hidden";
     if (!target) { er.classList.remove("on"); return; }
