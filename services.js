@@ -224,15 +224,43 @@
 
 })();
 
-// About: the "much less / much more" moment plays once when it scrolls into view
+// About: the trade. The section holds the screen while it scrolls past; the eraser crosses each row in turn, rubbing
+// the "less" word out and leaving its "more" partner behind it. Scrolling back puts the words back.
 (() => {
-  const ml = document.querySelector(".ml");
-  if (!ml) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { ml.classList.add("go", "done"); return; }
-  const ul = ml.querySelector(".ml-less ul"), setW = () => ml.style.setProperty("--w", ul.offsetWidth + "px");
-  setW(); addEventListener("resize", setW);
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ml.classList.add("go"); io.disconnect(); setTimeout(() => ml.classList.add("done"), 3400); } }), { threshold: 0.45 });
-  io.observe(ml);
+  const pin = document.querySelector("[data-trade]");
+  if (!pin) return;
+  const box = pin.querySelector(".tr"), rows = [...pin.querySelectorAll(".tr-list li")], er = pin.querySelector(".tr-eraser");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    pin.classList.add("still"); box.classList.add("done"); rows.forEach((r) => r.style.setProperty("--x", "100vw")); return;
+  }
+  let W = [];
+  const measure = () => { W = rows.map((r) => Math.max(r.querySelector(".tr-less").offsetWidth, r.querySelector(".tr-more").offsetWidth) + 8); };
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = pin.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = span > 0 ? clamp(-r.top / span) : 0;
+    const q = clamp((p - 0.06) / 0.82);   // a moment of rest before the first row and after the last
+    let active = -1;
+    rows.forEach((row, i) => {
+      const t = clamp(q * rows.length - i);
+      row.style.setProperty("--x", (t * W[i]).toFixed(1) + "px");
+      if (t > 0 && t < 1) active = i;
+    });
+    box.classList.toggle("done", q >= 1);
+    if (active < 0) { er.classList.remove("on"); return; }
+    const row = rows[active], rb = row.getBoundingClientRect(), bb = box.getBoundingClientRect();
+    const x = parseFloat(row.style.getPropertyValue("--x")), ew = er.offsetWidth, eh = er.offsetHeight;
+    // the eraser's foot (30% in from its left) rides the wiping edge, its base on the row's baseline
+    er.style.transform = `translate(${(rb.left - bb.left + x - ew * 0.3).toFixed(1)}px, ${(rb.top - bb.top + rb.height * 0.82 - eh).toFixed(1)}px)`;
+    er.classList.add("on");
+  };
+  const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", tick, { passive: true });
+  addEventListener("resize", () => { measure(); update(); });
+  (document.fonts?.ready || Promise.resolve()).then(() => { measure(); update(); });
+  measure(); update();
 })();
 
 // About: the manifesto reads itself as you scroll; words fill from grey to ink (after microdose.studio)
