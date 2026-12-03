@@ -995,6 +995,11 @@
   body main .belief-text { justify-self: end; gap: 28px; width: 100%; max-width: 760px; margin-right: 4%; }
   body main .belief-text p, body main .belief-pin .belief-text p { max-width: none; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.38; font-weight: 400; letter-spacing: -0.02em; text-wrap: pretty; }
   @media (min-width: 1024px) { body main .belief { grid-template-columns: minmax(0, 1fr) minmax(0, calc(760px + 4%)); } }
+  /* the pinned statement is only as tall as its content (not a full screen), so once it lets go the case studies
+     follow right under it instead of after a screen of empty space */
+  body main .belief-pin .belief { height: auto; padding-bottom: 0; }
+  body main .belief-pin + .stories { padding-top: 120px; }
+  @media (max-width: 767px) { body main .belief-pin .belief { padding-top: 96px !important; } body main .belief-pin + .stories { padding-top: 80px; } }
   @media (max-width: 767px) { body main .belief-text { margin-right: 0; gap: 20px; } body main .belief-text p, body main .belief-pin .belief-text p { font-size: 22px; } }
   /* the banner heading keeps its size but takes the headings' weight */
   body main #cta-h { font-weight: 400; }
