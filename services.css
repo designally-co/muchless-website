@@ -3616,3 +3616,13 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-art .ab-swash { width: 190px; height: 32px; stroke: none; }   /* the card's 16px icon rule must not shrink the stroke */
 .ab-signoff .ab-sig.ab-sig-type { width: auto; margin: 0 0 6px -6px; }
 @media (max-width: 767px) { .ab-art .ab-swash { width: 150px; height: 26px; } }
+
+/* About hero: an original hand-drawn signature (one fast monoline). Each stroke draws on in turn when the card comes in. */
+.ab-art .ab-sig-pen { display: block; width: 180px; height: auto; margin: 0 0 4px -4px; overflow: visible; }
+.ab-sig-pen path { fill: none; stroke: #222522; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.6, 0, .3, 1); }
+.ab-sig-pen path:nth-child(2) { transition-duration: 1.3s; transition-delay: .8s; }
+.ab-sig-pen path:nth-child(3) { transition-duration: .15s; transition-delay: 2.1s; }
+.ab-panel.in .ab-sig-pen path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .ab-sig-pen path { stroke-dashoffset: 0; transition: none; } }
+@media (max-width: 767px) { .ab-art .ab-sig-pen { width: 150px; } }
