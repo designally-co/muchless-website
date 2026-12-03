@@ -3348,3 +3348,67 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab .ab-top .ab-photo { width: 100%; margin: 28px 0 0; border-radius: 20px; overflow: hidden; background: #eef0ee; aspect-ratio: 1792 / 768; }
 .ab .ab-top .ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 767px) { .ab .ab-top .ab-photo { margin-top: 16px; border-radius: 14px; aspect-ratio: 4 / 3; } .ab .ab-top .ab-photo img { object-position: 60% 50%; } }
+
+/* About hero (after getsphere.com): no photo. The line's three words take turns; the current one sits on the minus
+   (the mark's short stroke, square ends) and lifts its service's panel. Each panel's drawing is built in HTML. */
+.ab .ab-cap .ab-w { position: relative; color: var(--svx-mute); transition: color .4s ease; cursor: default; }
+.ab .ab-cap .ab-w::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: #222522;
+  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.ab .ab-cap .ab-w.on { color: #222522; }
+.ab .ab-cap .ab-w.on::after { transform: scaleX(1); }
+
+.ab .ab-stage { width: 100%; margin: 28px 0 0; padding: clamp(24px, 3vw, 48px); border-radius: 20px; background: #f2f3f2;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-items: end; }
+.ab-panel { display: grid; gap: 18px; padding: 16px 16px 20px; border-radius: 16px; background: #ffffff; opacity: .55;
+  transform: translateY(14px); transition: opacity .5s ease, transform .7s cubic-bezier(.22, 1, .36, 1), box-shadow .7s ease; }
+.ab-panel.on { opacity: 1; transform: none; box-shadow: 0 30px 60px -32px rgba(34, 37, 34, .35); }
+.ab-art { height: clamp(150px, 15vw, 220px); border-radius: 10px; background: #f2f3f2; padding: 16px; display: flex; gap: 12px; overflow: hidden; }
+.ab-art i, .ab-art b { display: block; }
+.ab-tag { display: grid; gap: 4px; padding: 0 4px; }
+.ab-tag b { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; color: #222522; }
+.ab-tag span { font-size: 14px; line-height: 20px; color: #4b4e4b; text-wrap: pretty; }
+
+/* AI: a document whose key line gets picked out, and a short summary beside it */
+.ab-doc { flex: 3; background: #ffffff; border-radius: 6px; padding: 14px; display: grid; gap: 9px; align-content: start; }
+.ab-doc i, .ab-sum i { height: 7px; background: #e7e9e7; }
+.ab-doc i.s, .ab-sum i.s { width: 60%; }
+.ab-doc i.hl { position: relative; }
+.ab-doc i.hl::after { content: ""; position: absolute; inset: -2px 0; background: #c2f03c; transform: scaleX(0); transform-origin: left;
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1) .3s; }
+.ab-sum { flex: 2; align-self: end; background: #ffffff; border-radius: 6px; padding: 12px; display: grid; gap: 8px;
+  opacity: 0; transform: translateY(8px); transition: opacity .4s ease .9s, transform .6s cubic-bezier(.22, 1, .36, 1) .9s; }
+.ab-sum i { background: #222522; height: 6px; }
+.ab-panel.on .ab-doc i.hl::after { transform: scaleX(1); }
+.ab-panel.on .ab-sum { opacity: 1; transform: none; }
+
+/* design: an app with its sidebar, and the row people need moving up to the top */
+.ab-app { flex: 1; display: flex; gap: 8px; background: #ffffff; border-radius: 6px; padding: 10px; }
+.ab-side { width: 22%; background: #222522; border-radius: 4px; padding: 8px 6px; display: grid; gap: 6px; align-content: start; }
+.ab-side i { height: 5px; background: rgba(255, 255, 255, .25); }
+.ab-side i:first-child { background: #c2f03c; }
+.ab-rows { flex: 1; display: grid; gap: 6px; align-content: start; position: relative; }
+.ab-rows i { height: 22px; border-radius: 4px; background: #f2f3f2; transition: transform .7s cubic-bezier(.22, 1, .36, 1) .3s, background-color .5s ease .3s; }
+.ab-panel.on .ab-rows i.hl { background: #c2f03c; transform: translateY(-28px); }
+.ab-panel.on .ab-rows i:first-child { transform: translateY(28px); }
+
+/* automation: three steps joined by strokes, completing one after another */
+.ab-flow { flex: 1; display: flex; align-items: center; }
+.ab-flow i { flex: none; width: 26%; aspect-ratio: 1; border-radius: 8px; background: #ffffff; transition: background-color .4s ease; }
+.ab-flow b { flex: 1; height: 4px; background: #e7e9e7; position: relative; }
+.ab-flow b::after { content: ""; position: absolute; inset: 0; background: #222522; transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+.ab-panel.on .ab-flow i { background: #c2f03c; }
+.ab-panel.on .ab-flow b::after { transform: scaleX(1); }
+.ab-flow i:nth-of-type(1) { transition-delay: .2s; } .ab-flow b:nth-of-type(1)::after { transition-delay: .55s; }
+.ab-flow i:nth-of-type(2) { transition-delay: .95s; } .ab-flow b:nth-of-type(2)::after { transition-delay: 1.3s; }
+.ab-flow i:nth-of-type(3) { transition-delay: 1.7s; }
+
+/* tablets and phones: the panels sit in one row you swipe, the current one in front */
+@media (max-width: 900px) {
+  .ab .ab-stage { grid-template-columns: 1fr; padding: 16px; border-radius: 14px; }
+  .ab-panel { display: none; transform: none; }
+  .ab-panel.on { display: grid; box-shadow: none; }
+  .ab-art { height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-panel, .ab-panel *, .ab-panel *::after, .ab .ab-cap .ab-w::after { transition: none !important; }
+}

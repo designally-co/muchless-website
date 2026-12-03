@@ -81,7 +81,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
     </div>
   </section>''' if closing else ""
     base_tag = f'\n<base href="{base}">' if base else ""
-    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=46" defer></script>' if css else ""
+    extra = f'\n<link rel="stylesheet" href="{css}">\n<script src="services.js?v=47" defer></script>' if css else ""
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -310,7 +310,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=283")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=284")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -350,7 +350,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=283")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=284")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -579,7 +579,7 @@ HW_FAQ = SVC_FAQ + [("What makes a project a good fit?", fit_ans)]
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary>{a_ if a_.startswith("<") else f"<p>{a_}</p>"}</details>' for k, (q, a_) in enumerate(HW_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=283")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=284")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -601,11 +601,22 @@ PRACTICE = ["Examine the existing workflow with the people who use it.", "Agree 
             "Reuse useful tools and build where the business needs something different.", "Apply AI where it contributes to the result or makes delivery more efficient.",
             "Begin with a focused, useful version and improve it through real use.", "Test the complete experience, including waiting, errors, exceptions and recovery.",
             "Explain costs, dependencies, ownership and ongoing responsibilities before handover."]
+# hero panels (after getsphere.com's hero): no photo. The line's three words take turns, and each lifts a small drawn
+# panel of the service it stands for, built in HTML so the page needs no image of its own
+AB_PANELS = [("AI integration", "Bring AI into documents, knowledge and content.",
+              '<div class="ab-doc"><i></i><i></i><i class="hl"></i><i></i><i class="s"></i></div><div class="ab-sum"><i></i><i class="s"></i></div>'),
+             ("UX/UI improvement", "Improve an existing app’s usability and journeys.",
+              '<div class="ab-app"><div class="ab-side"><i></i><i></i><i></i><i></i></div><div class="ab-rows"><i></i><i class="hl"></i><i></i><i></i></div></div>'),
+             ("Workflow automation", "Connect your tools and automate repeated steps.",
+              '<div class="ab-flow"><i></i><b></b><i></i><b></b><i></i></div>')]
 ab = '<div class="svx ab">\n'
 # hero: the mission with its line directly under it
 ab += ('  <section class="svx-top ab-top">\n    <h1>Give businesses the capability to go further.</h1>\n'
-       '    <p class="svx-desc">AI, design and automation for business.</p>\n'
-       '    <figure class="ab-photo"><img src="img/about/studio-desk.jpg" alt="A tidy studio desk with a laptop showing a business app, a notebook, printed sheets and a lime eraser" width="1792" height="768" fetchpriority="high"></figure>\n  </section>\n')
+       '    <p class="svx-desc ab-cap" data-cap><span class="ab-w" data-k="0">AI</span>, <span class="ab-w" data-k="1">design</span> and <span class="ab-w" data-k="2">automation</span> for business.</p>\n'
+       '    <figure class="ab-stage" aria-label="AI integration, UX/UI improvement and workflow automation">'
+       + "".join(f'<div class="ab-panel" data-k="{k}"><div class="ab-art" aria-hidden="true">{art}</div><div class="ab-tag"><b>{n}</b><span>{d}</span></div></div>'
+                 for k, (n, d, art) in enumerate(AB_PANELS))
+       + '</figure>\n  </section>\n')
 # why we exist: a manifesto that reads itself as you scroll (after microdose.studio): each word fills from grey to ink.
 # The guide's foundation, trimmed; the heading is the first line, set at the same size.
 ab += ('  <section class="svx-sec ab-mf">\n      <div class="mf" data-mf>'
@@ -632,7 +643,7 @@ ab += ('  <section class="svx-sec ab-name">\n'
        '      <p class="ab-amb"><span>Our ambition</span>Build a small, trusted studio that businesses return to as their needs develop.</p>\n'
        '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=283")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=284")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -667,7 +678,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=283")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=284")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -678,7 +689,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=283")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=284")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -686,7 +697,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=283")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=284")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")
