@@ -227,45 +227,59 @@
 // About: the trade. "Much less" reads into each item on its right ("Much less time"). While the section holds the screen
 // the eraser rubs the items out one by one, and after each the next moves up beside "Much less". Then "Much less"
 // fades away and the ambition appears in its place. Scrolling back puts everything back.
+// Smoothness: the drawn progress glides towards the scroll position (so wheel steps don't jump), and every position is
+// measured once, up front, so a frame only writes transforms and clips.
 (() => {
   const pin = document.querySelector("[data-trade]");
   if (!pin) return;
   const box = pin.querySelector(".tr"), list = pin.querySelector(".tr-list"), rows = [...list.children], lead = pin.querySelector(".tr-lead"), end = pin.querySelector(".tr-end"), er = pin.querySelector(".tr-eraser");
   const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (m) => m * m * (3 - 2 * m);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { pin.classList.add("still"); return; }
-  let W = [], H = 0;
-  const measure = () => { W = rows.map((r) => r.querySelector(".tr-less").offsetWidth + 8); H = rows[1] ? rows[1].offsetTop - rows[0].offsetTop : 0; };
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const r = pin.getBoundingClientRect(), span = r.height - innerHeight;
-    const p = span > 0 ? clamp(-r.top / span) : 0;
+  let W = [], X = [], Y = [], H = 0, EW = 0, EH = 0, top = 0, span = 1;
+  const measure = () => {
+    list.style.transform = "";
+    const bb = box.getBoundingClientRect();
+    rows.forEach((r, i) => { const t = r.querySelector(".tr-less").getBoundingClientRect(); W[i] = t.width + 8; X[i] = t.left - bb.left; Y[i] = t.top - bb.top + t.height * 0.82; });
+    H = rows[1] ? rows[1].offsetTop - rows[0].offsetTop : 0;
+    EW = er.offsetWidth; EH = er.offsetHeight;
+    top = pin.getBoundingClientRect().top + scrollY; span = Math.max(1, pin.offsetHeight - innerHeight);
+  };
+  let cur = -1, want = 0, raf = 0;
+  const draw = (p) => {
     const qa = clamp((p - 0.04) / 0.72), qb = clamp((p - 0.78) / 0.08), qc = clamp((p - 0.87) / 0.09);
-    let target = null, tx = 0, up = 0;
+    let active = -1, ax = 0, up = 0;
     // each item's turn: the eraser crosses it (first 80%), then the items below move up a line to sit beside "Much less"
     rows.forEach((row, i) => {
       const t = clamp(qa * rows.length - i), e = clamp(t / 0.8), x = e * W[i];
       row.style.setProperty("--x", x.toFixed(1) + "px");
+      if (e > 0 && e < 1) { active = i; ax = x; }
       if (i < rows.length - 1) up += ease(clamp((t - 0.8) / 0.2));
-      if (e > 0 && e < 1) { target = row.querySelector(".tr-less"); tx = x; }
     });
-    list.style.transform = `translateY(${(-up * H).toFixed(1)}px)`;
+    const dy = -up * H;
+    list.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0)`;
     // "Much less" fades away on its own (no eraser), and the ambition comes in after it
     lead.style.opacity = (1 - ease(qb)).toFixed(3);
-    lead.style.transform = `translateY(${(-ease(qb) * 12).toFixed(1)}px)`;
+    lead.style.transform = `translate3d(0, ${(-ease(qb) * 12).toFixed(2)}px, 0)`;
     end.style.setProperty("--m", ease(qc).toFixed(3));
     end.style.visibility = qc > 0 ? "visible" : "hidden";
-    if (!target) { er.classList.remove("on"); return; }
-    const tr = target.getBoundingClientRect(), bb = box.getBoundingClientRect(), ew = er.offsetWidth, eh = er.offsetHeight;
+    if (active < 0) { er.classList.remove("on"); return; }
     // the eraser's foot (30% in from its left) rides the wiping edge, its base on the line's baseline
-    er.style.transform = `translate(${(tr.left - bb.left + tx - ew * 0.3).toFixed(1)}px, ${(tr.top - bb.top + tr.height * 0.82 - eh).toFixed(1)}px)`;
+    er.style.transform = `translate3d(${(X[active] + ax - EW * 0.3).toFixed(2)}px, ${(Y[active] + dy - EH).toFixed(2)}px, 0)`;
     er.classList.add("on");
   };
-  const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener("scroll", tick, { passive: true });
-  addEventListener("resize", () => { measure(); update(); });
-  (document.fonts?.ready || Promise.resolve()).then(() => { measure(); update(); });
-  measure(); update();
+  const frame = () => {
+    raf = 0;
+    cur = cur < 0 ? want : cur + (want - cur) * 0.14;
+    if (Math.abs(want - cur) < 0.0004) cur = want;
+    draw(cur);
+    if (cur !== want) raf = requestAnimationFrame(frame);
+  };
+  const aim = () => { want = clamp((scrollY - top) / span); if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener("scroll", aim, { passive: true });
+  const reset = () => { measure(); cur = -1; aim(); };
+  addEventListener("resize", reset);
+  (document.fonts?.ready || Promise.resolve()).then(reset);
+  reset();
 })();
 
 // About: the manifesto reads itself as you scroll; words fill from grey to ink (after microdose.studio)
