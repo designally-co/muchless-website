@@ -224,37 +224,41 @@
 
 })();
 
-// About: the trade. The section holds the screen while it scrolls past; the eraser crosses each row in turn, rubbing
-// the "less" word out and leaving its "more" partner behind it. Scrolling back puts the words back.
+// About: the trade. "Much less" reads into each item on its right ("Much less time"). While the section holds the screen
+// the eraser rubs each item out in turn, then rubs "less" into "more", and the much-more items arrive in their place.
+// Scrolling back puts everything back.
 (() => {
   const pin = document.querySelector("[data-trade]");
   if (!pin) return;
-  const box = pin.querySelector(".tr"), rows = [...pin.querySelectorAll(".tr-list li")], er = pin.querySelector(".tr-eraser");
+  const box = pin.querySelector(".tr"), rows = [...pin.querySelectorAll(".tr-list li")], lw = pin.querySelector(".tr-lw"), er = pin.querySelector(".tr-eraser");
   const clamp = (v) => Math.min(1, Math.max(0, v));
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    pin.classList.add("still"); box.classList.add("done"); rows.forEach((r) => r.style.setProperty("--x", "100vw")); return;
-  }
-  let W = [];
-  const measure = () => { W = rows.map((r) => Math.max(r.querySelector(".tr-less").offsetWidth, r.querySelector(".tr-more").offsetWidth) + 8); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { pin.classList.add("still"); lw.style.setProperty("--x", "100vw"); return; }
+  const wOf = (el) => Math.max(...[...el.children].map((c) => c.offsetWidth)) + 8;
+  let W = [], WL = 0;
+  const measure = () => { W = rows.map((r) => r.querySelector(".tr-less").offsetWidth + 8); WL = wOf(lw); };
   let ticking = false;
+  const place = (el, x) => {
+    const r = el.getBoundingClientRect(), bb = box.getBoundingClientRect(), ew = er.offsetWidth, eh = er.offsetHeight;
+    // the eraser's foot (30% in from its left) rides the wiping edge, its base on the line's baseline
+    er.style.transform = `translate(${(r.left - bb.left + x - ew * 0.3).toFixed(1)}px, ${(r.top - bb.top + r.height * 0.82 - eh).toFixed(1)}px)`;
+    er.classList.add("on");
+  };
   const update = () => {
     ticking = false;
     const r = pin.getBoundingClientRect(), span = r.height - innerHeight;
     const p = span > 0 ? clamp(-r.top / span) : 0;
-    const q = clamp((p - 0.06) / 0.82);   // a moment of rest before the first row and after the last
-    let active = -1;
+    const qa = clamp((p - 0.05) / 0.6), qb = clamp((p - 0.68) / 0.12), qc = clamp((p - 0.8) / 0.14);
+    let target = null, tx = 0;
     rows.forEach((row, i) => {
-      const t = clamp(q * rows.length - i);
-      row.style.setProperty("--x", (t * W[i]).toFixed(1) + "px");
-      if (t > 0 && t < 1) active = i;
+      const t = clamp(qa * rows.length - i), x = t * W[i];
+      row.style.setProperty("--x", x.toFixed(1) + "px");
+      row.style.setProperty("--m", clamp(qc * rows.length - i).toFixed(3));
+      if (t > 0 && t < 1) { target = row.querySelector(".tr-less"); tx = x; }
     });
-    box.classList.toggle("done", q >= 1);
-    if (active < 0) { er.classList.remove("on"); return; }
-    const row = rows[active], rb = row.getBoundingClientRect(), bb = box.getBoundingClientRect();
-    const x = parseFloat(row.style.getPropertyValue("--x")), ew = er.offsetWidth, eh = er.offsetHeight;
-    // the eraser's foot (30% in from its left) rides the wiping edge, its base on the row's baseline
-    er.style.transform = `translate(${(rb.left - bb.left + x - ew * 0.3).toFixed(1)}px, ${(rb.top - bb.top + rb.height * 0.82 - eh).toFixed(1)}px)`;
-    er.classList.add("on");
+    const xl = qb * WL;
+    lw.style.setProperty("--x", xl.toFixed(1) + "px");
+    if (qb > 0 && qb < 1) { target = lw; tx = xl; }
+    target ? place(target, tx) : er.classList.remove("on");
   };
   const tick = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener("scroll", tick, { passive: true });

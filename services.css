@@ -3408,26 +3408,27 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 1280px) { .ab-v-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 40px; } }
 @media (max-width: 767px) { .ab-v-list { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; } .ab-v-list .n { margin-bottom: 8px; } }
 
-/* About, the trade: the section holds the screen while it scrolls; the eraser rubs each "less" word out row by row and
-   leaves its "more" partner behind it (services.js sets --x, how far the eraser has crossed each row) */
-.tr-pin { height: 300vh; margin-top: 8px; }
-.tr { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
-.tr-k { display: grid; font-size: 14px; color: #6b6e6b; }
-.tr-k span { grid-area: 1 / 1; transition: opacity .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
-.tr-k .b { opacity: 0; transform: translateY(6px); }
-.tr.done .tr-k .a { opacity: 0; transform: translateY(-6px); } .tr.done .tr-k .b { opacity: 1; transform: none; }
-.tr-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .08em; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.15; font-weight: 400; letter-spacing: -0.04em; color: #222522; }
+/* About, the trade: "Much less" on the left and the thing to rub out on the right, so each line reads as one sentence
+   ("Much less time"). While the section holds the screen the eraser rubs each item out; then it rubs "less" into "more"
+   and the much-more items arrive in their place. services.js sets --x (how far the eraser has crossed) and --m. */
+.tr-pin { height: 340vh; margin-top: 8px; }
+.tr { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.tr-row { display: flex; align-items: baseline; gap: .28em; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.15; font-weight: 400; letter-spacing: -0.04em; color: #222522; }
+.tr-lead { flex: none; white-space: nowrap; }
+.tr-lw { display: inline-grid; justify-items: start; vertical-align: baseline; }
+.tr-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .08em; }
 .tr-list li { display: grid; justify-items: start; }
-.tr-less, .tr-more { grid-area: 1 / 1; white-space: nowrap; }
+.tr-lw > span, .tr-list li > span { grid-area: 1 / 1; white-space: nowrap; }
 .tr-less { clip-path: inset(-10% -2% -10% var(--x, 0px)); }
-.tr-more { clip-path: inset(-10% calc(100% - var(--x, 0px)) -10% -2%); }
+.tr-lw .tr-more { clip-path: inset(-10% calc(100% - var(--x, 0px)) -10% -2%); }
+.tr-list .tr-more { opacity: var(--m, 0); transform: translateY(calc((1 - var(--m, 0)) * .25em)); }
 .tr-eraser { position: absolute; left: 0; top: 0; font-size: clamp(36px, 4.6vw, 76px); width: .8em; height: auto; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 .tr-eraser svg { display: block; width: 100%; height: auto; }
 .tr-eraser.on { opacity: 1; }
 @media (max-width: 767px) {
-  .tr-pin { height: 260vh; }
-  .tr-list, .tr-eraser { font-size: clamp(24px, 7.2vw, 34px); }
+  .tr-pin { height: 300vh; }
+  .tr-row, .tr-eraser { font-size: clamp(20px, 6vw, 30px); }
 }
-/* less motion: no hold and no eraser; the "more" words, as the trade ends */
+/* less motion: no hold and no eraser; the sentence as it ends, "Much more" and the four things it makes room for */
 .tr-pin.still { height: auto; } .tr-pin.still .tr { position: static; height: auto; padding: 32px 0; }
-.tr-pin.still .tr-less { display: none; } .tr-pin.still .tr-more { clip-path: none; }
+.tr-pin.still .tr-less { display: none; } .tr-pin.still .tr-more { clip-path: none; opacity: 1; transform: none; }
