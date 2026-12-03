@@ -1070,9 +1070,6 @@
   .hs-bg { position: absolute; inset: -60px; z-index: -2; background-size: cover; background-position: center;
     filter: blur(36px) saturate(1.2); opacity: .7; mix-blend-mode: luminosity; pointer-events: none; }
   .hs-pane[data-k="0"] .hs-bg { opacity: .4; mix-blend-mode: multiply; } .hs-pane[data-k="2"] .hs-bg { opacity: .55; }
-  /* lines instead of the reference's circles: faint horizontal strokes, like the minus */
-  .hs-mesh::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .08) 0 1px, rgba(255, 255, 255, 0) 1px 40px); }
   .hs-mesh::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18; mix-blend-mode: soft-light; pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .hs-glass { position: relative; width: min(360px, 74%); padding: 4px 6px 6px; border-radius: 18px; background: rgba(255, 255, 255, .16);
