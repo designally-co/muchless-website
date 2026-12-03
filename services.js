@@ -314,73 +314,9 @@
   addEventListener("resize", update); update();
 })();
 
-// About hero: the founder's words drawn as square pixels on the dark card. They fly in and assemble when the card comes
-// into view, scatter away from the pointer (or a finger) and settle back. The signature writes itself in.
+// About hero: the founder's signature writes itself in when the card comes into view
 (() => {
-  const card = document.querySelector("[data-speech]");
-  if (!card) return;
-  const cv = card.querySelector(".sp-canvas"), text = card.querySelector(".sp-text p").textContent.trim();
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const show = () => card.classList.add("in");
-  new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { show(); start(); io.disconnect(); } }), { threshold: .3 }).observe(card);
-  if (reduce || !cv.getContext) { card.classList.add("static"); return; }
-  const ctx = cv.getContext("2d");
-  let P = [], dpr = 1, W = 0, H = 0, mx = -1e4, my = -1e4, running = false, started = false, raf = 0;
-
-  // lay the words out in the card's own type, then sample them into a grid of pixels
-  function build() {
-    dpr = Math.min(2, devicePixelRatio || 1);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    const off = document.createElement("canvas"); off.width = cv.width; off.height = cv.height;
-    const o = off.getContext("2d");
-    o.scale(dpr, dpr); o.fillStyle = "#fff"; o.textBaseline = "alphabetic";
-    // the largest size at which the words, wrapped to the card's full width, still fit its height
-    const setFont = (sz) => { o.font = `400 ${sz}px Mulish, "Helvetica Neue", Arial, sans-serif`; if ("letterSpacing" in o) o.letterSpacing = `${(-0.035 * sz).toFixed(2)}px`; };
-    const wrap = () => { const out = []; let line = ""; text.split(/\s+/).forEach((w) => { const t = line ? line + " " + w : w; if (o.measureText(t).width > W && line) { out.push(line); line = w; } else line = t; }); if (line) out.push(line); return out; };
-    let size = 220, lines = [];
-    for (; size > 24; size -= 2) { setFont(size); lines = wrap(); if (lines.length * size * 1.08 <= H * 0.96 && lines.every((l) => o.measureText(l).width <= W)) break; }
-    const lh = size * 1.08;
-    const y0 = (H - lines.length * lh) / 2 + size * 0.85;
-    lines.forEach((l, i) => o.fillText(l, 0, y0 + i * lh));
-    const gap = Math.max(2, Math.round(size / 18)) * dpr, data = o.getImageData(0, 0, off.width, off.height).data;
-    const old = P; P = [];
-    for (let y = 0; y < off.height; y += gap) for (let x = 0; x < off.width; x += gap) {
-      if (data[(y * off.width + x) * 4 + 3] > 120) {
-        const q = old[P.length];
-        P.push({ hx: x, hy: y, x: q ? q.x : Math.random() * off.width, y: q ? q.y : Math.random() * off.height, vx: 0, vy: 0, s: gap * 0.78 });
-      }
-    }
-    if (!started) P.forEach((p) => { p.x = p.hx + (Math.random() - .5) * off.width * .9; p.y = p.hy + (Math.random() - .5) * off.height * 1.6; });
-    draw();
-  }
-  function draw() {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = "rgba(255, 255, 255, .94)";
-    for (const p of P) ctx.fillRect(p.x, p.y, p.s, p.s);
-  }
-  function step() {
-    raf = 0;
-    const R = 110 * dpr, mxd = mx * dpr, myd = my * dpr;
-    let moving = false;
-    for (const p of P) {
-      const dx = p.x - mxd, dy = p.y - myd, d2 = dx * dx + dy * dy;
-      if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 7 * dpr; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
-      p.vx += (p.hx - p.x) * 0.055; p.vy += (p.hy - p.y) * 0.055;
-      p.vx *= 0.8; p.vy *= 0.8;
-      p.x += p.vx; p.y += p.vy;
-      if (Math.abs(p.vx) > 0.05 || Math.abs(p.vy) > 0.05 || Math.abs(p.hx - p.x) > 0.5 || Math.abs(p.hy - p.y) > 0.5) moving = true;
-    }
-    draw();
-    if (moving || mx > -1e3) raf = requestAnimationFrame(step); else running = false;
-  }
-  const wake = () => { if (!started) return; if (!raf) { running = true; raf = requestAnimationFrame(step); } };
-  function start() { if (started) return; started = true; wake(); }
-  const at = (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; wake(); };
-  cv.addEventListener("pointermove", at);
-  cv.addEventListener("pointerdown", at);
-  cv.addEventListener("pointerleave", () => { mx = my = -1e4; wake(); });
-  addEventListener("resize", () => { build(); wake(); });
-  (document.fonts?.ready || Promise.resolve()).then(build);
-  build();
+  const panel = document.querySelector(".ab-stage .ab-panel");
+  if (!panel) return;
+  new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .4 }).observe(panel);
 })();
