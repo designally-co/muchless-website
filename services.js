@@ -240,13 +240,13 @@
     ticking = false;
     const r = pin.getBoundingClientRect(), span = r.height - innerHeight;
     const p = span > 0 ? clamp(-r.top / span) : 0;
-    const qa = clamp((p - 0.05) / 0.62), qb = clamp((p - 0.7) / 0.12), qc = clamp((p - 0.84) / 0.1);
+    const qa = clamp((p - 0.04) / 0.72), qb = clamp((p - 0.78) / 0.08), qc = clamp((p - 0.87) / 0.09);
     let target = null, tx = 0, up = 0;
-    // each item's turn: the eraser crosses it (first 70%), then the items below move up a line to sit beside "Much less"
+    // each item's turn: the eraser crosses it (first 80%), then the items below move up a line to sit beside "Much less"
     rows.forEach((row, i) => {
-      const t = clamp(qa * rows.length - i), e = clamp(t / 0.7), x = e * W[i];
+      const t = clamp(qa * rows.length - i), e = clamp(t / 0.8), x = e * W[i];
       row.style.setProperty("--x", x.toFixed(1) + "px");
-      if (i < rows.length - 1) up += ease(clamp((t - 0.7) / 0.3));
+      if (i < rows.length - 1) up += ease(clamp((t - 0.8) / 0.2));
       if (e > 0 && e < 1) { target = row.querySelector(".tr-less"); tx = x; }
     });
     list.style.transform = `translateY(${(-up * H).toFixed(1)}px)`;
