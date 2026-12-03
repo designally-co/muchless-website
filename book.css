@@ -723,3 +723,5 @@ html[data-brief="5"] .br-foot .bv5 { display: flex; }
   .bkm .bk-who .bk-id { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .bkm .bk-who .br-close { display: grid; position: static; flex: none; margin: -4px -8px -4px 0; }
 }
+/* phones: the intro line keeps a short measure, as in Start a project, instead of running the full width */
+@media (max-width: 767px) { .bkm .bk-who > p, .br .br-sub { max-width: 280px; text-wrap: balance; } }
