@@ -700,3 +700,11 @@ html[data-brief="5"] .br-foot .bv5 { display: flex; }
 @media (max-width: 767px) {
   .bkm, .br-wrap.sheet .br { max-height: calc(100dvh - 128px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 }
+
+/* phones, details step: the date tile keeps its square. The two lines beside it (Google Meet · 30 min, the time zone)
+   show on phones too, as on desktop, and the tile stays 51px square whatever the text does */
+@media (max-width: 767px) {
+  .bkm .bk-foot .bk-pick small { display: block; }
+  .bkm .bk-foot .bk-pick { align-items: center; }
+  .bkm .bk-foot .bk-pick .pg { width: 51px; height: 51px; flex: none; align-self: center; }
+}
