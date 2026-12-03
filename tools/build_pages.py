@@ -611,7 +611,7 @@ def _ic(d): return f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}"/>
 AB_BAR = lambda t: f'<div class="ab-bar"><i class="r"></i><i class="y"></i><i class="g"></i><em>{t}</em></div>'
 # the window is a document about the company: its title, the line, a table of properties, and the founder's signature
 AB_PROPS = [(_ic("M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z"), "What we do", "AI, design and automation"),
-            (_ic("M2 5.5h12v7.5H2zM5.5 5.5V3.5h5v2M2 9h12"), "Clients", "kin+deum, Designally"),
+            (_ic("M8 3.5v4.5l3 2M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z"), "Working hours", "Weekdays, Bangkok time (UTC+7)"),
             (_ic("M8 14s5-4.5 5-8.5A5 5 0 0 0 3 5.5C3 9.5 8 14 8 14zM8 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"), "Studio", "Bangkok, Thailand")]
 AB_CO = ('<div class="ab-win ab-co">' + AB_BAR("About muchless") + '<div class="ab-doc">'
          f'<div class="ab-doc-h"><span class="ab-st-mark">{MARK}</span><b>About muchless</b></div>'
