@@ -3693,3 +3693,4 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .ab-art::after { transform: translate(3%, 8px) rotate(3.5deg); }
   .ab-sig-pen path { stroke-dashoffset: 0; }
 }
+@media (max-width: 1023px) { .ab-art { margin-top: 150px; } }   /* breathing room above the scaled stack (about 40px on a phone) */

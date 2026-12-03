@@ -320,7 +320,7 @@
   if (!panel) return;
   // below desktop the document stack keeps its desktop layout and is scaled to the card's width
   const art = panel.querySelector(".ab-art");
-  const fit = () => { if (art) art.style.setProperty("--k", innerWidth < 1024 ? Math.min(1, (panel.clientWidth - 40) / 860).toFixed(4) : "1"); };
+  const fit = () => { if (art) art.style.setProperty("--k", innerWidth < 1024 ? Math.min(1, panel.clientWidth * 0.7 / 860).toFixed(4) : "1"); };
   fit(); addEventListener("resize", fit);
   new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .4 }).observe(panel);
 })();
