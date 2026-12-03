@@ -3557,3 +3557,12 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-props dt { font-size: 13px; color: #848784; }
 .ab-props dd { font-size: 15px; font-weight: 500; color: #222522; }
 .ab-win.ab-co .ab-sign small { font-size: 13px; color: #848784; }
+
+/* About hero: two more documents tilted underneath the centre one, so it reads as the top of a small stack */
+.ab-art { isolation: isolate; }
+.ab-art::before, .ab-art::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -24px; z-index: -1; border-radius: 14px 14px 0 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .4), 0 30px 60px -30px rgba(0, 0, 0, .7); pointer-events: none; }
+.ab-art::before { background: #e7e9e7; transform: translate(-4%, 18px) rotate(-5deg); transform-origin: 50% 100%; }
+.ab-art::after { background: #f2f3f2; transform: translate(3%, 8px) rotate(3.5deg); transform-origin: 50% 100%; }
+.ab-win.ab-co { z-index: 1; }
+@media (max-width: 1023px) { .ab-art::before, .ab-art::after { display: none; } }
