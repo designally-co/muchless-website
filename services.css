@@ -3669,3 +3669,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .ab-panel.in::before { opacity: .9; }
 .ab-panel::before { bottom: -50%; filter: blur(32px);
   background: radial-gradient(closest-side, rgba(194, 240, 60, .55), rgba(194, 240, 60, .22) 50%, rgba(194, 240, 60, .06) 78%, rgba(194, 240, 60, 0)); }
+
+/* About hero card: a clean ink ground instead of the grey-white haze. One quiet vertical shade of ink, and a single
+   lime light rising from below the document, centred; no white highlight, no second glow layer. */
+.ab-panel { background:
+  radial-gradient(50% 42% at 50% 104%, rgba(194, 240, 60, .26), rgba(194, 240, 60, .08) 55%, rgba(194, 240, 60, 0) 100%),
+  linear-gradient(180deg, #272a27 0%, #1e201e 60%, #1a1c1a 100%); }
+.ab-panel::before { display: none; }
