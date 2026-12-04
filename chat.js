@@ -33,11 +33,11 @@
 
   var state = load();
   var busy = false;
-  var root, panel, launcher, log, input, sendBtn;
+  var root, panel, launcher, log, input, sendBtn, dock, docked = false;
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=11";
+  css.href = "chat.css?v=14";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -75,7 +75,7 @@
 
   function build() {
     if (root) return; // the stylesheet's load event can fire again; build once
-    root = el("div", "mlc");
+    root = el("div", "mlc mlc-ui");
     root.id = "mlc";
 
     launcher = el("button", "mlc-launch");
@@ -133,11 +133,12 @@
     input.addEventListener("input", grow);
     input.style.overflowY = "hidden";
 
-    var note = el("p", "mlc-note", T.note + " ");
-    note.appendChild(document.createTextNode(T.emailLead));
+    var note = el("p", "mlc-note", T.note);
+    var noteMail = el("span", "mlc-note-mail", " " + T.emailLead); // hidden in the footer, which lists the email
     var mail = el("a", "mlc-mail", EMAIL);
     mail.href = "mailto:" + EMAIL;
-    note.appendChild(mail);
+    noteMail.appendChild(mail);
+    note.appendChild(noteMail);
 
     foot.appendChild(form);
     foot.appendChild(note);
@@ -154,9 +155,9 @@
     book.addEventListener("click", function () { state.open = false; save(); });
     mail.addEventListener("click", function () { setOpen(false); });
 
-    // Escape closes the panel wherever focus is, unless the booking popover is open on top of it.
+    // Escape closes the floating panel wherever focus is, unless the booking popover is open on top of it.
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || panel.hidden) return;
+      if (e.key !== "Escape" || panel.hidden || docked) return;
       if (document.querySelector(".bk-back:not([hidden]), .br-wrap:not([hidden])")) return;
       setOpen(false);
       launcher.focus();
@@ -164,11 +165,44 @@
     render();
     // Reopen across pages on wider screens only; on a phone the sheet would cover each new page.
     setOpen(!!state.open && !window.matchMedia("(max-width: 640px)").matches, true);
+    setupDock();
+  }
+
+  // In the footer the chat becomes its third container: when the footer comes into view the panel moves
+  // into a slot there (same conversation, same input) and the launcher hides; scrolling back up returns it.
+  function setupDock() {
+    var footIn = document.querySelector(".site-foot .foot-in");
+    if (!footIn || !window.IntersectionObserver) return;
+    dock = el("div", "mlc-dock mlc-ui");
+    footIn.appendChild(dock);
+    footIn.classList.add("has-chat");
+    new IntersectionObserver(function (entries) {
+      setDocked(entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: "0px 0px 240px 0px" }).observe(dock);
+  }
+
+  function setDocked(on) {
+    if (on === docked) return;
+    var active = document.activeElement, hadFocus = panel.contains(active);
+    docked = on;
+    (on ? dock : root).appendChild(panel);
+    panel.classList.toggle("is-docked", on);
+    if (on) {
+      panel.setAttribute("role", "region");
+      panel.hidden = false;
+      launcher.hidden = true;
+    } else {
+      panel.setAttribute("role", "dialog");
+      setOpen(!!state.open, true);
+    }
+    if (hadFocus && active && active.focus) active.focus({ preventScroll: true });
+    scrollDown();
   }
 
   function setOpen(open, quiet) {
     state.open = open;
     save();
+    if (docked) return;
     panel.hidden = !open;
     launcher.hidden = open;
     launcher.setAttribute("aria-expanded", String(open));
@@ -180,7 +214,7 @@
     input.style.height = "auto";
     input.style.height = Math.min(input.scrollHeight, 120) + "px";
     input.style.overflowY = input.scrollHeight > 120 ? "auto" : "hidden";
-    root.classList.toggle("has-text", !!input.value.trim());
+    panel.classList.toggle("has-text", !!input.value.trim());
   }
 
   function scrollDown() { log.scrollTop = log.scrollHeight; }
@@ -195,7 +229,7 @@
   function render() {
     log.textContent = "";
     var started = state.msgs.length > 0;
-    root.classList.toggle("is-empty", !started);
+    panel.classList.toggle("is-empty", !started);
     if (!started) {
       var hero = el("div", "mlc-hero");
       hero.appendChild(el("p", "mlc-hero-h", T.hero));
