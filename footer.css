@@ -97,3 +97,10 @@ footer.site-foot { margin: 0; padding: 0 24px 24px; border-radius: 0; background
 .site-foot .foot-ai-b { justify-content: center; }
 .site-foot .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 767px) { .site-foot .foot-cols { grid-template-columns: 1fr 1fr; } .site-foot .foot-cols nav[aria-label="Legal"] { grid-column: 1 / -1; } }
+/* All four Ask AI buttons on one row wherever the brand container is wide enough (about 436px); 2x2 below that. */
+@media (min-width: 1024px) { .site-foot .foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
+@container (min-width: 436px) {
+  .site-foot .foot-ai-row, .site-foot .foot-ai-row[class] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .site-foot .foot-ai-b { padding: 0 8px; gap: 6px; }
+}
+@media (min-width: 768px) { .site-foot .foot-cols { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
