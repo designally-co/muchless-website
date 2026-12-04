@@ -104,3 +104,6 @@ footer.site-foot { margin: 0; padding: 0 24px 24px; border-radius: 0; background
   .site-foot .foot-ai-b { padding: 0 8px; gap: 6px; }
 }
 @media (min-width: 768px) { .site-foot .foot-cols { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
+/* 30/70 split, matching the section layouts. */
+@media (min-width: 1024px) { .site-foot .foot-in { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); } }
+@media (min-width: 1024px) and (max-width: 1199px) { .site-foot .foot-in { grid-template-columns: 1fr; gap: 8px; } }
