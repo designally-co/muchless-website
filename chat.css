@@ -17,7 +17,7 @@
 .mlc-launch { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 8px;
   background: #222522; color: #fff !important; cursor: pointer;
   box-shadow: 0 6px 20px rgba(34, 37, 34, .18); transition: background-color .2s ease; }
-.mlc-launch:hover { background: #3a3d3a; }
+.mlc-launch:hover { background: #000000; }
 
 
 .mlc-panel { display: flex; flex-direction: column; width: 420px; height: min(680px, calc(100vh - 112px)); height: min(680px, calc(100dvh - 112px));
