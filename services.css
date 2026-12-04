@@ -4018,3 +4018,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 767px) { .pc.one .pc-add { padding: 18px 20px 12px; } }
 /* running-costs note: wide enough to sit on two lines on desktop */
 .pr-run { max-width: 760px; text-wrap: balance; }
+/* the project box was the section's own #222522 and sank into it: three neutral steps up from the section instead,
+   section #222522 < card frame #2c2f2c < project box #393c39 */
+.band-dark .pc.one { background: #2c2f2c; }
+.pc.one .pc-proj { background: #393c39; }
+.pc.one .pc-proj .pc-list { border-color: rgba(255, 255, 255, .1); }
