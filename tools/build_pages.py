@@ -556,11 +556,11 @@ TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"
 costs = [("Fixed fee", "Custom project", "Designing, building and introducing the agreed solution.",
           ["A written proposal with the scope and responsibilities", "Design, build and testing against the real workflow",
            "Introduction to the team, documentation and handover", "30 days of fixes against the agreed scope"],
-          "Fixed fee, starting from", "฿50,000", "", "50% at the start, 50% at handover", True),
+          "Fixed fee, starting from", "฿50,000", "", "", True),
          ("Monthly", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.",
           ["Correcting issues against the delivered scope", "Account access and documentation",
            "Support on weekdays, 9:30–17:30 Bangkok time", "A response within one working day"],
-          "Monthly fee, from", "฿20,000", " a month", "Optional, agreed separately", False)]
+          "Monthly fee, from", "฿20,000", " a month", "", False)]
 cards = "".join(
     f'<div class="pc{" hi" if hi else ""}"><div class="pc-top"><h3>{t}</h3><p>{d}</p></div>'
     f'<ul class="pc-list">' + "".join(f'<li>{TICK}{x}</li>' for x in items) + '</ul>'
