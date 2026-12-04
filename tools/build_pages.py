@@ -71,7 +71,7 @@ FOOTER = '''<footer class="site-foot">
     </div>
   </div>
 </footer>
-<script src="footer.js?v=1" defer></script>'''
+<script src="footer.js?v=2" defer></script>'''
 
 def page(file, title, desc, cur, body, closing=True, base="", css=""):
     close = f'''
@@ -108,7 +108,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=17">
 <script src="menu.js?v=8" defer></script>
-<link rel="stylesheet" href="footer.css?v=11">{extra}
+<link rel="stylesheet" href="footer.css?v=13">{extra}
 <link rel="stylesheet" href="book.css?v=110"><script src="book.js?v=65" defer></script>
 </head>
 <body>
