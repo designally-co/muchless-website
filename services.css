@@ -3933,3 +3933,14 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.one .pc-list li::before { background: rgba(255, 255, 255, .4); }
 .band-dark .pr-act .svx-btn { background: #c2f03c; color: #222522; }
 .band-dark .pr-act .svx-btn:hover { background: #d4f983; }
+
+/* care cut to one quiet row under the project box: name and "Optional, after handover" on the left, the price on
+   the right */
+.pc.one .pc-add { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 20px 8px; }
+.pc.one .pa-head { flex-direction: row; align-items: baseline; gap: 12px; }
+.pc.one .pa-head h4 { font-size: 17px; }
+.pc.one .pa-head small { font-size: 14px; }
+.pc.one .pa-price { flex-direction: row; align-items: baseline; gap: 12px; margin: 0; }
+.pc.one .pa-price b { font-size: 20px; }
+@media (max-width: 767px) { .pc.one .pc-add { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 16px 8px; }
+  .pc.one .pa-head, .pc.one .pa-price { flex-direction: column; gap: 4px; } }
