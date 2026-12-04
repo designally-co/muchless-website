@@ -95,3 +95,5 @@ footer.site-foot { margin: 0; padding: 0 24px 24px; border-radius: 0; background
 @media (min-width: 1024px) and (max-width: 1279px) { .site-foot .foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
 .site-foot .foot-brand .foot-ai { margin-top: auto; padding-top: 32px; }
 .site-foot .foot-ai-b { justify-content: center; }
+.site-foot .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) { .site-foot .foot-cols { grid-template-columns: 1fr 1fr; } .site-foot .foot-cols nav[aria-label="Legal"] { grid-column: 1 / -1; } }
