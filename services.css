@@ -3854,3 +3854,35 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .pr-cards.stack .pc-list { margin-top: 32px; padding: 0 20px; }
   .pr-cards.stack .pc-foot { padding: 40px 20px 24px; }
 }
+
+/* one price card: the custom project as a row (title, description and price left, what it covers right), with
+   ongoing care as an add-on block inside the same card, a step lighter, so care never reads as its own offer */
+.band-dark .pr-cards.solo { display: block; max-width: 1040px; margin: 0 auto; }
+.band-dark .pc.one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top list" "foot list" "add add";
+  column-gap: 48px; background: #2e312e; box-shadow: none; }
+.pc.one .pc-top { grid-area: top; padding: 32px 0 0 32px; }
+.pc.one .pc-top p { min-height: 0; }
+.pc.one .pc-list { grid-area: list; align-self: center; margin: 0; padding: 32px 32px 32px 0; }
+.pc.one .pc-foot { grid-area: foot; align-self: end; padding: 40px 0 32px 32px; }
+.pc-add { grid-area: add; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head list" "price list";
+  column-gap: 48px; margin: 0 12px 12px; padding: 24px 20px; border-radius: 12px; background: #383b38; }
+.pa-head { grid-area: head; display: flex; flex-direction: column; gap: 6px; }
+.pa-head small { font-size: 13px; color: rgba(255, 255, 255, .6); }
+.pa-head h4 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: #fff; }
+.pa-head p { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+.pa-list { grid-area: list; align-self: center; display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.pa-list li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255, 255, 255, .85); }
+.pa-list li::before { content: ""; flex: none; width: 10px; height: 2px; background: rgba(255, 255, 255, .4); }
+.pa-price { grid-area: price; align-self: end; display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+.pa-price small { font-size: 13px; color: rgba(255, 255, 255, .6); }
+.pa-price b { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: #fff; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .band-dark .pc.one, .pc-add { display: flex; flex-direction: column; }
+  .pc.one .pc-top { padding: 24px 20px 0; }
+  .pc.one .pc-list { margin-top: 32px; padding: 0 20px; }
+  .pc.one .pc-foot { padding: 32px 20px 24px; }
+  .pc-add { margin: 0 8px 8px; padding: 20px 16px; }
+  .pa-list { margin-top: 20px; }
+}
+/* on phones the card is a column, so the price blocks start at the left edge instead of the column end */
+@media (max-width: 767px) { .pc.one .pc-foot, .pa-price, .pc.one .pc-list, .pa-list { align-self: stretch; } }
