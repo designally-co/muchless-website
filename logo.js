@@ -45,14 +45,8 @@
   let seen = false;
   try { seen = sessionStorage.getItem("ml-intro") === "1"; } catch { /* storage blocked: show it */ }
   const LOADER = !reduce && (!seen || new URLSearchParams(location.search).has("intro"));
-  // one of the four brand pairings [background, graphic], picked at random on each first visit
-  const PAIRS = [
-    ["#c2f03c", "#222522"],   // ink graphic on lime
-    ["#ffffff", "#222522"],   // ink graphic on white
-    ["#222522", "#c2f03c"],   // lime graphic on ink
-    ["#222522", "#ffffff"],   // white graphic on ink
-  ];
-  const LOADER_PAIR = PAIRS[Math.floor(Math.random() * PAIRS.length)];
+  // the loader is always the light pairing: ink graphic on white [background, graphic]
+  const LOADER_PAIR = ["#ffffff", "#222522"];
   if (LOADER) {
     document.documentElement.classList.add("ml-loading");
     document.documentElement.style.background = LOADER_PAIR[0];   // the colour shows from the first paint
