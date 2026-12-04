@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=46";
+  css.href = "chat.css?v=48";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -409,55 +409,62 @@
     scrollDown();
   }
 
-  // Opening grows the panel softly up out of the button's corner while the button fades under it; closing
-  // settles the panel back down a little quicker while the button fades back in. The panel is anchored to the
-  // corner (chat.css), so the button never pushes it. Quiet calls (restoring across pages, leaving the footer)
-  // and reduced motion skip it.
-  var SOFT = "cubic-bezier(.25, 1, .5, 1)", AWAY = "translateY(20px) scale(.94)";
-  var panelAnim = null, launchAnim = null, reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function stopAnims() {
-    if (panelAnim) { panelAnim.cancel(); panelAnim = null; }
-    if (launchAnim) { launchAnim.cancel(); launchAnim = null; }
-  }
+  // The button grows into the panel and the panel shrinks back into the button: one shape that changes size,
+  // corner radius and colour, with the panel's content fading in only once it is nearly full size. Closing plays
+  // the same motion backwards, and turning around mid-way just reverses it from where it is. Quiet calls
+  // (restoring across pages, leaving the footer) and reduced motion skip it.
+  var MORPH_MS = 560, MORPH_EASE = "cubic-bezier(.55, 0, .25, 1)";
+  var morph = null, reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function stopAnims() { if (morph) { morph.anims.forEach(function (a) { a.cancel(); }); morph = null; } }
 
   function setOpen(open, quiet) {
     state.open = open;
     save();
-    // turned around while still moving: carry on from where the panel is now rather than jumping
-    var from = null;
-    if (panelAnim && panelAnim.playState === "running") {
-      var cs = getComputedStyle(panel);
-      from = { opacity: cs.opacity, transform: cs.transform };
-    }
-    stopAnims();
-    if (docked) return;
-    var shown = !panel.hidden;
-    var moving = !quiet && !reduceMotion.matches && !!panel.animate && (shown !== open || !!from);
+    if (docked) { stopAnims(); return; }
     launcher.setAttribute("aria-expanded", String(open));
-    root.classList.toggle("is-open", open);
-    if (open) {
-      panel.hidden = false;
-      scrollDown();
-      if (!quiet) input.focus();
-      if (!moving) { launcher.hidden = true; return; }
-      panelAnim = panel.animate([from || { opacity: 0, transform: AWAY }, { opacity: 1, transform: "none" }], { duration: 520, easing: SOFT });
-      panelAnim.onfinish = function () { panelAnim = null; };
-      if (!launcher.hidden) {
-        launchAnim = launcher.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.85)" }], { duration: 200, easing: "ease-out", fill: "forwards" });
-        launchAnim.onfinish = function () { launcher.hidden = true; launchAnim.cancel(); launchAnim = null; };
-      }
+    if (morph) {
+      if (morph.open !== open) { morph.open = open; morph.anims.forEach(function (a) { a.reverse(); }); }
+      if (open && !quiet) input.focus({ preventScroll: true });
       return;
     }
-    var wasHidden = launcher.hidden;
-    launcher.hidden = false;
-    queueTone();
-    if (!moving) { panel.hidden = true; return; }
-    panelAnim = panel.animate([from || { opacity: 1, transform: "none" }, { opacity: 0, transform: AWAY }], { duration: 300, easing: "cubic-bezier(.4, 0, .7, .4)", fill: "forwards" });
-    panelAnim.onfinish = function () { panel.hidden = true; panelAnim.cancel(); panelAnim = null; };
-    if (wasHidden) {
-      launchAnim = launcher.animate([{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: 140, easing: SOFT, fill: "backwards" });
-      launchAnim.onfinish = function () { launchAnim = null; };
+    var shown = !panel.hidden;
+    if (shown === open) { launcher.hidden = open; root.classList.toggle("is-open", open); return; }
+    if (quiet || reduceMotion.matches || !panel.animate) {
+      panel.hidden = !open;
+      launcher.hidden = open;
+      root.classList.toggle("is-open", open);
+      if (open) { scrollDown(); if (!quiet) input.focus(); } else queueTone();
+      return;
     }
+    // both are on screen while the shape moves: the button sits on top and fades as the panel grows under it
+    root.classList.add("is-open");
+    panel.hidden = false;
+    launcher.hidden = false;
+    if (open) scrollDown();
+    var a = launcher.getBoundingClientRect(), b = panel.getBoundingClientRect();
+    var ps = getComputedStyle(panel), ls = getComputedStyle(launcher);
+    var opts = { duration: MORPH_MS, easing: MORPH_EASE, fill: "both", direction: open ? "normal" : "reverse" };
+    var shape = panel.animate([
+      { width: a.width + "px", height: a.height + "px", borderRadius: ls.borderRadius, backgroundColor: ls.backgroundColor,
+        boxShadow: ls.boxShadow, transform: "translate(" + (a.right - b.right) + "px, " + (a.bottom - b.bottom) + "px)" },
+      { width: b.width + "px", height: b.height + "px", borderRadius: ps.borderRadius, backgroundColor: ps.backgroundColor,
+        boxShadow: ps.boxShadow, transform: "none" }
+    ], opts);
+    var anims = [shape, launcher.animate([{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], opts)];
+    Array.prototype.forEach.call(panel.children, function (c) {
+      anims.push(c.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], opts));
+    });
+    if (!open) anims.forEach(function (x) { x.playbackRate = 1.2; });   // closing is a touch quicker
+    morph = { open: open, anims: anims };
+    if (open) input.focus({ preventScroll: true });
+    shape.onfinish = function () {
+      var m = morph;
+      if (!m) return;
+      if (m.open) launcher.hidden = true;
+      else { panel.hidden = true; root.classList.remove("is-open"); queueTone(); }
+      m.anims.forEach(function (x) { x.cancel(); });
+      morph = null;
+    };
   }
 
   function grow() {

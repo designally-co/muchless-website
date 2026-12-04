@@ -29,6 +29,8 @@
   border-radius: 16px; background: #f4f5f4; overflow: hidden; box-shadow: 0 24px 60px rgba(34, 37, 34, .2), 0 2px 8px rgba(34, 37, 34, .08); }
 /* opened and closed by chat.js, growing from the button's corner */
 .mlc > .mlc-panel { position: absolute; right: 0; bottom: 0; transform-origin: 100% 100%; }
+/* while the button grows into the panel it stays on top, fading as the panel takes its place */
+.mlc-launch { position: relative; z-index: 1; }
 
 /* Header */
 .mlc-head { display: flex; align-items: center; gap: 6px; padding: 16px 16px 8px 22px; }
