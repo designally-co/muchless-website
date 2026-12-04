@@ -27,8 +27,8 @@
     fromFaq: "From our FAQ",
     preview: "Live answers aren’t switched on yet. Book a call or email " + EMAIL + " and we’ll answer you directly.",
     error: "Something went wrong. Try again, or book a call.",
-    note: ENDPOINT ? "AI answers from this site and can be wrong. Please don’t share personal details." : "Preview: suggested answers are taken from our FAQ.",
-    emailLead: "Prefer email? "
+    note: ENDPOINT ? "AI can make mistakes." : "Answers from our FAQ.",
+    emailLead: "Or email "
   };
 
   var state = load();
@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=7";
+  css.href = "chat.css?v=9";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -59,7 +59,8 @@
     chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
     clear: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
-    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    send: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
   };
   function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + '</svg>'; }
 
@@ -73,6 +74,7 @@
   }
 
   function build() {
+    if (root) return; // the stylesheet's load event can fire again; build once
     root = el("div", "mlc");
     root.id = "mlc";
 
@@ -116,8 +118,11 @@
     input.maxLength = 800;
     input.placeholder = T.placeholder;
     input.setAttribute("aria-label", T.placeholder);
-    sendBtn = el("button", "mlc-send", "Send");
+    sendBtn = el("button", "mlc-send");
     sendBtn.type = "submit";
+    sendBtn.setAttribute("aria-label", "Send");
+    sendBtn.title = "Send";
+    sendBtn.innerHTML = svg("send");
     form.appendChild(input);
     form.appendChild(sendBtn);
     form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
