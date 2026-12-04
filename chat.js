@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=27";
+  css.href = "chat.css?v=28";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -231,7 +231,7 @@
     }
     if (on !== past) {
       past = on;
-      if (on) tl.timeScale(1).play(); else tl.timeScale(1.4).reverse();
+      if (on) tl.timeScale(1).play(); else tl.timeScale(2.6).reverse();
     } else if (morphing || dirty) apply(); // the page moved under the shell, or the columns changed size
     dirty = false;
   }
