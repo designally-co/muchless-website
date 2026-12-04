@@ -98,7 +98,7 @@
 
 /* Docked in the footer: the third container, beside the brand and the links. */
 .mlc-dock { display: flex; min-width: 0; }
-.mlc-dock .mlc-panel { width: 100%; height: 560px; border-radius: 20px; box-shadow: none; animation: none; }
+.mlc-dock .mlc-panel { width: 100%; height: 640px; border-radius: 20px; box-shadow: none; animation: none; }
 .mlc-dock .mlc-close { display: none; }
 .mlc-dock .mlc-note-mail { display: none; }
 /* compact intro in the footer so the empty state fits the fixed height without scrolling */
@@ -119,5 +119,5 @@
   .site-foot .foot-in.has-chat .foot-cols .foot-copy { position: absolute; left: 44px; bottom: 32px; padding: 0; }
 }
 /* fixed height: the conversation scrolls inside, so the footer never grows with it */
-@media (max-width: 1199px) { .mlc-dock .mlc-panel { height: 520px; } }
+@media (max-width: 1199px) { .mlc-dock .mlc-panel { height: 580px; } }
 @media (max-width: 767px) { .mlc-dock .mlc-panel { border-radius: 16px; } }
