@@ -3819,3 +3819,9 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .svx-cost .svx-price { display: flex; flex-direction: column; gap: 4px; font-size: inherit; }
 .svx-cost .svx-price small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: #6b6e6b; }
 .svx-cost .svx-price b { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* price-card lists without dividers: plain rows on the card, each led by the minus (the site's marker, not a dot) */
+.band-dark .pc-list { gap: 12px; }
+.band-dark .pc-list li { padding: 0; border-top: 0; gap: 12px; }
+.band-dark .pc-list li::before { content: ""; flex: none; width: 10px; height: 2px; background: rgba(255, 255, 255, .4); }
+.band-dark .pc.hi .pc-list li::before { background: rgba(34, 37, 34, .5); }
