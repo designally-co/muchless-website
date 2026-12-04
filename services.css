@@ -4041,3 +4041,17 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 }
 /* Book a call sits 16px under the price (8px gap + 8px) instead of 32px */
 .pc.one .pc-foot .svx-btn { margin-top: 8px; }
+/* care row on phone: the same split as desktop, name and label left, price right; the price label shortens to fit */
+.pc.one .pa-sm { display: none; }
+@media (max-width: 767px) {
+  .pc.one .pc-add { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .pc.one .pa-price { align-items: flex-end; text-align: right; }
+  .pc.one .pa-lg { display: none; }
+  .pc.one .pa-sm { display: inline; }
+}
+/* care row: both sides the same height, top and bottom edges aligned (26px big line + 4px + 20px small line) */
+.pc.one .pc-add { align-items: stretch; }
+.pc.one .pa-head, .pc.one .pa-price { justify-content: space-between; gap: 4px; }
+.pc.one .pa-head h4, .pc.one .pa-price b { line-height: 26px; }
+.pc.one .pa-head small, .pc.one .pa-price small { line-height: 20px; }
+@media (max-width: 767px) { .pc.one .pc-add { align-items: stretch; } }
