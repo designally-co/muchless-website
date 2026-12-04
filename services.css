@@ -3838,3 +3838,19 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc.hi .pc-top p { color: rgba(255, 255, 255, .7); }
 .band-dark .pc.hi .pc-foot small { color: rgba(255, 255, 255, .6); }
 .band-dark .pc.hi .pc-list li::before { background: rgba(255, 255, 255, .4); }
+
+/* the two offers stacked in order: the custom project first, then optional care after handover. Each card is a
+   row: title, description and price on the left, what it covers on the right. */
+.band-dark .pr-cards.stack { display: flex; flex-direction: column; max-width: 1040px; margin: 0 auto; gap: 0; }
+.pr-cards.stack .pc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top list" "foot list"; column-gap: 48px; }
+.pr-cards.stack .pc-top { grid-area: top; padding: 32px 0 0 32px; }
+.pr-cards.stack .pc-top p { min-height: 0; }
+.pr-cards.stack .pc-list { grid-area: list; align-self: center; margin: 0; padding: 32px 32px 32px 0; }
+.pr-cards.stack .pc-foot { grid-area: foot; align-self: end; padding: 40px 0 32px 32px; }
+.pr-then { display: flex; justify-content: center; padding: 16px 0; font-size: 14px; color: rgba(255, 255, 255, .6); }
+@media (max-width: 767px) {
+  .pr-cards.stack .pc { display: flex; flex-direction: column; }
+  .pr-cards.stack .pc-top { padding: 24px 20px 0; }
+  .pr-cards.stack .pc-list { margin-top: 32px; padding: 0 20px; }
+  .pr-cards.stack .pc-foot { padding: 40px 20px 24px; }
+}

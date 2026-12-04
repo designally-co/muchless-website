@@ -221,7 +221,7 @@ STEPS = [("Understand", "Learn how the work runs today and what gets in the way.
 # the short form of the pricing cards on How we work: the two offers with their chip, name, line and price, and the
 # running-costs note underneath
 COSTS = [("Fixed fee, starting from", "Custom project", "Designing, building and introducing the agreed solution.", "฿50,000"),
-         ("Monthly fee, starting from", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.", "฿20,000")]
+         ("Monthly fee, starting from", "Ongoing care", "Maintenance, troubleshooting and continuing support for the solution we delivered. Available after a custom project.", "฿20,000")]
 RUN_NOTE = "Running costs, such as hosting, software subscriptions and AI usage, run in your own accounts and are paid at cost. Every proposal shows the expected monthly amount."
 SVC_FAQ = [
     ("What does a project cost?", "Projects start from ฿50,000 for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives you a defined commitment, paid 50% at the start and 50% at handover. Running costs are paid at cost in your own accounts, and ongoing care starts from ฿20,000 a month."),
@@ -308,7 +308,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=386")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=387")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -348,7 +348,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=386")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=387")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -557,7 +557,7 @@ costs = [("Fixed fee", "Custom project", "Designing, building and introducing th
           ["A written proposal with the scope and responsibilities", "Design, build and testing against the real workflow",
            "Introduction to the team, documentation and handover", "30 days of fixes against the agreed scope"],
           "Fixed fee, starting from", "฿50,000", "", "", True),
-         ("Monthly", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.",
+         ("Monthly", "Ongoing care", "Maintenance, troubleshooting and continuing support for the solution we delivered. Available after a custom project.",
           ["Correcting issues against the delivered scope", "Account access and documentation",
            "Support on weekdays, 9:30–17:30 Bangkok time", "A response within one working day"],
           "Monthly fee, starting from", "฿20,000", "", "", False)]
@@ -566,9 +566,12 @@ cards = "".join(
     f'<ul class="pc-list">' + "".join(f'<li>{TICK}{x}</li>' for x in items) + '</ul>'
     f'<div class="pc-foot"><small>{lab}</small><b>{val}<i>{per}</i></b><span>{terms}</span></div></div>'
     for w, t, d, items, lab, val, per, terms, hi in costs)
+# the two cards stack in order: the custom project first, then care as the optional step after handover (care is
+# only offered for a solution we delivered, never on its own)
+cards = cards.replace('</div><div class="pc">', '</div><p class="pr-then">Optional, after handover</p><div class="pc">', 1)
 hw += ('  <section class="svx-sec pr band-dark">\n'
        + hd("Make the total cost clear.", "A fixed fee for the project, and optional care once it is running.")
-       + f'      <div class="pr-cards two">{cards}</div>\n'
+       + f'      <div class="pr-cards stack">{cards}</div>\n'
        + f'      <p class="pr-run">{RUN_NOTE}</p>\n'
        + '      <div class="pr-act"><a class="svx-btn" href="contact.html">Book a call</a></div>\n'
        + '  </section>\n')
@@ -581,7 +584,7 @@ HW_FAQ = SVC_FAQ + [("What makes a project a good fit?", fit_ans)]
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary>{a_ if a_.startswith("<") else f"<p>{a_}</p>"}</details>' for k, (q, a_) in enumerate(HW_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=386")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=387")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -667,7 +670,7 @@ ab += ('  <section class="svx-sec ab-name">\n'
 
        '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=386")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=387")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -702,7 +705,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=386")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=387")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -713,7 +716,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=386")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=387")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -721,7 +724,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=386")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=387")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")
