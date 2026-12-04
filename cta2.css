@@ -159,3 +159,15 @@ html body .cta-copy p { margin-left: auto; margin-right: auto; max-width: 40ch; 
 html body .cta-btns { justify-content: center; }
 html body .cta, html body .cta.hp { padding: 120px 24px 96px; }
 @media (max-width: 767px) { html body .cta, html body .cta.hp { padding: 80px 16px 56px; } }
+/* hierarchy: the closing line is clearly the biggest type on the page after the hero; one grey supporting line with
+   room above it; one lime primary action, the same colour as the header's main button */
+html body .cta-copy h2#cta-h, html body .cta-copy h2 { font-size: clamp(48px, 3.6vw + 12px, 80px); line-height: 1.02; font-weight: 400; letter-spacing: -0.04em; color: #222522; }
+html body .cta-copy p { margin-top: 20px; font-size: 18px; line-height: 1.5; color: #6b6e6b; }
+html body .cta-btns { margin-top: 36px; }
+html body .cta-btns a.btn-primary { padding: 16px 28px; background: #c2f03c; color: #222522; font-size: 16px; }
+html body .cta-btns a.btn-primary:hover { background: #d4f983; }
+@media (max-width: 767px) { html body .cta-copy p { margin-top: 16px; font-size: 16px; } html body .cta-btns { margin-top: 28px; } }
+/* spacing: the same 160px above (the section before already ends with 120) and below, and the line on one row */
+html body .cta, html body .cta.hp { padding: 40px 24px 120px; }   /* + the 40px gap the page leaves before the footer = 160 */
+html body .cta-copy { max-width: 1040px; }
+@media (max-width: 767px) { html body .cta, html body .cta.hp { padding: 40px 16px 96px; } }   /* 120 above and below on phones */
