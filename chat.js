@@ -10,22 +10,25 @@
   var TIMEOUT = 30000;
 
   // Suggested questions, answered from the site's FAQ (verbatim) when there is no endpoint.
+  // [question, card subline, FAQ answer]
   var FAQ = [
-    ["What does a project cost?", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment. Clients should see three separate costs: the project fee, running costs and ongoing care."],
-    ["Can we start small?", "Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess."],
-    ["Who do you work with?", "Established businesses with lean teams and a clear opportunity to improve how they work: improving how work gets done, or building a useful new capability."],
-    ["How do you use AI?", "We use AI to reduce the effort and cost of creating useful technology, and apply it where it contributes to the result or makes delivery more efficient."]
+    ["What does a project cost?", "Fees and running costs", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment. Clients should see three separate costs: the project fee, running costs and ongoing care."],
+    ["Can we start small?", "One focused first project", "Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess."],
+    ["Who do you work with?", "Who we suit best", "Established businesses with lean teams and a clear opportunity to improve how they work: improving how work gets done, or building a useful new capability."],
+    ["How do you use AI?", "Where it earns its place", "We use AI to reduce the effort and cost of creating useful technology, and apply it where it contributes to the result or makes delivery more efficient."]
   ];
   var T = {
     launcher: "Ask muchless",
-    sub: ENDPOINT ? "AI assistant · answers from this site" : "Preview · answers from our FAQ",
-    hello: "Hi. Ask about our services, how a project runs or how pricing works. For anything about your own project, book a call.",
-    placeholder: "Ask a question",
+    title: "Assistant",
+    hero: "Ask muchless anything",
+    heroSub: "Our services, how a project runs or how pricing works. For your own project, book a call.",
+    placeholder: "Message",
     pending: "Thinking",
     fromFaq: "From our FAQ",
     preview: "Live answers aren’t switched on yet. Book a call or email " + EMAIL + " and we’ll answer you directly.",
     error: "Something went wrong. Try again, or book a call.",
-    note: ENDPOINT ? "Answers come from AI and can be wrong. Please don’t share personal details." : "Preview: suggested answers are taken from our FAQ."
+    note: ENDPOINT ? "AI answers from this site and can be wrong. Please don’t share personal details." : "Preview: suggested answers are taken from our FAQ.",
+    emailLead: "Prefer email? "
   };
 
   var state = load();
@@ -34,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=1";
+  css.href = "chat.css?v=2";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -49,6 +52,15 @@
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
+  }
+
+  function iconBtn(cls, label, path) {
+    var b = el("button", "mlc-ibtn " + cls);
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + path + '"/></svg>';
+    return b;
   }
 
   function build() {
@@ -70,33 +82,21 @@
     panel.hidden = true;
 
     var head = el("div", "mlc-head");
-    var titles = el("div", "mlc-titles");
-    titles.appendChild(el("p", "mlc-title", T.launcher));
-    titles.appendChild(el("p", "mlc-sub", T.sub));
-    var clear = el("button", "mlc-hbtn", "Clear");
-    clear.type = "button";
-    clear.addEventListener("click", function () { if (busy) return; state.msgs = []; save(); render(); input.focus(); });
-    var close = el("button", "mlc-hbtn mlc-close");
-    close.type = "button";
-    close.setAttribute("aria-label", "Close");
-    close.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+    head.appendChild(el("p", "mlc-title", T.title));
+    var book = el("a", "mlc-book", "Book a call");
+    book.href = "contact.html";
+    var fresh = iconBtn("mlc-new", "New chat", "M8 3v10M3 8h10");
+    fresh.addEventListener("click", function () { if (busy) return; state.msgs = []; save(); render(); input.focus(); });
+    var close = iconBtn("mlc-close", "Close", "M4 4l8 8M12 4l-8 8");
     close.addEventListener("click", function () { setOpen(false); launcher.focus(); });
-    head.appendChild(titles);
-    head.appendChild(clear);
+    head.appendChild(book);
+    head.appendChild(fresh);
     head.appendChild(close);
 
     log = el("div", "mlc-log");
     log.setAttribute("aria-live", "polite");
 
     var foot = el("div", "mlc-foot");
-    var hand = el("div", "mlc-hand");
-    var book = el("a", "mlc-book", "Book a call");
-    book.href = "contact.html";
-    var mail = el("a", "mlc-mail", "Email us");
-    mail.href = "mailto:" + EMAIL;
-    hand.appendChild(book);
-    hand.appendChild(mail);
-
     var form = el("form", "mlc-form");
     input = el("textarea", "mlc-input");
     input.rows = 1;
@@ -114,9 +114,14 @@
     input.addEventListener("input", grow);
     input.style.overflowY = "hidden";
 
-    foot.appendChild(hand);
+    var note = el("p", "mlc-note", T.note + " ");
+    note.appendChild(document.createTextNode(T.emailLead));
+    var mail = el("a", "mlc-mail", EMAIL);
+    mail.href = "mailto:" + EMAIL;
+    note.appendChild(mail);
+
     foot.appendChild(form);
-    foot.appendChild(el("p", "mlc-note", T.note));
+    foot.appendChild(note);
 
     panel.appendChild(head);
     panel.appendChild(log);
@@ -125,7 +130,18 @@
     root.appendChild(panel);
     document.body.appendChild(root);
 
-    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); launcher.focus(); } });
+    // Handing off: the booking popover (book.js) anchors to this button and sits above the panel, so the panel
+    // stays put here but won't reopen on the next page. Email hands off to the mail app, so the panel closes.
+    book.addEventListener("click", function () { state.open = false; save(); });
+    mail.addEventListener("click", function () { setOpen(false); });
+
+    // Escape closes the panel wherever focus is, unless the booking popover is open on top of it.
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || panel.hidden) return;
+      if (document.querySelector(".bk-back:not([hidden]), .br-wrap:not([hidden])")) return;
+      setOpen(false);
+      launcher.focus();
+    });
     render();
     // Reopen across pages on wider screens only; on a phone the sheet would cover each new page.
     setOpen(!!state.open && !window.matchMedia("(max-width: 640px)").matches, true);
@@ -145,6 +161,7 @@
     input.style.height = "auto";
     input.style.height = Math.min(input.scrollHeight, 120) + "px";
     input.style.overflowY = input.scrollHeight > 120 ? "auto" : "hidden";
+    root.classList.toggle("has-text", !!input.value.trim());
   }
 
   function scrollDown() { log.scrollTop = log.scrollHeight; }
@@ -158,18 +175,26 @@
 
   function render() {
     log.textContent = "";
-    log.appendChild(bubble({ role: "assistant", content: T.hello }));
-    state.msgs.forEach(function (m) { log.appendChild(bubble(m)); });
-    if (!state.msgs.some(function (m) { return m.role === "user"; })) {
-      var chips = el("div", "mlc-chips");
+    var started = state.msgs.length > 0;
+    root.classList.toggle("is-empty", !started);
+    if (!started) {
+      var hero = el("div", "mlc-hero");
+      hero.appendChild(el("p", "mlc-hero-h", T.hero));
+      hero.appendChild(el("p", "mlc-hero-p", T.heroSub));
+      log.appendChild(hero);
+      var cards = el("div", "mlc-cards");
       FAQ.forEach(function (q) {
-        var c = el("button", "mlc-chip", q[0]);
+        var c = el("button", "mlc-card");
         c.type = "button";
+        c.appendChild(el("i", "mlc-minus"));
+        c.appendChild(el("span", "mlc-card-h", q[0]));
+        c.appendChild(el("span", "mlc-card-p", q[1]));
         c.addEventListener("click", function () { ask(q[0]); });
-        chips.appendChild(c);
+        cards.appendChild(c);
       });
-      log.appendChild(chips);
+      log.appendChild(cards);
     }
+    state.msgs.forEach(function (m) { log.appendChild(bubble(m)); });
     if (busy) {
       var p = el("div", "mlc-msg is-bot is-pending");
       p.appendChild(el("i", "mlc-minus"));
@@ -196,7 +221,7 @@
 
     if (!ENDPOINT) {
       var hit = FAQ.filter(function (q) { return q[0] === text; })[0];
-      state.msgs.push(hit ? { role: "assistant", content: hit[1], faq: true } : { role: "assistant", content: T.preview });
+      state.msgs.push(hit ? { role: "assistant", content: hit[2], faq: true } : { role: "assistant", content: T.preview });
       save();
       render();
       return;
