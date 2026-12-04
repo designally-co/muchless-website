@@ -280,7 +280,6 @@
 
   /* 1. what we believe: the words darken as the text scrolls through (script at the end) */
   .belief { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; padding: 176px 0 160px; }
-  .belief-sign { display: flex; flex-direction: column; gap: 32px; align-self: end; }
   .belief-text { display: flex; flex-direction: column; gap: 32px; }
   .belief-text p { font-size: clamp(26px, 1.6vw + 14px, 42px); line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; max-width: 24ch; }
   .belief .w { color: #c9ccc9; transition: color .15s linear; }
@@ -354,7 +353,6 @@
   @media (max-width: 767px) {
     .belief-pin .belief { padding: 80px 0 32px; gap: 24px; align-content: center; }
     .belief-pin .belief-text p { font-size: clamp(20px, 5.4vw, 24px); }
-    .belief-pin .belief-sign { gap: 24px; }
     .belief-pin .sig-mark { height: 36px; width: 120px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -541,7 +539,6 @@
 
   @media (max-width: 1023px) {
     .belief, .start-head, .why .hp-in { grid-template-columns: 1fr; gap: 40px; }
-    .belief-sign { order: 2; flex-direction: row; flex-wrap: wrap; gap: 40px; }
     .story, .story:nth-child(even) { grid-template-columns: 1fr; gap: 32px; }
     .story:nth-child(even) .story-text { order: 0; }
     .story-shot { order: -1; }
@@ -1190,6 +1187,11 @@
      follow right under it instead of after a screen of empty space */
   body main .belief-pin .belief { height: auto; padding-bottom: 0; }
   body main .belief-pin + .stories { padding-top: 200px; }
+  /* Nick signs under the statement, like a letter: same column, a little more room above than between paragraphs */
+  body main .belief-text { grid-column: -2; }
+  body main .belief-text .sig { margin-top: 20px; }
+  /* on short laptop screens the signed statement needs the room to stay whole while it is pinned */
+  @media (min-width: 768px) and (max-height: 800px) { body main .belief-pin .belief { padding-top: 80px !important; } }
   @media (max-width: 767px) { body main .belief-pin .belief { padding-top: 96px !important; } body main .belief-pin + .stories { padding-top: 120px; } }
   @media (max-width: 767px) { body main .belief-text { margin-right: 0; gap: 20px; } body main .belief-text p, body main .belief-pin .belief-text p { font-size: 22px; } }
   /* the banner heading keeps its size but takes the headings' weight */
@@ -1306,13 +1308,11 @@
        Each paragraph is split into words by the script below. -->
   <div class="hp belief-pin">
   <section class="belief hp-in" aria-label="What we believe">
-    <div class="belief-sign">
-      <div class="sig wait"><svg class="sig-pen" viewBox="0 0 280 140" role="img" aria-label="Signed, Nick"><path pathLength="1" d="M18 134C40 92 70 40 92 16C100 8 106 14 104 26C100 60 92 100 90 118C89 128 96 130 102 122C118 102 138 76 154 54"/><path pathLength="1" d="M108 112C116 104 124 98 130 100C134 104 126 116 132 118C142 120 152 106 160 104C166 102 164 114 170 114C178 114 188 100 200 86C216 64 234 34 236 22C238 12 228 14 222 26C210 52 198 88 196 108C206 96 216 92 220 98C222 104 212 108 210 112C222 112 244 110 266 110"/><path pathLength="1" d="M131 80L134 88"/></svg><strong>Nick</strong><span>Founder, muchless</span></div>
-    </div>
     <div class="belief-text">
       <p data-reveal>Most businesses don't need more software. They need the work they already do to take less effort.</p>
       <p data-reveal>So we start with how your business actually runs, then design and build what removes the repeated steps, the searching and the waiting.</p>
       <p data-reveal>Useful technology, built around your business. Much more from <span data-brand>muchless</span>.</p>
+      <div class="sig wait"><svg class="sig-pen" viewBox="0 0 280 140" role="img" aria-label="Signed, Nick"><path pathLength="1" d="M18 134C40 92 70 40 92 16C100 8 106 14 104 26C100 60 92 100 90 118C89 128 96 130 102 122C118 102 138 76 154 54"/><path pathLength="1" d="M108 112C116 104 124 98 130 100C134 104 126 116 132 118C142 120 152 106 160 104C166 102 164 114 170 114C178 114 188 100 200 86C216 64 234 34 236 22C238 12 228 14 222 26C210 52 198 88 196 108C206 96 216 92 220 98C222 104 212 108 210 112C222 112 244 110 266 110"/><path pathLength="1" d="M131 80L134 88"/></svg><strong>Nick</strong><span>Founder, muchless</span></div>
     </div>
   </section>
   </div>
