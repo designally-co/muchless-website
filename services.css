@@ -4061,3 +4061,5 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* care row starts near the box's side: 16px in from the card edge on every side (frame + padding) */
 .pc.one .pc-add { padding: 16px 8px 8px; }
 @media (max-width: 767px) { .pc.one .pc-add { padding: 16px 10px 10px; } }
+/* running-costs note centred on phone too */
+@media (max-width: 767px) { .pr-run { text-align: center; } }
