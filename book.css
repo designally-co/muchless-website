@@ -749,3 +749,8 @@ html body .top .top-right .top-cta:not(.top-idea):hover { background: rgba(34, 3
 html body .top .more-btn:hover { background: #e4e6e4; }
 html body .mlc-card:hover { background: #f2f3f2; }
 html body .mlc-ibtn:hover, html body .foot-ai-b:hover, html body .svx-car-btn:hover { background: #e4e6e4; }
+
+/* The footer always sits at the bottom: on a short page (terms, privacy, 404) the main area grows to fill the
+   window. Only on pages built as header, main, footer, so the case studies' extra sections keep their spacing. */
+body:has(> main + footer) { min-height: 100dvh; display: flex; flex-direction: column; }
+body:has(> main + footer) > main { flex: 1 0 auto; }
