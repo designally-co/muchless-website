@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=43";
+  css.href = "chat.css?v=45";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -148,14 +148,14 @@
 
     // Escape closes the floating panel wherever focus is, unless the booking popover is open on top of it.
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || panel.hidden || docked) return;
+      if (e.key !== "Escape" || !state.open || docked) return;
       if (document.querySelector(".bk-back:not([hidden]), .br-wrap:not([hidden])")) return;
       setOpen(false);
       launcher.focus();
     });
     // A press anywhere outside the floating panel closes it too (the docked chat is part of the footer and stays).
     document.addEventListener("pointerdown", function (e) {
-      if (panel.hidden || docked || panel.contains(e.target) || launcher.contains(e.target)) return;
+      if (!state.open || docked || panel.contains(e.target) || launcher.contains(e.target)) return;
       if (document.querySelector(".bk-back:not([hidden]), .br-wrap:not([hidden])")) return;
       setOpen(false);
     }, true);
@@ -355,7 +355,7 @@
   function beginMorph() {
     if (morphing) return;
     if (!start) {
-      var open = !panel.hidden && !docked, b = (open ? panel : launcher).getBoundingClientRect();
+      var open = state.open && !panel.hidden && !docked, b = (open ? panel : launcher).getBoundingClientRect();
       if (!b.width) b = { left: window.innerWidth - 72, top: window.innerHeight - 72, width: 48, height: 48 };
       start = { left: b.left, top: b.top, width: b.width, height: b.height, radius: open ? 16 : 8, ink: !open };
     }
@@ -375,6 +375,7 @@
   }
 
   function setDocked(on) {
+    if (on !== docked) stopAnims();
     if (on === docked) { if (!on) panel.style.removeProperty("--mlc-in"); return; }
     var back = on ? refocus : null;
     var active = back || document.activeElement, hadFocus = !!back || panel.contains(active);
@@ -395,16 +396,39 @@
     scrollDown();
   }
 
+  // Opening grows the panel up out of the button's corner; closing settles it back down a little faster,
+  // then the button returns. Quiet calls (restoring across pages, leaving the footer) and reduced motion skip it.
+  var EASE = "cubic-bezier(.22, .8, .24, 1)", AWAY = "translateY(16px) scale(.94)";
+  var anims = [], reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function stopAnims() { anims.forEach(function (a) { a.cancel(); }); anims = []; }
+
   function setOpen(open, quiet) {
     state.open = open;
     save();
+    // turned around mid-way: carry on from where the panel is now rather than jumping
+    var cs = anims.length ? getComputedStyle(panel) : null;
+    var from = cs ? { opacity: cs.opacity, transform: cs.transform } : null;
+    stopAnims();
     if (docked) return;
-    panel.hidden = !open;
-    launcher.hidden = open;
+    var shown = !panel.hidden;
+    var moving = !quiet && !reduceMotion.matches && !!panel.animate && (shown !== open || !!from);
     launcher.setAttribute("aria-expanded", String(open));
-    if (!open) queueTone();
-    root.classList.toggle("is-open", open);
-    if (open) { scrollDown(); if (!quiet) input.focus(); }
+    if (open) {
+      root.classList.add("is-open");
+      panel.hidden = false;
+      launcher.hidden = true;
+      scrollDown();
+      if (!quiet) input.focus();
+      if (moving) anims.push(panel.animate([from || { opacity: 0, transform: AWAY }, { opacity: 1, transform: "none" }], { duration: 340, easing: EASE }));
+      return;
+    }
+    launcher.hidden = false;
+    queueTone();
+    // on a phone .is-open pins the sheet to the screen edges, so it comes off only once the sheet is gone
+    if (!moving) { panel.hidden = true; root.classList.remove("is-open"); return; }
+    var out = panel.animate([from || { opacity: 1, transform: "none" }, { opacity: 0, transform: AWAY }], { duration: 220, easing: "cubic-bezier(.4, 0, .9, .6)", fill: "forwards" });
+    out.onfinish = function () { panel.hidden = true; root.classList.remove("is-open"); out.cancel(); };
+    anims.push(out, launcher.animate([{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 120, easing: EASE, fill: "backwards" }));
   }
 
   function grow() {

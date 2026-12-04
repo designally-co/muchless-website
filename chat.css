@@ -27,8 +27,8 @@
 
 .mlc-panel { display: flex; flex-direction: column; width: 420px; height: min(680px, calc(100vh - 112px)); height: min(680px, calc(100dvh - 112px));
   border-radius: 16px; background: #f4f5f4; overflow: hidden; box-shadow: 0 24px 60px rgba(34, 37, 34, .2), 0 2px 8px rgba(34, 37, 34, .08); }
-.mlc.is-open .mlc-panel { animation: mlc-in .28s cubic-bezier(.22, .8, .24, 1); }
-@keyframes mlc-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* opened and closed by chat.js, growing from the button's corner */
+.mlc > .mlc-panel { transform-origin: 100% 100%; }
 
 /* Header */
 .mlc-head { display: flex; align-items: center; gap: 6px; padding: 16px 16px 8px 22px; }
@@ -97,7 +97,7 @@
   .mlc-input { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mlc.is-open .mlc-panel, .mlc-msg.is-pending .mlc-minus { animation: none; }
+  .mlc-msg.is-pending .mlc-minus { animation: none; }
   .mlc-card:hover { transform: none; }
 }
 
