@@ -12,7 +12,7 @@
   // Suggested questions, answered from the site's FAQ (verbatim) when there is no endpoint.
   // [question, card subline, FAQ answer]
   var FAQ = [
-    ["What does a project cost?", "Fees and running costs", "The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment. Clients should see three separate costs: the project fee, running costs and ongoing care."],
+    ["What does a project cost?", "Fees and running costs", "Projects start from ฿50,000 for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives you a defined commitment, paid 50% at the start and 50% at handover. Running costs are paid at cost in your own accounts, and ongoing care starts from ฿20,000 a month."],
     ["Can we start small?", "One focused first project", "Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess."],
     ["Who do you work with?", "Who we suit best", "Established businesses with lean teams and a clear opportunity to improve how they work: improving how work gets done, or building a useful new capability."],
     ["How do you use AI?", "Where it earns its place", "We use AI to reduce the effort and cost of creating useful technology, and apply it where it contributes to the result or makes delivery more efficient."]

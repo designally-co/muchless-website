@@ -2,7 +2,7 @@
 
 > muchless is a small studio in Bangkok, Thailand, for AI, design and automation for business. It builds custom apps, connects a business's tools and automates repeated work, so the team has more room for what matters. Founder: Nick.
 
-Everything below is taken from the muchless website. Prices are never published: each project is quoted after a conversation.
+Everything below is taken from the muchless website. Projects start from ฿50,000; each project is quoted after a conversation.
 
 ## Contact
 
@@ -33,7 +33,7 @@ A project may combine several service areas according to the business need.
 - Workflow automation (https://muchless.example/services/workflow-automation.html): connect existing tools and automate repeated steps, follow-ups and information handoffs.
 - Custom apps (https://muchless.example/services/custom-apps.html): design and build internal tools, operational apps, portals and useful customer-facing capabilities.
 - UX/UI improvement (https://muchless.example/services/ux-ui.html): improve an existing app's usability, interface, user journeys and supporting functionality.
-- Ongoing care (https://muchless.example/services/ongoing-care.html): supports these services through an agreed maintenance or continuing arrangement: correcting issues against the delivered scope, account access and documentation, responsibility for running the solution, and clear coverage, support hours and response expectations.
+- Ongoing care (https://muchless.example/services/ongoing-care.html): from ฿20,000 a month; supports these services through an agreed maintenance or continuing arrangement: correcting issues against the delivered scope, account access and documentation, responsibility for running the solution, and clear coverage, support hours and response expectations.
 
 ## How a project runs
 
@@ -49,16 +49,16 @@ Every project follows the same path. You always know which step we are on and wh
 
 ## Pricing
 
-Three separate costs, never mixed together. Every proposal states each one.
+Two prices, never mixed together. Every proposal states the fee, the expected running costs and any care. Prices are in Thai baht.
 
-- Project fee (upfront): designing, building and introducing the agreed solution. The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment.
-- Running costs (monthly): hosting, software subscriptions, AI usage and other services the solution needs, paid at cost. Shown as an expected monthly cost, with assumptions where usage can vary.
-- Ongoing care (optional, agreed separately): maintenance, troubleshooting and continuing support, with clear coverage, support hours and response expectations.
+- Project: a fixed fee for an agreed scope, starting from ฿50,000. Paid 50% at the start and 50% at handover. Includes a written proposal with the scope and responsibilities; design, build and testing against the real workflow; introduction to the team, documentation and handover; and 30 days of fixes against the agreed scope after handover.
+- Ongoing care (optional, monthly, agreed separately): from ฿20,000 a month. Maintenance, troubleshooting and continuing support: correcting issues against the delivered scope, account access and documentation, support on weekdays 9:30–17:30 Bangkok time, and a response within one working day.
+- Running costs: hosting, software subscriptions, AI usage and other services the solution needs. They run in the client's own accounts and are paid at cost. Every proposal shows the expected monthly amount, with assumptions where usage can vary.
 
 ## Questions
 
 - Can we start small? Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.
-- What happens after handover? Every project establishes what happens after handover: the period and process for correcting issues against the delivered scope, along with account access, documentation and responsibility for running the solution. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.
+- What happens after handover? For 30 days after handover, we correct issues against the delivered scope at no extra cost. Every project also establishes account access, documentation and responsibility for running the solution. Ongoing care, from ฿20,000 a month, covers maintenance and support after that, and new functionality can be scoped as a subsequent project.
 - How do you use AI? We use AI to reduce the effort and cost of creating useful technology, and apply it where it contributes to the result or makes delivery more efficient.
 
 ## Case studies

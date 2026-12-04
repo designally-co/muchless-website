@@ -3801,3 +3801,15 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pr-act .svx-btn:hover { background: #e8eae8; }
 .band-dark .pr-act .svx-btn:focus-visible { outline-color: #fff; }
 @media (max-width: 767px) { .pc-foot { padding: 8px 20px 20px; } .pc-foot b { font-size: 32px; } .pr-act { margin-top: 32px; } }
+
+/* ===== two offers (Project and Ongoing care): two cards side by side, the price foot with its terms, and the
+   running-costs note under them; the Services short form gets the price under its line ===== */
+.band-dark .pr-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; margin: 0 auto; }
+.pc-foot b i { font-style: normal; font-size: 16px; font-weight: 400; letter-spacing: 0; color: rgba(255, 255, 255, .6); }
+.pc.hi .pc-foot b i { color: rgba(34, 37, 34, .7); }
+.pc-foot span { font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .6); }
+.pc.hi .pc-foot span { color: rgba(34, 37, 34, .7); }
+.pc-foot span:empty { display: none; }
+.pr-run { max-width: 60ch; margin: 24px auto 0; font-size: 15px; line-height: 1.5; text-align: center; color: rgba(255, 255, 255, .6); text-wrap: pretty; }
+.svx-cost .svx-price { display: block; margin-top: auto; padding-top: 16px; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) { .band-dark .pr-cards.two { grid-template-columns: 1fr; } .pr-run { text-align: left; } }
