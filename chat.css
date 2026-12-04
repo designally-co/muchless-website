@@ -104,17 +104,25 @@
 /* the footer's own paragraph style (.foot-in p in site.css) must not reach the chat */
 .foot-in .mlc-dock p { max-width: none; margin-top: 0; color: inherit; }
 .foot-in .mlc-dock .mlc-hero-p { max-width: 36ch; color: #6b6e6b; }
-.foot-in .mlc-dock .mlc-note { color: #6b6e6b; }
+.foot-in .mlc-dock .mlc-note { color: #6b6e6b; white-space: normal; text-wrap: pretty; }
+/* one inset for all three footer containers, the same from the top, the sides and the bottom:
+   28px, 20px on phones */
 @media (min-width: 768px) {
-  .mlc-dock .mlc-head { padding: 40px 28px 8px 36px; }
+  .site-foot .foot-in.has-chat .foot-brand, .site-foot .foot-in.has-chat .foot-cols { padding: 28px; }
+  .mlc-dock .mlc-head { padding: 28px 28px 8px; }
   .mlc-dock .mlc-log { padding-left: 28px; padding-right: 28px; }
   .mlc-dock .mlc-foot { padding: 0 28px 28px; }
+}
+@media (max-width: 767px) {
+  .mlc-dock .mlc-head { padding: 20px 20px 8px; }
+  .mlc-dock .mlc-log { padding-left: 20px; padding-right: 20px; }
+  .mlc-dock .mlc-foot { padding: 0 20px 20px; }
 }
 @media (min-width: 1200px) {
   .site-foot .foot-in.has-chat { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); }
   /* the links wrap within the narrower middle container; the copyright stays at its foot */
-  .site-foot .foot-in.has-chat .foot-cols { position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 48px; row-gap: 32px; padding-bottom: 82px; }
-  .site-foot .foot-in.has-chat .foot-cols .foot-copy { position: absolute; left: 44px; bottom: 32px; padding: 0; }
+  .site-foot .foot-in.has-chat .foot-cols { position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 48px; row-gap: 32px; padding-bottom: 80px; }
+  .site-foot .foot-in.has-chat .foot-cols .foot-copy { position: absolute; left: 28px; bottom: 28px; padding: 0; }
 }
 /* fixed height: the conversation scrolls inside, so the footer never grows with it */
 @media (max-width: 1199px) { .mlc-dock .mlc-panel { height: 580px; } }
