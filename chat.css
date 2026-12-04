@@ -120,9 +120,10 @@
 }
 @media (min-width: 1200px) {
   .site-foot .foot-in.has-chat { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); }
-  /* the links wrap within the narrower middle container; the copyright stays at its foot */
-  .site-foot .foot-in.has-chat .foot-cols { position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 48px; row-gap: 32px; padding-bottom: 80px; }
-  .site-foot .foot-in.has-chat .foot-cols .foot-copy { position: absolute; left: 28px; bottom: 28px; padding: 0; }
+  /* the three link groups spread across the middle container, first at its left inset, last at its right;
+     the copyright stays at its foot */
+  .site-foot .foot-in.has-chat .foot-cols { position: relative; display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; align-content: start; column-gap: 24px; padding-bottom: 80px; }
+  .site-foot .foot-in.has-chat .foot-cols .foot-copy { position: absolute; grid-area: auto; left: 28px; bottom: 28px; padding: 0; }
 }
 /* fixed height: the conversation scrolls inside, so the footer never grows with it */
 @media (max-width: 1199px) { .mlc-dock .mlc-panel { height: 580px; } }
