@@ -18,6 +18,11 @@
   background: #222522; color: #fff !important; cursor: pointer;
   box-shadow: 0 6px 20px rgba(34, 37, 34, .18); transition: background-color .2s ease; }
 .mlc-launch:hover { background: #000000; }
+/* over a dark section the button turns to the site's light button: white with an ink icon (chat.js sets .on-dark) */
+.mlc-launch svg { transition: stroke .2s ease; }
+.mlc.on-dark .mlc-launch { background: #ffffff; }
+.mlc.on-dark .mlc-launch svg { stroke: #222522; }
+.mlc.on-dark .mlc-launch:hover { background: #f2f3f2; }
 
 
 .mlc-panel { display: flex; flex-direction: column; width: 420px; height: min(680px, calc(100vh - 112px)); height: min(680px, calc(100dvh - 112px));

@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=40";
+  css.href = "chat.css?v=42";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -153,10 +153,37 @@
       setOpen(false);
       launcher.focus();
     });
+    // A press anywhere outside the floating panel closes it too (the docked chat is part of the footer and stays).
+    document.addEventListener("pointerdown", function (e) {
+      if (panel.hidden || docked || panel.contains(e.target) || launcher.contains(e.target)) return;
+      if (document.querySelector(".bk-back:not([hidden]), .br-wrap:not([hidden])")) return;
+      setOpen(false);
+    }, true);
     render();
     // Reopen across pages on wider screens only; on a phone the sheet would cover each new page.
     setOpen(!!state.open && !window.matchMedia("(max-width: 640px)").matches, true);
     setupDock();
+    // Read the background under the button as the page scrolls; over a dark section it turns white.
+    window.addEventListener("scroll", queueTone, { passive: true });
+    window.addEventListener("resize", queueTone);
+    tone();
+  }
+
+  var toneQueued = false;
+  function queueTone() { if (!toneQueued) { toneQueued = true; requestAnimationFrame(tone); } }
+  function tone() {
+    toneQueued = false;
+    if (launcher.hidden) return;
+    var r = launcher.getBoundingClientRect();
+    var under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).filter(function (n) { return !root.contains(n) && n !== shell; })[0];
+    var dark = false;
+    for (var n = under; n && n.nodeType === 1; n = n.parentElement) {
+      var c = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+      if (!c || (c.length > 3 && +c[3] < 0.5)) continue;
+      dark = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.4;
+      break;
+    }
+    root.classList.toggle("on-dark", dark);
   }
 
   // In the footer the chat becomes its third container (same conversation, same input).
@@ -375,6 +402,7 @@
     panel.hidden = !open;
     launcher.hidden = open;
     launcher.setAttribute("aria-expanded", String(open));
+    if (!open) queueTone();
     root.classList.toggle("is-open", open);
     if (open) { scrollDown(); if (!quiet) input.focus(); }
   }
