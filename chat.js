@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=28";
+  css.href = "chat.css?v=32";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -159,13 +159,14 @@
   }
 
   // In the footer the chat becomes its third container (same conversation, same input).
-  // From 1200px, once a quarter of the window shows the footer, GSAP plays one move that always runs to the
+  // From 1200px, shortly before the footer reaches the window, GSAP plays one move that always runs to the
   // end: the launcher (or the open panel) grows into a shell that fills the third column down to the
   // footer's bottom edge while the links container gives up that column beside it, then the real panel takes
   // the shell's place and its content fades in. Scrolling back above that point plays it in reverse.
   // Narrower screens (no third column to give up), reduced motion, or no GSAP: the chat simply swaps in.
-  var footIn, cols, shell, wide, still, tl = null, past = null, dirty = false;
+  var footIn, cols, shell, wide, still, tl = null, past = null, dirty = false, lastY = window.scrollY;
   var m = { g: 0, fade: 0 }, morphing = false, refocus = null, start = null, ticking = false;
+  var LEAD = 900; // px before the footer reaches the window
   var GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"; // the copy book.js loads
   var INK = [34, 37, 34], SURFACE = [244, 245, 244];
 
@@ -190,8 +191,8 @@
     frame();
     if (cols) loadGsap(function () {
       tl = window.gsap.timeline({ paused: true, onUpdate: apply })
-        .to(m, { g: 1, duration: 1.1, ease: "power3.inOut" })
-        .to(m, { fade: 1, duration: 0.45, ease: "power2.out" });
+        .to(m, { g: 1, duration: 0.75, ease: "power3.inOut" })
+        .to(m, { fade: 1, duration: 0.25, ease: "power2.out" });
       past = null;
       frame();
     });
@@ -220,8 +221,15 @@
       setDocked(r.top < vh + 240);
       return;
     }
-    // in once a quarter of the window is footer; out a little lower, so a reader resting on the line can't flicker it
-    var on = past ? r.top < vh * 0.8 : r.top < vh * 0.75;
+    // Going down, the move starts while the footer is still LEAD px below the window, so the chat is in
+    // place when the footer comes into view. Going up, it reverses as soon as the footer has left the window.
+    // In between it holds, so neither edge can flicker.
+    var y = window.scrollY, dir = y - lastY;
+    lastY = y;
+    var on = past;
+    if (!past && (r.top < vh || (dir > 0 && r.top < vh + LEAD))) on = true;
+    if (past && (r.top > vh + LEAD || (dir < 0 && r.top > vh))) on = false;
+    if (past === null) on = r.top < vh;
     if (past === null) {
       // the page opens (or returns, or widens) where it is: no move, just that end of it
       past = on;
@@ -231,8 +239,12 @@
     }
     if (on !== past) {
       past = on;
-      if (on) tl.timeScale(1).play(); else tl.timeScale(2.6).reverse();
-    } else if (morphing || dirty) apply(); // the page moved under the shell, or the columns changed size
+      if (on) tl.timeScale(r.top < vh ? 5 : 1).play(); else tl.timeScale(2.6).reverse();
+    } else {
+      // a quick scroller reaches the footer before the move is done: finish it at once
+      if (on && r.top < vh && tl.isActive() && !tl.reversed() && tl.timeScale() < 5) tl.timeScale(5);
+      if (morphing || dirty) apply(); // the page moved under the shell, or the columns changed size
+    }
     dirty = false;
   }
 
