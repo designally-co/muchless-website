@@ -3959,3 +3959,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc-list li { align-items: flex-start; }
 .band-dark .pc-list li::before { margin-top: calc(0.75em - 1px); }
 @media (max-width: 767px) { .pc.one .pc-foot { align-self: stretch; } }
+/* a hairline between the price column and the list, as in the pilot-card reference; above the list on phone */
+.pc.one .pc-list { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  margin: 20px 0; padding: 4px 20px 4px 40px; border-left: 1px solid rgba(255, 255, 255, .12); }
+@media (max-width: 767px) { .pc.one .pc-list { margin: 24px 16px 0; padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .12); } }
