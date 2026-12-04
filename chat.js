@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=4";
+  css.href = "chat.css?v=5";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -83,8 +83,12 @@
 
     var head = el("div", "mlc-head");
     head.appendChild(el("p", "mlc-title", T.title));
-    var book = el("a", "mlc-book", "Book a call");
+    // Icon only; the hidden label keeps the link named and lets book.js open the booking popover for it.
+    var book = el("a", "mlc-ibtn mlc-book");
     book.href = "contact.html";
+    book.title = "Book a call";
+    book.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v2.5M11 2.5v2.5M2.5 7h11M3.5 4h9a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>';
+    book.appendChild(el("span", "mlc-sr", "Book a call"));
     var fresh = iconBtn("mlc-new", "New chat", "M8 3v10M3 8h10");
     fresh.addEventListener("click", function () { if (busy) return; state.msgs = []; save(); render(); input.focus(); });
     var close = iconBtn("mlc-close", "Close", "M4 4l8 8M12 4l-8 8");
