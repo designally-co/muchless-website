@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=34";
+  css.href = "chat.css?v=36";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -169,6 +169,7 @@
   var m = { g: 0, fade: 0 }, morphing = false, refocus = null, start = null, ticking = false;
   var GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"; // the copy book.js loads
   var INK = [34, 37, 34], SURFACE = [244, 245, 244];
+  var GROWN = 0.85; // timeline progress where the shell is full size; the rest fades the content in
 
   function setupDock() {
     footIn = document.querySelector(".site-foot .foot-in");
@@ -191,8 +192,8 @@
     frame();
     if (cols) loadGsap(function () {
       tl = window.gsap.timeline({ paused: true, onUpdate: apply })
-        .to(m, { g: 1, duration: 0.85, ease: "power1.inOut" })
-        .to(m, { fade: 1, duration: 0.15, ease: "none" });
+        .to(m, { g: 1, duration: GROWN, ease: "power1.inOut" })
+        .to(m, { fade: 1, duration: 1 - GROWN, ease: "none" });
       past = null;
       frame();
     });
@@ -263,7 +264,10 @@
     settled = false;
     state.open = false;
     save();
-    window.gsap.to(tl, { progress: 0, duration: 0.7, ease: "power2.inOut", overwrite: true,
+    // skip the content fade (the last stretch of the timeline) so the shrink starts at once
+    window.gsap.killTweensOf(tl);
+    tl.progress(Math.min(tl.progress(), GROWN));
+    window.gsap.to(tl, { progress: 0, duration: 0.6, ease: "none",
       onComplete: function () { launcher.focus({ preventScroll: true }); } });
     return true;
   }
@@ -274,8 +278,10 @@
     if (!motion() || !footerShown()) return false;
     minimised = false;
     settled = true;
-    window.gsap.to(tl, { progress: 1, duration: 0.8, ease: "power2.inOut", overwrite: true,
-      onComplete: function () { input.focus({ preventScroll: true }); } });
+    window.gsap.killTweensOf(tl);
+    window.gsap.timeline()
+      .to(tl, { progress: GROWN, duration: 0.6, ease: "none" })
+      .to(tl, { progress: 1, duration: 0.2, ease: "none", onComplete: function () { input.focus({ preventScroll: true }); } });
     return true;
   }
 
@@ -293,7 +299,9 @@
       setDocked(false);
       beginMorph();
       var s = start, left = mix(s.left, slot.left, g);
-      links(Math.max(slot.left - gap, Math.min(slot.right, left - gap)));
+      // beside the shell, except at the very start, where they ease out from the full width
+      var edge = Math.min(slot.right, left - gap);
+      links(Math.max(slot.left - gap, mix(slot.right, edge, clamp(g / 0.12))));
       var c = s.ink ? INK.map(function (v, i) { return Math.round(mix(v, SURFACE[i], g)); }) : SURFACE;
       var st = shell.style;
       st.left = left + "px";
