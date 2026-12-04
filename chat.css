@@ -36,6 +36,12 @@
 
 /* Conversation */
 .mlc-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 8px 22px 16px; }
+/* Slim scrollbar: a faint thumb, no track */
+.mlc-log { scrollbar-width: thin; scrollbar-color: rgba(34, 37, 34, .16) transparent; }
+.mlc-log::-webkit-scrollbar { width: 6px; }
+.mlc-log::-webkit-scrollbar-track { background: transparent; }
+.mlc-log::-webkit-scrollbar-thumb { border-radius: 3px; background: rgba(34, 37, 34, .16); }
+.mlc-log::-webkit-scrollbar-thumb:hover { background: rgba(34, 37, 34, .3); }
 .mlc.is-empty .mlc-log { padding-bottom: 12px; }
 .mlc-hero { margin: auto 0; padding: 24px 12px; text-align: center; }
 .mlc-hero-h { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
