@@ -4055,3 +4055,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.one .pa-head h4, .pc.one .pa-price b { line-height: 26px; }
 .pc.one .pa-head small, .pc.one .pa-price small { line-height: 20px; }
 @media (max-width: 767px) { .pc.one .pc-add { align-items: stretch; } }
+/* care row, tighter again: 16px from the project box, 16px to the card edge (8 + the 8px frame) */
+.pc.one .pc-add { padding: 16px 32px 8px; }
+@media (max-width: 767px) { .pc.one .pc-add { padding: 14px 20px 8px; } }
