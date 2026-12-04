@@ -1,0 +1,72 @@
+# muchless
+
+> muchless is a small studio in Bangkok, Thailand, for AI, design and automation for business. It builds custom apps, connects a business's tools and automates repeated work, so the team has more room for what matters. Founder: Nick.
+
+Everything below is taken from the muchless website. Prices are never published: each project is quoted after a conversation.
+
+## Contact
+
+- Book a call: https://muchless.example/contact.html (a short conversation, no commitment; we'll tell you honestly whether we're the right fit)
+- Email: hello@muchless.example
+- Working hours: weekdays, Bangkok time (UTC+7)
+- Studio: Bangkok, Thailand
+
+## Who we work with
+
+Established businesses with lean teams and a clear opportunity to improve how they work: improving how work gets done, or building a useful new capability.
+
+A useful, focused and supportable project usually has: a clear problem or opportunity; one person who can make decisions; access to the people doing the work; a focused first project with a useful result; funding for delivery and ongoing costs; support needs within the studio's capacity; willingness to test and adopt the solution.
+
+## Two ways to start a project
+
+- Improve how work gets done: help an established business simplify a process, connect its tools or improve an existing system.
+- Build a useful new capability: help a business turn an idea into a practical tool or experience.
+
+Projects may address both needs. The scope follows the business need.
+
+## Services
+
+A project may combine several service areas according to the business need.
+
+- Discovery and planning (https://muchless.example/services/discovery.html): understand a problem or opportunity, identify useful applications of technology and define a practical project.
+- AI integration (https://muchless.example/services/ai-integration.html): bring AI into business activities such as handling documents, using internal knowledge or producing content.
+- Workflow automation (https://muchless.example/services/workflow-automation.html): connect existing tools and automate repeated steps, follow-ups and information handoffs.
+- Custom apps (https://muchless.example/services/custom-apps.html): design and build internal tools, operational apps, portals and useful customer-facing capabilities.
+- UX/UI improvement (https://muchless.example/services/ux-ui.html): improve an existing app's usability, interface, user journeys and supporting functionality.
+- Ongoing care (https://muchless.example/services/ongoing-care.html): supports these services through an agreed maintenance or continuing arrangement: correcting issues against the delivered scope, account access and documentation, responsibility for running the solution, and clear coverage, support hours and response expectations.
+
+## How a project runs
+
+Every project follows the same path. You always know which step we are on and what comes next.
+
+1. First conversation: a short conversation about your workflow and what you'd like to improve.
+2. Understand: examine the current situation and agree what should improve.
+3. Define: confirm the scope, responsibilities, fee and expected running costs. The proposal covers the problem or opportunity and the intended improvement; the people, process and systems involved; the functionality and design being delivered; testing and the conditions for accepting the work; introduction to the team, documentation and handover; ongoing costs and responsibilities; what is outside the agreed scope.
+4. Design: make the proposed experience tangible enough to review.
+5. Build and test: develop the solution and check it against the real workflow.
+6. Introduce and hand over: help the team begin using it and establish ongoing ownership.
+7. Review: assess the improvement and identify any worthwhile next step.
+
+## Pricing
+
+Three separate costs, never mixed together. Every proposal states each one.
+
+- Project fee (upfront): designing, building and introducing the agreed solution. The proposed starting model is a project fee for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives the client a defined commitment.
+- Running costs (monthly): hosting, software subscriptions, AI usage and other services the solution needs, paid at cost. Shown as an expected monthly cost, with assumptions where usage can vary.
+- Ongoing care (optional, agreed separately): maintenance, troubleshooting and continuing support, with clear coverage, support hours and response expectations.
+
+## Questions
+
+- Can we start small? Yes. Begin with one meaningful improvement that can be introduced and used by the business. This gives the client a manageable commitment and a concrete result to assess.
+- What happens after handover? Every project establishes what happens after handover: the period and process for correcting issues against the delivered scope, along with account access, documentation and responsibility for running the solution. New functionality and further improvements can be scoped as subsequent projects or included within a separately agreed continuing arrangement.
+- How do you use AI? We use AI to reduce the effort and cost of creating useful technology, and apply it where it contributes to the result or makes delivery more efficient.
+
+## Case studies
+
+- Kinventory, for kin+deum (food and drink, 2026; AI integration, workflow automation, custom apps): https://muchless.example/kindeum.html. kin+deum makes Thai rice chips, mango bites and chilli jam for shops and wholesalers. Orders arrived as emails, spreadsheets and PDFs, and the same order was typed again for the warehouse and again for the invoice. Kinventory reads the shared mailbox and turns a purchase order into an order with its lines filled in, picks batches by each customer's shelf-life rule, writes the delivery request to the warehouse and drafts the invoice in Xero. The ops lead enters each order once instead of three times.
+- Brand Guideline Portal, for Designally (design studio, 2026; custom apps, UX/UI improvement): https://muchless.example/brand-guideline-portal.html. Designally handed over brand guidelines as PDFs that went out of date after the first change. The portal is an editor where each section is edited beside a live preview; the studio publishes it and issues an access code, and the client opens one page that is always the current version.
+- Article Studio, for Designally (design studio, 2026; AI integration, custom apps): https://muchless.example/article-studio.html. Designally's Knowledge Hub needed a steady flow of design articles in Thai and English. Article Studio researches the topic on the web, drafts in Designally's voice, lists the sources it used and publishes to the Knowledge Hub. Editing, the brand check and publishing stay human decisions.
+
+## Values
+
+Respect people's time. Understand the work. Make the next step clear. Make care visible. Keep the solution proportionate.
