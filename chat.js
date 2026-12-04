@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=45";
+  css.href = "chat.css?v=46";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -154,10 +154,23 @@
       launcher.focus();
     });
     // A press anywhere outside the floating panel closes it too (the docked chat is part of the footer and stays).
+    // That press only closes the chat: the click it would make on the page underneath is swallowed.
+    var swallow = false;
     document.addEventListener("pointerdown", function (e) {
+      swallow = false;
       if (!state.open || docked || panel.contains(e.target) || launcher.contains(e.target)) return;
       if (document.querySelector(".bk-back:not([hidden]), .br-wrap:not([hidden])")) return;
+      swallow = true;
+      setTimeout(function () { swallow = false; }, 800);   // a touch that scrolled instead never clicks
+      if (e.pointerType === "mouse") e.preventDefault();   // no focus move or text selection either
       setOpen(false);
+    }, true);
+    document.addEventListener("click", function (e) {
+      if (!swallow) return;
+      swallow = false;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
     }, true);
     render();
     // Reopen across pages on wider screens only; on a phone the sheet would cover each new page.
@@ -396,39 +409,55 @@
     scrollDown();
   }
 
-  // Opening grows the panel up out of the button's corner; closing settles it back down a little faster,
-  // then the button returns. Quiet calls (restoring across pages, leaving the footer) and reduced motion skip it.
-  var EASE = "cubic-bezier(.22, .8, .24, 1)", AWAY = "translateY(16px) scale(.94)";
-  var anims = [], reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  function stopAnims() { anims.forEach(function (a) { a.cancel(); }); anims = []; }
+  // Opening grows the panel softly up out of the button's corner while the button fades under it; closing
+  // settles the panel back down a little quicker while the button fades back in. The panel is anchored to the
+  // corner (chat.css), so the button never pushes it. Quiet calls (restoring across pages, leaving the footer)
+  // and reduced motion skip it.
+  var SOFT = "cubic-bezier(.25, 1, .5, 1)", AWAY = "translateY(20px) scale(.94)";
+  var panelAnim = null, launchAnim = null, reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function stopAnims() {
+    if (panelAnim) { panelAnim.cancel(); panelAnim = null; }
+    if (launchAnim) { launchAnim.cancel(); launchAnim = null; }
+  }
 
   function setOpen(open, quiet) {
     state.open = open;
     save();
-    // turned around mid-way: carry on from where the panel is now rather than jumping
-    var cs = anims.length ? getComputedStyle(panel) : null;
-    var from = cs ? { opacity: cs.opacity, transform: cs.transform } : null;
+    // turned around while still moving: carry on from where the panel is now rather than jumping
+    var from = null;
+    if (panelAnim && panelAnim.playState === "running") {
+      var cs = getComputedStyle(panel);
+      from = { opacity: cs.opacity, transform: cs.transform };
+    }
     stopAnims();
     if (docked) return;
     var shown = !panel.hidden;
     var moving = !quiet && !reduceMotion.matches && !!panel.animate && (shown !== open || !!from);
     launcher.setAttribute("aria-expanded", String(open));
+    root.classList.toggle("is-open", open);
     if (open) {
-      root.classList.add("is-open");
       panel.hidden = false;
-      launcher.hidden = true;
       scrollDown();
       if (!quiet) input.focus();
-      if (moving) anims.push(panel.animate([from || { opacity: 0, transform: AWAY }, { opacity: 1, transform: "none" }], { duration: 340, easing: EASE }));
+      if (!moving) { launcher.hidden = true; return; }
+      panelAnim = panel.animate([from || { opacity: 0, transform: AWAY }, { opacity: 1, transform: "none" }], { duration: 520, easing: SOFT });
+      panelAnim.onfinish = function () { panelAnim = null; };
+      if (!launcher.hidden) {
+        launchAnim = launcher.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.85)" }], { duration: 200, easing: "ease-out", fill: "forwards" });
+        launchAnim.onfinish = function () { launcher.hidden = true; launchAnim.cancel(); launchAnim = null; };
+      }
       return;
     }
+    var wasHidden = launcher.hidden;
     launcher.hidden = false;
     queueTone();
-    // on a phone .is-open pins the sheet to the screen edges, so it comes off only once the sheet is gone
-    if (!moving) { panel.hidden = true; root.classList.remove("is-open"); return; }
-    var out = panel.animate([from || { opacity: 1, transform: "none" }, { opacity: 0, transform: AWAY }], { duration: 220, easing: "cubic-bezier(.4, 0, .9, .6)", fill: "forwards" });
-    out.onfinish = function () { panel.hidden = true; root.classList.remove("is-open"); out.cancel(); };
-    anims.push(out, launcher.animate([{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 120, easing: EASE, fill: "backwards" }));
+    if (!moving) { panel.hidden = true; return; }
+    panelAnim = panel.animate([from || { opacity: 1, transform: "none" }, { opacity: 0, transform: AWAY }], { duration: 300, easing: "cubic-bezier(.4, 0, .7, .4)", fill: "forwards" });
+    panelAnim.onfinish = function () { panel.hidden = true; panelAnim.cancel(); panelAnim = null; };
+    if (wasHidden) {
+      launchAnim = launcher.animate([{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: 140, easing: SOFT, fill: "backwards" });
+      launchAnim.onfinish = function () { launchAnim = null; };
+    }
   }
 
   function grow() {
