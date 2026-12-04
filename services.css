@@ -3945,3 +3945,17 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 767px) { .pc.one .pc-add { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 16px 8px; }
   .pc.one .pa-head, .pc.one .pa-price { flex-direction: column; gap: 4px; }
   .pc.one .pa-price { align-items: flex-start; text-align: left; } }
+
+/* Custom project, after the pilot-card reference: title and line at the top of the left column,
+   price and Book a call sit together at the bottom of it, the list runs down the right */
+.pc-proj { grid-template-rows: auto 1fr; }
+.pc.one .pc-foot { align-self: end; gap: 8px; padding: 72px 0 20px 20px; }
+.pc.one .pc-foot .svx-btn { justify-content: center; align-self: stretch; margin-top: 24px; background: #c2f03c; color: #222522; }
+.pc.one .pc-foot .svx-btn:hover { background: #d4f983; }
+.pc.one .pc-foot .svx-btn:focus-visible { outline: 2px solid #c2f03c; outline-offset: 2px; }
+.pc.one .pc-list { align-self: center; }
+@media (max-width: 767px) { .pc.one .pc-foot { padding: 32px 16px 16px; } }
+/* the minus sits on the first line of an item that wraps, and the price block keeps to the left on phone */
+.band-dark .pc-list li { align-items: flex-start; }
+.band-dark .pc-list li::before { margin-top: calc(0.75em - 1px); }
+@media (max-width: 767px) { .pc.one .pc-foot { align-self: stretch; } }
