@@ -3940,7 +3940,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.one .pa-head { flex-direction: column; align-items: flex-start; gap: 4px; }
 .pc.one .pa-head h4 { font-size: 17px; }
 .pc.one .pa-head small { font-size: 14px; }
-.pc.one .pa-price { flex-direction: column; align-items: flex-start; gap: 4px; margin: 0; }
+.pc.one .pa-price { flex-direction: column; align-items: flex-end; text-align: right; gap: 4px; margin: 0; }
 .pc.one .pa-price b { font-size: 20px; }
 @media (max-width: 767px) { .pc.one .pc-add { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px 16px 8px; }
-  .pc.one .pa-head, .pc.one .pa-price { flex-direction: column; gap: 4px; } }
+  .pc.one .pa-head, .pc.one .pa-price { flex-direction: column; gap: 4px; }
+  .pc.one .pa-price { align-items: flex-start; text-align: left; } }
