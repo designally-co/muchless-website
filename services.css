@@ -2522,7 +2522,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc { border-radius: 16px; }
 .band-dark .pc-top { padding: 28px 28px 0; }
 .band-dark .pc-when { top: 24px; right: 24px; }
-.band-dark .pc-price { margin-top: 12px; }
+.band-dark .pc-price { margin-top: 0; }   /* the cost name above it is screen-reader only now, so the price leads the card */
 .band-dark .pc-top p { margin-top: 12px; }
 .band-dark .pc-list { margin-top: 20px; padding: 0 28px 24px; }
 @media (max-width: 767px) { .svx-sec.band-dark { padding: 40px 16px 16px; border-radius: 20px; } .band-dark .pc-top { padding: 24px 20px 0; } .band-dark .pc-list { padding: 0 20px 20px; } }
