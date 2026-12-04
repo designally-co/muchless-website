@@ -112,3 +112,8 @@ p, li, summary { text-wrap: pretty; }
   html body main :is(.hs-txt, .svx-card, .svx-steps li, .ab-v-list li, .svx-inc-pane) h3:not(#_) { font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
   html body main .hw-del-steps .n { font-size: 20px; }
 }
+
+/* FAQ items as filled surfaces, not outlines (containers, not lines) */
+html body .qa, html body .svx .qa { background: #f4f5f4; box-shadow: none; }
+html body .qa:not([open]):hover, html body .svx .qa:not([open]):hover { background: #eceeec; }
+html body .qa[open], html body .svx .qa[open] { background: #f4f5f4; box-shadow: none; }
