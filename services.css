@@ -3783,3 +3783,21 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
   .svx-car-track { gap: 12px; margin: 0 -16px; padding: 0 16px; scroll-padding-inline: 16px; }
   .svx-car-track .svx-card-v { flex-basis: 84%; }
 }
+
+/* ===== cost cards after microdose's pricing layout: the name as the card title, the description, what it covers,
+   and the commitment pinned to the foot (small label over a large line); one Book a call under the three cards ===== */
+.band-dark .pc { display: flex; flex-direction: column; }
+.band-dark .pc-top h3 { order: 0; padding-right: 112px; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: #fff; }
+.band-dark .pc.hi .pc-top h3 { color: #222522; }
+.band-dark .pc-top p { order: 0; margin-top: 12px; font-size: 15px; line-height: 1.5; }
+.band-dark .pc-list { margin-top: 24px; }
+.pc-foot { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding: 8px 28px 28px; }
+.pc-foot small { font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .6); }
+.pc-foot b { font-size: 36px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+.pc.hi .pc-foot small { color: rgba(34, 37, 34, .7); }
+.pc.hi .pc-foot b { color: #222522; }
+.pr-act { display: flex; justify-content: center; margin-top: 40px; }
+.band-dark .pr-act .svx-btn { background: #fff; color: #222522; }
+.band-dark .pr-act .svx-btn:hover { background: #e8eae8; }
+.band-dark .pr-act .svx-btn:focus-visible { outline-color: #fff; }
+@media (max-width: 767px) { .pc-foot { padding: 8px 20px 20px; } .pc-foot b { font-size: 32px; } .pr-act { margin-top: 32px; } }
