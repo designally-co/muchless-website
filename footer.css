@@ -94,3 +94,4 @@ footer.site-foot { margin: 0; padding: 0 24px 24px; border-radius: 0; background
 .site-foot .foot-cols .foot-copy { grid-column: 1 / -1; align-self: end; margin: 0; padding-top: 32px; }
 @media (min-width: 1024px) and (max-width: 1279px) { .site-foot .foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
 .site-foot .foot-brand .foot-ai { margin-top: auto; padding-top: 32px; }
+.site-foot .foot-ai-b { justify-content: center; }
