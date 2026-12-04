@@ -4058,3 +4058,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* care row, tighter again: 16px from the project box, 16px to the card edge (8 + the 8px frame) */
 .pc.one .pc-add { padding: 16px 32px 8px; }
 @media (max-width: 767px) { .pc.one .pc-add { padding: 14px 20px 8px; } }
+/* care row starts near the box's side: 16px in from the card edge on every side (frame + padding) */
+.pc.one .pc-add { padding: 16px 8px 8px; }
+@media (max-width: 767px) { .pc.one .pc-add { padding: 16px 10px 10px; } }
