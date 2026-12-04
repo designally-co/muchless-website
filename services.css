@@ -4032,3 +4032,10 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* chosen tones (option B, high contrast): frame #0f110f < section #222522 < project box #373a37 */
 .band-dark .pc.one { background: #0f110f; }
 .pc.one .pc-proj { background: #373a37; }
+/* phone order: title, price, Book a call, then a hairline and the list */
+@media (max-width: 767px) {
+  .pc.one .pc-main { display: flex; flex-direction: column; padding: 20px 20px 0; }
+  .pc.one .pc-main .pc-top { order: 0; padding: 0; }
+  .pc.one .pc-main .pc-foot { order: 0; padding: 32px 0 0; }
+  .pc.one .pc-proj .pc-list { order: 0; margin: 24px 20px 0; padding: 24px 0 20px; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+}
