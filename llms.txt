@@ -51,7 +51,7 @@ Every project follows the same path. You always know which step we are on and wh
 
 Two prices, never mixed together. Every proposal states the fee, the expected running costs and any care. Prices are in Thai baht.
 
-- Project: a fixed fee for an agreed scope, starting from ฿50,000. Paid 50% at the start and 50% at handover. Includes a written proposal with the scope and responsibilities; design, build and testing against the real workflow; introduction to the team, documentation and handover; and 30 days of fixes against the agreed scope after handover.
+- Custom project: a fixed fee for an agreed scope, starting from ฿50,000. Paid 50% at the start and 50% at handover. Includes a written proposal with the scope and responsibilities; design, build and testing against the real workflow; introduction to the team, documentation and handover; and 30 days of fixes against the agreed scope after handover.
 - Ongoing care (optional, monthly, agreed separately): from ฿20,000 a month. Maintenance, troubleshooting and continuing support: correcting issues against the delivered scope, account access and documentation, support on weekdays 9:30–17:30 Bangkok time, and a response within one working day.
 - Running costs: hosting, software subscriptions, AI usage and other services the solution needs. They run in the client's own accounts and are paid at cost. Every proposal shows the expected monthly amount, with assumptions where usage can vary.
 

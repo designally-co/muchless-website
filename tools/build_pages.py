@@ -220,7 +220,7 @@ STEPS = [("Understand", "Learn how the work runs today and what gets in the way.
          ("Review", "Check the result against what we agreed and decide what's next.")]
 # the short form of the pricing cards on How we work: the two offers with their chip, name, line and price, and the
 # running-costs note underneath
-COSTS = [("Fixed fee, starting from", "Project", "Designing, building and introducing the agreed solution.", "฿50,000"),
+COSTS = [("Fixed fee, starting from", "Custom project", "Designing, building and introducing the agreed solution.", "฿50,000"),
          ("Monthly fee, from", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.", "฿20,000 a month")]
 RUN_NOTE = "Running costs, such as hosting, software subscriptions and AI usage, run in your own accounts and are paid at cost. Every proposal shows the expected monthly amount."
 SVC_FAQ = [
@@ -553,7 +553,7 @@ hw += ('  <section class="svx-sec hw-del">\n'
 TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>'
 # after microdose's pricing cards: two offers, each with its name as the title, what it is, what it covers, and the
 # price pinned to the foot (label, price, terms). Running costs are a note under the cards, not a card.
-costs = [("Fixed fee", "Project", "Designing, building and introducing the agreed solution.",
+costs = [("Fixed fee", "Custom project", "Designing, building and introducing the agreed solution.",
           ["A written proposal with the scope and responsibilities", "Design, build and testing against the real workflow",
            "Introduction to the team, documentation and handover", "30 days of fixes against the agreed scope"],
           "Fixed fee, starting from", "฿50,000", "", "50% at the start, 50% at handover", True),
