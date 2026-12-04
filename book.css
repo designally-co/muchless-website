@@ -735,14 +735,16 @@ html[data-brief="5"] .br-foot .bv5 { display: flex; }
 .bkm .bk-foot .bk-pick .pg em { display: block; font-style: normal; font-size: 11px; line-height: 1; color: var(--mut); }
 @media (max-width: 767px) { .bkm .bk-foot .bk-pick .pg { width: 52px; height: auto; } }
 
-/* Hover states: one clear step deeper, never a paler wash. Lime buttons go to a deeper lime, ink buttons to black,
-   white and light-grey buttons to a visible grey. Loaded last on every page, so these settle the earlier rules. */
-html body .top-cta.top-idea:hover, html body .btn-lime:hover, html body .btn-primary:hover,
-html body .cta-btns a.btn-primary:hover, html body .cbtn:not(.line):hover, html body .after-cta .b:not(.line):hover,
-html body .hs-btn:not(.line):hover, html body .bk-go:hover { background: #b0dd2c; }
-html body .more .more-menu a.mm-start:hover { background: #b0dd2c !important; }
-html body .svx-btn:not(.line):not(.svx-go-btn):hover { background: #000; }
-html body .pc.one .pc-foot .svx-btn:hover { background: #b0dd2c; }
+/* Hover states: one clear step away from the surface, never a fade into it. On light surfaces lime buttons go to a
+   deeper lime, ink buttons to black and white buttons to a visible grey; on dark surfaces (header, its menu, the
+   pricing card, the scheduler) lime buttons go brighter instead. Loaded last on every page, so these settle the
+   earlier rules. */
+html body .btn-lime:hover, html body .btn-primary:hover, html body .cta-btns a.btn-primary:hover,
+html body .cbtn:not(.line):hover, html body .after-cta .b:not(.line):hover, html body .hs-btn:not(.line):hover { background: #b0dd2c; }
+html body .top-bar .top-cta.top-idea:hover, html body .pc.one .pc-foot .svx-btn:hover,
+html body .bk-back .bk-go:hover, html body .br-wrap .bk-go:hover { background: #e3fea0; }
+html body .more .more-menu a.mm-start:hover { background: #e3fea0 !important; }
+html body .svx-btn:not(.line):not(.svx-go-btn):not(.pc-foot .svx-btn):hover { background: #000; }
 html body .top .top-right .top-cta:not(.top-idea):hover { background: rgba(34, 37, 34, .1); }
 html body .top .more-btn:hover { background: #e4e6e4; }
 html body .mlc-card:hover { background: #f2f3f2; }
