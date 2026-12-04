@@ -104,11 +104,11 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <script src="site.js?v=7" defer></script>
 <link rel="stylesheet" href="type.css?v=13">
 <link rel="stylesheet" href="buttons.css?v=20">
-<link rel="stylesheet" href="cta2.css?v=18">
+<link rel="stylesheet" href="cta2.css?v=20">
 <script src="cta2.js?v=2" defer></script>
 <link rel="stylesheet" href="menu.css?v=17">
 <script src="menu.js?v=8" defer></script>
-<link rel="stylesheet" href="footer.css?v=13">{extra}
+<link rel="stylesheet" href="footer.css?v=15">{extra}
 <link rel="stylesheet" href="book.css?v=110"><script src="book.js?v=65" defer></script>
 </head>
 <body>

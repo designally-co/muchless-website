@@ -65,3 +65,11 @@ footer.site-foot { margin: 0; padding: 96px var(--pad, 44px) 32px; border: 0; ba
 .site-foot .foot-ai-b:focus-visible { outline: 2px solid #222522; outline-offset: 2px; }
 .site-foot .foot-ai-b svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
 @media (max-width: 767px) { .site-foot .foot-ai-row { display: grid; grid-template-columns: 1fr 1fr; } .site-foot .foot-ai-b { justify-content: center; } }
+
+/* the footer as one filled container inside the page margins (the closing banner above it has none) */
+footer.site-foot { margin: 0 24px 24px; padding: 64px 44px 32px; border-radius: 20px; background: #f4f5f4; }
+.site-foot .foot-ai-b { background: #ffffff; }
+.site-foot .foot-ai-b:hover { background: #e9ece9; }
+@media (max-width: 767px) { footer.site-foot { margin: 0 8px 8px; padding: 40px 20px 24px; border-radius: 16px; } }
+.site-foot .foot-ai-row { display: grid; grid-template-columns: repeat(2, max-content); }
+@media (max-width: 767px) { .site-foot .foot-ai-row { grid-template-columns: 1fr 1fr; } }
