@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=26";
+  css.href = "chat.css?v=27";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -159,12 +159,14 @@
   }
 
   // In the footer the chat becomes its third container (same conversation, same input).
-  // From 1200px the move follows the scroll: as the footer comes up, the launcher (or the open panel) grows
-  // into a shell that travels into the third column while the links container gives up that column, then
-  // the real panel takes the shell's place and its content fades in. Scrolling back up reverses it.
-  // Narrower screens, where the footer has no third column to give up, and reduced motion just swap.
-  var footIn, cols, shell, wide, still, first = true, settled = false, morphing = false, refocus = null, start = null, ticking = false;
-  var GROW = 0.8; // share of the scroll spent growing; the rest fades the docked content in
+  // From 1200px, once a quarter of the window shows the footer, GSAP plays one move that always runs to the
+  // end: the launcher (or the open panel) grows into a shell that fills the third column down to the
+  // footer's bottom edge while the links container gives up that column beside it, then the real panel takes
+  // the shell's place and its content fades in. Scrolling back above that point plays it in reverse.
+  // Narrower screens (no third column to give up), reduced motion, or no GSAP: the chat simply swaps in.
+  var footIn, cols, shell, wide, still, tl = null, past = null, dirty = false;
+  var m = { g: 0, fade: 0 }, morphing = false, refocus = null, start = null, ticking = false;
+  var GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"; // the copy book.js loads
   var INK = [34, 37, 34], SURFACE = [244, 245, 244];
 
   function setupDock() {
@@ -183,52 +185,78 @@
     still = window.matchMedia("(prefers-reduced-motion: reduce)");
     function queue() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
     window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", function () { start = null; queue(); });
-    window.addEventListener("pageshow", function (e) { if (e.persisted) first = true; queue(); });
+    window.addEventListener("resize", function () { start = null; dirty = true; queue(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) past = null; queue(); });
     frame();
+    if (cols) loadGsap(function () {
+      tl = window.gsap.timeline({ paused: true, onUpdate: apply })
+        .to(m, { g: 1, duration: 1.1, ease: "power3.inOut" })
+        .to(m, { fade: 1, duration: 0.45, ease: "power2.out" });
+      past = null;
+      frame();
+    });
+  }
+
+  function loadGsap(done) {
+    if (window.gsap) return done();
+    var sc = document.querySelector('script[src="' + GSAP + '"]');
+    if (!sc) { sc = el("script"); sc.src = GSAP; sc.async = true; document.head.appendChild(sc); }
+    sc.addEventListener("load", function () { if (window.gsap) done(); });
   }
 
   function clamp(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
-  function ease(t) { return t * t * (3 - 2 * t); }
   function mix(a, b, t) { return a + (b - a) * t; }
+  function motion() { return !!tl && wide.matches && !still.matches; }
 
   function frame() {
     ticking = false;
     var r = footIn.getBoundingClientRect(), vh = window.innerHeight;
-    if (!wide.matches || still.matches || !cols) {
+    if (!motion()) {
+      if (tl) tl.pause();
+      past = null;
       endMorph();
-      cols && (cols.style.marginRight = "");
+      if (cols) cols.style.marginRight = "";
       panel.style.removeProperty("--mlc-in");
       setDocked(r.top < vh + 240);
       return;
     }
-    // 0 when the footer's top reaches the bottom of the window, 1 when most of it is in view
-    var p = clamp((vh - r.top) / (r.height * 0.85));
-    if (p <= 0) first = false;
+    // in once a quarter of the window is footer; out a little lower, so a reader resting on the line can't flicker it
+    var on = past ? r.top < vh * 0.8 : r.top < vh * 0.75;
+    if (past === null) {
+      // the page opens (or returns, or widens) where it is: no move, just that end of it
+      past = on;
+      tl.pause().progress(on ? 1 : 0);
+      apply();
+      return;
+    }
+    if (on !== past) {
+      past = on;
+      if (on) tl.timeScale(1).play(); else tl.timeScale(1.4).reverse();
+    } else if (morphing || dirty) apply(); // the page moved under the shell, or the columns changed size
+    dirty = false;
+  }
+
+  function apply() {
+    if (!motion()) return;
     var slot = dock.getBoundingClientRect();
     var gap = parseFloat(getComputedStyle(footIn).columnGap) || 0;
     // the links span both columns until the chat arrives, then give up exactly what the shell takes
     function links(right) { cols.style.marginRight = -(right - (slot.left - gap)) + "px"; }
-    if (p <= 0) { settled = false; endMorph(); refocus = null; setDocked(false); links(slot.right); return; }
-    // when a page opens (or returns) with the footer already in view, show it docked rather than mid-way;
-    // the move plays again once the footer has left the window
-    if (first) settled = true;
-    if (settled) { first = false; endMorph(); cols.style.marginRight = ""; panel.style.removeProperty("--mlc-in"); setDocked(true); return; }
-    var g = ease(clamp(p / GROW));
+    var g = m.g;
+    if (g <= 0) { endMorph(); refocus = null; setDocked(false); links(slot.right); return; }
     if (g < 1) {
-      // keep track of focus in the docked chat so it comes back if the reader scrolls straight back down
+      // keep track of focus in the docked chat so it comes back if the move plays forward again
       if (docked && panel.contains(document.activeElement)) refocus = document.activeElement;
       setDocked(false);
       beginMorph();
-      var s = start, sl = slot;
-      var left = mix(s.left, sl.left, g);
-      links(Math.max(sl.left - gap, Math.min(sl.right, left - gap)));
+      var s = start, left = mix(s.left, slot.left, g);
+      links(Math.max(slot.left - gap, Math.min(slot.right, left - gap)));
       var c = s.ink ? INK.map(function (v, i) { return Math.round(mix(v, SURFACE[i], g)); }) : SURFACE;
       var st = shell.style;
       st.left = left + "px";
-      st.top = mix(s.top, sl.top, g) + "px";
-      st.width = mix(s.width, sl.width, g) + "px";
-      st.height = mix(s.height, sl.height, g) + "px";
+      st.top = mix(s.top, slot.top, g) + "px";
+      st.width = mix(s.width, slot.width, g) + "px";
+      st.height = mix(s.height, slot.height, g) + "px"; // ends on the footer's bottom edge
       st.borderRadius = mix(s.radius, 20, g) + "px";
       st.backgroundColor = "rgb(" + c.join(",") + ")";
       st.setProperty("--mlc-icon", s.ink ? String(clamp(1 - g / 0.25)) : "0");
@@ -237,9 +265,8 @@
     endMorph();
     cols.style.marginRight = "";
     setDocked(true);
-    var fade = clamp((p - GROW) / (1 - GROW));
-    if (fade >= 1) panel.style.removeProperty("--mlc-in");
-    else panel.style.setProperty("--mlc-in", String(fade));
+    if (m.fade >= 1) panel.style.removeProperty("--mlc-in");
+    else panel.style.setProperty("--mlc-in", String(m.fade));
   }
 
   // The shell starts where the chat is: the launcher, or the floating panel when it is open.
