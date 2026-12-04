@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=32";
+  css.href = "chat.css?v=33";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -159,14 +159,14 @@
   }
 
   // In the footer the chat becomes its third container (same conversation, same input).
-  // From 1200px, shortly before the footer reaches the window, GSAP plays one move that always runs to the
-  // end: the launcher (or the open panel) grows into a shell that fills the third column down to the
-  // footer's bottom edge while the links container gives up that column beside it, then the real panel takes
-  // the shell's place and its content fades in. Scrolling back above that point plays it in reverse.
+  // From 1200px the move follows the scroll the whole way, from the footer's top entering the window to its
+  // bottom reaching the window's bottom edge: the launcher (or the open panel) grows into a shell that fills
+  // the third column down to the footer's bottom edge, the links container gives up that column beside it,
+  // and the docked content fades in over the last stretch. GSAP eases the timeline toward the scroll position
+  // so every step is drawn smoothly; scrolling back up runs it backwards.
   // Narrower screens (no third column to give up), reduced motion, or no GSAP: the chat simply swaps in.
-  var footIn, cols, shell, wide, still, tl = null, past = null, dirty = false, lastY = window.scrollY;
+  var footIn, cols, shell, wide, still, tl = null, past = null, settled = false, dirty = false;
   var m = { g: 0, fade: 0 }, morphing = false, refocus = null, start = null, ticking = false;
-  var LEAD = 900; // px before the footer reaches the window
   var GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"; // the copy book.js loads
   var INK = [34, 37, 34], SURFACE = [244, 245, 244];
 
@@ -191,8 +191,8 @@
     frame();
     if (cols) loadGsap(function () {
       tl = window.gsap.timeline({ paused: true, onUpdate: apply })
-        .to(m, { g: 1, duration: 0.75, ease: "power3.inOut" })
-        .to(m, { fade: 1, duration: 0.25, ease: "power2.out" });
+        .to(m, { g: 1, duration: 0.85, ease: "power1.inOut" })
+        .to(m, { fade: 1, duration: 0.15, ease: "none" });
       past = null;
       frame();
     });
@@ -213,7 +213,7 @@
     ticking = false;
     var r = footIn.getBoundingClientRect(), vh = window.innerHeight;
     if (!motion()) {
-      if (tl) tl.pause();
+      if (tl) { window.gsap.killTweensOf(tl); tl.pause(); }
       past = null;
       endMorph();
       if (cols) cols.style.marginRight = "";
@@ -221,30 +221,24 @@
       setDocked(r.top < vh + 240);
       return;
     }
-    // Going down, the move starts while the footer is still LEAD px below the window, so the chat is in
-    // place when the footer comes into view. Going up, it reverses as soon as the footer has left the window.
-    // In between it holds, so neither edge can flicker.
-    var y = window.scrollY, dir = y - lastY;
-    lastY = y;
-    var on = past;
-    if (!past && (r.top < vh || (dir > 0 && r.top < vh + LEAD))) on = true;
-    if (past && (r.top > vh + LEAD || (dir < 0 && r.top > vh))) on = false;
-    if (past === null) on = r.top < vh;
+    // 0 as the footer's top enters the window, 1 once its bottom is in view
+    var p = clamp((vh - r.top) / r.height);
     if (past === null) {
-      // the page opens (or returns, or widens) where it is: no move, just that end of it
-      past = on;
-      tl.pause().progress(on ? 1 : 0);
+      // a page that opens (or returns, or widens) with the footer in view shows it docked, not half-way;
+      // the move takes over again once the footer has left the window
+      past = true;
+      settled = p > 0;
+      window.gsap.killTweensOf(tl);
+      tl.progress(settled ? 1 : 0);
       apply();
       return;
     }
-    if (on !== past) {
-      past = on;
-      if (on) tl.timeScale(r.top < vh ? 5 : 1).play(); else tl.timeScale(2.6).reverse();
-    } else {
-      // a quick scroller reaches the footer before the move is done: finish it at once
-      if (on && r.top < vh && tl.isActive() && !tl.reversed() && tl.timeScale() < 5) tl.timeScale(5);
-      if (morphing || dirty) apply(); // the page moved under the shell, or the columns changed size
+    if (settled) {
+      if (p > 0) { if (dirty) apply(); dirty = false; return; }
+      settled = false;
     }
+    window.gsap.to(tl, { progress: p, duration: 0.35, ease: "power2.out", overwrite: true });
+    if (morphing || dirty) apply(); // the page moved under the shell, or the columns changed size
     dirty = false;
   }
 
