@@ -4023,3 +4023,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc.one { background: #2c2f2c; }
 .pc.one .pc-proj { background: #393c39; }
 .pc.one .pc-proj .pc-list { border-color: rgba(255, 255, 255, .1); }
+/* project box sits darker than both the section (#222522) and its frame (#2c2f2c), so it reads as the main surface */
+.pc.one .pc-proj { background: #181a18; }
+.pc.one .pc-proj .pc-list { border-color: rgba(255, 255, 255, .1); }
