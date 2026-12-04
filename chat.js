@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=2";
+  css.href = "chat.css?v=3";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -71,7 +71,7 @@
     launcher.type = "button";
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "mlc-panel");
-    launcher.appendChild(el("i", "mlc-minus"));
+    launcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
     launcher.appendChild(el("span", null, T.launcher));
     launcher.addEventListener("click", function () { setOpen(true); });
 

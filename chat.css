@@ -12,6 +12,7 @@
   background: #222522; color: #fff !important; font-size: 15px; font-weight: 600; cursor: pointer;
   box-shadow: 0 6px 20px rgba(34, 37, 34, .18); transition: background-color .2s ease; }
 .mlc-launch:hover { background: #3a3d3a; }
+.mlc-launch svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #c2f03c; stroke-width: 1.8; stroke-linejoin: round; }
 
 .mlc-panel { display: flex; flex-direction: column; width: 420px; height: min(680px, calc(100vh - 112px)); height: min(680px, calc(100dvh - 112px));
   border-radius: 16px; background: #f4f5f4; overflow: hidden; box-shadow: 0 24px 60px rgba(34, 37, 34, .2), 0 2px 8px rgba(34, 37, 34, .08); }
