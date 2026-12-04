@@ -4023,14 +4023,3 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc.one { background: #2c2f2c; }
 .pc.one .pc-proj { background: #393c39; }
 .pc.one .pc-proj .pc-list { border-color: rgba(255, 255, 255, .1); }
-
-/* light card on the dark band: frame #f4f5f4 (the site surface), project box white, ink text,
-   icons in deep lime (bright lime is too faint on white), Book a call stays lime with ink text */
-.band-dark .pc.one { background: #f4f5f4; }
-.pc.one .pc-proj { background: #fff; }
-.pc.one .pc-top h3, .pc.one .pc-list li, .pc.one .pc-foot b, .pc.one .pa-head h4, .pc.one .pa-price b { color: #222522; }
-.pc.one .pc-top p { color: rgba(34, 37, 34, .7); }
-.pc.one .pc-foot small, .pc.one .pa-head small, .pc.one .pa-price small { color: rgba(34, 37, 34, .6); }
-.pc.one .pc-proj .pc-list { border-color: rgba(34, 37, 34, .1); }
-.pc.one .pc-list svg.pc-ic { stroke: #5a7d08; }
-.pc.one .pc-foot .svx-btn:focus-visible { outline-color: #222522; }
