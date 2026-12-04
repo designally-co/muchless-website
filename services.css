@@ -82,6 +82,10 @@
 a.svx-card { transition: background .2s; }
 a.svx-card:hover { background: #ecefec; }
 a.svx-card .arr { margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 600; }
+/* the three costs: a short form of the pricing cards on How we work, with the same chip at the top right */
+.svx-cost { position: relative; }
+.svx-cost h3 { padding-right: 112px; }
+.svx-when { position: absolute; top: 24px; right: 24px; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 500; color: #4b4e4b; white-space: nowrap; }
 
 /* FAQ, as the homepage */
 .svx-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
