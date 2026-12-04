@@ -4008,3 +4008,7 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.one .pc-list svg.pc-ic { width: 32px; height: 32px; padding: 7px; border-radius: 8px; background: rgba(255, 255, 255, .07);
   fill: none; stroke: #c2f03c; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 767px) { .pc.one .pc-list li { align-items: flex-start; } .pc.one .pc-list svg.pc-ic { margin-top: -4px; } }
+/* list icons: plain white line icons, no tile */
+.pc.one .pc-list li { gap: 12px; }
+.pc.one .pc-list svg.pc-ic { width: 20px; height: 20px; padding: 0; border-radius: 0; background: none; stroke: #fff; stroke-width: 1.6; }
+@media (max-width: 767px) { .pc.one .pc-list svg.pc-ic { margin-top: 1px; } }
