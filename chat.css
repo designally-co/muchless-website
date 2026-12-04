@@ -98,7 +98,7 @@
 /* Docked in the footer: the third container, beside the brand and the links. */
 .mlc-dock { display: flex; min-width: 0; }
 .mlc-dock .mlc-panel { width: 100%; height: 640px; border-radius: 20px; box-shadow: none; animation: none; }
-.mlc-dock .mlc-close { display: none; }
+.mlc-dock:not(.can-min) .mlc-close { display: none; }
 /* compact intro in the footer so the empty state fits the fixed height without scrolling */
 .mlc-dock .mlc-hero { padding: 12px 8px; }
 /* the footer's own paragraph style (.foot-in p in site.css) must not reach the chat */

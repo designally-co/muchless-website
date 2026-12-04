@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=33";
+  css.href = "chat.css?v=34";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -84,7 +84,7 @@
     launcher.innerHTML = svg("chat");
     launcher.appendChild(el("span", "mlc-sr", T.launcher));
     launcher.title = T.launcher;
-    launcher.addEventListener("click", function () { setOpen(true); });
+    launcher.addEventListener("click", function () { if (!reopenDock()) setOpen(true); });
 
     panel = el("section", "mlc-panel");
     panel.id = "mlc-panel";
@@ -97,7 +97,7 @@
     var fresh = iconBtn("mlc-new", "Clear chat", "clear");
     fresh.addEventListener("click", function () { if (busy) return; state.msgs = []; save(); render(); input.focus(); });
     var close = iconBtn("mlc-close", "Close", "close");
-    close.addEventListener("click", function () { setOpen(false); launcher.focus(); });
+    close.addEventListener("click", function () { if (docked && minimise()) return; setOpen(false); launcher.focus(); });
     head.appendChild(fresh);
     head.appendChild(close);
 
@@ -165,7 +165,7 @@
   // and the docked content fades in over the last stretch. GSAP eases the timeline toward the scroll position
   // so every step is drawn smoothly; scrolling back up runs it backwards.
   // Narrower screens (no third column to give up), reduced motion, or no GSAP: the chat simply swaps in.
-  var footIn, cols, shell, wide, still, tl = null, past = null, settled = false, dirty = false;
+  var footIn, cols, shell, wide, still, tl = null, past = null, settled = false, minimised = false, dirty = false;
   var m = { g: 0, fade: 0 }, morphing = false, refocus = null, start = null, ticking = false;
   var GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"; // the copy book.js loads
   var INK = [34, 37, 34], SURFACE = [244, 245, 244];
@@ -213,6 +213,8 @@
     ticking = false;
     var r = footIn.getBoundingClientRect(), vh = window.innerHeight;
     if (!motion()) {
+      dock.classList.remove("can-min");
+      minimised = false;
       if (tl) { window.gsap.killTweensOf(tl); tl.pause(); }
       past = null;
       endMorph();
@@ -223,6 +225,13 @@
     }
     // 0 as the footer's top enters the window, 1 once its bottom is in view
     var p = clamp((vh - r.top) / r.height);
+    dock.classList.toggle("can-min", true);
+    // closed in the footer: the chat stays a button and the links keep both columns until the footer has
+    // left the window (or the button is pressed)
+    if (minimised) {
+      if (p > 0) { if (morphing || dirty) apply(); dirty = false; return; }
+      minimised = false;
+    }
     if (past === null) {
       // a page that opens (or returns, or widens) with the footer in view shows it docked, not half-way;
       // the move takes over again once the footer has left the window
@@ -240,6 +249,34 @@
     window.gsap.to(tl, { progress: p, duration: 0.35, ease: "power2.out", overwrite: true });
     if (morphing || dirty) apply(); // the page moved under the shell, or the columns changed size
     dirty = false;
+  }
+
+  function footerShown() {
+    var r = footIn.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  }
+
+  // Close in the footer: the chat shrinks back into the button and the links take both columns again.
+  function minimise() {
+    if (!motion()) return false;
+    minimised = true;
+    settled = false;
+    state.open = false;
+    save();
+    window.gsap.to(tl, { progress: 0, duration: 0.7, ease: "power2.inOut", overwrite: true,
+      onComplete: function () { launcher.focus({ preventScroll: true }); } });
+    return true;
+  }
+
+  // The button while the footer is in view grows the chat back into the footer, where it then stays put
+  // until the footer has left the window.
+  function reopenDock() {
+    if (!motion() || !footerShown()) return false;
+    minimised = false;
+    settled = true;
+    window.gsap.to(tl, { progress: 1, duration: 0.8, ease: "power2.inOut", overwrite: true,
+      onComplete: function () { input.focus({ preventScroll: true }); } });
+    return true;
   }
 
   function apply() {
