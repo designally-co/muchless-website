@@ -73,3 +73,24 @@ footer.site-foot { margin: 0 24px 24px; padding: 64px 44px 32px; border-radius: 
 @media (max-width: 767px) { footer.site-foot { margin: 0 8px 8px; padding: 40px 20px 24px; border-radius: 16px; } }
 .site-foot .foot-ai-row { display: grid; grid-template-columns: repeat(2, max-content); }
 @media (max-width: 767px) { .site-foot .foot-ai-row { grid-template-columns: 1fr 1fr; } }
+
+/* two containers: the name, line and AI buttons in the first; the links in the second */
+footer.site-foot { margin: 0; padding: 0 24px 24px; border-radius: 0; background: none; }
+.site-foot .foot-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: stretch; max-width: none; }
+.site-foot .foot-brand, .site-foot .foot-cols { padding: 48px 44px 32px; border-radius: 20px; background: #f4f5f4; }
+.site-foot .foot-cols { align-content: start; }
+@media (max-width: 1023px) { .site-foot .foot-in { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 767px) {
+  footer.site-foot { padding: 0 8px 8px; }
+  .site-foot .foot-brand, .site-foot .foot-cols { padding: 32px 20px 24px; border-radius: 16px; }
+}
+
+/* Two-line statement (the break falls before "for business."), stretched AI buttons, and the copyright in the links container. */
+.site-foot .foot-brand { container-type: inline-size; }
+.site-foot .foot-brand .foot-line { max-width: none; font-size: clamp(18px, 8.2cqi, 28px); }
+.site-foot .foot-line span { display: block; white-space: nowrap; }
+.site-foot .foot-ai-row, .site-foot .foot-ai-row[class] { display: grid; grid-template-columns: 1fr 1fr; }
+.site-foot .foot-cols { grid-template-rows: auto 1fr; align-content: stretch; }
+.site-foot .foot-cols .foot-copy { grid-column: 1 / -1; align-self: end; margin: 0; padding-top: 32px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .site-foot .foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
+.site-foot .foot-brand .foot-ai { margin-top: auto; padding-top: 32px; }
