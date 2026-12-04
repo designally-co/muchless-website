@@ -2418,6 +2418,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .svx-sec.band-grey:has(.hw-decide) { background: #f5f6f5; box-shadow: 0 0 0 100vmax #f5f6f5; }
 /* section descriptions: the block stays at the right, but its lines are left-aligned (ragged-left right-aligned text read oddly) */
 .svx-hd p, .svx-top p.svx-desc { text-align: left; }
+/* a button under that description starts on the same left edge as its lines, not at the far right */
+.svx-hd .svx-side { align-items: flex-start; }
 /* readability in the dark cost section: solid ink on the lime card (secondary text a deep olive, not faded ink), and
    brighter secondary text on the dark cards */
 .band-dark .pc.hi h3, .band-dark .pc.hi .pc-price small { color: #3d4712; }
