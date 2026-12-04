@@ -4029,3 +4029,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 /* tone order: card frame darkest (#161816) < section (#222522) < project box lightest (#2e312e) */
 .band-dark .pc.one { background: #161816; }
 .pc.one .pc-proj { background: #2e312e; }
+/* chosen tones (option B, high contrast): frame #0f110f < section #222522 < project box #373a37 */
+.band-dark .pc.one { background: #0f110f; }
+.pc.one .pc-proj { background: #373a37; }
