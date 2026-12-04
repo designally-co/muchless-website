@@ -4065,3 +4065,6 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 @media (max-width: 767px) { .pr-run { text-align: center; } }
 /* list icons sit on the optical middle of the first line, not the em box */
 @media (max-width: 767px) { .pc.one .pc-list svg.pc-ic { transform: translateY(1.5px); } }
+/* Privacy and Terms: title and date stacked and centred */
+.svx.legal .svx-top { flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.svx.legal .svx-top .svx-desc { margin: 0; }
