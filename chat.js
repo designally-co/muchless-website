@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=38";
+  css.href = "chat.css?v=39";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -178,7 +178,6 @@
     cols = footIn.querySelector(".foot-cols");
     dock = el("div", "mlc-dock mlc-ui");
     footIn.appendChild(dock);
-    footIn.classList.add("has-chat");
     shell = el("div", "mlc-shell mlc-ui");
     shell.setAttribute("aria-hidden", "true");
     shell.innerHTML = svg("chat");
@@ -214,6 +213,10 @@
   function frame() {
     ticking = false;
     var r = footIn.getBoundingClientRect(), vh = window.innerHeight;
+    // below 1200px the footer is one column, so there is no third column to dock into: the chat stays a popup
+    var room = wide.matches;
+    dock.hidden = !room;
+    footIn.classList.toggle("has-chat", room);
     if (!motion()) {
       dock.classList.remove("can-min");
       minimised = false;
@@ -222,7 +225,7 @@
       endMorph();
       if (cols) cols.style.marginRight = "";
       panel.style.removeProperty("--mlc-in");
-      setDocked(r.top < vh + 240);
+      setDocked(room && r.top < vh + 240);
       return;
     }
     // 0 as the footer's top enters the window, 1 once its bottom is in view
