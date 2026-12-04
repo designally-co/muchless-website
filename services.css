@@ -3963,3 +3963,21 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.one .pc-list { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 16px;
   margin: 20px 0; padding: 4px 20px 4px 40px; border-left: 1px solid rgba(255, 255, 255, .12); }
 @media (max-width: 767px) { .pc.one .pc-list { margin: 24px 16px 0; padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .12); } }
+
+/* Custom project as two equal columns: the main column (title, line, price, Book a call) and the list column,
+   split by one hairline. Both columns carry the same 32px padding, the button fills the main column's width,
+   and the care row below lines up with the column content */
+.pc.one .pc-proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: none; grid-template-rows: none; column-gap: 0; }
+.pc.one .pc-main { display: flex; flex-direction: column; padding: 32px; }
+.pc.one .pc-main .pc-top { grid-area: auto; padding: 0; }
+.pc.one .pc-main .pc-foot { grid-area: auto; align-self: stretch; margin-top: auto; padding: 72px 0 0; }
+.pc.one .pc-proj .pc-list { grid-area: auto; align-self: stretch; margin: 0; padding: 32px; border-left: 1px solid rgba(255, 255, 255, .12); border-top: 0; }
+.pc.one .pc-add { padding: 20px 32px 8px; }
+@media (max-width: 767px) {
+  .pc.one .pc-proj { display: flex; flex-direction: column; }
+  .pc.one .pc-main { display: contents; }
+  .pc.one .pc-main .pc-top { order: 1; padding: 20px 20px 0; }
+  .pc.one .pc-proj .pc-list { order: 2; margin: 24px 20px 0; padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+  .pc.one .pc-main .pc-foot { order: 3; padding: 32px 20px 20px; }
+  .pc.one .pc-add { padding: 20px 20px 8px; }
+}
