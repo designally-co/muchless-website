@@ -3825,3 +3825,9 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .band-dark .pc-list li { padding: 0; border-top: 0; gap: 12px; }
 .band-dark .pc-list li::before { content: ""; flex: none; width: 10px; height: 2px; background: rgba(255, 255, 255, .4); }
 .band-dark .pc.hi .pc-list li::before { background: rgba(34, 37, 34, .5); }
+
+/* price cards with more air: title block, list and price read as three separate groups */
+.band-dark .pc-top { padding: 32px 32px 0; }
+.band-dark .pc-list { margin-top: 40px; padding: 0 32px; }
+.band-dark .pc-foot { padding: 48px 32px 32px; }
+@media (max-width: 767px) { .band-dark .pc-top { padding: 24px 20px 0; } .band-dark .pc-list { margin-top: 32px; padding: 0 20px; } .band-dark .pc-foot { padding: 40px 20px 24px; } }
