@@ -220,8 +220,8 @@ STEPS = [("Understand", "Learn how the work runs today and what gets in the way.
          ("Review", "Check the result against what we agreed and decide what's next.")]
 # the short form of the pricing cards on How we work: the two offers with their chip, name, line and price, and the
 # running-costs note underneath
-COSTS = [("Fixed fee", "Project", "Designing, building and introducing the agreed solution.", "From ฿50,000"),
-         ("Monthly", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.", "From ฿20,000 a month")]
+COSTS = [("Fixed fee, starting from", "Project", "Designing, building and introducing the agreed solution.", "฿50,000"),
+         ("Monthly fee, from", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.", "฿20,000 a month")]
 RUN_NOTE = "Running costs, such as hosting, software subscriptions and AI usage, run in your own accounts and are paid at cost. Every proposal shows the expected monthly amount."
 SVC_FAQ = [
     ("What does a project cost?", "Projects start from ฿50,000 for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives you a defined commitment, paid 50% at the start and 50% at handover. Running costs are paid at cost in your own accounts, and ongoing care starts from ฿20,000 a month."),
@@ -261,7 +261,7 @@ def btn(href, text, line=True):
     return f'<a class="svx-btn{" line" if line else ""}" href="{href}">{text}</a>'
 
 def costs_sec():
-    cards = "".join(f'<li class="svx-card svx-cost"><span class="svx-when">{w}</span><h3>{t}</h3><p>{d}</p><b class="svx-price">{v}</b></li>' for w, t, d, v in COSTS)
+    cards = "".join(f'<li class="svx-card svx-cost"><h3>{t}</h3><p>{d}</p><div class="svx-price"><small>{w}</small><b>{v}</b></div></li>' for w, t, d, v in COSTS)
     return ('  <section class="svx-sec">\n'
             + hd("Two prices, never mixed together.", "Every proposal states the fee, the expected running costs and any care, so you can see what you are paying for.")
             + f'      <ul class="svx-cards two">{cards}</ul>\n      <p class="svx-note">{RUN_NOTE}</p>\n  </section>\n')
@@ -308,7 +308,7 @@ for i, a in enumerate(AREAS):
              f'        <div><p class="svx-label">What it covers</p>{parts(a["slug"])}</div>\n      </div>\n'
              + shots(a["slug"], a["alt"]) + '  </section>\n')
 body += costs_sec() + faq_sec() + '</div>\n'
-page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=382")
+page("services.html", "Services | muchless", "Business discovery and planning, AI integration, workflow automation and connected systems, custom apps and business tools, product and UX/UI improvement, and ongoing care.", "services.html", body, css="services.css?v=383")
 
 # service pages
 for i, a in enumerate(AREAS):
@@ -348,7 +348,7 @@ for i, a in enumerate(AREAS):
     body += ('  <section class="svx-sec svx-car">\n' + f'      <div class="svx-hd"><h2>Other service areas.</h2>{nav}</div>\n'
              + f'      <div class="svx-car-track">{others}</div>\n  </section>\n')
     body += faq_sec() + '</div>\n'
-    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=382")
+    page(f'services/{sl}.html', f'{a["name"]} | muchless', a["covers"], "services.html", body, base="../", css="services.css?v=383")
 
 # ---------- How we work ----------
 steps = [("Understand", "Learn how the work runs today and what gets in the way."),
@@ -556,13 +556,13 @@ TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"
 costs = [("Fixed fee", "Project", "Designing, building and introducing the agreed solution.",
           ["A written proposal with the scope and responsibilities", "Design, build and testing against the real workflow",
            "Introduction to the team, documentation and handover", "30 days of fixes against the agreed scope"],
-          "Starting from", "฿50,000", "", "50% at the start, 50% at handover", True),
+          "Fixed fee, starting from", "฿50,000", "", "50% at the start, 50% at handover", True),
          ("Monthly", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.",
           ["Correcting issues against the delivered scope", "Account access and documentation",
            "Support on weekdays, 9:30–17:30 Bangkok time", "A response within one working day"],
-          "From", "฿20,000", " a month", "Optional, agreed separately", False)]
+          "Monthly fee, from", "฿20,000", " a month", "Optional, agreed separately", False)]
 cards = "".join(
-    f'<div class="pc{" hi" if hi else ""}"><div class="pc-top"><span class="pc-when">{w}</span><h3>{t}</h3><p>{d}</p></div>'
+    f'<div class="pc{" hi" if hi else ""}"><div class="pc-top"><h3>{t}</h3><p>{d}</p></div>'
     f'<ul class="pc-list">' + "".join(f'<li>{TICK}{x}</li>' for x in items) + '</ul>'
     f'<div class="pc-foot"><small>{lab}</small><b>{val}<i>{per}</i></b><span>{terms}</span></div></div>'
     for w, t, d, items, lab, val, per, terms, hi in costs)
@@ -581,7 +581,7 @@ HW_FAQ = SVC_FAQ + [("What makes a project a good fit?", fit_ans)]
 hw_faq = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary>{a_ if a_.startswith("<") else f"<p>{a_}</p>"}</details>' for k, (q, a_) in enumerate(HW_FAQ))
 hw += f'  <section class="svx-sec svx-faq">\n      <h2>Your questions, answered.</h2>\n      <div class="svx-qas">{hw_faq}</div>\n  </section>\n'
 hw += '</div>\n'
-page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=382")
+page("how-we-work.html", "How we work | muchless", "How a muchless project starts, runs and continues after handover, and what it costs.", "how-we-work.html", hw, css="services.css?v=383")
 
 # ---------- About ----------
 # In the services pages' system, with the brand strategy's own words (Figma "Brand strategy & identity", 01 Brand
@@ -667,7 +667,7 @@ ab += ('  <section class="svx-sec ab-name">\n'
 
        '  </section>\n')
 ab += '</div>\n'
-page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=382")
+page("about.html", "About | muchless", "muchless puts useful technology within reach of more businesses, helping them achieve more while demanding less of the people behind them.", "about.html", ab, css="services.css?v=383")
 
 # ---------- Contact ----------
 # The message form in the services system. BOOKING_URL is the calendar link (Cal.com, Calendly); while it is empty the
@@ -702,7 +702,7 @@ ct += '''  <script>
   </script>
 '''
 ct += '</div>\n'
-page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=382")
+page("contact.html", "Book a call | muchless", "Book a call or send muchless a message about your workflow or your idea.", "contact.html", ct, closing=False, css="services.css?v=383")
 
 # ---------- Thanks ----------
 th = '<div class="svx ab">\n'
@@ -713,7 +713,7 @@ th += ab_split("What happens next.", rows([("We read it", "Within two working da
                + '<div class="ab-act">' + btn("work.html", "View the work") + '</div>')
 th = th.replace('class="svx-sec ab-split"', 'class="svx-sec svx-first ab-split"', 1)
 th += '</div>\n'
-page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=382")
+page("thanks.html", "Thank you | muchless", "Your message has reached muchless.", "", th, closing=False, css="services.css?v=383")
 
 # ---------- Privacy / Terms ----------
 # the legal text has to come from the business; until then the page carries only its title, no placeholder box
@@ -721,7 +721,7 @@ for f, t in (("privacy.html", "Privacy"), ("terms.html", "Terms")):
     lg = '<div class="svx ab">\n'
     lg += f'  <section class="svx-top">\n    <h1>{t}</h1>\n    <p class="svx-desc">Last updated: to be confirmed.</p>\n  </section>\n'
     lg += '</div>\n'
-    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=382")
+    page(f, f"{t} | muchless", f"muchless {t.lower()}.", "", lg, closing=False, css="services.css?v=383")
 
 # ---------- 404 ----------
 body = head("muchless page.", "This one doesn't exist. Try one of these instead.")

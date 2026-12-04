@@ -3813,3 +3813,9 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pr-run { max-width: 60ch; margin: 24px auto 0; font-size: 15px; line-height: 1.5; text-align: center; color: rgba(255, 255, 255, .6); text-wrap: pretty; }
 .svx-cost .svx-price { display: block; margin-top: auto; padding-top: 16px; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 @media (max-width: 767px) { .band-dark .pr-cards.two { grid-template-columns: 1fr; } .pr-run { text-align: left; } }
+
+/* the chips are gone from the price cards: the kind of fee sits as a small label right above the price instead */
+.band-dark .pc-top h3, .svx-cost h3 { padding-right: 0; }
+.svx-cost .svx-price { display: flex; flex-direction: column; gap: 4px; font-size: inherit; }
+.svx-cost .svx-price small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: #6b6e6b; }
+.svx-cost .svx-price b { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
