@@ -236,7 +236,7 @@ PROJ = [("A written proposal with the scope and responsibilities",
 CARE = ["Correcting issues against the delivered scope", "Account access and documentation",
         "Support on weekdays, 9:30–17:30 Bangkok time", "A response within one working day"]
 PRICE_CARD = ('<div class="pc one"><div class="pc-proj"><div class="pc-main"><div class="pc-top"><h3>Custom project</h3><p>Designing, building and introducing the agreed solution.</p></div>'
-         '<div class="pc-foot"><small>Fixed fee, starting from</small><b>฿50,000</b><a class="svx-btn" href="contact.html">Book a call</a></div></div>'
+         '<div class="pc-foot"><small>Fixed fee, starting from</small><b>฿50,000</b><a class="svx-btn" href="contact.html?path=idea">Start a project</a></div></div>'
          '<ul class="pc-list">' + "".join(f'<li><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{x}</li>' for x, ic in PROJ) + '</ul></div>'
          '<div class="pc-add"><div class="pa-head"><h4>Ongoing care</h4><small>Optional, after handover</small></div>'
          '<div class="pa-price"><small><span class="pa-lg">Monthly fee, starting from</span><span class="pa-sm">Monthly, from</span></small><b>฿20,000</b></div></div></div>')
