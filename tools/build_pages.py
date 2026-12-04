@@ -223,6 +223,29 @@ STEPS = [("Understand", "Learn how the work runs today and what gets in the way.
 COSTS = [("Fixed fee, starting from", "Custom project", "Designing, building and introducing the agreed solution.", "฿50,000"),
          ("Monthly fee, starting from", "Ongoing care", "Maintenance, troubleshooting and continuing support for the solution we delivered. Available after a custom project.", "฿20,000")]
 RUN_NOTE = "Running costs, like hosting and AI usage, are paid at cost in your own accounts. Each proposal shows the expected monthly amount."
+
+# the pricing section, shared by How we work and Services: one dark card with the project, its list and care below
+PROJ = [("A written proposal with the scope and responsibilities",
+         '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>'),
+        ("Design, build and testing against the real workflow",
+         '<path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/>'),
+        ("Introduction to the team, documentation and handover",
+         '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
+        ("30 days of fixes against the agreed scope",
+         '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>')]
+CARE = ["Correcting issues against the delivered scope", "Account access and documentation",
+        "Support on weekdays, 9:30–17:30 Bangkok time", "A response within one working day"]
+PRICE_CARD = ('<div class="pc one"><div class="pc-proj"><div class="pc-main"><div class="pc-top"><h3>Custom project</h3><p>Designing, building and introducing the agreed solution.</p></div>'
+         '<div class="pc-foot"><small>Fixed fee, starting from</small><b>฿50,000</b><a class="svx-btn" href="contact.html">Book a call</a></div></div>'
+         '<ul class="pc-list">' + "".join(f'<li><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{x}</li>' for x, ic in PROJ) + '</ul></div>'
+         '<div class="pc-add"><div class="pa-head"><h4>Ongoing care</h4><small>Optional, after handover</small></div>'
+         '<div class="pa-price"><small><span class="pa-lg">Monthly fee, starting from</span><span class="pa-sm">Monthly, from</span></small><b>฿20,000</b></div></div></div>')
+def pricing_sec():
+    return ('  <section class="svx-sec pr band-dark">\n'
+            + hd("Make the total cost clear.", "A fixed fee for the project, and optional care once it is running.")
+            + f'      <div class="pr-cards solo">{PRICE_CARD}</div>\n'
+            + f'      <p class="pr-run">{RUN_NOTE}</p>\n'
+            + '  </section>\n')
 SVC_FAQ = [
     ("What does a project cost?", "Projects start from ฿50,000 for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives you a defined commitment, paid 50% at the start and 50% at handover. Running costs are paid at cost in your own accounts, and ongoing care starts from ฿20,000 a month."),
     ("What are running costs?", "Hosting, software subscriptions, AI usage and other services the solution needs. They run in your own accounts and are paid at cost. We show an expected monthly running cost, with assumptions where usage can vary."),
@@ -261,10 +284,7 @@ def btn(href, text, line=True):
     return f'<a class="svx-btn{" line" if line else ""}" href="{href}">{text}</a>'
 
 def costs_sec():
-    cards = "".join(f'<li class="svx-card svx-cost"><h3>{t}</h3><p>{d}</p><div class="svx-price"><small>{w}</small><b>{v}</b></div></li>' for w, t, d, v in COSTS)
-    return ('  <section class="svx-sec">\n'
-            + hd("Two prices, never mixed together.", "Every proposal states the fee, the expected running costs and any care, so you can see what you are paying for.")
-            + f'      <ul class="svx-cards two">{cards}</ul>\n      <p class="svx-note">{RUN_NOTE}</p>\n  </section>\n')
+    return pricing_sec()
 
 def faq_sec():
     qs = "".join(f'<details class="qa" name="faq"{" open" if k == 0 else ""}><summary>{q}{CHEV}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(SVC_FAQ))
@@ -554,26 +574,8 @@ TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"
 # one card: the custom project is the thing you buy; ongoing care sits inside it as the optional add-on after
 # handover, so it can't be read as something offered on its own
 # each project item carries a line icon for what it is (lucide shapes): proposal, design and build, handover, fixes
-PROJ = [("A written proposal with the scope and responsibilities",
-         '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>'),
-        ("Design, build and testing against the real workflow",
-         '<path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/>'),
-        ("Introduction to the team, documentation and handover",
-         '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
-        ("30 days of fixes against the agreed scope",
-         '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>')]
-CARE = ["Correcting issues against the delivered scope", "Account access and documentation",
-        "Support on weekdays, 9:30–17:30 Bangkok time", "A response within one working day"]
-cards = ('<div class="pc one"><div class="pc-proj"><div class="pc-main"><div class="pc-top"><h3>Custom project</h3><p>Designing, building and introducing the agreed solution.</p></div>'
-         '<div class="pc-foot"><small>Fixed fee, starting from</small><b>฿50,000</b><a class="svx-btn" href="contact.html">Book a call</a></div></div>'
-         '<ul class="pc-list">' + "".join(f'<li><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true">{ic}</svg>{x}</li>' for x, ic in PROJ) + '</ul></div>'
-         '<div class="pc-add"><div class="pa-head"><h4>Ongoing care</h4><small>Optional, after handover</small></div>'
-         '<div class="pa-price"><small><span class="pa-lg">Monthly fee, starting from</span><span class="pa-sm">Monthly, from</span></small><b>฿20,000</b></div></div></div>')
-hw += ('  <section class="svx-sec pr band-dark">\n'
-       + hd("Make the total cost clear.", "A fixed fee for the project, and optional care once it is running.")
-       + f'      <div class="pr-cards solo">{cards}</div>\n'
-       + f'      <p class="pr-run">{RUN_NOTE}</p>\n'
-       + '  </section>\n')
+hw += pricing_sec()
+
 
 # 8. good project fit: no longer a section of its own; the guide's seven signs live in the FAQ below
 fit_ans = ('<p>A useful, focused and supportable project usually has:</p><ul class="qa-list">'
