@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=21";
+  css.href = "chat.css?v=26";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -158,22 +158,119 @@
     setupDock();
   }
 
-  // In the footer the chat becomes its third container: when the footer comes into view the panel moves
-  // into a slot there (same conversation, same input) and the launcher hides; scrolling back up returns it.
+  // In the footer the chat becomes its third container (same conversation, same input).
+  // From 1200px the move follows the scroll: as the footer comes up, the launcher (or the open panel) grows
+  // into a shell that travels into the third column while the links container gives up that column, then
+  // the real panel takes the shell's place and its content fades in. Scrolling back up reverses it.
+  // Narrower screens, where the footer has no third column to give up, and reduced motion just swap.
+  var footIn, cols, shell, wide, still, first = true, settled = false, morphing = false, refocus = null, start = null, ticking = false;
+  var GROW = 0.8; // share of the scroll spent growing; the rest fades the docked content in
+  var INK = [34, 37, 34], SURFACE = [244, 245, 244];
+
   function setupDock() {
-    var footIn = document.querySelector(".site-foot .foot-in");
-    if (!footIn || !window.IntersectionObserver) return;
+    footIn = document.querySelector(".site-foot .foot-in");
+    if (!footIn) return;
+    cols = footIn.querySelector(".foot-cols");
     dock = el("div", "mlc-dock mlc-ui");
     footIn.appendChild(dock);
     footIn.classList.add("has-chat");
-    new IntersectionObserver(function (entries) {
-      setDocked(entries[entries.length - 1].isIntersecting);
-    }, { rootMargin: "0px 0px 240px 0px" }).observe(dock);
+    shell = el("div", "mlc-shell mlc-ui");
+    shell.setAttribute("aria-hidden", "true");
+    shell.innerHTML = svg("chat");
+    shell.hidden = true;
+    document.body.appendChild(shell);
+    wide = window.matchMedia("(min-width: 1200px)");
+    still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", function () { start = null; queue(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) first = true; queue(); });
+    frame();
+  }
+
+  function clamp(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+
+  function frame() {
+    ticking = false;
+    var r = footIn.getBoundingClientRect(), vh = window.innerHeight;
+    if (!wide.matches || still.matches || !cols) {
+      endMorph();
+      cols && (cols.style.marginRight = "");
+      panel.style.removeProperty("--mlc-in");
+      setDocked(r.top < vh + 240);
+      return;
+    }
+    // 0 when the footer's top reaches the bottom of the window, 1 when most of it is in view
+    var p = clamp((vh - r.top) / (r.height * 0.85));
+    if (p <= 0) first = false;
+    var slot = dock.getBoundingClientRect();
+    var gap = parseFloat(getComputedStyle(footIn).columnGap) || 0;
+    // the links span both columns until the chat arrives, then give up exactly what the shell takes
+    function links(right) { cols.style.marginRight = -(right - (slot.left - gap)) + "px"; }
+    if (p <= 0) { settled = false; endMorph(); refocus = null; setDocked(false); links(slot.right); return; }
+    // when a page opens (or returns) with the footer already in view, show it docked rather than mid-way;
+    // the move plays again once the footer has left the window
+    if (first) settled = true;
+    if (settled) { first = false; endMorph(); cols.style.marginRight = ""; panel.style.removeProperty("--mlc-in"); setDocked(true); return; }
+    var g = ease(clamp(p / GROW));
+    if (g < 1) {
+      // keep track of focus in the docked chat so it comes back if the reader scrolls straight back down
+      if (docked && panel.contains(document.activeElement)) refocus = document.activeElement;
+      setDocked(false);
+      beginMorph();
+      var s = start, sl = slot;
+      var left = mix(s.left, sl.left, g);
+      links(Math.max(sl.left - gap, Math.min(sl.right, left - gap)));
+      var c = s.ink ? INK.map(function (v, i) { return Math.round(mix(v, SURFACE[i], g)); }) : SURFACE;
+      var st = shell.style;
+      st.left = left + "px";
+      st.top = mix(s.top, sl.top, g) + "px";
+      st.width = mix(s.width, sl.width, g) + "px";
+      st.height = mix(s.height, sl.height, g) + "px";
+      st.borderRadius = mix(s.radius, 20, g) + "px";
+      st.backgroundColor = "rgb(" + c.join(",") + ")";
+      st.setProperty("--mlc-icon", s.ink ? String(clamp(1 - g / 0.25)) : "0");
+      return;
+    }
+    endMorph();
+    cols.style.marginRight = "";
+    setDocked(true);
+    var fade = clamp((p - GROW) / (1 - GROW));
+    if (fade >= 1) panel.style.removeProperty("--mlc-in");
+    else panel.style.setProperty("--mlc-in", String(fade));
+  }
+
+  // The shell starts where the chat is: the launcher, or the floating panel when it is open.
+  function beginMorph() {
+    if (morphing) return;
+    if (!start) {
+      var open = !panel.hidden && !docked, b = (open ? panel : launcher).getBoundingClientRect();
+      if (!b.width) b = { left: window.innerWidth - 72, top: window.innerHeight - 72, width: 48, height: 48 };
+      start = { left: b.left, top: b.top, width: b.width, height: b.height, radius: open ? 16 : 8, ink: !open };
+    }
+    morphing = true;
+    if (!refocus && panel.contains(document.activeElement)) refocus = document.activeElement;
+    root.classList.add("is-morphing");
+    shell.hidden = false;
+  }
+
+  function endMorph() {
+    if (!morphing) return;
+    morphing = false;
+    start = null;
+    root.classList.remove("is-morphing");
+    shell.hidden = true;
+    shell.removeAttribute("style");
   }
 
   function setDocked(on) {
-    if (on === docked) return;
-    var active = document.activeElement, hadFocus = panel.contains(active);
+    if (on === docked) { if (!on) panel.style.removeProperty("--mlc-in"); return; }
+    var back = on ? refocus : null;
+    var active = back || document.activeElement, hadFocus = !!back || panel.contains(active);
+    if (on) refocus = null;
+    if (!on) panel.style.removeProperty("--mlc-in");
     docked = on;
     (on ? dock : root).appendChild(panel);
     panel.classList.toggle("is-docked", on);
