@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=18";
+  css.href = "chat.css?v=19";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -57,7 +57,6 @@
   // One icon set (Lucide, 24px grid), drawn at one size and stroke by chat.css.
   var ICON = {
     chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-    calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
     clear: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     send: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'
@@ -95,17 +94,10 @@
 
     var head = el("div", "mlc-head");
     head.appendChild(el("p", "mlc-title", T.title));
-    // Icon only; the hidden label keeps the link named and lets book.js open the booking popover for it.
-    var book = el("a", "mlc-ibtn mlc-book");
-    book.href = "contact.html";
-    book.title = "Book a call";
-    book.innerHTML = svg("calendar");
-    book.appendChild(el("span", "mlc-sr", "Book a call"));
     var fresh = iconBtn("mlc-new", "Clear chat", "clear");
     fresh.addEventListener("click", function () { if (busy) return; state.msgs = []; save(); render(); input.focus(); });
     var close = iconBtn("mlc-close", "Close", "close");
     close.addEventListener("click", function () { setOpen(false); launcher.focus(); });
-    head.appendChild(book);
     head.appendChild(fresh);
     head.appendChild(close);
 
@@ -134,7 +126,7 @@
     input.style.overflowY = "hidden";
 
     var note = el("p", "mlc-note", T.note);
-    var noteMail = el("span", "mlc-note-mail", " " + T.emailLead); // hidden in the footer, which lists the email
+    var noteMail = el("span", "mlc-note-mail", " " + T.emailLead);
     var mail = el("a", "mlc-mail", EMAIL);
     mail.href = "mailto:" + EMAIL;
     noteMail.appendChild(mail);
@@ -150,9 +142,7 @@
     root.appendChild(panel);
     document.body.appendChild(root);
 
-    // Handing off: the booking popover (book.js) anchors to this button and sits above the panel, so the panel
-    // stays put here but won't reopen on the next page. Email hands off to the mail app, so the panel closes.
-    book.addEventListener("click", function () { state.open = false; save(); });
+    // Email hands off to the mail app, so the floating panel closes.
     mail.addEventListener("click", function () { setOpen(false); });
 
     // Escape closes the floating panel wherever focus is, unless the booking popover is open on top of it.

@@ -28,7 +28,6 @@
 /* Header */
 .mlc-head { display: flex; align-items: center; gap: 6px; padding: 16px 16px 8px 22px; }
 .mlc-title { flex: 1; font-size: 16px; font-weight: 600; line-height: 1.3; }
-.mlc-book { color: #222522 !important; text-decoration: none; }
 .mlc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mlc-ibtn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px;
   background: #fff; cursor: pointer; transition: background-color .2s ease; }
@@ -100,7 +99,6 @@
 .mlc-dock { display: flex; min-width: 0; }
 .mlc-dock .mlc-panel { width: 100%; height: 640px; border-radius: 20px; box-shadow: none; animation: none; }
 .mlc-dock .mlc-close { display: none; }
-.mlc-dock .mlc-note-mail { display: none; }
 /* compact intro in the footer so the empty state fits the fixed height without scrolling */
 .mlc-dock .mlc-hero { padding: 12px 8px; }
 /* the footer's own paragraph style (.foot-in p in site.css) must not reach the chat */
