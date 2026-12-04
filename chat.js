@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=10";
+  css.href = "chat.css?v=11";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -83,7 +83,8 @@
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "mlc-panel");
     launcher.innerHTML = svg("chat");
-    launcher.appendChild(el("span", null, T.launcher));
+    launcher.appendChild(el("span", "mlc-sr", T.launcher));
+    launcher.title = T.launcher;
     launcher.addEventListener("click", function () { setOpen(true); });
 
     panel = el("section", "mlc-panel");
