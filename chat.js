@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=5";
+  css.href = "chat.css?v=6";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -89,7 +89,7 @@
     book.title = "Book a call";
     book.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v2.5M11 2.5v2.5M2.5 7h11M3.5 4h9a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>';
     book.appendChild(el("span", "mlc-sr", "Book a call"));
-    var fresh = iconBtn("mlc-new", "New chat", "M8 3v10M3 8h10");
+    var fresh = iconBtn("mlc-new", "Clear chat", "M2.5 4.5h11M6.5 4.5V2.5h3v2M4 4.5l.7 9h6.6l.7-9M6.75 7v4M9.25 7v4");
     fresh.addEventListener("click", function () { if (busy) return; state.msgs = []; save(); render(); input.focus(); });
     var close = iconBtn("mlc-close", "Close", "M4 4l8 8M12 4l-8 8");
     close.addEventListener("click", function () { setOpen(false); launcher.focus(); });
