@@ -3900,3 +3900,36 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.one .pa-head p, .pc.one .pa-list li { color: rgba(34, 37, 34, .7); }
 .pc.one .pa-list li::before { background: rgba(34, 37, 34, .35); }
 .pc.one .pa-price b { font-size: 20px; color: rgba(34, 37, 34, .9); }
+
+/* nesting turned around: the dark card is the background container; the custom project is the lime box inside it,
+   and ongoing care sits straight on the dark card underneath, with no box of its own */
+.band-dark .pc.one { display: block; padding: 12px; background: #2e312e; }
+.pc-proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top list" "foot list";
+  column-gap: 48px; border-radius: 12px; background: #c2f03c; }
+.pc.one .pc-top { padding: 24px 0 0 20px; }
+.pc.one .pc-list { padding: 24px 20px 24px 0; }
+.pc.one .pc-foot { padding: 40px 0 24px 20px; }
+.pc.one .pc-add { margin: 0; padding: 28px 20px 16px; border-radius: 0; background: none; }
+.pc.one .pa-head small, .pc.one .pa-price small { color: rgba(255, 255, 255, .55); }
+.pc.one .pa-head h4 { color: #fff; }
+.pc.one .pa-head p, .pc.one .pa-list li { color: rgba(255, 255, 255, .7); }
+.pc.one .pa-list li::before { background: rgba(255, 255, 255, .35); }
+.pc.one .pa-price b { color: #fff; }
+@media (max-width: 767px) {
+  .band-dark .pc.one { padding: 8px; }
+  .pc-proj { display: flex; flex-direction: column; }
+  .pc.one .pc-top { padding: 20px 16px 0; }
+  .pc.one .pc-list { margin-top: 28px; padding: 0 16px; }
+  .pc.one .pc-foot { padding: 32px 16px 20px; }
+  .pc.one .pc-add { padding: 24px 16px 12px; }
+}
+
+/* the project box in the header's neutral ink instead of lime (the lime now belongs to the Book a call button below):
+   white text on #222522, set into the lighter card */
+.pc-proj { background: #222522; }
+.pc.one .pc-top h3, .pc.one .pc-list li, .pc.one .pc-foot b { color: #fff; }
+.pc.one .pc-top p { color: rgba(255, 255, 255, .7); }
+.pc.one .pc-foot small { color: rgba(255, 255, 255, .6); }
+.pc.one .pc-list li::before { background: rgba(255, 255, 255, .4); }
+.band-dark .pr-act .svx-btn { background: #c2f03c; color: #222522; }
+.band-dark .pr-act .svx-btn:hover { background: #d4f983; }
