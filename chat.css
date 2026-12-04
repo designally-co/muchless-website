@@ -5,6 +5,10 @@
 .mlc button, .mlc textarea { font: inherit; color: inherit; }
 .mlc [hidden] { display: none !important; }
 .mlc p { margin: 0; }
+/* Icons: one set, one stroke, round ends */
+.mlc svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mlc-ibtn svg { width: 16px; height: 16px; }
+.mlc-launch svg { width: 18px; height: 18px; stroke: #c2f03c; }
 
 .mlc-minus { display: block; flex: none; width: 14px; height: 3px; background: #c2f03c; }
 
@@ -12,7 +16,7 @@
   background: #222522; color: #fff !important; font-size: 15px; font-weight: 600; cursor: pointer;
   box-shadow: 0 6px 20px rgba(34, 37, 34, .18); transition: background-color .2s ease; }
 .mlc-launch:hover { background: #3a3d3a; }
-.mlc-launch svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #c2f03c; stroke-width: 1.8; stroke-linejoin: round; }
+
 
 .mlc-panel { display: flex; flex-direction: column; width: 420px; height: min(680px, calc(100vh - 112px)); height: min(680px, calc(100dvh - 112px));
   border-radius: 16px; background: #f4f5f4; overflow: hidden; box-shadow: 0 24px 60px rgba(34, 37, 34, .2), 0 2px 8px rgba(34, 37, 34, .08); }
@@ -27,7 +31,7 @@
 .mlc-ibtn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px;
   background: #fff; cursor: pointer; transition: background-color .2s ease; }
 .mlc-ibtn:hover { background: #e9ebe9; }
-.mlc-ibtn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; }
+
 
 /* Conversation */
 .mlc-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 8px 22px 16px; }

@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=6";
+  css.href = "chat.css?v=7";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -54,12 +54,21 @@
     return n;
   }
 
-  function iconBtn(cls, label, path) {
+  // One icon set (Lucide, 24px grid), drawn at one size and stroke by chat.css.
+  var ICON = {
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    clear: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+  };
+  function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + '</svg>'; }
+
+  function iconBtn(cls, label, name) {
     var b = el("button", "mlc-ibtn " + cls);
     b.type = "button";
     b.setAttribute("aria-label", label);
     b.title = label;
-    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + path + '"/></svg>';
+    b.innerHTML = svg(name);
     return b;
   }
 
@@ -71,7 +80,7 @@
     launcher.type = "button";
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "mlc-panel");
-    launcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    launcher.innerHTML = svg("chat");
     launcher.appendChild(el("span", null, T.launcher));
     launcher.addEventListener("click", function () { setOpen(true); });
 
@@ -87,11 +96,11 @@
     var book = el("a", "mlc-ibtn mlc-book");
     book.href = "contact.html";
     book.title = "Book a call";
-    book.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5v2.5M11 2.5v2.5M2.5 7h11M3.5 4h9a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>';
+    book.innerHTML = svg("calendar");
     book.appendChild(el("span", "mlc-sr", "Book a call"));
-    var fresh = iconBtn("mlc-new", "Clear chat", "M2.5 4.5h11M6.5 4.5V2.5h3v2M4 4.5l.7 9h6.6l.7-9M6.75 7v4M9.25 7v4");
+    var fresh = iconBtn("mlc-new", "Clear chat", "clear");
     fresh.addEventListener("click", function () { if (busy) return; state.msgs = []; save(); render(); input.focus(); });
-    var close = iconBtn("mlc-close", "Close", "M4 4l8 8M12 4l-8 8");
+    var close = iconBtn("mlc-close", "Close", "close");
     close.addEventListener("click", function () { setOpen(false); launcher.focus(); });
     head.appendChild(book);
     head.appendChild(fresh);
