@@ -4013,3 +4013,8 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 .pc.one .pc-list svg.pc-ic { width: 20px; height: 20px; padding: 0; border-radius: 0; background: none; stroke: #fff; stroke-width: 1.6; }
 @media (max-width: 767px) { .pc.one .pc-list svg.pc-ic { margin-top: 1px; } }
 .pc.one .pc-list svg.pc-ic { stroke: #c2f03c; }
+/* care row, tighter: 20px from the project box above and 20px from the card's bottom edge (12 + the 8px frame) */
+.pc.one .pc-add { padding: 20px 32px 12px; }
+@media (max-width: 767px) { .pc.one .pc-add { padding: 18px 20px 12px; } }
+/* running-costs note: wide enough to sit on two lines on desktop */
+.pr-run { max-width: 760px; text-wrap: balance; }
