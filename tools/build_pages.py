@@ -63,7 +63,7 @@ FOOTER = '''<footer class="site-foot">
 </footer>
 <script src="footer.js?v=2" defer></script>
 <script src="qa.js?v=1" defer></script>
-<script src="chat.js?v=36" defer></script>'''
+<script src="chat.js?v=37" defer></script>'''
 
 def page(file, title, desc, cur, body, closing=True, base="", css=""):
     close = f'''

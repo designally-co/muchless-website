@@ -35,7 +35,8 @@
 
 
 /* Conversation */
-.mlc-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 8px 22px 16px; }
+.mlc-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 22px 16px; }
+.mlc-log.can-scroll { overscroll-behavior: contain; }
 /* Slim scrollbar: a faint thumb, no track */
 .mlc-log { scrollbar-width: thin; scrollbar-color: rgba(34, 37, 34, .16) transparent; }
 .mlc-log::-webkit-scrollbar { width: 6px; }

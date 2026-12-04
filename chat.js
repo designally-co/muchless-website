@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=36";
+  css.href = "chat.css?v=37";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -103,6 +103,7 @@
 
     log = el("div", "mlc-log");
     log.setAttribute("aria-live", "polite");
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(log);
 
     var foot = el("div", "mlc-foot");
     var form = el("form", "mlc-form");
@@ -419,7 +420,11 @@
       log.appendChild(p);
     }
     scrollDown();
+    fit();
   }
+
+  // Hold the wheel inside the log only when it has something to scroll; otherwise the page scrolls under the cursor.
+  function fit() { log.classList.toggle("can-scroll", log.scrollHeight > log.clientHeight + 1); }
 
   function setBusy(b) {
     busy = b;
