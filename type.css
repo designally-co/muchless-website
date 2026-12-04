@@ -117,3 +117,7 @@ p, li, summary { text-wrap: pretty; }
 html body .qa, html body .svx .qa { background: #f4f5f4; box-shadow: none; }
 html body .qa:not([open]):hover, html body .svx .qa:not([open]):hover { background: #eceeec; }
 html body .qa[open], html body .svx .qa[open] { background: #f4f5f4; box-shadow: none; }
+
+/* FAQ open and close animation (qa.js animates .qa-body's height). */
+html body .qa .qa-body { overflow: hidden; }
+html body .qa.is-closing[open] summary svg { transform: none; }
