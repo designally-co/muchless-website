@@ -141,7 +141,7 @@
       // a small calendar page (month over day) beside the weekday and time, so it reads as the booking, not a field
       // a calendar tile (month, day, weekday) beside the time and its length
       p.innerHTML = `<span class="pg" aria-hidden="true"><i>${esc(part({ month: "short" }))}</i><b>${esc(part({ day: "numeric" }))}</b><em>${esc(part({ weekday: "short" }))}</em></span>`
-        + `<span class="pt"><b>${esc(fmtT(pickI))} · 30 min</b><small>${esc(part({ day: "numeric", month: "long" }))}, ${esc(off(tz))}</small><small>Google Meet</small></span>`;
+        + `<span class="pt"><b>${esc(fmtT(pickI))} · 30 min</b><small>${esc(off(tz))}</small><small>Google Meet</small></span>`;
       q('[name="when"]').value = label + " (" + zLabel(tz) + ")" + (tz === HOME ? "" : "; " + bkk(pickI, true)); q('[name="start"]').value = new Date(pickI).toISOString(); q('[name="tz"]').value = tz;
       setTimeout(() => q('[name="name"]').focus({ preventScroll: true }), 260);
     }
