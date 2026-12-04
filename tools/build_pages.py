@@ -221,7 +221,7 @@ STEPS = [("Understand", "Learn how the work runs today and what gets in the way.
 # the short form of the pricing cards on How we work: the two offers with their chip, name, line and price, and the
 # running-costs note underneath
 COSTS = [("Fixed fee, starting from", "Custom project", "Designing, building and introducing the agreed solution.", "฿50,000"),
-         ("Monthly fee, from", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.", "฿20,000 a month")]
+         ("Monthly fee, from", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.", "฿20,000")]
 RUN_NOTE = "Running costs, such as hosting, software subscriptions and AI usage, run in your own accounts and are paid at cost. Every proposal shows the expected monthly amount."
 SVC_FAQ = [
     ("What does a project cost?", "Projects start from ฿50,000 for an agreed scope. Once the scope is sufficiently clear, a fixed fee gives you a defined commitment, paid 50% at the start and 50% at handover. Running costs are paid at cost in your own accounts, and ongoing care starts from ฿20,000 a month."),
@@ -560,7 +560,7 @@ costs = [("Fixed fee", "Custom project", "Designing, building and introducing th
          ("Monthly", "Ongoing care", "Maintenance, troubleshooting and continuing support once the solution is running.",
           ["Correcting issues against the delivered scope", "Account access and documentation",
            "Support on weekdays, 9:30–17:30 Bangkok time", "A response within one working day"],
-          "Monthly fee, from", "฿20,000", " a month", "", False)]
+          "Monthly fee, from", "฿20,000", "", "", False)]
 cards = "".join(
     f'<div class="pc{" hi" if hi else ""}"><div class="pc-top"><h3>{t}</h3><p>{d}</p></div>'
     f'<ul class="pc-list">' + "".join(f'<li>{TICK}{x}</li>' for x in items) + '</ul>'
