@@ -262,7 +262,7 @@ def btn(href, text, line=True):
 def costs_sec():
     cards = "".join(f'<li class="svx-card svx-cost"><span class="svx-when">{w}</span><h3>{t}</h3><p>{d}</p></li>' for w, t, d in COSTS)
     return ('  <section class="svx-sec">\n'
-            + hd("Three separate costs, never mixed together.", "Every proposal states each one, so you can see what you are paying for.", btn("how-we-work.html", "How we work"))
+            + hd("Three separate costs, never mixed together.", "Every proposal states each one, so you can see what you are paying for.")
             + f'      <ul class="svx-cards">{cards}</ul>\n  </section>\n')
 
 def faq_sec():
