@@ -30,6 +30,20 @@
     e.viewTransition.finished.finally(() => unname(card));
   });
 
+  // Leaving a case study for the page its card lives on (back button or a link): if the reader has scrolled
+  // away from the cover, put the page back at the top first. pageswap runs before the old page is captured, so
+  // the big cover is in view and visibly shrinks into its card, instead of flying in from far off screen.
+  addEventListener("pageswap", (e) => {
+    if (!e.viewTransition || !e.activation) return;
+    const cover = document.querySelector(".case .media:not(.gallery) > .row:first-child .tile");
+    if (!cover) return;
+    const to = new URL(e.activation.entry.url).pathname;
+    if (!/(^\/$|\/index\.html$|\/work\.html$)/.test(to)) return;
+    const r = cover.getBoundingClientRect();
+    if (r.top >= 0 && r.top < innerHeight * 0.6) return;
+    scrollTo({ top: 0, behavior: "instant" });
+  });
+
   // Arriving back on the homepage from a case study
   addEventListener("pagereveal", async (e) => {
     if (!e.viewTransition) return;

@@ -91,7 +91,7 @@ def page(file, title, desc, cur, body, closing=True, base="", css=""):
 <!-- Built by tools/build_pages.py. Copy from the brand guide. -->
 <link rel="stylesheet" href="site.css?v=8">
 <link rel="stylesheet" href="transitions.css?v=2">
-<script src="transitions.js"></script>
+<script src="transitions.js?v=5"></script>
 <script src="logo.js?v=2"></script>
 <script src="site.js?v=7" defer></script>
 <link rel="stylesheet" href="type.css?v=15">
