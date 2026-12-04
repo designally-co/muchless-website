@@ -3886,3 +3886,17 @@ img.ph-status { display: block; flex: none; width: 100%; height: auto; margin-to
 }
 /* on phones the card is a column, so the price blocks start at the left edge instead of the column end */
 @media (max-width: 767px) { .pc.one .pc-foot, .pa-price, .pc.one .pc-list, .pa-list { align-self: stretch; } }
+
+/* emphasis on the custom project: the card takes the lime fill with ink text; ongoing care is a quiet, recessed
+   block at its foot (a faint ink tint, smaller and softer type) so it reads as the optional extra */
+.band-dark .pc.one { background: #c2f03c; }
+.pc.one .pc-top h3, .pc.one .pc-list li, .pc.one .pc-foot b { color: #222522; }
+.pc.one .pc-top p { color: rgba(34, 37, 34, .75); }
+.pc.one .pc-foot small { color: rgba(34, 37, 34, .65); }
+.pc.one .pc-list li::before { background: rgba(34, 37, 34, .5); }
+.pc.one .pc-add { background: rgba(34, 37, 34, .07); }
+.pc.one .pa-head small, .pc.one .pa-price small { color: rgba(34, 37, 34, .6); }
+.pc.one .pa-head h4 { font-size: 17px; color: rgba(34, 37, 34, .9); }
+.pc.one .pa-head p, .pc.one .pa-list li { color: rgba(34, 37, 34, .7); }
+.pc.one .pa-list li::before { background: rgba(34, 37, 34, .35); }
+.pc.one .pa-price b { font-size: 20px; color: rgba(34, 37, 34, .9); }
