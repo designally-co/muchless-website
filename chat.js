@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=3";
+  css.href = "chat.css?v=4";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -186,7 +186,6 @@
       FAQ.forEach(function (q) {
         var c = el("button", "mlc-card");
         c.type = "button";
-        c.appendChild(el("i", "mlc-minus"));
         c.appendChild(el("span", "mlc-card-h", q[0]));
         c.appendChild(el("span", "mlc-card-p", q[1]));
         c.addEventListener("click", function () { ask(q[0]); });
