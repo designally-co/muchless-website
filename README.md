@@ -15,6 +15,7 @@ Then open http://localhost:8765. Add `?intro` to any URL to replay the first-vis
 - `index.html` – homepage (hero with moving, draggable screens)
 - `work.html` – project cards
 - `kindeum.html`, `brand-guideline-portal.html`, `article-studio.html` – case studies
+- `kd-recruit.html` – KD Recruit case study (draft: grey boxes and TODOs until the content arrives; not linked yet, noindex)
 - `index-hero-v1.html`, `index-hero-v2.html`, `index-eraser.html` – earlier homepage versions kept for comparison
 - `fonts.html` – pixel typeface test
 
