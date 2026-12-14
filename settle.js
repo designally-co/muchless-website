@@ -26,7 +26,7 @@
     });
   };
   var glide = function (a, el) {
-    var root = el.closest(".screens") || el.closest("section, figure") || document.body, g = groups.get(root);
+    var root = el.closest("section, figure") || document.body, g = groups.get(root);
     if (!g) {
       g = []; g.over = false; groups.set(root, g);
       watch(root, function () {
@@ -48,6 +48,8 @@
   var take = function (a) {
     if (done.has(a) || !a.effect || !a.animationName || a.effect.getTiming().iterations !== Infinity || SKIP.test(a.animationName)) return;
     var el = a.effect.target; if (!el || !el.closest) return;
+    // the homepage screen row keeps its live screens moving (the brand portal's cards, Article Studio's orbit)
+    if (el.closest(".screens")) return;
     done.add(a);
     (GLIDE.test(a.animationName) ? glide : cycle)(a, el);
   };
