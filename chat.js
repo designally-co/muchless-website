@@ -4,9 +4,8 @@
    and anything typed is handed straight to Book a call or email. The conversation is kept in this tab
    only (sessionStorage), so it carries across pages and is gone when the tab closes. */
 (function () {
-  // The site's own /api/chat (Vercel). On a local preview (python http.server) there is no endpoint, so it runs as the FAQ preview.
-  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
-  var ENDPOINT = window.MUCHLESS_CHAT_ENDPOINT || (LOCAL ? "" : "/api/chat");
+  // The site's own /api/chat: Vercel online, tools/dev-server.mjs locally. Opened as a file there is none, so it runs as the FAQ preview.
+  var ENDPOINT = window.MUCHLESS_CHAT_ENDPOINT || (location.protocol === "file:" ? "" : "/api/chat");
   var EMAIL = "hello@muchless.example";
   var KEY = "mlc:v1";
   var TIMEOUT = 30000;

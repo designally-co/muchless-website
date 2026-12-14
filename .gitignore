@@ -3,3 +3,6 @@
 # third-party placeholder clips from cosmos.so: local only, not licensed for the live site
 img/placeholder/
 node_modules/
+.env
+.env.local
+.env*.local
