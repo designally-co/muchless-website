@@ -164,18 +164,21 @@
 .mlc-panel .mlc-mail:hover { color: #c2f03c; }
 .mlc-panel button:focus-visible, .mlc-panel a:focus-visible { outline-color: #c2f03c; }
 
-/* A slow green glow drifts behind the dark panel. It sits under the content (isolation), stays faint so text reads,
-   and holds still for people who ask for less motion. settle.js leaves it running. */
+/* The bottom half of the dark panel glows dark green, blending up into the ink. The glow sits under the content
+   (isolation) and drifts and breathes slowly; it holds still for people who ask for less motion. settle.js leaves it running. */
 .mlc-panel { isolation: isolate; }
 .mlc-dock .mlc-panel { position: relative; }
-.mlc-panel::before { content: ""; position: absolute; inset: -35%; z-index: -1; pointer-events: none;
+.mlc-panel::before { content: ""; position: absolute; left: -25%; right: -25%; bottom: -12%; height: 72%; z-index: -1; pointer-events: none;
+  transform-origin: 50% 100%;
   background:
-    radial-gradient(38% 32% at 22% 82%, rgba(194, 240, 60, .30), rgba(194, 240, 60, 0) 70%),
-    radial-gradient(42% 36% at 82% 18%, rgba(52, 168, 96, .42), rgba(52, 168, 96, 0) 70%),
-    radial-gradient(30% 26% at 60% 60%, rgba(120, 210, 90, .20), rgba(120, 210, 90, 0) 70%);
-  filter: blur(8px); animation: mlc-glow 18s ease-in-out infinite alternate; }
+    radial-gradient(42% 75% at 22% 100%, rgba(44, 120, 66, .85), rgba(44, 120, 66, 0) 72%),
+    radial-gradient(40% 70% at 78% 100%, rgba(30, 98, 56, .9), rgba(30, 98, 56, 0) 72%),
+    radial-gradient(30% 45% at 50% 100%, rgba(140, 200, 60, .35), rgba(140, 200, 60, 0) 70%),
+    linear-gradient(to top, rgba(26, 70, 40, .95) 0%, rgba(26, 70, 40, .55) 35%, rgba(26, 70, 40, 0) 100%);
+  filter: blur(14px); animation: mlc-glow 14s ease-in-out infinite alternate; }
 @keyframes mlc-glow {
-  0% { transform: translate3d(-6%, 4%, 0) rotate(0deg) scale(1); }
-  50% { transform: translate3d(5%, -5%, 0) rotate(18deg) scale(1.08); }
-  100% { transform: translate3d(-3%, -2%, 0) rotate(-12deg) scale(.96); } }
+  0% { transform: translate3d(-7%, 0, 0) scale(1, 1); }
+  35% { transform: translate3d(4%, -2%, 0) scale(1.05, 1.12); }
+  70% { transform: translate3d(8%, 1%, 0) scale(.97, .92); }
+  100% { transform: translate3d(-2%, -1%, 0) scale(1.03, 1.06); } }
 @media (prefers-reduced-motion: reduce) { .mlc-panel::before { animation: none; } }
