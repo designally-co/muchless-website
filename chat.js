@@ -38,7 +38,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=50";
+  css.href = "chat.css?v=51";
   css.onload = build;
   document.head.appendChild(css);
 

@@ -163,3 +163,19 @@
 .mlc-panel .mlc-mail { color: #ffffff; }
 .mlc-panel .mlc-mail:hover { color: #c2f03c; }
 .mlc-panel button:focus-visible, .mlc-panel a:focus-visible { outline-color: #c2f03c; }
+
+/* A slow green glow drifts behind the dark panel. It sits under the content (isolation), stays faint so text reads,
+   and holds still for people who ask for less motion. settle.js leaves it running. */
+.mlc-panel { isolation: isolate; }
+.mlc-dock .mlc-panel { position: relative; }
+.mlc-panel::before { content: ""; position: absolute; inset: -35%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 22% 82%, rgba(194, 240, 60, .16), rgba(194, 240, 60, 0) 70%),
+    radial-gradient(42% 36% at 82% 18%, rgba(52, 168, 96, .22), rgba(52, 168, 96, 0) 70%),
+    radial-gradient(30% 26% at 60% 60%, rgba(120, 210, 90, .10), rgba(120, 210, 90, 0) 70%);
+  filter: blur(8px); animation: mlc-glow 18s ease-in-out infinite alternate; }
+@keyframes mlc-glow {
+  0% { transform: translate3d(-6%, 4%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(5%, -5%, 0) rotate(18deg) scale(1.08); }
+  100% { transform: translate3d(-3%, -2%, 0) rotate(-12deg) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .mlc-panel::before { animation: none; } }
