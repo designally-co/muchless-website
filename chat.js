@@ -38,7 +38,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=49";
+  css.href = "chat.css?v=50";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -210,7 +210,7 @@
   var footIn, cols, shell, wide, still, tl = null, past = null, settled = false, minimised = false, dirty = false;
   var m = { g: 0, fade: 0 }, morphing = false, refocus = null, start = null, ticking = false;
   var GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"; // the copy book.js loads
-  var INK = [34, 37, 34], SURFACE = [244, 245, 244];
+  var INK = [34, 37, 34];
   var GROWN = 0.85; // timeline progress where the shell is full size; the rest fades the content in
 
   function setupDock() {
@@ -347,8 +347,8 @@
       // beside the shell, except at the very start, where they ease out from the full width
       var edge = Math.min(slot.right, left - gap);
       links(Math.max(slot.left - gap, mix(slot.right, edge, clamp(g / 0.12))));
-      // docked, the chat is the same ink as the button, so from the button the colour holds and from the open panel it darkens
-      var from = s.ink ? INK : SURFACE, c = from.map(function (v, i) { return Math.round(mix(v, INK[i], g)); });
+      // the button and the open panel are both ink now, so the colour holds all the way into the footer
+      var c = INK;
       var st = shell.style;
       st.left = left + "px";
       st.top = mix(s.top, slot.top, g) + "px";
