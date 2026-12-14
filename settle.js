@@ -5,7 +5,7 @@
 //   to a stop. Pieces in the same block slow down together, so counter-rotating parts stay upright.
 (function () {
   if (!document.getAnimations || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var GLIDE = /^(orbit|counter|idea-drift|gate)/, SKIP = /^(cs-sweep|mlc-glow)$/;
+  var GLIDE = /^(orbit|counter|idea-drift|gate)/, SKIP = /^(cs-sweep|mlc-glow-a|mlc-glow-b)$/;
   var REST = { whyTravel: .99, whyWin: .99, "cs-art-rise": .5, "cs-art-caret": .25, "cs-art-scan": .98, "cs-art-search": .98, "cs-art-travel": .95, "cs-art-pop": .8, "cs-art-write": .8 };
   var RUN = 6000, EASE = 1600, done = new WeakSet(), groups = new Map();
   var watch = function (el, fn) {
