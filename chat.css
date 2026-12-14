@@ -164,17 +164,17 @@
 .mlc-panel .mlc-mail:hover { color: #c2f03c; }
 .mlc-panel button:focus-visible, .mlc-panel a:focus-visible { outline-color: #c2f03c; }
 
-/* The bottom half of the dark panel glows dark green, blending up into the ink. The glow sits under the content
+/* The bottom half of the dark panel glows in a dark shade of the brand lime (#c2f03c / #5a7d08), blending up into the ink. The glow sits under the content
    (isolation) and drifts and breathes slowly; it holds still for people who ask for less motion. settle.js leaves it running. */
 .mlc-panel { isolation: isolate; }
 .mlc-dock .mlc-panel { position: relative; }
 .mlc-panel::before { content: ""; position: absolute; left: -25%; right: -25%; bottom: -12%; height: 72%; z-index: -1; pointer-events: none;
   transform-origin: 50% 100%;
   background:
-    radial-gradient(42% 75% at 22% 100%, rgba(44, 120, 66, .85), rgba(44, 120, 66, 0) 72%),
-    radial-gradient(40% 70% at 78% 100%, rgba(30, 98, 56, .9), rgba(30, 98, 56, 0) 72%),
-    radial-gradient(30% 45% at 50% 100%, rgba(140, 200, 60, .35), rgba(140, 200, 60, 0) 70%),
-    linear-gradient(to top, rgba(26, 70, 40, .95) 0%, rgba(26, 70, 40, .55) 35%, rgba(26, 70, 40, 0) 100%);
+    radial-gradient(42% 75% at 22% 100%, rgba(90, 125, 8, .8), rgba(90, 125, 8, 0) 72%),
+    radial-gradient(40% 70% at 78% 100%, rgba(70, 100, 10, .85), rgba(70, 100, 10, 0) 72%),
+    radial-gradient(30% 45% at 50% 100%, rgba(194, 240, 60, .30), rgba(194, 240, 60, 0) 70%),
+    linear-gradient(to top, rgba(52, 72, 12, .95) 0%, rgba(52, 72, 12, .55) 35%, rgba(52, 72, 12, 0) 100%);
   animation: mlc-glow 14s ease-in-out infinite alternate; }
 @keyframes mlc-glow {
   0% { transform: translate3d(-7%, 0, 0) scale(1, 1); }
