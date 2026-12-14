@@ -37,7 +37,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=48";
+  css.href = "chat.css?v=49";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -346,7 +346,8 @@
       // beside the shell, except at the very start, where they ease out from the full width
       var edge = Math.min(slot.right, left - gap);
       links(Math.max(slot.left - gap, mix(slot.right, edge, clamp(g / 0.12))));
-      var c = s.ink ? INK.map(function (v, i) { return Math.round(mix(v, SURFACE[i], g)); }) : SURFACE;
+      // docked, the chat is the same ink as the button, so from the button the colour holds and from the open panel it darkens
+      var from = s.ink ? INK : SURFACE, c = from.map(function (v, i) { return Math.round(mix(v, INK[i], g)); });
       var st = shell.style;
       st.left = left + "px";
       st.top = mix(s.top, slot.top, g) + "px";
