@@ -499,7 +499,6 @@
         var c = el("button", "mlc-card");
         c.type = "button";
         c.appendChild(el("span", "mlc-card-h", q[0]));
-        c.appendChild(el("span", "mlc-card-p", q[1]));
         c.addEventListener("click", function () { ask(q[0]); });
         cards.appendChild(c);
       });
