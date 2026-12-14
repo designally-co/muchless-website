@@ -1,10 +1,11 @@
 /* "Ask muchless": a chat panel that answers from the site's own facts and hands off to a call or email.
-   Answers come from the chat endpoint (api/chat.js). Set its absolute URL below once it is deployed.
+   Answers come from the chat endpoint (api/chat.js, served by Vercel at /api/chat).
    With no endpoint it runs as a preview: the suggested questions show the FAQ answers word for word,
    and anything typed is handed straight to Book a call or email. The conversation is kept in this tab
    only (sessionStorage), so it carries across pages and is gone when the tab closes. */
 (function () {
-  var ENDPOINT = window.MUCHLESS_CHAT_ENDPOINT || "";   // e.g. "https://chat.muchless.example/"
+  // The site's own /api/chat: Vercel online, tools/dev-server.mjs locally. Opened as a file there is none, so it runs as the FAQ preview.
+  var ENDPOINT = window.MUCHLESS_CHAT_ENDPOINT || (location.protocol === "file:" ? "" : "/api/chat");
   var EMAIL = "hello@muchless.example";
   var KEY = "mlc:v1";
   var TIMEOUT = 30000;
@@ -37,7 +38,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=48";
+  css.href = "chat.css?v=50";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -209,7 +210,7 @@
   var footIn, cols, shell, wide, still, tl = null, past = null, settled = false, minimised = false, dirty = false;
   var m = { g: 0, fade: 0 }, morphing = false, refocus = null, start = null, ticking = false;
   var GSAP = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"; // the copy book.js loads
-  var INK = [34, 37, 34], SURFACE = [244, 245, 244];
+  var INK = [34, 37, 34];
   var GROWN = 0.85; // timeline progress where the shell is full size; the rest fades the content in
 
   function setupDock() {
@@ -346,7 +347,8 @@
       // beside the shell, except at the very start, where they ease out from the full width
       var edge = Math.min(slot.right, left - gap);
       links(Math.max(slot.left - gap, mix(slot.right, edge, clamp(g / 0.12))));
-      var c = s.ink ? INK.map(function (v, i) { return Math.round(mix(v, SURFACE[i], g)); }) : SURFACE;
+      // the button and the open panel are both ink now, so the colour holds all the way into the footer
+      var c = INK;
       var st = shell.style;
       st.left = left + "px";
       st.top = mix(s.top, slot.top, g) + "px";

@@ -138,3 +138,28 @@
 .mlc.is-morphing > * { visibility: hidden; }
 .mlc-dock .mlc-panel > * { opacity: var(--mlc-in, 1); }
 @media (min-width: 1200px) { .mlc-dock { min-height: 640px; } }
+
+/* The chat panel takes the button's ink (#222522) everywhere, popup and footer: light text, lime accents. */
+.mlc-panel { background: #222522; color: #ffffff; }
+.mlc-panel .mlc-ibtn { background: rgba(255, 255, 255, .08); }
+.mlc-panel .mlc-ibtn:hover { background: rgba(255, 255, 255, .16); }
+.mlc-panel .mlc-log { scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+.mlc-panel .mlc-log::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); }
+.mlc-panel .mlc-log::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .32); }
+.mlc-panel .mlc-card { background: #2f332f; }
+.mlc-panel .mlc-card:hover { background: #3a3f3a; }
+.mlc-panel .mlc-card-p { color: #a6aaa6; }
+.mlc-panel .mlc-msg { background: #2f332f; }
+.mlc-panel .mlc-msg.is-user { background: #ffffff; color: #222522; }
+.mlc-panel .mlc-msg.is-error { color: #f2a68c; }
+.mlc-panel .mlc-tag { color: #c2f03c; }
+.mlc-panel .mlc-msg.is-pending { color: #a6aaa6; }
+.mlc-panel .mlc-msg.is-pending .mlc-minus { background: #c2f03c; }
+.mlc-panel .mlc-form { background: #2f332f; }
+.mlc-panel .mlc-form:focus-within { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16); }
+.mlc-panel .mlc-input::placeholder { color: #8f938f; }
+.mlc-panel .mlc-send { background: rgba(194, 240, 60, .16); color: #c2f03c !important; }
+.mlc-panel .mlc-hero-p, .mlc-panel .mlc-note, .foot-in .mlc-dock .mlc-hero-p, .foot-in .mlc-dock .mlc-note { color: #a6aaa6; }
+.mlc-panel .mlc-mail { color: #ffffff; }
+.mlc-panel .mlc-mail:hover { color: #c2f03c; }
+.mlc-panel button:focus-visible, .mlc-panel a:focus-visible { outline-color: #c2f03c; }
