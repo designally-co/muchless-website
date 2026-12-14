@@ -1,9 +1,0 @@
-{
-  "name": "muchless-chat",
-  "private": true,
-  "type": "module",
-  "main": "chat.js",
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0"
-  }
-}

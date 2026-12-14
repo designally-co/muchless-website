@@ -1,6 +1,6 @@
 // "Ask muchless" chat endpoint: one fetch handler (Request in, Response out).
 // Answers only from the site's own facts (llms.txt, embedded in facts.js) and hands everything else to a call.
-// Written as a module that Cloudflare Workers, Vercel/Netlify edge functions or Deno can serve; nothing here is deployed yet.
+// Served by Vercel as /api/chat (named POST/OPTIONS exports). Other hosts can import handleChat directly.
 //
 // Environment:
 //   ANTHROPIC_API_KEY  the API key (never sent to the browser)
@@ -11,7 +11,7 @@
 // Nothing is stored: the conversation lives in the visitor's browser and is sent with each question.
 
 import Anthropic from "@anthropic-ai/sdk";
-import { FACTS } from "./facts.js";
+import { FACTS } from "../lib/facts.js";
 
 const MAX_TURNS = 12;           // messages kept from the end of the conversation
 const MAX_USER_CHARS = 800;     // one visitor message
@@ -35,9 +35,13 @@ ${FACTS}
 
 const HANDOFF = "I can't help with that one here. Book a call or email hello@muchless.example and the team will answer you directly.";
 
-function cors(origin, env) {
+// The site calls this from its own address (production, previews), so the same host is always allowed;
+// ALLOWED_ORIGINS adds others, comma-separated, e.g. "https://muchless.example".
+function cors(origin, host, env) {
   const allowed = String(env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
-  const ok = origin && allowed.includes(origin);
+  let sameHost = false;
+  try { sameHost = !!origin && !!host && new URL(origin).host === host; } catch { sameHost = false; }
+  const ok = sameHost || (!!origin && allowed.includes(origin));
   return {
     ok,
     headers: ok
@@ -66,7 +70,7 @@ function clean(raw) {
 }
 
 export async function handleChat(request, env = {}) {
-  const { ok, headers } = cors(request.headers.get("Origin"), env);
+  const { ok, headers } = cors(request.headers.get("Origin"), request.headers.get("Host"), env);
   if (request.method === "OPTIONS") return new Response(null, { status: ok ? 204 : 403, headers });
   if (!ok) return json({ error: "Origin not allowed" }, 403, headers);
   if (request.method !== "POST") return json({ error: "Use POST" }, 405, headers);
@@ -76,7 +80,9 @@ export async function handleChat(request, env = {}) {
   const messages = clean(body && body.messages);
   if (!messages) return json({ error: "Send messages ending with a user message" }, 400, headers);
 
-  const api = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY ?? globalThis.process?.env?.ANTHROPIC_API_KEY });
+  const apiKey = env.ANTHROPIC_API_KEY;
+  if (!apiKey) return json({ error: "The assistant is not set up yet" }, 503, headers);
+  const api = new Anthropic({ apiKey });
   try {
     const response = await api.beta.messages.create({
       model: "claude-opus-5-5",
@@ -96,5 +102,8 @@ export async function handleChat(request, env = {}) {
   }
 }
 
-// Cloudflare Workers entry point. Other hosts can import handleChat directly.
-export default { fetch: (request, env) => handleChat(request, env) };
+// Vercel entry points (Web Request in, Response out). The key comes from the project's environment
+// variables (Vercel > Settings > Environment Variables), never from the code or the browser.
+const vercelEnv = () => ({ ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY, ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS });
+export function POST(request) { return handleChat(request, vercelEnv()); }
+export function OPTIONS(request) { return handleChat(request, vercelEnv()); }

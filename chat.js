@@ -1,10 +1,12 @@
 /* "Ask muchless": a chat panel that answers from the site's own facts and hands off to a call or email.
-   Answers come from the chat endpoint (api/chat.js). Set its absolute URL below once it is deployed.
+   Answers come from the chat endpoint (api/chat.js, served by Vercel at /api/chat).
    With no endpoint it runs as a preview: the suggested questions show the FAQ answers word for word,
    and anything typed is handed straight to Book a call or email. The conversation is kept in this tab
    only (sessionStorage), so it carries across pages and is gone when the tab closes. */
 (function () {
-  var ENDPOINT = window.MUCHLESS_CHAT_ENDPOINT || "";   // e.g. "https://chat.muchless.example/"
+  // The site's own /api/chat (Vercel). On a local preview (python http.server) there is no endpoint, so it runs as the FAQ preview.
+  var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+  var ENDPOINT = window.MUCHLESS_CHAT_ENDPOINT || (LOCAL ? "" : "/api/chat");
   var EMAIL = "hello@muchless.example";
   var KEY = "mlc:v1";
   var TIMEOUT = 30000;
