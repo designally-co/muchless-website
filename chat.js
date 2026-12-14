@@ -22,7 +22,7 @@
     launcher: "Ask muchless",
     title: "Assistant",
     hero: "Ask muchless anything",
-    heroSub: "Our services, how a project runs or how pricing works. For your own project, book a call.",
+    heroSub: "Services, process or pricing.",
     placeholder: "Message",
     pending: "Thinking",
     fromFaq: "From our FAQ",
