@@ -11,7 +11,7 @@
 // Nothing is stored: the conversation lives in the visitor's browser and is sent with each question.
 
 import Anthropic from "@anthropic-ai/sdk";
-import { FACTS } from "../lib/facts.js";
+import { FACTS } from "../lib/facts.mjs";
 
 const MAX_TURNS = 12;           // messages kept from the end of the conversation
 const MAX_USER_CHARS = 800;     // one visitor message
