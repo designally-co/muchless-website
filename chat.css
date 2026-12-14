@@ -175,7 +175,7 @@
     radial-gradient(40% 70% at 78% 100%, rgba(30, 98, 56, .9), rgba(30, 98, 56, 0) 72%),
     radial-gradient(30% 45% at 50% 100%, rgba(140, 200, 60, .35), rgba(140, 200, 60, 0) 70%),
     linear-gradient(to top, rgba(26, 70, 40, .95) 0%, rgba(26, 70, 40, .55) 35%, rgba(26, 70, 40, 0) 100%);
-  filter: blur(14px); animation: mlc-glow 14s ease-in-out infinite alternate; }
+  animation: mlc-glow 14s ease-in-out infinite alternate; }
 @keyframes mlc-glow {
   0% { transform: translate3d(-7%, 0, 0) scale(1, 1); }
   35% { transform: translate3d(4%, -2%, 0) scale(1.05, 1.12); }
