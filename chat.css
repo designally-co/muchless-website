@@ -158,7 +158,7 @@
 .mlc-panel .mlc-form { background: #2f332f; }
 .mlc-panel .mlc-form:focus-within { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16); }
 .mlc-panel .mlc-input::placeholder { color: #8f938f; }
-.mlc-panel .mlc-send { background: rgba(194, 240, 60, .16); color: #c2f03c !important; }
+.mlc-panel .mlc-send { background: rgba(194, 240, 60, .30); color: #c2f03c !important; }
 .mlc-panel .mlc-hero-p, .mlc-panel .mlc-note, .foot-in .mlc-dock .mlc-hero-p, .foot-in .mlc-dock .mlc-note { color: #a6aaa6; }
 .mlc-panel .mlc-mail { color: #ffffff; }
 .mlc-panel .mlc-mail:hover { color: #c2f03c; }
@@ -170,9 +170,9 @@
 .mlc-dock .mlc-panel { position: relative; }
 .mlc-panel::before { content: ""; position: absolute; inset: -35%; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(38% 32% at 22% 82%, rgba(194, 240, 60, .16), rgba(194, 240, 60, 0) 70%),
-    radial-gradient(42% 36% at 82% 18%, rgba(52, 168, 96, .22), rgba(52, 168, 96, 0) 70%),
-    radial-gradient(30% 26% at 60% 60%, rgba(120, 210, 90, .10), rgba(120, 210, 90, 0) 70%);
+    radial-gradient(38% 32% at 22% 82%, rgba(194, 240, 60, .30), rgba(194, 240, 60, 0) 70%),
+    radial-gradient(42% 36% at 82% 18%, rgba(52, 168, 96, .42), rgba(52, 168, 96, 0) 70%),
+    radial-gradient(30% 26% at 60% 60%, rgba(120, 210, 90, .20), rgba(120, 210, 90, 0) 70%);
   filter: blur(8px); animation: mlc-glow 18s ease-in-out infinite alternate; }
 @keyframes mlc-glow {
   0% { transform: translate3d(-6%, 4%, 0) rotate(0deg) scale(1); }
