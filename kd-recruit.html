@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KD Recruit: Hiring for a restaurant group | muchless</title>
-<meta name="description" content="KD Recruit case study. TODO: one sentence from the case study content.">
-<meta name="robots" content="noindex">
+<title>KD Recruit: Hiring built around the shift | muchless</title>
+<meta name="description" content="muchless built Kin Deum KD Recruit, a hiring app for its London restaurants that screens applicants with AI and never makes an offer before a right-to-work check.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -339,13 +338,14 @@
   .related a.rtile { display: block; gap: 0; }
   .related .rt-logo { width: 40px; height: 40px; object-fit: contain; transform: none !important; transition: none; }
   .related .rt-img { width: 100%; height: 100%; }
-  /* KD Recruit draft: grey boxes stand in for screens until the content and images arrive.
-     Delete this block when every .ph tile has a real image. */
-  .tile.ph { background: #f2f3f2; border: 1.5px dashed #a8aca8; display: grid; place-items: center; text-align: center; padding: 24px; }
-  .tile.ph span { color: #6b6e6b; font-size: 15px; line-height: 22px; max-width: 32ch; }
-  .todo { color: #6b6e6b; }
+  /* KD Recruit: each app screen sits on a soft grey ground, so light screens keep their edge on the white page */
+  .tile.kr { background: #eef0ee; aspect-ratio: 16 / 10 !important; display: grid; place-items: center; }
+  .tile.kr > img.cover { position: static; width: 88%; height: auto; border-radius: 10px; box-shadow: 0 24px 60px -24px rgba(34, 37, 34, .35), 0 0 0 1px rgba(34, 37, 34, .06); }
+  .pair .tile.kr { aspect-ratio: 16 / 11 !important; }
+  @media (max-width: 767px) { .tile.kr > img.cover { width: 92%; border-radius: 6px; } }
 </style>
 <link rel="stylesheet" href="transitions.css?v=2">
+<link rel="preload" as="image" href="img/kr/cover.jpg" fetchpriority="high">
 <link rel="expect" href="#cover" blocking="render">
 <script src="transitions.js?v=5"></script>
 <script src="logo.js?v=2"></script>
@@ -390,20 +390,17 @@
 
 <main class="case case-page">
   <div class="wrap">
-  <!-- KD Recruit case study (draft). Same layout as the other case pages:
-       title + intro, cover, overview (facts left; Today / Change / Gain / Proof right), gallery.
-       Images go in img/kr/. Every "TODO" is waiting for the case study content. -->
   <section class="page-head">
     <div class="intro-col">
       <div class="head"><h1>KD Recruit</h1></div>
-      <p class="lede todo">TODO: one sentence on what we built and for whom.</p>
+      <p class="lede">We built Kin Deum a hiring app for its London restaurants, so managers see who can cover the shifts and nobody gets an offer before their right to work is checked.</p>
     </div>
   </section>
 
   <div class="media">
     <div class="row">
-      <div class="tile ph" id="cover" style="aspect-ratio: 2130 / 1420">
-        <span>Cover image: img/kr/cover.jpg (2130 × 1420)</span>
+      <div class="tile kr" id="cover">
+        <img class="cover" src="img/kr/cover.jpg" alt="KD Recruit's Today screen: what needs the hiring team, the pipeline and AI screening">
       </div>
     </div>
   </div>
@@ -411,41 +408,63 @@
   <section class="overview" aria-label="Overview">
     <div class="ov-side">
       <dl class="ov-meta">
-        <div><dt>Client</dt><dd class="todo">TODO</dd></div>
-        <div><dt>Industry</dt><dd class="todo">TODO</dd></div>
-        <div><dt>Year</dt><dd class="todo">TODO</dd></div>
-        <div><dt>Services</dt><dd class="ov-svc"><span class="todo">TODO: pick from Discovery, AI integration, Workflow automation, Custom apps, UX/UI improvement</span></dd></div>
+        <div><dt>Client</dt><dd>Kin Deum</dd></div>
+        <div><dt>Industry</dt><dd>Restaurants</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Services</dt><dd class="ov-svc"><a href="services/ai-integration.html">AI integration</a><a href="services/workflow-automation.html">Workflow automation</a><a href="services/custom-apps.html">Custom apps</a></dd></div>
       </dl>
     </div>
     <div class="ov-main">
       <div class="ov-item"><h2>Today</h2>
-        <p class="todo">TODO: how hiring worked before, and what was hard.</p>
+        <p>Kin Deum runs restaurants in London: Kin Deum, Plant of Roselyn and a delivery-only dark kitchen. Applicants arrive from job boards, the careers link and people who walk in and ask. A restaurant hires on who can work the shifts and how they treat guests, not on CV keywords.</p>
+        <p>UK law adds one hard rule: nobody can be offered a job before their right to work has been checked. In a busy week, that check is easy to miss.</p>
       </div>
       <div class="ov-item"><h2>Change</h2>
-        <p class="todo">TODO: what we built and how it works.</p>
+        <p>We built KD Recruit around how a restaurant hires. Candidates apply on one careers page, or scan a QR code at the door. They tick the shifts they can work and answer a few short questions for the role. AI scores each applicant on shift cover, answers, experience and whether they are likely to stay. It never scores pay, age or CV keywords.</p>
+        <p>Managers move people through one pipeline: applied, interview and trial shift in one visit, right-to-work check, offer, hired. The app will not create an offer until a verified check is saved for that person, and a register reminds the team before a check runs out.</p>
       </div>
       <div class="ov-item"><h2>Gain</h2>
-        <p class="todo">TODO: what is better for the team now.</p>
+        <p>Managers start the day with one list of what needs them: new applicants with their AI score, today's visits, checks to record and offers waiting for a reply. Walk-ins no longer get lost in a pile, and every hire ends with a starter pack ready to download.</p>
       </div>
       <div class="ov-item"><h2>Proof</h2>
-        <p class="todo">TODO: a working demonstration, a quote or a measured result.</p>
+        <p><strong>Working demonstration.</strong> Try to move a candidate to Offer without a verified right-to-work check: the step stays locked and the app says why. Record the check, and the offer opens. The screens below show the day view, a candidate's score, the pipeline and visits.</p>
+          <p class="slot">Measured result: applicants screened or time to hire since launch (needs Kin Deum's numbers)</p>
       </div>
     </div>
   </section>
 
   <div class="media gallery">
     <div class="row reveal">
-      <div class="tile ph" style="aspect-ratio: 2130 / 1332"><span>Screen 1 (2130 × 1332)</span></div>
+      <div class="tile kr">
+        <img class="cover" loading="lazy" src="img/kr/candidate.jpg" alt="A candidate's page: book an interview or trial shift, with their AI screening score beside it">
+      </div>
     </div>
+
     <div class="row reveal">
-      <div class="tile ph" style="aspect-ratio: 2130 / 1332"><span>Screen 2 (2130 × 1332)</span></div>
+      <div class="tile kr">
+        <img class="cover" loading="lazy" src="img/kr/board.jpg" alt="The people board: every applicant by stage, from applied to right-to-work check">
+      </div>
     </div>
+
     <div class="row pair reveal">
-      <div class="tile ph" style="aspect-ratio: 1045 / 1045"><span>Square 1 (1045 × 1045)</span></div>
-      <div class="tile ph" style="aspect-ratio: 1045 / 1045"><span>Square 2 (1045 × 1045)</span></div>
+      <div class="tile kr">
+        <img class="cover" loading="lazy" src="img/kr/visits.jpg" alt="Visits: interviews and trial shifts on a calendar, for every site">
+      </div>
+      <div class="tile kr">
+        <img class="cover" loading="lazy" src="img/kr/rtw.jpg" alt="Right to work: new starters and every check by expiry date, with what needs attention first">
+      </div>
     </div>
+
     <div class="row reveal">
-      <div class="tile ph" style="aspect-ratio: 2130 / 1332"><span>Screen 3 (2130 × 1332)</span></div>
+      <div class="tile kr">
+        <img class="cover" loading="lazy" src="img/kr/assistant.jpg" alt="The assistant, open beside the Today screen, ready to summarise applicants and roles">
+      </div>
+    </div>
+
+    <div class="row reveal">
+      <div class="tile kr">
+        <img class="cover" loading="lazy" src="img/kr/job.jpg" alt="One role's pipeline, with how many places are filled and how the AI sorted its applicants">
+      </div>
     </div>
   </div>
   </div>
@@ -508,7 +527,7 @@
 </footer>
 <script src="footer.js?v=2" defer></script>
 <script src="qa.js?v=1" defer></script>
-<script src="chat.js?v=49" defer></script>
+<script src="chat.js?v=53" defer></script>
 
 <script>
   // Comparison: drag anywhere on the shot, or use the arrow keys on the handle.
