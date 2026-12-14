@@ -1,5 +1,5 @@
 // "Ask muchless" chat endpoint: one fetch handler (Request in, Response out).
-// Answers only from the site's own facts (llms.txt, embedded in facts.js) and hands everything else to a call.
+// Answers only from the site's own facts (llms.txt, embedded in lib/facts.mjs) and hands everything else to a call.
 // Served by Vercel as /api/chat (named POST/OPTIONS exports). Other hosts can import handleChat directly.
 //
 // Environment:
