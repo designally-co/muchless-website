@@ -343,9 +343,10 @@
   .tile.kr > img.cover { position: static; width: 88%; height: auto; border-radius: 10px; box-shadow: 0 24px 60px -24px rgba(34, 37, 34, .35), 0 0 0 1px rgba(34, 37, 34, .06); }
   .pair .tile.kr { aspect-ratio: 16 / 11 !important; }
   @media (max-width: 767px) { .tile.kr > img.cover { width: 92%; border-radius: 6px; } }
+.tile.kr.ph { background: #dcdedc; box-shadow: inset 0 0 0 1px rgba(34,37,34,.06); }
+.tile.kr.ph > span { font-size: 14px; font-weight: 500; letter-spacing: .01em; color: #6d716d; padding: 0 16px; text-align: center; }
 </style>
 <link rel="stylesheet" href="transitions.css?v=2">
-<link rel="preload" as="image" href="img/kr/cover.jpg" fetchpriority="high">
 <link rel="expect" href="#cover" blocking="render">
 <script src="transitions.js?v=5"></script>
 <script src="logo.js?v=2"></script>
@@ -399,9 +400,7 @@
 
   <div class="media">
     <div class="row">
-      <div class="tile kr" id="cover">
-        <img class="cover" src="img/kr/cover.jpg" alt="KD Recruit's Today screen: what needs the hiring team, the pipeline and AI screening">
-      </div>
+      <div class="tile kr ph" id="cover" role="img" aria-label="Image coming soon: Cover · Today screen"><span>Cover · Today screen</span></div>
     </div>
   </div>
 
@@ -435,36 +434,24 @@
 
   <div class="media gallery">
     <div class="row reveal">
-      <div class="tile kr">
-        <img class="cover" loading="lazy" src="img/kr/candidate.jpg" alt="A candidate's page: book an interview or trial shift, with their AI screening score beside it">
-      </div>
+      <div class="tile kr ph" role="img" aria-label="Image coming soon: Who can cover the shift · People board"><span>Who can cover the shift · People board</span></div>
     </div>
 
     <div class="row reveal">
-      <div class="tile kr">
-        <img class="cover" loading="lazy" src="img/kr/board.jpg" alt="The people board: every applicant by stage, from applied to right-to-work check">
-      </div>
+      <div class="tile kr ph" role="img" aria-label="Image coming soon: One page per applicant · Candidate"><span>One page per applicant · Candidate</span></div>
     </div>
 
     <div class="row pair reveal">
-      <div class="tile kr">
-        <img class="cover" loading="lazy" src="img/kr/visits.jpg" alt="Visits: interviews and trial shifts on a calendar, for every site">
-      </div>
-      <div class="tile kr">
-        <img class="cover" loading="lazy" src="img/kr/rtw.jpg" alt="Right to work: new starters and every check by expiry date, with what needs attention first">
-      </div>
+      <div class="tile kr ph" role="img" aria-label="Image coming soon: Interview and trial · Visits"><span>Interview and trial · Visits</span></div>
+      <div class="tile kr ph" role="img" aria-label="Image coming soon: Right to work first · RTW check"><span>Right to work first · RTW check</span></div>
     </div>
 
     <div class="row reveal">
-      <div class="tile kr">
-        <img class="cover" loading="lazy" src="img/kr/assistant.jpg" alt="The assistant, open beside the Today screen, ready to summarise applicants and roles">
-      </div>
+      <div class="tile kr ph" role="img" aria-label="Image coming soon: Ask before you open a file · Assistant"><span>Ask before you open a file · Assistant</span></div>
     </div>
 
     <div class="row reveal">
-      <div class="tile kr">
-        <img class="cover" loading="lazy" src="img/kr/job.jpg" alt="One role's pipeline, with how many places are filled and how the AI sorted its applicants">
-      </div>
+      <div class="tile kr ph" role="img" aria-label="Image coming soon: Each job, its own shifts · Job"><span>Each job, its own shifts · Job</span></div>
     </div>
   </div>
   </div>
