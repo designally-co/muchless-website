@@ -12,30 +12,43 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // light and dark take turns, so every set of nine mixes them; projects are spread apart
+  // [image, description, case study, phone?]. Light and dark take turns, with a phone screen every third
   const POOL = [
     ["img/hero/01-orders.jpg", "Kinventory orders at every stage", "kindeum.html"],
     ["img/kr/board.jpg", "KD Recruit: the hiring board", "kd-recruit.html"],
+    ["img/hero/09-client-avoid-2.jpg", "Article Studio on a phone: find a topic", "article-studio.html", 1],
     ["img/hero/10-brand-portal.jpg", "Brand Guideline Portal: enter your access code", "brand-guideline-portal.html"],
     ["img/hero/16-survey-home.jpg", "Survey Platform: all client projects", "survey.html"],
+    ["img/hero/02-order-detail.jpg", "Kinventory order detail on a phone", "kindeum.html", 1],
     ["img/hero/05-team-projects.jpg", "Survey Platform: start a new project", "survey.html"],
     ["img/hero/12-recruit-today.jpg", "KD Recruit: today’s hiring at a glance", "kd-recruit.html"],
+    ["img/hero/11-brand-portal-phone.jpg", "Brand Guideline Portal on a phone", "brand-guideline-portal.html", 1],
     ["img/hero/08-frame-6.jpg", "Article Studio researching a topic", "article-studio.html"],
     ["img/kr/rtw.jpg", "KD Recruit: right-to-work checks", "kd-recruit.html"],
+    ["img/hero/06-client-mood.jpg", "Brand questionnaire on a phone: mood and impression", "", 1],
     ["img/hero/03-assistant.jpg", "Kinventory with the assistant open", "kindeum.html"],
     ["img/hero/14-recruit-pipeline.jpg", "KD Recruit: the pipeline for one role", "kd-recruit.html"],
+    ["img/hero/04-connections.jpg", "Kinventory on a phone: connected tools", "kindeum.html", 1],
     ["img/hero/13-recruit-candidate.jpg", "KD Recruit: a candidate’s AI screening score", "kd-recruit.html"],
     ["img/kr/visits.jpg", "KD Recruit: interviews and trial shifts", "kd-recruit.html"],
+    ["img/hero/07-client-avoid.jpg", "Brand questionnaire on a phone: what to avoid", "", 1],
     ["img/kr/job.jpg", "KD Recruit: a job and its applicants", "kd-recruit.html"],
     ["img/kr/assistant.jpg", "KD Recruit: the hiring assistant", "kd-recruit.html"],
   ];
   let next = tiles.length % POOL.length;
 
-  const put = (tile, [src, alt, href]) => {
-    tile.href = href; tile.setAttribute("aria-label", alt);
+  // a phone screen narrows its frame to a phone's shape (the frame stays centred in its place in the diamond)
+  const put = (tile, [src, alt, href, phone]) => {
+    if (href) tile.href = href; else tile.removeAttribute("href");
+    tile.setAttribute("aria-label", alt);
+    tile.classList.toggle("phone", !!phone);
     const img = new Image(); img.src = src; img.alt = ""; img.decoding = "async";
     return img;
   };
-  tiles.forEach((t, i) => { t.replaceChildren(put(t, POOL[i % POOL.length])); });
+  // each set of nine is dealt to the frames in a random order, so phones turn up in different places
+  const deal = (items) => { for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; } return items; };
+  const first = deal(tiles.map((_, i) => POOL[i % POOL.length]));
+  tiles.forEach((t, i) => { t.replaceChildren(put(t, first[i])); });
   // warm the cache so a swap never shows an empty frame
   POOL.forEach(([src]) => { const i = new Image(); i.src = src; });
 
@@ -49,7 +62,7 @@
   };
 
   const wave = () => {
-    const batch = tiles.map(() => { const it = POOL[next]; next = (next + 1) % POOL.length; return it; });
+    const batch = deal(tiles.map(() => { const it = POOL[next]; next = (next + 1) % POOL.length; return it; }));
     if (still) { tiles.forEach((t, i) => swap(t, batch[i], 900)); return; }
     // the ripple starts from the centre every other time, otherwise from a random screen
     const from = wave.n++ % 2 ? tiles[Math.floor(Math.random() * tiles.length)] : tiles[Math.floor(tiles.length / 2)];

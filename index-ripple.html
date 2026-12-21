@@ -652,7 +652,9 @@
     grid-template-columns: repeat(5, var(--tw)); grid-auto-rows: calc(var(--th) / 2 + var(--g) / 2); column-gap: var(--g); }
   .rp-tile { grid-column: var(--c); grid-row: var(--r) / span 2; align-self: center; position: relative; display: block;
     width: var(--tw); height: var(--th); border: 4px solid #fff; border-radius: 12px; overflow: hidden; background: #fff;
-    box-shadow: 0 0 0 1px rgba(34, 37, 34, .1); will-change: transform; }
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .1); will-change: transform; justify-self: center;
+    transition: width .45s cubic-bezier(.4, 0, .2, 1); }
+  .rp-tile.phone { width: calc((var(--th) - 8px) * 474 / 1024 + 8px); }   /* phone screens are 474 x 1024, inside the 4px border */
   .rp-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 8px; }
   .rp-tile:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
   .rp-ring { position: absolute; width: 140vmax; height: 140vmax; border-radius: 50%; pointer-events: none; z-index: -1;
@@ -663,6 +665,7 @@
       grid-template-columns: repeat(6, calc(var(--tw) / 2 + var(--g) / 2)); column-gap: 0;
       grid-auto-rows: var(--th); row-gap: var(--g); }
     .rp-tile { grid-column: var(--r) / span 2; grid-row: var(--c); justify-self: center; border-width: 3px; border-radius: 10px; }
+    .rp-tile.phone { width: calc((var(--th) - 6px) * 474 / 1024 + 6px); }
   }
 
   /* keep the two sides of the header equal while it shrinks into the dock, so the links stay centred
@@ -1263,7 +1266,7 @@
 <link rel="expect" href="#hero" blocking="render">
 <script src="transitions.js?v=5"></script>
 <script src="logo.js?v=2"></script>
-<script src="ripple.js?v=1" defer></script>
+<script src="ripple.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=15">
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="menu.css?v=17">
