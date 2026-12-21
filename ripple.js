@@ -2,7 +2,7 @@
 // and the text) and fades out at the edges, so it reads as an endless wall of work. Every couple of seconds a
 // small ripple starts from a random screen and runs out to its neighbours; as it reaches each one,
 // the screen dips, swaps to the next screen in the queue and settles back.
-// A phone screen narrows its frame to a phone's shape, centred in its cell, so the grid stays aligned.
+// Desktop and phone screens keep their own slots, so the grid and its gaps never change.
 // Each screen links to the case study it comes from.
 // Pauses while the hero is off screen or the tab is hidden. People who prefer reduced motion
 // get a slow, plain cross-fade instead of the ripple.
@@ -37,12 +37,14 @@
   ];
   POOL.forEach(([src]) => { const i = new Image(); i.src = src; });   // warm the cache so a swap never shows an empty frame
 
-  let next = Math.floor(Math.random() * POOL.length);
-  const take = () => { const it = POOL[next]; next = (next + 1) % POOL.length; return it; };
-  // the next screen in the queue that isn't already showing close by (so neighbours never repeat)
-  const takeAvoiding = (avoid) => {
-    for (let k = 0; k < POOL.length; k++) { const it = take(); if (!avoid.has(it[0])) return it; }
-    return take();
+  // two queues: desktop screens only ever go into desktop slots, phone screens into phone slots
+  const QUEUE = { desk: POOL.filter((x) => !x[3]), phone: POOL.filter((x) => x[3]) };
+  const at = { desk: Math.floor(Math.random() * QUEUE.desk.length), phone: Math.floor(Math.random() * QUEUE.phone.length) };
+  const take = (kind) => { const q = QUEUE[kind], it = q[at[kind]]; at[kind] = (at[kind] + 1) % q.length; return it; };
+  // the next screen of that kind that isn't already showing close by (so neighbours never repeat)
+  const takeAvoiding = (kind, avoid) => {
+    for (let k = 0; k < QUEUE[kind].length; k++) { const it = take(kind); if (!avoid.has(it[0])) return it; }
+    return take(kind);
   };
   const shown = (t) => t.dataset.src;
   const deal = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -50,41 +52,51 @@
   const put = (tile, [src, alt, href, phone]) => {
     if (href) tile.href = href; else tile.removeAttribute("href");
     tile.setAttribute("aria-label", alt);
-    tile.classList.toggle("phone", !!phone);
     tile.dataset.src = src;
     const img = new Image(); img.src = src; img.alt = ""; img.decoding = "async";
     return img;
   };
 
-  // lay the grid out from the centre, with a spare row and column all round so the edges never show
+  // Lay the grid out from the centre. Columns repeat desktop, desktop, phone, and every row uses the same
+  // columns, so the screens line up and the gap between them is the same everywhere. A spare row and
+  // column all round keep the edges from showing.
   let tiles = [];
   const build = () => {
     const W = box.clientWidth, H = box.clientHeight, small = innerWidth < 768;
-    const g = small ? 12 : 20;
+    const g = small ? 12 : 20, border = small ? 6 : 8;
     const tw = small ? 150 : Math.round(Math.min(320, Math.max(190, innerWidth * 0.17)));
     const th = Math.round(tw / 1.45);
-    box.style.setProperty("--tw", tw + "px");
-    box.style.setProperty("--th", th + "px");
-    const cols = 2 * Math.ceil((W / 2 - tw / 2) / (tw + g)) + 3, rows = 2 * Math.ceil((H / 2 - th / 2) / (th + g)) + 3;
+    const pw = Math.round((th - border) * 474 / 1024 + border);   // a phone slot: 474 x 1024 screens, same height
+    const kindOf = (k) => (((k % 3) + 3) % 3 === 2 ? "phone" : "desk");
+    const widthOf = (k) => (kindOf(k) === "phone" ? pw : tw);
+    // columns from the centre outwards until they run past both edges, plus one spare each side
+    const cols = [{ k: 0, x: W / 2 - tw / 2 }];
+    for (let k = 1, x = W / 2 + tw / 2 + g; ; k++) { cols.push({ k, x }); x += widthOf(k) + g; if (x > W + g) { cols.push({ k: k + 1, x }); break; } }
+    for (let k = -1, x = W / 2 - tw / 2 - g; ; k--) { x -= widthOf(k); cols.unshift({ k, x }); x -= g; if (x < -g) { x -= widthOf(k - 1); cols.unshift({ k: k - 1, x }); break; } }
+    const rows = 2 * Math.ceil((H / 2 - th / 2) / (th + g)) + 3;
     box.replaceChildren();
     tiles = [];
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) cols.forEach(({ k, x }, c) => {
+      const kind = kindOf(k);
       const t = document.createElement("a");
-      t.className = "rp-tile";
-      t.style.left = Math.round(W / 2 + (c - (cols - 1) / 2) * (tw + g) - tw / 2) + "px";
+      t.className = "rp-tile" + (kind === "phone" ? " phone" : "");
+      t.dataset.kind = kind;
+      t.style.left = Math.round(x) + "px";
       t.style.top = Math.round(H / 2 + (r - (rows - 1) / 2) * (th + g) - th / 2) + "px";
+      t.style.width = widthOf(k) + "px";
+      t.style.height = th + "px";
       const f = document.createElement("span");
       f.className = "rp-frame";
-      const i = tiles.length, avoid = new Set();
-      [i - 1, i - 2, i - cols - 1, i - cols, i - cols + 1, i - 2 * cols].forEach((j) => { if (j >= 0 && tiles[j] && Math.abs((j % cols) - c) <= 2) avoid.add(shown(tiles[j])); });
-      f.append(put(t, takeAvoiding(avoid)));
+      const i = tiles.length, n = cols.length, avoid = new Set();
+      [i - 1, i - 2, i - 3, i - n - 1, i - n, i - n + 1, i - 2 * n].forEach((j) => { if (j >= 0 && tiles[j] && Math.abs((j % n) - c) <= 3) avoid.add(shown(tiles[j])); });
+      f.append(put(t, takeAvoiding(kind, avoid)));
       t.append(f);
       // screens that sit in the faded edge are decoration only
-      const edge = r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
+      const edge = r === 0 || c === 0 || r === rows - 1 || c === n - 1;
       if (edge) { t.tabIndex = -1; t.setAttribute("aria-hidden", "true"); }
       box.append(t);
       tiles.push(t);
-    }
+    });
   };
   build();
   let rt;
@@ -92,12 +104,10 @@
 
   const swap = (tile, item, fadeMs) => {
     const frame = tile.firstElementChild, old = frame.querySelector("img:last-of-type");
-    // pin the old screen at its current size, centred, so it never stretches while the frame changes shape
-    if (old) { old.style.width = old.offsetWidth + "px"; old.style.left = "50%"; old.style.right = "auto"; old.style.transform = "translateX(-50%)"; }
     const img = put(tile, item);
     img.className = "rp-new";
     frame.append(img);
-    // the old screen fades out as the new one fades in, so it is never seen stretched while the frame changes shape
+    // the old screen fades out as the new one fades in
     old?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs * .6, easing: "ease", fill: "forwards" });
     img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs, easing: "ease", fill: "forwards" })
       .finished.then(() => { img.className = ""; old?.remove(); });
@@ -116,14 +126,14 @@
     const from = (pick.length ? pick : tiles)[Math.floor(Math.random() * (pick.length || tiles.length))];
     last = from;
     const r0 = from.getBoundingClientRect();
-    const ox = r0.left + r0.width / 2, oy = r0.top + r0.height / 2, step = r0.width;
+    const ox = r0.left + r0.width / 2, oy = r0.top + r0.height / 2, step = tiles.find((t) => t.dataset.kind === "desk").offsetWidth;   // distances in desktop screens
     const near = tiles.map((t) => { const r = t.getBoundingClientRect(); const dx = r.left + r.width / 2 - ox, dy = r.top + r.height / 2 - oy; return { t, dx, dy, d: Math.hypot(dx, dy) }; })
       .filter((x) => x.d / step <= REACH);
     const pos = tiles.map((t) => { const r = t.getBoundingClientRect(); return [t, r.left + r.width / 2, r.top + r.height / 2]; });
     const batch = deal(near.slice()).map(({ t }) => {
       const [, x, y] = pos.find((p) => p[0] === t);
       const avoid = new Set(pos.filter(([o, ox2, oy2]) => o !== t && Math.hypot(ox2 - x, oy2 - y) / step <= 2.5).map(([o]) => o.dataset.next || shown(o)));
-      const it = takeAvoiding(avoid); t.dataset.next = it[0]; return [t, it];
+      const it = takeAvoiding(t.dataset.kind, avoid); t.dataset.next = it[0]; return [t, it];
     });
     const pickFor = new Map(batch);
     if (still) { near.forEach((x) => { swap(x.t, pickFor.get(x.t), 900); delete x.t.dataset.next; }); return; }
