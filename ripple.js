@@ -1,5 +1,5 @@
-// Hero, ripple version: a straight grid of product screens that fills the middle of the hero
-// and fades out at every edge, so it reads as an endless wall of work. Every couple of seconds a
+// Hero, ripple version: a straight grid of product screens that fills the whole hero (behind the header
+// and the text) and fades out at the edges, so it reads as an endless wall of work. Every couple of seconds a
 // small ripple starts from a random screen and runs out to its neighbours; as it reaches each one,
 // the screen dips, swaps to the next screen in the queue and settles back.
 // A phone screen narrows its frame to a phone's shape, centred in its cell, so the grid stays aligned.
@@ -92,6 +92,8 @@
 
   const swap = (tile, item, fadeMs) => {
     const frame = tile.firstElementChild, old = frame.querySelector("img:last-of-type");
+    // pin the old screen at its current size, centred, so it never stretches while the frame changes shape
+    if (old) { old.style.width = old.offsetWidth + "px"; old.style.left = "50%"; old.style.right = "auto"; old.style.transform = "translateX(-50%)"; }
     const img = put(tile, item);
     img.className = "rp-new";
     frame.append(img);
@@ -107,7 +109,9 @@
   let last = null;
   const wave = () => {
     const b = box.getBoundingClientRect();
-    const inView = tiles.filter((t) => { const r = t.getBoundingClientRect(); return r.left > b.left + b.width * .12 && r.right < b.right - b.width * .12 && r.top > b.top && r.bottom < b.bottom; });
+    // ripples start from screens in clear view: between the header and the headline, away from the faded sides
+    const textTop = document.querySelector(".hero-in")?.getBoundingClientRect().top ?? b.bottom;
+    const inView = tiles.filter((t) => { const r = t.getBoundingClientRect(); return r.left > b.left + b.width * .12 && r.right < b.right - b.width * .12 && r.top > b.top + 70 && r.bottom < textTop + r.height * .3; });
     const pick = inView.filter((t) => t !== last);
     const from = (pick.length ? pick : tiles)[Math.floor(Math.random() * (pick.length || tiles.length))];
     last = from;
