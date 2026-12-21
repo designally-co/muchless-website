@@ -22,7 +22,7 @@
     launcher: "Ask muchless",
     title: "Assistant",
     hero: "Ask muchless anything",
-    heroSub: "Our services, how a project runs or how pricing works. For your own project, book a call.",
+    heroSub: "Services, process or pricing.",
     placeholder: "Message",
     pending: "Thinking",
     fromFaq: "From our FAQ",
@@ -38,7 +38,7 @@
 
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = "chat.css?v=50";
+  css.href = "chat.css?v=57";
   css.onload = build;
   document.head.appendChild(css);
 
@@ -499,7 +499,6 @@
         var c = el("button", "mlc-card");
         c.type = "button";
         c.appendChild(el("span", "mlc-card-h", q[0]));
-        c.appendChild(el("span", "mlc-card-p", q[1]));
         c.addEventListener("click", function () { ask(q[0]); });
         cards.appendChild(c);
       });
