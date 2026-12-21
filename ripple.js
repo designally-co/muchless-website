@@ -63,8 +63,8 @@
   let tiles = [];
   const build = () => {
     const W = box.clientWidth, H = box.clientHeight, small = innerWidth < 768;
-    const g = small ? 12 : 20, border = small ? 6 : 8;
-    const tw = small ? 150 : Math.round(Math.min(320, Math.max(190, innerWidth * 0.17)));
+    const g = small ? 14 : 24, border = small ? 6 : 8;
+    const tw = small ? 230 : Math.round(Math.min(500, Math.max(300, innerWidth * 0.26)));
     const th = Math.round(tw / 1.45);
     const pw = Math.round((th - border) * 474 / 1024 + border);   // a phone slot: 474 x 1024 screens, same height
     const kindOf = (k) => (((k % 3) + 3) % 3 === 2 ? "phone" : "desk");
@@ -107,8 +107,7 @@
     const img = put(tile, item);
     img.className = "rp-new";
     frame.append(img);
-    // the old screen fades out as the new one fades in
-    old?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs * .6, easing: "ease", fill: "forwards" });
+    // the new screen fades in over the old one, which stays solid underneath so the frame never looks washed out
     img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs, easing: "ease", fill: "forwards" })
       .finished.then(() => { img.className = ""; old?.remove(); });
   };
