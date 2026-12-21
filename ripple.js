@@ -1,6 +1,8 @@
-// Hero, ripple version: nine product screens set out in a diamond. Every few seconds a ripple
-// starts from one screen (the centre, or one picked at random) and runs outwards; as the wave
-// reaches each screen it dips, swaps to the next screen in the queue and settles back.
+// Hero, ripple version: a straight grid of product screens that fills the middle of the hero
+// and fades out at every edge, so it reads as an endless wall of work. Every couple of seconds a
+// small ripple starts from a random screen and runs out to its neighbours; as it reaches each one,
+// the screen dips, swaps to the next screen in the queue and settles back.
+// A phone screen narrows its frame to a phone's shape, centred in its cell, so the grid stays aligned.
 // Each screen links to the case study it comes from.
 // Pauses while the hero is off screen or the tab is hidden. People who prefer reduced motion
 // get a slow, plain cross-fade instead of the ripple.
@@ -8,10 +10,8 @@
 (() => {
   const box = document.querySelector(".ripple");
   if (!box) return;
-  const tiles = [...box.querySelectorAll(".rp-tile")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // light and dark take turns, so every set of nine mixes them; projects are spread apart
   // [image, description, case study, phone?]. Light and dark take turns, with a phone screen every third
   const POOL = [
     ["img/hero/01-orders.jpg", "Kinventory orders at every stage", "kindeum.html"],
@@ -35,62 +35,116 @@
     ["img/kr/job.jpg", "KD Recruit: a job and its applicants", "kd-recruit.html"],
     ["img/kr/assistant.jpg", "KD Recruit: the hiring assistant", "kd-recruit.html"],
   ];
-  let next = tiles.length % POOL.length;
+  POOL.forEach(([src]) => { const i = new Image(); i.src = src; });   // warm the cache so a swap never shows an empty frame
 
-  // a phone screen narrows its frame to a phone's shape (the frame stays centred in its place in the diamond)
+  let next = Math.floor(Math.random() * POOL.length);
+  const take = () => { const it = POOL[next]; next = (next + 1) % POOL.length; return it; };
+  // the next screen in the queue that isn't already showing close by (so neighbours never repeat)
+  const takeAvoiding = (avoid) => {
+    for (let k = 0; k < POOL.length; k++) { const it = take(); if (!avoid.has(it[0])) return it; }
+    return take();
+  };
+  const shown = (t) => t.dataset.src;
+  const deal = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
   const put = (tile, [src, alt, href, phone]) => {
     if (href) tile.href = href; else tile.removeAttribute("href");
     tile.setAttribute("aria-label", alt);
     tile.classList.toggle("phone", !!phone);
+    tile.dataset.src = src;
     const img = new Image(); img.src = src; img.alt = ""; img.decoding = "async";
     return img;
   };
-  // each set of nine is dealt to the frames in a random order, so phones turn up in different places
-  const deal = (items) => { for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; } return items; };
-  const first = deal(tiles.map((_, i) => POOL[i % POOL.length]));
-  tiles.forEach((t, i) => { t.replaceChildren(put(t, first[i])); });
-  // warm the cache so a swap never shows an empty frame
-  POOL.forEach(([src]) => { const i = new Image(); i.src = src; });
+
+  // lay the grid out from the centre, with a spare row and column all round so the edges never show
+  let tiles = [];
+  const build = () => {
+    const W = box.clientWidth, H = box.clientHeight, small = innerWidth < 768;
+    const g = small ? 12 : 20;
+    const tw = small ? 150 : Math.round(Math.min(320, Math.max(190, innerWidth * 0.17)));
+    const th = Math.round(tw / 1.45);
+    box.style.setProperty("--tw", tw + "px");
+    box.style.setProperty("--th", th + "px");
+    const cols = 2 * Math.ceil((W / 2 - tw / 2) / (tw + g)) + 3, rows = 2 * Math.ceil((H / 2 - th / 2) / (th + g)) + 3;
+    box.replaceChildren();
+    tiles = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const t = document.createElement("a");
+      t.className = "rp-tile";
+      t.style.left = Math.round(W / 2 + (c - (cols - 1) / 2) * (tw + g) - tw / 2) + "px";
+      t.style.top = Math.round(H / 2 + (r - (rows - 1) / 2) * (th + g) - th / 2) + "px";
+      const f = document.createElement("span");
+      f.className = "rp-frame";
+      const i = tiles.length, avoid = new Set();
+      [i - 1, i - 2, i - cols - 1, i - cols, i - cols + 1, i - 2 * cols].forEach((j) => { if (j >= 0 && tiles[j] && Math.abs((j % cols) - c) <= 2) avoid.add(shown(tiles[j])); });
+      f.append(put(t, takeAvoiding(avoid)));
+      t.append(f);
+      // screens that sit in the faded edge are decoration only
+      const edge = r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
+      if (edge) { t.tabIndex = -1; t.setAttribute("aria-hidden", "true"); }
+      box.append(t);
+      tiles.push(t);
+    }
+  };
+  build();
+  let rt;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 200); }).observe(box);
 
   const swap = (tile, item, fadeMs) => {
-    const old = tile.querySelector("img:last-of-type");
+    const frame = tile.firstElementChild, old = frame.querySelector("img:last-of-type");
     const img = put(tile, item);
     img.className = "rp-new";
-    tile.append(img);
+    frame.append(img);
+    // the old screen fades out as the new one fades in, so it is never seen stretched while the frame changes shape
+    old?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs * .6, easing: "ease", fill: "forwards" });
     img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs, easing: "ease", fill: "forwards" })
       .finished.then(() => { img.className = ""; old?.remove(); });
   };
 
+  // Ripples are local: each starts from one screen in view and only reaches its near neighbours,
+  // so different parts of the grid refresh at different moments, never the whole wall at once.
+  const REACH = 1.6;   // how far a ripple travels, in screens
+  let last = null;
   const wave = () => {
-    const batch = deal(tiles.map(() => { const it = POOL[next]; next = (next + 1) % POOL.length; return it; }));
-    if (still) { tiles.forEach((t, i) => swap(t, batch[i], 900)); return; }
-    // the ripple starts from the centre every other time, otherwise from a random screen
-    const from = wave.n++ % 2 ? tiles[Math.floor(Math.random() * tiles.length)] : tiles[Math.floor(tiles.length / 2)];
-    const r0 = from.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    const inView = tiles.filter((t) => { const r = t.getBoundingClientRect(); return r.left > b.left + b.width * .12 && r.right < b.right - b.width * .12 && r.top > b.top && r.bottom < b.bottom; });
+    const pick = inView.filter((t) => t !== last);
+    const from = (pick.length ? pick : tiles)[Math.floor(Math.random() * (pick.length || tiles.length))];
+    last = from;
+    const r0 = from.getBoundingClientRect();
     const ox = r0.left + r0.width / 2, oy = r0.top + r0.height / 2, step = r0.width;
-    // a faint lime ring spreads from where the ripple starts
+    const near = tiles.map((t) => { const r = t.getBoundingClientRect(); const dx = r.left + r.width / 2 - ox, dy = r.top + r.height / 2 - oy; return { t, dx, dy, d: Math.hypot(dx, dy) }; })
+      .filter((x) => x.d / step <= REACH);
+    const pos = tiles.map((t) => { const r = t.getBoundingClientRect(); return [t, r.left + r.width / 2, r.top + r.height / 2]; });
+    const batch = deal(near.slice()).map(({ t }) => {
+      const [, x, y] = pos.find((p) => p[0] === t);
+      const avoid = new Set(pos.filter(([o, ox2, oy2]) => o !== t && Math.hypot(ox2 - x, oy2 - y) / step <= 2.5).map(([o]) => o.dataset.next || shown(o)));
+      const it = takeAvoiding(avoid); t.dataset.next = it[0]; return [t, it];
+    });
+    const pickFor = new Map(batch);
+    if (still) { near.forEach((x) => { swap(x.t, pickFor.get(x.t), 900); delete x.t.dataset.next; }); return; }
+    // a faint lime ring spreads from where the ripple starts, about as far as the ripple reaches
     const ring = document.createElement("i");
     ring.className = "rp-ring";
+    ring.style.width = ring.style.height = step * (REACH * 2 + 1.2) + "px";
     ring.style.left = ox - b.left + "px"; ring.style.top = oy - b.top + "px";
-    box.append(ring);
-    ring.animate([{ transform: "translate(-50%,-50%) scale(0)", opacity: .7 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }],
-      { duration: 1600, easing: "cubic-bezier(.2,.7,.3,1)" }).finished.then(() => ring.remove());
-    tiles.forEach((t, i) => {
-      const r = t.getBoundingClientRect();
-      const dx = r.left + r.width / 2 - ox, dy = r.top + r.height / 2 - oy, d = Math.hypot(dx, dy);
+    box.prepend(ring);
+    ring.animate([{ transform: "translate(-50%,-50%) scale(0)", opacity: .8 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }],
+      { duration: 1500, easing: "cubic-bezier(.2,.7,.3,1)" }).finished.then(() => ring.remove());
+    near.forEach(({ t, dx, dy, d }) => {
       const push = d ? 10 / d : 0;   // nudged a few pixels away from the ripple's start, as if pushed by it
+      const delay = (d / step) * 160;
       t.animate([
         { transform: "none" },
         { transform: `translate(${dx * push}px, ${dy * push}px) scale(.86)`, offset: .4 },
         { transform: "scale(1.03)", offset: .75 },
         { transform: "none" },
-      ], { duration: 900, delay: (d / step) * 140, easing: "cubic-bezier(.4,0,.2,1)" });
-      setTimeout(() => swap(t, batch[i], 320), (d / step) * 140 + 330);
+      ], { duration: 900, delay, easing: "cubic-bezier(.4,0,.2,1)" });
+      setTimeout(() => { swap(t, pickFor.get(t), 320); delete t.dataset.next; }, delay + 330);
     });
   };
-  wave.n = 0;
 
   let onScreen = true;
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(box);
-  setInterval(() => { if (onScreen && !document.hidden) wave(); }, still ? 6000 : 4200);
+  setInterval(() => { if (onScreen && !document.hidden) wave(); }, still ? 3000 : 1700);
 })();

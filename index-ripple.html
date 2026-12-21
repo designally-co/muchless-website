@@ -644,29 +644,27 @@
   }
 
 
-  /* hero, ripple version: nine screens in a diamond (columns of 1, 2, 3, 2, 1), swapped in waves by ripple.js.
-     Phones turn the diamond upright (rows of 1, 2, 3, 2, 1). */
-  .ripple { --g: 16px; --tw: max(120px, min(calc((100svh - 470px) / 3 * 1.45), calc((100vw - 152px) / 5), 320px)); --th: calc(var(--tw) / 1.45);
-    order: 1; flex: 1 1 auto; min-height: 0; position: relative; align-self: center;
-    display: grid; align-content: center; justify-content: center;
-    grid-template-columns: repeat(5, var(--tw)); grid-auto-rows: calc(var(--th) / 2 + var(--g) / 2); column-gap: var(--g); }
-  .rp-tile { grid-column: var(--c); grid-row: var(--r) / span 2; align-self: center; position: relative; display: block;
-    width: var(--tw); height: var(--th); border: 4px solid #fff; border-radius: 12px; overflow: hidden; background: #fff;
-    box-shadow: 0 0 0 1px rgba(34, 37, 34, .1); will-change: transform; justify-self: center;
-    transition: width .45s cubic-bezier(.4, 0, .2, 1); }
-  .rp-tile.phone { width: calc((var(--th) - 8px) * 474 / 1024 + 8px); }   /* phone screens are 474 x 1024, inside the 4px border */
-  .rp-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 8px; }
-  .rp-tile:focus-visible { outline: 2px solid #222522; outline-offset: 3px; }
-  .rp-ring { position: absolute; width: 140vmax; height: 140vmax; border-radius: 50%; pointer-events: none; z-index: -1;
+  /* hero, ripple version: a straight grid of screens that fills the middle of the hero and fades out at every
+     edge, so it reads as endless (laid out by ripple.js); waves of ripples swap the screens. */
+  .ripple { order: 1; flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; align-self: stretch;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+    mask-composite: intersect; }
+  .rp-tile { position: absolute; width: var(--tw); height: var(--th); display: grid; place-items: center; will-change: transform; }
+  .rp-frame { position: relative; display: block; width: 100%; height: 100%; border: 4px solid #fff; border-radius: 12px; overflow: hidden; background: #fff;
+    box-shadow: 0 0 0 1px rgba(34, 37, 34, .1); transition: width .45s cubic-bezier(.4, 0, .2, 1); }
+  .rp-tile.phone .rp-frame { width: calc((var(--th) - 8px) * 474 / 1024 + 8px); }   /* phone screens are 474 x 1024, inside the 4px border */
+  .rp-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 8px; }
+  .rp-tile:focus-visible { outline: none; }
+  .rp-tile:focus-visible .rp-frame { outline: 2px solid #222522; outline-offset: 3px; }
+  .rp-ring { position: absolute; border-radius: 50%; pointer-events: none;
     border: 2px solid rgba(194, 240, 60, .9); box-shadow: 0 0 60px rgba(194, 240, 60, .35), inset 0 0 60px rgba(194, 240, 60, .25); }
-  .hero { isolation: isolate; }
   @media (max-width: 767px) {
-    .ripple { --g: 10px; --tw: max(80px, min(calc((100svh - 470px) / 5 * 1.45), calc((100vw - 52px) / 3), 220px));
-      grid-template-columns: repeat(6, calc(var(--tw) / 2 + var(--g) / 2)); column-gap: 0;
-      grid-auto-rows: var(--th); row-gap: var(--g); }
-    .rp-tile { grid-column: var(--r) / span 2; grid-row: var(--c); justify-self: center; border-width: 3px; border-radius: 10px; }
-    .rp-tile.phone { width: calc((var(--th) - 6px) * 474 / 1024 + 6px); }
+    .rp-frame { border-width: 3px; border-radius: 10px; }
+    .rp-tile.phone .rp-frame { width: calc((var(--th) - 6px) * 474 / 1024 + 6px); }
   }
+  .hero { isolation: isolate; }
 
   /* keep the two sides of the header equal while it shrinks into the dock, so the links stay centred
      and don't step sideways when the button column reaches its own width */
@@ -1266,7 +1264,7 @@
 <link rel="expect" href="#hero" blocking="render">
 <script src="transitions.js?v=5"></script>
 <script src="logo.js?v=2"></script>
-<script src="ripple.js?v=2" defer></script>
+<script src="ripple.js?v=6" defer></script>
 <link rel="stylesheet" href="type.css?v=15">
 <link rel="stylesheet" href="buttons.css?v=20">
 <link rel="stylesheet" href="menu.css?v=17">
@@ -1312,17 +1310,7 @@
       <p class="lede">We build custom apps, connect your tools and automate repeated work, so your team has more room for what&nbsp;matters.</p>
       </div>
     </div>
-    <div class="ripple" aria-label="Screens from our projects">
-      <a class="rp-tile" style="--c:1;--r:3"></a>
-      <a class="rp-tile" style="--c:2;--r:2"></a>
-      <a class="rp-tile" style="--c:2;--r:4"></a>
-      <a class="rp-tile" style="--c:3;--r:1"></a>
-      <a class="rp-tile" style="--c:3;--r:3"></a>
-      <a class="rp-tile" style="--c:3;--r:5"></a>
-      <a class="rp-tile" style="--c:4;--r:2"></a>
-      <a class="rp-tile" style="--c:4;--r:4"></a>
-      <a class="rp-tile" style="--c:5;--r:3"></a>
-    </div>
+    <div class="ripple" aria-label="Screens from our projects"></div>
   </section>
 
 
