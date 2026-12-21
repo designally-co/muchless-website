@@ -1,7 +1,7 @@
 // Hero, ripple version: a straight grid of product screens that fills the whole hero (behind the header
-// and the text) and fades out at the edges, so it reads as an endless wall of work. Every couple of seconds a
-// small ripple starts from a random screen and runs out to its neighbours; as it reaches each one,
-// the screen dips, swaps to the next screen in the queue and settles back.
+// and the text) and fades out at the edges, so it reads as an endless wall of work. Every few seconds a
+// small, slow ripple starts from a random screen and runs out to its neighbours; as it reaches each
+// one, the screen sinks away until it is gone, changes, and grows back in.
 // Desktop and phone screens keep their own slots, so the grid and its gaps never change.
 // Each screen links to the case study it comes from.
 // Pauses while the hero is off screen or the tab is hidden. People who prefer reduced motion
@@ -59,9 +59,9 @@
     return img;
   };
 
-  // Lay the grid out from the centre. Columns repeat desktop, desktop, phone, and every row uses the same
-  // columns, so the screens line up and the gap between them is the same everywhere. A spare row and
-  // column all round keep the edges from showing.
+  // Lay the grid out from the centre, row by row. Each row repeats desktop, desktop, phone, starting one
+  // place further along than the row above, with the same gap everywhere. A spare row and slot all round
+  // keep the edges from showing.
   let tiles = [];
   const build = () => {
     const W = box.clientWidth, H = box.clientHeight, small = innerWidth < 768;
@@ -69,32 +69,39 @@
     const tw = small ? 230 : Math.round(Math.min(500, Math.max(300, innerWidth * 0.26)));
     const th = Math.round(tw / 1.45);
     const pw = Math.round((th - border) * 474 / 1024 + border);   // a phone slot: 474 x 1024 screens, same height
-    const kindOf = (k) => (((k % 3) + 3) % 3 === 2 ? "phone" : "desk");
-    const widthOf = (k) => (kindOf(k) === "phone" ? pw : tw);
-    // columns from the centre outwards until they run past both edges, plus one spare each side
-    const cols = [{ k: 0, x: W / 2 - tw / 2 }];
-    for (let k = 1, x = W / 2 + tw / 2 + g; ; k++) { cols.push({ k, x }); x += widthOf(k) + g; if (x > W + g) { cols.push({ k: k + 1, x }); break; } }
-    for (let k = -1, x = W / 2 - tw / 2 - g; ; k--) { x -= widthOf(k); cols.unshift({ k, x }); x -= g; if (x < -g) { x -= widthOf(k - 1); cols.unshift({ k: k - 1, x }); break; } }
+    // the desktop, desktop, phone pattern moves one place on every row, so phones never stack in one column;
+    // inside each row the gap between screens is always the same
+    const kindOf = (k, r) => ((((k + r) % 3) + 3) % 3 === 2 ? "phone" : "desk");
     const rows = 2 * Math.ceil((H / 2 - th / 2) / (th + g)) + 3;
+    const rowCols = (r) => {
+      const w = (k) => (kindOf(k, r) === "phone" ? pw : tw);
+      // slots from the centre outwards until they run past both edges, plus one spare each side
+      const cols = [{ k: 0, x: W / 2 - w(0) / 2 }];
+      for (let k = 1, x = W / 2 + w(0) / 2 + g; ; k++) { cols.push({ k, x, w: w(k) }); x += w(k) + g; if (x > W + g) { cols.push({ k: k + 1, x, w: w(k + 1) }); break; } }
+      for (let k = -1, x = W / 2 - w(0) / 2 - g; ; k--) { x -= w(k); cols.unshift({ k, x, w: w(k) }); x -= g; if (x < -g) { x -= w(k - 1); cols.unshift({ k: k - 1, x, w: w(k - 1) }); break; } }
+      cols.find((c) => c.k === 0).w = w(0);
+      return cols;
+    };
     box.replaceChildren();
     tiles = [];
-    for (let r = 0; r < rows; r++) cols.forEach(({ k, x }, c) => {
-      const kind = kindOf(k);
+    for (let r = 0; r < rows; r++) rowCols(r).forEach(({ k, x, w }, c, cols) => {
+      const kind = kindOf(k, r);
       const t = document.createElement("a");
       t.className = "rp-tile" + (kind === "phone" ? " phone" : "");
       t.dataset.kind = kind;
       t.style.left = Math.round(x) + "px";
       t.style.top = Math.round(H / 2 + (r - (rows - 1) / 2) * (th + g) - th / 2) + "px";
-      t.style.width = widthOf(k) + "px";
+      t.style.width = w + "px";
       t.style.height = th + "px";
+      t.dataset.cx = x + w / 2; t.dataset.row = r;
       const f = document.createElement("span");
       f.className = "rp-frame";
-      const i = tiles.length, n = cols.length, avoid = new Set();
-      [i - 1, i - 2, i - 3, i - n - 1, i - n, i - n + 1, i - 2 * n].forEach((j) => { if (j >= 0 && tiles[j] && Math.abs((j % n) - c) <= 3) avoid.add(shown(tiles[j])); });
+      // screens already placed close by (this row and the two above) are not repeated here
+      const avoid = new Set(tiles.filter((o) => r - o.dataset.row <= 2 && Math.abs(o.dataset.cx - (x + w / 2)) <= 2.2 * (tw + g)).map(shown));
       f.append(put(t, takeAvoiding(kind, avoid)));
       t.append(f);
       // screens that sit in the faded edge are decoration only
-      const edge = r === 0 || c === 0 || r === rows - 1 || c === n - 1;
+      const edge = r === 0 || c === 0 || r === rows - 1 || c === cols.length - 1;
       if (edge) { t.tabIndex = -1; t.setAttribute("aria-hidden", "true"); }
       box.append(t);
       tiles.push(t);
@@ -107,6 +114,7 @@
   const swap = (tile, item, fadeMs) => {
     const frame = tile.firstElementChild, old = frame.querySelector("img:last-of-type");
     const img = put(tile, item);
+    if (!fadeMs) { frame.replaceChildren(img); return; }   // hidden at this moment: change straight away
     img.className = "rp-new";
     frame.append(img);
     // the new screen fades in over the old one, which stays solid underneath so the frame never looks washed out
@@ -145,21 +153,24 @@
     ring.style.left = ox - b.left + "px"; ring.style.top = oy - b.top + "px";
     box.prepend(ring);
     ring.animate([{ transform: "translate(-50%,-50%) scale(0)", opacity: .8 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }],
-      { duration: 1500, easing: "cubic-bezier(.2,.7,.3,1)" }).finished.then(() => ring.remove());
+      { duration: 2600, easing: "cubic-bezier(.2,.7,.3,1)" }).finished.then(() => ring.remove());
+    // each screen sinks away and fades out completely, changes while it is hidden, then grows back in
+    const DUR = 2200, HIDDEN = .45;   // the whole move, and the moment (share of it) when the screen is gone
     near.forEach(({ t, dx, dy, d }) => {
-      const push = d ? 10 / d : 0;   // nudged a few pixels away from the ripple's start, as if pushed by it
-      const delay = (d / step) * 160;
+      const push = d ? 14 / d : 0;   // drawn a few pixels away from the ripple's start, as if pushed by it
+      const delay = (d / step) * 280;
+      const away = `translate(${dx * push}px, ${dy * push}px) scale(.82)`;
       t.animate([
-        { transform: "none" },
-        { transform: `translate(${dx * push}px, ${dy * push}px) scale(.86)`, offset: .4 },
-        { transform: "scale(1.03)", offset: .75 },
-        { transform: "none" },
-      ], { duration: 900, delay, easing: "cubic-bezier(.4,0,.2,1)" });
-      setTimeout(() => { swap(t, pickFor.get(t), 320); delete t.dataset.next; }, delay + 330);
+        { opacity: 1, transform: "none", easing: "cubic-bezier(.4,0,.6,1)" },
+        { opacity: 0, transform: away, offset: .38 },
+        { opacity: 0, transform: away, offset: .52, easing: "cubic-bezier(.2,.7,.3,1)" },
+        { opacity: 1, transform: "none" },
+      ], { duration: DUR, delay });
+      setTimeout(() => { swap(t, pickFor.get(t), 0); delete t.dataset.next; }, delay + DUR * HIDDEN);
     });
   };
 
   let onScreen = true;
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(box);
-  setInterval(() => { if (onScreen && !document.hidden) wave(); }, still ? 3000 : 1700);
+  setInterval(() => { if (onScreen && !document.hidden) wave(); }, still ? 3000 : 2800);
 })();
