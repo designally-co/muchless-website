@@ -42,8 +42,10 @@
   const at = { desk: Math.floor(Math.random() * QUEUE.desk.length), phone: Math.floor(Math.random() * QUEUE.phone.length) };
   const take = (kind) => { const q = QUEUE[kind], it = q[at[kind]]; at[kind] = (at[kind] + 1) % q.length; return it; };
   // the next screen of that kind that isn't already showing close by (so neighbours never repeat)
-  const takeAvoiding = (kind, avoid) => {
-    for (let k = 0; k < QUEUE[kind].length; k++) { const it = take(kind); if (!avoid.has(it[0])) return it; }
+  // `own` is the screen the slot shows now: it is never picked again, even when every other screen is close by.
+  const takeAvoiding = (kind, avoid, own) => {
+    for (let k = 0; k < QUEUE[kind].length; k++) { const it = take(kind); if (!avoid.has(it[0]) && it[0] !== own) return it; }
+    for (let k = 0; k < QUEUE[kind].length; k++) { const it = take(kind); if (it[0] !== own) return it; }
     return take(kind);
   };
   const shown = (t) => t.dataset.src;
@@ -132,7 +134,7 @@
     const batch = deal(near.slice()).map(({ t }) => {
       const [, x, y] = pos.find((p) => p[0] === t);
       const avoid = new Set(pos.filter(([o, ox2, oy2]) => o !== t && Math.hypot(ox2 - x, oy2 - y) / step <= 2.5).map(([o]) => o.dataset.next || shown(o)));
-      const it = takeAvoiding(t.dataset.kind, avoid); t.dataset.next = it[0]; return [t, it];
+      const it = takeAvoiding(t.dataset.kind, avoid, shown(t)); t.dataset.next = it[0]; return [t, it];
     });
     const pickFor = new Map(batch);
     if (still) { near.forEach((x) => { swap(x.t, pickFor.get(x.t), 900); delete x.t.dataset.next; }); return; }
