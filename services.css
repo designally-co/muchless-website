@@ -12,13 +12,13 @@
 /* heading block: claim left, description right (stacked on phones) */
 .svx-hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
 .svx-hd h2 { max-width: 22ch; font-size: var(--t-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
-.svx-hd p { max-width: 34ch; font-size: 15px; line-height: 1.45; color: var(--svx-mute); text-align: right; }
-.svx-hd .svx-side { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.svx-hd p { max-width: 34ch; font-size: 15px; line-height: 1.45; color: var(--svx-mute); text-align: left; }
+.svx-hd .svx-side { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 
 /* page top */
 .svx-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: 0 0 72px; }
 .svx-top h1 { max-width: 18ch; font-size: var(--t-display); font-weight: 400; line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; }
-.svx-top p.svx-desc { max-width: 34ch; font-size: 15px; line-height: 1.45; color: var(--svx-mute); text-align: right; }
+.svx-top p.svx-desc { max-width: 34ch; font-size: 15px; line-height: 1.45; color: var(--svx-mute); text-align: left; }
 .svx-crumb { margin-bottom: 20px; font-size: 14px; font-weight: 500; color: var(--svx-mute); }
 .svx-crumb a { color: var(--svx-mute); text-decoration: none; }
 .svx-crumb a:hover { color: #222522; }
