@@ -183,7 +183,7 @@
     aspect-ratio: 16 / 9;
   }
   .pair .tile { aspect-ratio: 4 / 5; }
-  .tile > img.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile > img.cover, .tile > video.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ground { position: absolute; inset: 0; display: grid; grid-template: 100% / 100%; place-items: center; }
   .screen { width: 84%; border-radius: 6px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); }
   .phone { height: 82%; width: auto; border-radius: 14px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); }
@@ -280,6 +280,7 @@
      on the right, each part of the story under a small grey label */
   .case-page .overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 56px 80px; margin: 120px 0 112px; }
   .case-page .ov-side { align-self: start; }   /* facts at the top of the left column */
+  @media (min-width: 1024px) { .case-page .ov-side { position: sticky; top: var(--top); } }   /* facts stay in view while the story scrolls (Buk, 18 Dec) */
   .case-page .ov-name { font-size: 18px; line-height: 26px; font-weight: 500; letter-spacing: -0.01em; }
   .case-page .ov-meta { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px 24px; align-content: start; }
   .case-page .ov-meta div { display: contents; }
@@ -400,7 +401,9 @@
 
   <div class="media">
     <div class="row">
-      <div class="tile kr ph" id="cover" role="img" aria-label="Image coming soon: Cover · Today screen"><span>Cover · Today screen</span></div>
+      <div class="tile" id="cover" style="aspect-ratio: 1920 / 1080">
+        <img class="cover" src="img/kr/cover.jpg" alt="KD Recruit home dashboard in dark mode">
+      </div>
     </div>
   </div>
 
@@ -435,32 +438,62 @@
 
   <div class="media gallery">
     <div class="row reveal">
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: The careers page · Public site"><span>The careers page · Public site</span></div>
+      <div class="tile compare" style="--x: 50%; aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/01-board-dark.jpg" alt="Every applicant on one board, in dark mode">
+        <img class="cover left" loading="lazy" src="img/kr/final/01-board-light.jpg" alt="The same board in light mode">
+        <span class="seam" aria-hidden="true"></span>
+        <div class="handle" role="slider" tabindex="0" aria-label="Compare the board in light mode and dark mode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="knob" aria-hidden="true"></span>
+        </div>
+      </div>
     </div>
-
     <div class="row reveal">
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: Apply on a phone · Roles, role details, shift ticks"><span>Apply on a phone · Roles, role details, shift ticks</span></div>
+      <div class="tile compare" style="--x: 50%; aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/02-mobile-dark.jpg" alt="Built for mobile use, in dark mode">
+        <img class="cover left" loading="lazy" src="img/kr/final/02-mobile-light.jpg" alt="The same phone screens in light mode">
+        <span class="seam" aria-hidden="true"></span>
+        <div class="handle" role="slider" tabindex="0" aria-label="Compare the phone screens in light mode and dark mode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="knob" aria-hidden="true"></span>
+        </div>
+      </div>
     </div>
-
     <div class="row reveal">
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: Who can cover the shift · People board"><span>Who can cover the shift · People board</span></div>
+      <div class="tile" style="aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/03-jobs-screen.jpg" alt="Jobs that screen their own applicants">
+      </div>
     </div>
-
     <div class="row reveal">
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: One page per applicant · Candidate"><span>One page per applicant · Candidate</span></div>
+      <div class="tile" style="aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/04-decide-mobile.jpg" alt="Easily make decisions on your mobile device">
+      </div>
     </div>
-
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/05-visit.jpg" alt="Interviews and trials in one visit">
+      </div>
+    </div>
     <div class="row pair reveal">
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: Interview and trial · Visits"><span>Interview and trial · Visits</span></div>
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: Right to work first · RTW check"><span>Right to work first · RTW check</span></div>
+      <div class="tile" style="aspect-ratio: 1 / 1">
+        <video class="cover" src="img/kr/score-built-sq.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Admins share 100% of the score between four parts"></video>
+      </div>
+      <div class="tile" style="aspect-ratio: 1 / 1">
+        <video class="cover" src="img/kr/suggestion-sq.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Admins drag the cut-offs for each suggestion"></video>
+      </div>
     </div>
-
     <div class="row reveal">
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: Ask before you open a file · Assistant"><span>Ask before you open a file · Assistant</span></div>
+      <div class="tile" style="aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/07-details.jpg" alt="Component-level details: every interaction point is carefully designed">
+      </div>
     </div>
-
     <div class="row reveal">
-      <div class="tile kr ph" role="img" aria-label="Image coming soon: Each job, its own shifts · Job"><span>Each job, its own shifts · Job</span></div>
+      <div class="tile" style="aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/08-act-on-device.jpg" alt="Act on your favorite device: recording a visit result on a phone">
+      </div>
+    </div>
+    <div class="row reveal">
+      <div class="tile" style="aspect-ratio: 1920 / 1080">
+        <img class="cover" loading="lazy" src="img/kr/final/09-career-admin.jpg" alt="Admins change the public career page from the admin panel">
+      </div>
     </div>
   </div>
   </div>

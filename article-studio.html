@@ -364,6 +364,7 @@
      on the right, each part of the story under a small grey label */
   .case-page .overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 56px 80px; margin: 120px 0 112px; }
   .case-page .ov-side { align-self: start; }   /* facts at the top of the left column */
+  @media (min-width: 1024px) { .case-page .ov-side { position: sticky; top: var(--top); } }   /* facts stay in view while the story scrolls (Buk, 18 Dec) */
   .case-page .ov-name { font-size: 18px; line-height: 26px; font-weight: 500; letter-spacing: -0.01em; }
   .case-page .ov-meta { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px 24px; align-content: start; }
   .case-page .ov-meta div { display: contents; }
