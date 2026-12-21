@@ -629,6 +629,19 @@
     .screens-track { gap: 20px; }
   }
 
+
+  /* hero, layout B (2026-12-21): exactly one screen tall. The header sits at the top, the moving
+     screens fill the middle (smaller, so they never run under the header or the text), and the
+     headline and lede sit along the bottom. */
+  .hero { height: 100vh; height: 100svh; min-height: 560px; padding: 112px 0 48px; gap: 32px; }
+  .hero .screens { order: 1; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; }
+  .hero .hero-in { order: 2; flex: none; }
+  .hero .screens figure { height: clamp(200px, calc(100svh - 440px), 520px); }
+  @media (max-width: 767px) {
+    .hero { margin: -76px -12px 0; padding: 88px 0 28px; gap: 24px; min-height: 520px; }
+    .hero .screens figure { height: clamp(180px, calc(100svh - 420px), 440px); }
+  }
+
   /* keep the two sides of the header equal while it shrinks into the dock, so the links stay centred
      and don't step sideways when the button column reaches its own width */
   @media (min-width: 1024px) { .top-left, .top-right { min-width: 172px; } }
@@ -1312,7 +1325,6 @@
       <p data-reveal>Most businesses don't need more software. They need the work they already do to take less effort.</p>
       <p data-reveal>So we start with how your business actually runs, then design and build what removes the repeated steps, the searching and the waiting.</p>
       <p data-reveal>Useful technology, built around your business. Much more from <span data-brand>muchless</span>.</p>
-      <div class="sig wait"><svg class="sig-pen" viewBox="0 0 280 140" role="img" aria-label="Signed, Nick"><path pathLength="1" d="M18 134C40 92 70 40 92 16C100 8 106 14 104 26C100 60 92 100 90 118C89 128 96 130 102 122C118 102 138 76 154 54"/><path pathLength="1" d="M108 112C116 104 124 98 130 100C134 104 126 116 132 118C142 120 152 106 160 104C166 102 164 114 170 114C178 114 188 100 200 86C216 64 234 34 236 22C238 12 228 14 222 26C210 52 198 88 196 108C206 96 216 92 220 98C222 104 212 108 210 112C222 112 244 110 266 110"/><path pathLength="1" d="M131 80L134 88"/></svg><strong>Nick</strong><span>Founder, muchless</span></div>
     </div>
   </section>
   </div>
