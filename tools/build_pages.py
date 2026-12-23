@@ -206,9 +206,10 @@ CASES = {   # as the homepage tiles: link, name, line, cover, logo, tone, cover 
     "bp": ("brand-guideline-portal.html", "Brand Guideline Portal", "Live brand guidelines", "img/bp/cover.jpg", "img/logos/article-studio.svg", "light", ""),
     "as": ("article-studio.html", "Article Studio", "AI writing studio", "img/as/cover.jpg", "img/logos/article-studio.svg", "dark", ""),
     "kr": ("kd-recruit.html", "KD Recruit", "Restaurant hiring", "img/kr/cover.jpg", "img/logos/kd-recruit.svg", "dark", ""),
+    "s185": ("studio185.html", "Studio185", "Photo studio booking", "img/s185/cover.jpg", "img/logos/studio185.svg", "light", ""),
 }
 USED_IN = {"discovery": ["kin", "bp", "as"], "ai-integration": ["kin", "as", "kr"], "workflow-automation": ["kin", "kr"],
-           "custom-apps": ["kin", "bp", "as", "kr"], "ux-ui": ["bp"], "ongoing-care": ["kin", "bp", "as"]}
+           "custom-apps": ["kin", "bp", "as", "kr", "s185"], "ux-ui": ["bp", "s185"], "ongoing-care": ["kin", "bp", "as"]}
 GROUPS = [("First step", ["discovery"], None),
           ("Improve how work gets done", ["workflow-automation", "ux-ui"], ("contact.html?path=workflow", "Start a project")),
           ("Build a useful new capability", ["ai-integration", "custom-apps"], ("contact.html?path=idea", "Start a project")),
