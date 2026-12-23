@@ -1,6 +1,6 @@
 # Muchless website (work in progress)
 
-Static pages: the homepage, a work page and four case studies.
+Static pages: the homepage, a work page and the case studies.
 
 ## Run it locally
 
@@ -16,6 +16,7 @@ Then open http://localhost:8765. Add `?intro` to any URL to replay the first-vis
 - `work.html` – project cards
 - `kindeum.html`, `brand-guideline-portal.html`, `article-studio.html` – case studies
 - `kd-recruit.html` – KD Recruit case study (screens from the Figma page "kd recruit", in `img/kr/`)
+- `studio185.html` – Studio185 case study (pictures and loops in `img/s185/`, in the order of the Figma page "Case study images"; swap a file under the same name to replace it)
 - `index-hero-v1.html`, `index-hero-v2.html`, `index-eraser.html` – earlier homepage versions kept for comparison
 - `fonts.html` – pixel typeface test
 
