@@ -25,6 +25,7 @@ Then open http://localhost:8765. Add `?intro` to any URL to replay the first-vis
 - `logo.js` – header logo animation and first-visit loader
 - `transitions.js` / `transitions.css` – page transitions between pages
 - `screens.js` – hero screen row (drift + drag)
+- `texture.js` – animated pixel texture, for any `<canvas data-texture="fill|join|wave|sides">` (homepage graphics) and behind the first-visit loader
 - `hero-fx.js` – animated dots in the hero
 - `eraser.js` / `eraser.css`, `hero.js` – used by the earlier homepage versions
 

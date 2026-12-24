@@ -1090,6 +1090,16 @@
   /* a placeholder photo (local only, not ours to publish) can fill a frame; without it the graphic shows */
   .hs-photo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
   .has-photo .hs-glass { display: none; }
+  /* the pixel texture (texture.js) fills each frame: two on ink, the last on lime */
+  .hs-pane .hs-pix.hs-pix { background: #161814; }
+  .hs-pane[data-k="2"] .hs-pix.hs-pix { background: #c2f03c; }
+  .hs-tex { display: block; width: 100%; height: 100%; }
+  /* and gathers at both sides of the closing line; on phones it rises from the bottom instead of sitting behind the text */
+  .cta.hp { position: relative; }
+  .cta .cta-card { position: relative; z-index: 1; }
+  .cta-tex { position: absolute; top: 0; left: -20px; width: calc(100% + 40px); height: 100%; pointer-events: none; }
+  .cta-tex.low { display: none; }
+  @media (max-width: 767px) { .cta-tex.wide { display: none; } .cta-tex.low { display: block; top: auto; bottom: -24px; left: -4px; width: calc(100% + 8px); height: 104px; } }
   .hs-txt { padding-right: 76px; }
   body main .why .hs-txt h3 { margin: 0; font-size: clamp(22px, .5vw + 18px, 26px); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; color: #222522; }
   body main .why .hs-txt p { margin: 12px 0 0; max-width: 46ch; font-size: 16px; line-height: 1.55; color: #4b4e4b; }
@@ -1226,7 +1236,7 @@
 <link rel="stylesheet" href="transitions.css?v=2">
 <link rel="expect" href="#hero" blocking="render">
 <script src="transitions.js?v=5"></script>
-<script src="logo.js?v=2"></script>
+<script src="logo.js?v=3"></script>
 <script src="screens.js?v=2" defer></script>
 <link rel="stylesheet" href="type.css?v=15">
 <link rel="stylesheet" href="buttons.css?v=20">
@@ -1476,7 +1486,7 @@
         <h2 id="why-h">Much more possible with the team you have.</h2>
         <p class="why-sub">More capacity for the business and more time for the people running it.</p>
         </div>
-      <div class="hs" aria-roledescription="carousel"><div class="hs-body"><div class="hs-pane on" data-k="0"><figure class="hs-shot hs-gfx hs-mesh" aria-hidden="true"><span class="hs-bg" style="background-image:url(img/kd/cover.jpg)"></span><img class="hs-photo" src="img/temp/connect.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><div class="hs-glass"><p class="hs-gt">From message to booking</p><div class="hs-in"><div class="wy-msg"><span class="wy-av">SL</span><span class="wy-t"><strong>Sarah Lin</strong><small>Could we book Saturday morning?</small></span></div><div class="hs-sep">Bookings · Sat 13 June</div><div class="wy-slot"><span>09:00</span><i>Headshots</i></div><div class="wy-slot new"><span>10:00</span><i>Portrait · Sarah Lin</i></div><div class="wy-slot"><span>11:00</span><i class="free">Free</i></div></div></div></figure><div class="hs-txt"><h3>We connect the solution to the business.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></div></div><div class="hs-pane" data-k="1"><figure class="hs-shot hs-gfx hs-mesh" aria-hidden="true"><span class="hs-bg" style="background-image:url(img/cta/laptop-scene-1000.webp)"></span><img class="hs-photo" src="img/temp/manageable.webp" alt="" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><div class="hs-glass"><p class="hs-gt">Clear prices</p><div class="hs-in"><div class="wy-row"><s></s><span>Custom project</span><em>From ฿50,000</em></div><div class="wy-row"><s class="l"></s><span>Ongoing care</span><em>฿20,000 / month</em></div><div class="wy-row"><s class="g"></s><span>Running costs</span><em>At cost</em></div></div><p class="hs-gf">Agreed up front</p></div></figure><div class="hs-txt"><h3>We make the commitment manageable.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></div></div><div class="hs-pane" data-k="2"><figure class="hs-shot hs-gfx hs-mesh" aria-hidden="true"><span class="hs-bg" style="background-image:url(img/bp/cover.jpg)"></span><img class="hs-photo" src="img/temp/everyday-use.webp" alt="" loading="lazy" width="2000" height="1247" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"><div class="hs-glass"><p class="hs-gt">Today</p><div class="hs-in"><div class="wy-task done"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></i><span>Confirm Saturday bookings</span></div><div class="wy-task done"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></i><span>Send this week’s invoices</span></div><div class="wy-task"><i></i><span>Reorder packaging</span></div><div class="wy-prog"><b></b></div></div><p class="hs-gf">2 of 3 done</p></div></figure><div class="hs-txt"><h3>We design for everyday use.</h3><p>We consider how people understand, navigate and use the solution.</p></div></div><div class="hs-nav"><button type="button" class="hs-arrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button><span class="hs-dots"><button type="button" class="hs-dot" data-k="0" aria-label="Part 1"></button><button type="button" class="hs-dot" data-k="1" aria-label="Part 2"></button><button type="button" class="hs-dot" data-k="2" aria-label="Part 3"></button><i class="hs-mark" aria-hidden="true"></i></span><button type="button" class="hs-arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div></div></div>
+      <div class="hs" aria-roledescription="carousel"><div class="hs-body"><div class="hs-pane on" data-k="0"><figure class="hs-shot hs-pix" aria-hidden="true"><canvas class="hs-tex" data-texture="join" data-pixels-b="#5c605c,#8d918d,#c4c8c4,#eef0ee"></canvas></figure><div class="hs-txt"><h3>We connect the solution to the business.</h3><p>We understand the work, identify the improvement that matters and choose an approach that fits.</p></div></div><div class="hs-pane" data-k="1"><figure class="hs-shot hs-pix" aria-hidden="true"><canvas class="hs-tex" data-texture="fill"></canvas></figure><div class="hs-txt"><h3>We make the commitment manageable.</h3><p>Focused scope, sensible reuse and AI in our delivery help us bring useful technology within reach.</p></div></div><div class="hs-pane" data-k="2"><figure class="hs-shot hs-pix" aria-hidden="true"><canvas class="hs-tex" data-texture="wave" data-pixels="#222522,#222522,#3d5210,#5a7d08,#7ba312"></canvas></figure><div class="hs-txt"><h3>We design for everyday use.</h3><p>We consider how people understand, navigate and use the solution.</p></div></div><div class="hs-nav"><button type="button" class="hs-arrow" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button><span class="hs-dots"><button type="button" class="hs-dot" data-k="0" aria-label="Part 1"></button><button type="button" class="hs-dot" data-k="1" aria-label="Part 2"></button><button type="button" class="hs-dot" data-k="2" aria-label="Part 3"></button><i class="hs-mark" aria-hidden="true"></i></span><button type="button" class="hs-arrow" data-dir="1" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></div></div></div>
     </div>
   </section>
 
@@ -1497,6 +1507,8 @@
     </div>
   </section>
   <section class="cta hp" aria-labelledby="cta-h">
+    <canvas class="cta-tex wide" data-texture="sides" data-pixels="#9fcc1d,#b2de2c,#c2f03c,#d4f97a" data-pitch="5" aria-hidden="true"></canvas>
+    <canvas class="cta-tex low" data-texture="wave" data-pixels="#9fcc1d,#b2de2c,#c2f03c,#d4f97a" data-pitch="4" aria-hidden="true"></canvas>
     <div class="cta-card">
       <div class="cta-copy"><span class="minus-mark" aria-hidden="true"></span><h2 id="cta-h">Let’s talk about your project.</h2>
         <p>A short conversation, no commitment. We'll tell you honestly whether we're the right fit.</p>
@@ -1761,6 +1773,7 @@ sec.addEventListener("touchend",function(e){if(mq.matches)return;var dx=e.change
   document.addEventListener("pointerdown", (e) => { if (!more.contains(e.target)) setMenu(false); });
 
 </script>
+<script src="texture.js?v=1" defer></script>
 <script src="settle.js?v=6" defer></script>
 <script src="hide-header.js?v=3" defer></script>
 <script src="mobile-menu.js?v=12" defer></script>

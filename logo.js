@@ -17,6 +17,7 @@
 // and the page opens. Add ?intro to a URL to see it again.
 
 (() => {
+  const TEXTURE = new URL("texture.js?v=1", document.currentScript.src).href;   // same folder as this script
   const VIEW = "0 -182.82 748.94 185.02";
   // The supplied symbol as two pieces:
   //   BODY: the eraser on its own, as drawn in Figma (Graphic elements / "initial"),
@@ -57,7 +58,8 @@
       .ml-loader { visibility: visible; position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
         background: var(--bg, #fff); color: var(--ink, #222522);
         transition: opacity .6s cubic-bezier(0.22, 1, 0.36, 1), transform .6s cubic-bezier(0.22, 1, 0.36, 1); }
-      .ml-loader svg { width: min(56vw, 520px); height: auto; overflow: visible; }
+      .ml-loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .ml-loader svg { position: relative; width: min(56vw, 520px); height: auto; overflow: visible; }
       .ml-loader.done { opacity: 0; transform: translateY(-24px); pointer-events: none; }
       .ml-loader text { font-family: "Mulish", Arial, sans-serif; font-weight: 800; font-variant-numeric: tabular-nums; }`;
     document.head.append(style);
@@ -181,6 +183,20 @@
     box.append(svg);
     document.body.append(box);
 
+    // the pixel texture (texture.js) fills the page behind the logo as the count goes up;
+    // the loader never waits for it
+    let fill = 0, texture = null;
+    const pixels = document.createElement("script");
+    pixels.src = TEXTURE;
+    pixels.onload = () => {
+      if (!box.isConnected) return;
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      box.prepend(canvas);
+      texture = window.MLTexture.create(canvas, { field: "fill", pixels: "#a9d924,#b9e632,#c2f03c,#d4f983", pitch: 8, progress: () => fill });
+    };
+    document.head.append(pixels);
+
     let loaded = document.readyState === "complete";
     addEventListener("load", () => { loaded = true; }, { once: true });
 
@@ -194,6 +210,7 @@
       let e = ease(at(t, L.erase));
       if (!loaded) e = Math.min(e, 0.99);           // wait at 99% until the page has really loaded
       const pct = Math.round(e * 100);
+      fill = e;
       if (pct === 100 && !done) done = now;
       const SWAP = 560, GLIDE = 620;
       const swap = done ? ease(clamp((now - done) / SWAP)) : 0;              // 100% rolls up, muchless rolls in from below
@@ -222,7 +239,7 @@
         document.documentElement.style.background = "";
         box.classList.add("done");
         try { sessionStorage.setItem("ml-intro", "1"); } catch { /* fine */ }
-        setTimeout(() => { box.remove(); resolve(); }, 650);
+        setTimeout(() => { if (texture) texture.stop(); box.remove(); resolve(); }, 650);
       }
     };
     requestAnimationFrame(frame);
